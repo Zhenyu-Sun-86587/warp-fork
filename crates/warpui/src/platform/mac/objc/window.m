@@ -53,7 +53,7 @@ static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame) {
         glassView.contentView = hostView;
 
         if (@available(macOS 27.0, *)) {
-            glassView.effectIsInteractive = YES;
+            [glassView setValue:@YES forKey:@"effectIsInteractive"];
         }
 
         return glassView;
