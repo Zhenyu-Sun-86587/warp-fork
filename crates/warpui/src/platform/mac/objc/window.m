@@ -46,7 +46,8 @@ static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame) {
     }
 
     if (@available(macOS 26.0, *)) {
-        NSGlassEffectView *glassView = [[[NSGlassEffectView alloc] initWithFrame:frame] autorelease];
+        NSGlassEffectView *glassView =
+            [[[NSGlassEffectView alloc] initWithFrame:frame] autorelease];
         glassView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
         glassView.style = liquid_glass_style();
         glassView.cornerRadius = 14.0;
