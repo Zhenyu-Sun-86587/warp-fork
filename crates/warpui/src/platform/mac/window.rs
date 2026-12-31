@@ -429,6 +429,7 @@ unsafe extern "C" {
         backgroundBlurRadiusPixels: u8,
         testMode: Bool,
     ) -> *mut NSWindow;
+    fn get_warp_host_view(window: &NSWindow) -> *mut NSView;
     fn is_warp_window(window: &NSWindow) -> Bool;
     fn get_frontmost_window() -> *mut NSWindow;
     fn set_accessibility_contents(
@@ -467,6 +468,11 @@ unsafe extern "C" {
     );
     fn open_url(urlString: &NSString) -> Bool;
     fn set_titlebar_height(window: &NSWindow, height: f64);
+}
+
+fn warp_host_view(window: &NSWindow) -> Retained<NSView> {
+    // SAFETY: the Objective-C helper returns a retained view owned by the caller.
+    unsafe { Retained::from_raw(get_warp_host_view(window)) }.expect("WarpWindow has a host view")
 }
 
 pub type FrameCaptureCallback = Box<dyn FnOnce(platform::CapturedFrame) + Send + 'static>;
@@ -586,9 +592,7 @@ impl Window {
                 let _: () = unsafe { msg_send![native_window_ref, enqueueFullscreenTransition] };
             }
 
-            let native_view = native_window_ref
-                .contentView()
-                .expect("WarpWindow always has a content view");
+            let native_view = warp_host_view(native_window_ref);
 
             let device = match metal_device {
                 Some(metal_device) => Some(Device::new(
@@ -717,13 +721,12 @@ impl Window {
     }
 
     fn send_close_ime_msg(native_window: &NSWindow) {
-        // SAFETY: warp windows carry the window-state ivar, and the content view is a
-        // WarpHostView exposing the custom `closeIMEAsync` selector.
+        // SAFETY: warp windows carry the window-state ivar, and the host view exposes the
+        // custom `closeIMEAsync` selector.
         unsafe {
             let state = get_window_state(as_objc_object(native_window));
-            if let Some(view) = (*state.native_window).contentView() {
-                let _: () = msg_send![&*view, closeIMEAsync];
-            }
+            let view = warp_host_view(&*state.native_window);
+            let _: () = msg_send![&*view, closeIMEAsync];
         }
     }
 
@@ -1069,10 +1072,7 @@ impl WindowState {
 
     /// Returns the logical (resolution-agnostic) size of the current window.
     pub fn logical_size(&self) -> Vector2F {
-        let view = self
-            .window()
-            .contentView()
-            .expect("WarpWindow always has a content view");
+        let view = warp_host_view(self.window());
         let view_frame = view.frame();
         vec2f(view_frame.size.width as f32, view_frame.size.height as f32)
     }
@@ -1106,10 +1106,7 @@ impl WindowState {
 
     /// Returns the window's backing `CAMetalLayer`.
     pub fn metal_layer(&self) -> Retained<CAMetalLayer> {
-        let view = self
-            .window()
-            .contentView()
-            .expect("WarpHostView content view");
+        let view = warp_host_view(self.window());
         let layer = view
             .layer()
             .expect("WarpHostView always has a backing layer");
@@ -1159,10 +1156,7 @@ impl WindowState {
 
 impl platform::WindowContext for WindowState {
     fn size(&self) -> Vector2F {
-        let view = self
-            .window()
-            .contentView()
-            .expect("WarpWindow always has a content view");
+        let view = warp_host_view(self.window());
         let view_frame = view.frame();
         vec2f(view_frame.size.width as f32, view_frame.size.height as f32)
     }
@@ -1646,15 +1640,13 @@ unsafe fn remove_state_ivar_from_object(object: &mut Object) -> Rc<WindowState> 
 pub extern "C-unwind" fn warp_dealloc_window(native_window: &mut Object) {
     log::info!("dealloc native window {native_window:p}");
     let state;
-    // SAFETY: `native_window` is a WarpWindow being deallocated; its content view
+    // SAFETY: `native_window` is a WarpWindow being deallocated; its host view
     // and delegate both carry the window-state ivar.
     unsafe {
         let window = &*(native_window as *const Object).cast::<NSWindow>();
 
-        // Remove the window state from the content NSView and drop a reference.
-        let native_view = window
-            .contentView()
-            .expect("WarpWindow always has a content view");
+        // Remove the window state from the host NSView and drop a reference.
+        let native_view = warp_host_view(window);
         let _ = remove_state_ivar_from_object(
             &mut *Retained::as_ptr(&native_view).cast::<Object>().cast_mut(),
         );

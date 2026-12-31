@@ -62,6 +62,21 @@ static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame) {
     return hostView;
 }
 
+static WarpHostView *warp_host_view_for_window(NSWindow *window) {
+    NSView *contentView = window.contentView;
+    if (@available(macOS 26.0, *)) {
+        if ([contentView respondsToSelector:@selector(contentView)]) {
+            return (WarpHostView *)[(NSGlassEffectView *)contentView contentView];
+        }
+    }
+    return (WarpHostView *)contentView;
+}
+
+// Returns a retained host view so Rust can use it as the renderer's native view.
+WarpHostView *get_warp_host_view(NSWindow *window) {
+    return [warp_host_view_for_window(window) retain];
+}
+
 // A back-to-front ordered array of windows, identified by their `windowNumber`
 // property.
 NSMutableArray<NSNumber *> *windowOrderForTests;
@@ -199,7 +214,7 @@ static void activate_app_and_focus_window(NSWindow *window) {
 
 - (void)windowWillStartLiveResize:(NSNotification *)notification {
     WarpWindow *warp_window = notification.object;
-    WarpHostView *warp_view = warp_window.contentView;
+    WarpHostView *warp_view = warp_host_view_for_window(warp_window);
 
     // This is a hack to get around `borrowMut` errors within the UI framework
     // caused by the fact that it incorrectly assumes that callbacks cannot
@@ -216,7 +231,7 @@ static void activate_app_and_focus_window(NSWindow *window) {
 
 - (void)windowDidEndLiveResize:(NSNotification *)notification {
     WarpWindow *warp_window = notification.object;
-    WarpHostView *warp_view = warp_window.contentView;
+    WarpHostView *warp_view = warp_host_view_for_window(warp_window);
 
     // Reset state changed in `windowWillStartLiveResize`.
     [warp_view setAsyncCallback:YES];
@@ -532,10 +547,10 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
                 if (_leftMouseDownStartedInNativeWindowChrome) {
                     [super sendEvent:event];
                 } else {
-                    [self.contentView mouseUp:event];
+                    [warp_host_view_for_window(self) mouseUp:event];
                 }
             } else {
-                [self.contentView mouseUp:event];
+                [warp_host_view_for_window(self) mouseUp:event];
             }
             _leftMouseDownStartedInNativeWindowChrome = NO;
             break;
@@ -544,10 +559,10 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
                 if (_leftMouseDownStartedInNativeWindowChrome) {
                     [super sendEvent:event];
                 } else {
-                    [self.contentView mouseDragged:event];
+                    [warp_host_view_for_window(self) mouseDragged:event];
                 }
             } else {
-                [self.contentView mouseDragged:event];
+                [warp_host_view_for_window(self) mouseDragged:event];
             }
             break;
 
@@ -556,7 +571,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
         // locally, though it is unclear why. This breaks the right-click context menu for tabs on
         // local builds, so we propagate the RightMouseDown event manually.
         case NSEventTypeRightMouseDown:
-            [self.contentView rightMouseDown:event];
+            [warp_host_view_for_window(self) rightMouseDown:event];
             break;
         default:
             [super sendEvent:event];
@@ -571,7 +586,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
 }
 
 - (void)setNeedsDisplayAsync {
-    NSView *contentView = [self contentView];
+    NSView *contentView = warp_host_view_for_window(self);
     dispatch_async(dispatch_get_main_queue(), ^{
       [contentView setNeedsDisplay:YES];
     });
@@ -586,7 +601,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
         // keyDownImpl and Rust suppresses the keystroke (composing mode), we return NO, and AppKit
         // proceeds to call keyDown: — running interpretKeyEvents a second time for the same event.
         // See #9709.
-        if ([(WarpHostView *)self.contentView hasMarkedText]) {
+        if ([warp_host_view_for_window(self) hasMarkedText]) {
             return [super performKeyEquivalent:event];
         }
 
@@ -600,7 +615,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
         BOOL triggersCustomAction = warp_app_has_custom_action_for_keystroke(application, event);
 
         if (keyBindingsDisabled || (keystrokeIsAssigned && !triggersCustomAction)) {
-            if ([self.contentView keyDownImpl:event]) {
+            if ([warp_host_view_for_window(self) keyDownImpl:event]) {
                 return YES;
             }
         }
@@ -758,7 +773,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
 }
 
 - (void)setNeedsDisplayAsync {
-    NSView *contentView = [self contentView];
+    NSView *contentView = warp_host_view_for_window(self);
     dispatch_async(dispatch_get_main_queue(), ^{
       [contentView setNeedsDisplay:YES];
     });
@@ -885,7 +900,6 @@ id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
                                                       metalDevice:metalDevice
                                                enableTitlebarDrag:NO
                                                          testMode:testMode] autorelease];
-
     attach_warp_window_delegate(window);
 
     window.contentView = wrap_host_view_in_liquid_glass(hostView, contentRect);
@@ -918,7 +932,6 @@ id create_warp_nswindow(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
                                                       metalDevice:metalDevice
                                                enableTitlebarDrag:YES
                                                          testMode:testMode] autorelease];
-
     attach_warp_window_delegate(window);
 
     window.contentView = wrap_host_view_in_liquid_glass(hostView, contentRect);
