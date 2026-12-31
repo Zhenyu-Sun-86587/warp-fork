@@ -105,6 +105,13 @@ pub struct LineStyle {
     pub fixed_width_tab_size: Option<u8>,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum WindowLiquidGlassStyle {
+    #[default]
+    Clear,
+    Regular,
+}
+
 pub struct WindowOptions {
     pub bounds: WindowBounds,
     pub fullscreen_state: FullscreenState,
@@ -113,6 +120,8 @@ pub struct WindowOptions {
     pub style: WindowStyle,
     pub background_blur_radius_pixels: Option<u8>,
     pub background_backdrop: WindowBackdrop,
+    pub liquid_glass_enabled: bool,
+    pub liquid_glass_style: WindowLiquidGlassStyle,
     pub gpu_power_preference: GPUPowerPreference,
     pub backend_preference: Option<GraphicsBackend>,
     pub on_gpu_device_info_reported: Box<OnGPUDeviceSelected>,
@@ -135,6 +144,8 @@ impl std::fmt::Debug for WindowOptions {
                 &self.background_blur_radius_pixels,
             )
             .field("background_backdrop", &self.background_backdrop)
+            .field("liquid_glass_enabled", &self.liquid_glass_enabled)
+            .field("liquid_glass_style", &self.liquid_glass_style)
             .field("gpu_power_preference", &self.gpu_power_preference)
             .field("backend_preference", &self.backend_preference)
             .field("window_instance", &self.window_instance)

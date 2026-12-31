@@ -23475,6 +23475,10 @@ impl Workspace {
             context.set.insert(flags::OPEN_WINDOWS_AT_CUSTOM_SIZE_FLAG);
         }
 
+        if util::macos_liquid_glass_enabled_for_settings(window_settings) {
+            context.set.insert(flags::MACOS_LIQUID_GLASS_FLAG);
+        }
+
         if *window_settings.left_panel_visibility_across_tabs {
             context
                 .set
@@ -28058,7 +28062,7 @@ impl View for Workspace {
         let mut stack = Stack::new();
         let theme = appearance.theme();
         let window_settings = WindowSettings::as_ref(app);
-        let background_opacity = if util::macos_liquid_glass_enabled() {
+        let background_opacity = if util::macos_liquid_glass_enabled_for_settings(window_settings) {
             util::macos_liquid_glass_background_opacity(
                 *window_settings.background_opacity,
                 window_settings.background_opacity.is_value_explicitly_set(),

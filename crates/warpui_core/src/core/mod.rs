@@ -162,6 +162,8 @@ struct GlobalShortcut {
 pub struct AddWindowOptions {
     pub background_blur_radius_pixels: Option<u8>,
     pub background_backdrop: platform::WindowBackdrop,
+    pub liquid_glass_enabled: bool,
+    pub liquid_glass_style: platform::WindowLiquidGlassStyle,
     pub window_style: WindowStyle,
     pub window_bounds: WindowBounds,
     pub title: Option<String>,

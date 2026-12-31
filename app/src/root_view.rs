@@ -38,7 +38,7 @@ use warpui::elements::{
     Border, ChildAnchor, OffsetPositioning, ParentAnchor, ParentElement, ParentOffsetBounds, Stack,
 };
 use warpui::keymap::{EditableBinding, FixedBinding};
-use warpui::platform::{WindowBounds, WindowStyle};
+use warpui::platform::{WindowBounds, WindowLiquidGlassStyle, WindowStyle};
 use warpui::presenter::ChildView;
 use warpui::rendering::OnGPUDeviceSelected;
 use warpui::windowing::WindowManager;
@@ -106,6 +106,7 @@ use crate::view_components::DismissibleToast;
 use crate::window_settings::WindowSettings;
 use crate::workspace::hoa_onboarding::mark_hoa_onboarding_completed;
 use crate::workspace::tab_settings::TabSettings;
+use crate::workspace::util;
 use crate::workspace::view::OnboardingTutorial;
 use crate::workspace::{
     OneTimeModalModel, PaneViewLocator, Workspace, WorkspaceAction, WorkspaceRegistry,
@@ -689,6 +690,7 @@ pub fn create_transferred_window(
         .get()
         .clone();
     let window_settings = WindowSettings::handle(ctx).as_ref(ctx);
+    let (liquid_glass_enabled, liquid_glass_style) = liquid_glass_window_options(window_settings);
 
     let window_bounds = WindowBounds::ExactPosition(RectF::new(window_position, window_size));
 
@@ -705,6 +707,8 @@ pub fn create_transferred_window(
             title: Some(WINDOW_TITLE.to_owned()),
             background_blur_radius_pixels: Some(*window_settings.background_blur_radius),
             background_backdrop: *window_settings.background_backdrop,
+            liquid_glass_enabled,
+            liquid_glass_style,
             on_gpu_driver_selected: on_gpu_driver_selected_callback(),
             ..Default::default()
         },
@@ -774,6 +778,8 @@ fn open_from_restored(arg: &OpenFromRestoredArg, ctx: &mut AppContext) {
                 *window_settings.background_backdrop,
             )
         };
+        let (liquid_glass_enabled, liquid_glass_style) =
+            liquid_glass_window_options(WindowSettings::as_ref(ctx));
 
         // Check whether user has enabled session restoration.
         if *GeneralSettings::as_ref(ctx).restore_session {
@@ -804,6 +810,8 @@ fn open_from_restored(arg: &OpenFromRestoredArg, ctx: &mut AppContext) {
                             fullscreen_state: window.fullscreen_state,
                             background_blur_radius_pixels,
                             background_backdrop,
+                            liquid_glass_enabled,
+                            liquid_glass_style,
                             // Don't use the quake window for positioning new windows.
                             anchor_new_windows_from_closed_position:
                                 NextNewWindowsHasThisWindowsBoundsUponClose::No,
@@ -847,6 +855,8 @@ fn open_from_restored(arg: &OpenFromRestoredArg, ctx: &mut AppContext) {
                                 fullscreen_state: window.fullscreen_state,
                                 background_blur_radius_pixels,
                                 background_backdrop,
+                                liquid_glass_enabled,
+                                liquid_glass_style,
                                 on_gpu_driver_selected: on_gpu_driver_selected_callback(),
                                 ..Default::default()
                             },
@@ -899,6 +909,8 @@ fn open_from_restored(arg: &OpenFromRestoredArg, ctx: &mut AppContext) {
                         fullscreen_state: window.fullscreen_state,
                         background_blur_radius_pixels,
                         background_backdrop,
+                        liquid_glass_enabled,
+                        liquid_glass_style,
                         on_gpu_driver_selected: on_gpu_driver_selected_callback(),
                         ..Default::default()
                     },
@@ -1301,9 +1313,18 @@ fn default_window_options(window_settings: &WindowSettings, ctx: &AppContext) ->
         title: Some("Warp".to_owned()),
         background_blur_radius_pixels: Some(*window_settings.background_blur_radius),
         background_backdrop: *window_settings.background_backdrop,
+        liquid_glass_enabled: liquid_glass_window_options(window_settings).0,
+        liquid_glass_style: liquid_glass_window_options(window_settings).1,
         on_gpu_driver_selected: on_gpu_driver_selected_callback(),
         ..Default::default()
     }
+}
+
+fn liquid_glass_window_options(window_settings: &WindowSettings) -> (bool, WindowLiquidGlassStyle) {
+    (
+        util::macos_liquid_glass_enabled_for_settings(window_settings),
+        window_settings.macos_liquid_glass_style.as_window_style(),
+    )
 }
 
 /// Returns the bounds to open the next window at taking into account whether
@@ -1486,6 +1507,8 @@ fn toggle_quake_mode_window(global_resource_handles: &GlobalResourceHandles, ctx
                     title: Some("Warp".to_owned()),
                     background_blur_radius_pixels: Some(*window_settings.background_blur_radius),
                     background_backdrop: *window_settings.background_backdrop,
+                    liquid_glass_enabled: liquid_glass_window_options(window_settings).0,
+                    liquid_glass_style: liquid_glass_window_options(window_settings).1,
                     // Ignore the quake window for positioning the next window
                     anchor_new_windows_from_closed_position:
                         warpui::NextNewWindowsHasThisWindowsBoundsUponClose::No,

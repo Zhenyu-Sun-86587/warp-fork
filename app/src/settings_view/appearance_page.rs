@@ -88,6 +88,7 @@ use crate::view_components::action_button::{ActionButton, ButtonSize, NakedTheme
 use crate::view_components::{Dropdown, DropdownItem, FilterableDropdown};
 use crate::window_settings::{
     BackgroundBackdrop, BackgroundBlurRadius, BackgroundOpacity, LeftPanelVisibilityAcrossTabs,
+    MacOSLiquidGlassEnabled, MacOSLiquidGlassStyle, MacOSLiquidGlassStyleSetting,
     OpenWindowsAtCustomSize, WindowSettings, WindowSettingsChangedEvent, ZoomLevel,
 };
 use crate::workspace::WorkspaceAction;
@@ -98,6 +99,7 @@ use crate::workspace::tab_settings::{
     TabSettings, TabSettingsChangedEvent, UseLatestUserPromptAsConversationTitleInTabNames,
     UseVerticalTabs, WorkspaceDecorationVisibility, canonical_directory_key,
 };
+use crate::workspace::util;
 
 const FONT_SIZE_INPUT_BOX_WIDTH: f32 = 80.;
 const NOTEBOOK_FONT_SIZE_INPUT_BOX_WIDTH: f32 = 50.;
@@ -264,6 +266,22 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
         context,
         flags::OPEN_WINDOWS_AT_CUSTOM_SIZE_FLAG,
     ));
+
+    toggle_binding_pairs.push(
+        ToggleSettingActionPair::new(
+            "macOS Liquid Glass",
+            builder(SettingsAction::AppearancePageToggle(
+                AppearancePageAction::ToggleMacosLiquidGlass,
+            )),
+            context,
+            flags::MACOS_LIQUID_GLASS_FLAG,
+        )
+        .is_supported_on_current_platform(
+            WindowSettings::as_ref(app)
+                .macos_liquid_glass_enabled
+                .is_supported_on_current_platform(),
+        ),
+    );
 
     toggle_binding_pairs.push(ToggleSettingActionPair::new(
         "tools panel visibility across tabs",
@@ -497,6 +515,8 @@ pub enum AppearancePageAction {
     ToggleUseLatestUserPromptAsConversationTitleInTabNames,
     ToggleLigatureRendering,
     SetWindowBackdrop(WindowBackdrop),
+    ToggleMacosLiquidGlass,
+    SetMacosLiquidGlassStyle(MacOSLiquidGlassStyle),
     ToggleLeftPanelVisibility,
     ToggleToolsPanelProjectExplorer,
     ToggleToolsPanelGlobalSearch,
@@ -541,6 +561,7 @@ pub struct AppearanceSettingsPageView {
     enforce_min_contrast_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     input_mode_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     window_backdrop_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
+    macos_liquid_glass_style_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     input_type_radio_state: RadioButtonStateHandle,
     app_icon_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     workspace_decorations_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
@@ -627,6 +648,8 @@ impl TypedActionView for AppearanceSettingsPageView {
             ToggleAllAvailableFonts => self.toggle_all_available_fonts(ctx),
             ToggleDimInactivePanes => self.toggle_dim_inactive_panes(ctx),
             SetWindowBackdrop(backdrop) => self.set_window_backdrop(*backdrop, ctx),
+            ToggleMacosLiquidGlass => self.toggle_macos_liquid_glass(ctx),
+            SetMacosLiquidGlassStyle(style) => self.set_macos_liquid_glass_style(*style, ctx),
             ToggleLeftPanelVisibility => self.toggle_left_panel_visibility(ctx),
             ToggleToolsPanelProjectExplorer => {
                 CodeSettings::handle(ctx).update(ctx, |settings, ctx| {
@@ -1016,6 +1039,16 @@ impl AppearanceSettingsPageView {
                         );
                     });
                 }
+                WindowSettingsChangedEvent::MacOSLiquidGlassStyleSetting { .. } => {
+                    let style = *WindowSettings::as_ref(ctx).macos_liquid_glass_style;
+                    me.macos_liquid_glass_style_dropdown
+                        .update(ctx, |dropdown, ctx| {
+                            dropdown.set_selected_by_action(
+                                AppearancePageAction::SetMacosLiquidGlassStyle(style),
+                                ctx,
+                            );
+                        });
+                }
                 WindowSettingsChangedEvent::ZoomLevel { .. } => {
                     let zoom_level = *WindowSettings::as_ref(ctx).zoom_level;
 
@@ -1326,6 +1359,7 @@ impl AppearanceSettingsPageView {
             thin_strokes_dropdown,
             input_mode_dropdown,
             window_backdrop_dropdown: Self::build_window_backdrop_dropdown(ctx),
+            macos_liquid_glass_style_dropdown: Self::build_macos_liquid_glass_style_dropdown(ctx),
             input_type_radio_state,
             app_icon_dropdown,
             enforce_min_contrast_dropdown,
@@ -1381,6 +1415,13 @@ impl AppearanceSettingsPageView {
             .is_supported_on_current_platform()
         {
             window_settings_widgets.push(Box::new(WindowOpacityWidget::default()));
+        }
+        if window_settings
+            .macos_liquid_glass_enabled
+            .is_supported_on_current_platform()
+        {
+            window_settings_widgets.push(Box::new(MacosLiquidGlassWidget::default()));
+            window_settings_widgets.push(Box::new(MacosLiquidGlassStyleWidget));
         }
         if window_settings
             .background_blur_radius
@@ -2330,6 +2371,32 @@ impl AppearanceSettingsPageView {
         ctx.notify();
     }
 
+    fn toggle_macos_liquid_glass(&mut self, ctx: &mut ViewContext<Self>) {
+        WindowSettings::handle(ctx).update(ctx, |window_settings, ctx| {
+            report_if_error!(
+                window_settings
+                    .macos_liquid_glass_enabled
+                    .toggle_and_save_value(ctx)
+            );
+        });
+        ctx.notify();
+    }
+
+    fn set_macos_liquid_glass_style(
+        &mut self,
+        style: MacOSLiquidGlassStyle,
+        ctx: &mut ViewContext<Self>,
+    ) {
+        WindowSettings::handle(ctx).update(ctx, |window_settings, ctx| {
+            report_if_error!(
+                window_settings
+                    .macos_liquid_glass_style
+                    .set_value(style, ctx)
+            );
+        });
+        ctx.notify();
+    }
+
     pub fn toggle_left_panel_visibility(&mut self, ctx: &mut ViewContext<Self>) {
         WindowSettings::handle(ctx).update(ctx, |window_settings, ctx| {
             report_if_error!(
@@ -2605,6 +2672,34 @@ impl AppearanceSettingsPageView {
             WindowBackdrop::Acrylic => "Acrylic",
             WindowBackdrop::MicaAlt => "Mica Alt",
         }
+    }
+
+    fn build_macos_liquid_glass_style_dropdown(
+        ctx: &mut ViewContext<Self>,
+    ) -> ViewHandle<Dropdown<AppearancePageAction>> {
+        ctx.add_typed_action_view(|ctx| {
+            let mut dropdown = Dropdown::new(ctx);
+            let styles = [MacOSLiquidGlassStyle::Clear, MacOSLiquidGlassStyle::Regular];
+            dropdown.set_items(
+                styles
+                    .into_iter()
+                    .map(|style| {
+                        DropdownItem::new(
+                            style.as_dropdown_label(),
+                            AppearancePageAction::SetMacosLiquidGlassStyle(style),
+                        )
+                    })
+                    .collect(),
+                ctx,
+            );
+            dropdown.set_selected_by_action(
+                AppearancePageAction::SetMacosLiquidGlassStyle(
+                    *WindowSettings::as_ref(ctx).macos_liquid_glass_style,
+                ),
+                ctx,
+            );
+            dropdown
+        })
     }
     fn build_workspace_decoration_visibility_dropdown(
         ctx: &mut ViewContext<Self>,
@@ -3272,6 +3367,85 @@ impl SettingsWidget for CustomWindowSizeWidget {
 }
 
 #[derive(Default)]
+struct MacosLiquidGlassWidget {
+    switch_state: SwitchStateHandle,
+}
+
+impl SettingsWidget for MacosLiquidGlassWidget {
+    type View = AppearanceSettingsPageView;
+
+    fn search_terms(&self) -> &str {
+        "macOS liquid glass native window transparency clear regular material"
+    }
+
+    fn render(
+        &self,
+        view: &Self::View,
+        appearance: &Appearance,
+        app: &AppContext,
+    ) -> Box<dyn Element> {
+        render_body_item::<AppearancePageAction>(
+            "macOS Liquid Glass".to_owned(),
+            None,
+            LocalOnlyIconState::for_setting(
+                MacOSLiquidGlassEnabled::storage_key(),
+                MacOSLiquidGlassEnabled::sync_to_cloud(),
+                &mut view.local_only_icon_tooltip_states.borrow_mut(),
+                app,
+            ),
+            ToggleState::Enabled,
+            appearance,
+            appearance
+                .ui_builder()
+                .switch(self.switch_state.clone())
+                .check(*WindowSettings::as_ref(app).macos_liquid_glass_enabled)
+                .build()
+                .on_click(|ctx, _app, _| {
+                    ctx.dispatch_typed_action(AppearancePageAction::ToggleMacosLiquidGlass)
+                })
+                .finish(),
+            Some("Use the native macOS Liquid Glass background for new windows.".to_owned()),
+        )
+    }
+}
+
+struct MacosLiquidGlassStyleWidget;
+
+impl SettingsWidget for MacosLiquidGlassStyleWidget {
+    type View = AppearanceSettingsPageView;
+
+    fn search_terms(&self) -> &str {
+        "macOS liquid glass style clear regular material"
+    }
+
+    fn should_render(&self, app: &AppContext) -> bool {
+        *WindowSettings::as_ref(app).macos_liquid_glass_enabled
+    }
+
+    fn render(
+        &self,
+        view: &Self::View,
+        appearance: &Appearance,
+        app: &AppContext,
+    ) -> Box<dyn Element> {
+        render_dropdown_item(
+            appearance,
+            "Liquid Glass style",
+            Some("New windows"),
+            None,
+            LocalOnlyIconState::for_setting(
+                MacOSLiquidGlassStyleSetting::storage_key(),
+                MacOSLiquidGlassStyleSetting::sync_to_cloud(),
+                &mut view.local_only_icon_tooltip_states.borrow_mut(),
+                app,
+            ),
+            None,
+            &view.macos_liquid_glass_style_dropdown,
+        )
+    }
+}
+
+#[derive(Default)]
 struct WindowOpacityWidget {
     slider_state: SliderStateHandle,
 }
@@ -3322,7 +3496,14 @@ impl SettingsWidget for WindowOpacityWidget {
                 .finish();
         }
 
-        let opacity_value = *window_settings.background_opacity;
+        let opacity_value = if util::macos_liquid_glass_enabled_for_settings(window_settings) {
+            util::macos_liquid_glass_background_opacity(
+                *window_settings.background_opacity,
+                window_settings.background_opacity.is_value_explicitly_set(),
+            )
+        } else {
+            *window_settings.background_opacity
+        };
         let mut col = Flex::column().with_child(render_body_item::<AppearancePageAction>(
             format!("Window Opacity: {opacity_value}"),
             // TODO(CORE-3384) add AdditionalInfo here.
@@ -3405,6 +3586,10 @@ struct WindowBlurWidget {
 
 impl SettingsWidget for WindowBlurWidget {
     type View = AppearanceSettingsPageView;
+
+    fn should_render(&self, app: &AppContext) -> bool {
+        !util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app))
+    }
 
     fn search_terms(&self) -> &str {
         "window blur radius"

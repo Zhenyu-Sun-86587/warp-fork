@@ -29,7 +29,8 @@ use warpui_core::r#async::{Timer, executor};
 use warpui_core::event::ModifiersState;
 use warpui_core::platform::{
     self, FilePickerCallback, FilePickerConfiguration, FullscreenState, GraphicsBackend,
-    TerminationMode, WindowBounds, WindowFocusBehavior, WindowOptions, WindowStyle, file_picker,
+    TerminationMode, WindowBounds, WindowFocusBehavior, WindowLiquidGlassStyle, WindowOptions,
+    WindowStyle, file_picker,
 };
 use warpui_core::rendering::GPUPowerPreference;
 use warpui_core::windowing::WindowCallbacks;
@@ -420,6 +421,8 @@ unsafe extern "C" {
         metalDevice: *mut ProtocolObject<dyn MTLDevice>,
         hideTitleBar: Bool,
         backgroundBlurRadiusPixels: u8,
+        liquidGlassEnabled: Bool,
+        liquidGlassClear: Bool,
         testMode: Bool,
     ) -> *mut NSWindow;
     fn create_warp_nspanel(
@@ -427,6 +430,8 @@ unsafe extern "C" {
         metalDevice: *mut ProtocolObject<dyn MTLDevice>,
         hideTitleBar: Bool,
         backgroundBlurRadiusPixels: u8,
+        liquidGlassEnabled: Bool,
+        liquidGlassClear: Bool,
         testMode: Bool,
     ) -> *mut NSWindow;
     fn get_warp_host_view(window: &NSWindow) -> *mut NSView;
@@ -565,6 +570,11 @@ impl Window {
                             metal_device_ptr,
                             Bool::new(options.hide_title_bar),
                             background_blur_radius_pixels,
+                            Bool::new(options.liquid_glass_enabled),
+                            Bool::new(matches!(
+                                options.liquid_glass_style,
+                                WindowLiquidGlassStyle::Clear
+                            )),
                             Bool::new(test_mode),
                         );
 
@@ -576,6 +586,11 @@ impl Window {
                         metal_device_ptr,
                         Bool::new(options.hide_title_bar),
                         background_blur_radius_pixels,
+                        Bool::new(options.liquid_glass_enabled),
+                        Bool::new(matches!(
+                            options.liquid_glass_style,
+                            WindowLiquidGlassStyle::Clear
+                        )),
                         Bool::new(test_mode),
                     ),
                 }

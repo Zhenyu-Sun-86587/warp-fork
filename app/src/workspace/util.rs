@@ -399,6 +399,11 @@ pub(crate) fn macos_liquid_glass_enabled() -> bool {
     macos_liquid_glass_environment_config().enabled
 }
 
+pub(crate) fn macos_liquid_glass_enabled_for_settings(settings: &WindowSettings) -> bool {
+    cfg!(target_os = "macos")
+        && (*settings.macos_liquid_glass_enabled || macos_liquid_glass_enabled())
+}
+
 const MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY: u8 = 64;
 
 #[derive(Clone, Copy)]
@@ -441,12 +446,13 @@ pub(crate) fn macos_liquid_glass_background_opacity(
 }
 
 fn get_terminal_background_opacity(window_id: WindowId, app: &AppContext) -> u8 {
-    if macos_liquid_glass_enabled() {
+    let window_settings = WindowSettings::as_ref(app);
+    if macos_liquid_glass_enabled_for_settings(window_settings) {
         return 0;
     }
 
     let theme = Appearance::as_ref(app).theme();
-    let background_opacity = WindowSettings::as_ref(app)
+    let background_opacity = window_settings
         .background_opacity
         .effective_opacity(window_id, app);
 

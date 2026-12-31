@@ -10,9 +10,6 @@
 #import "host_view.h"
 #import "window_blur.h"
 
-#include <stdlib.h>
-#include <string.h>
-
 // NSWindow.delegate is a weak reference, so the WarpWindowDelegate we create in
 // `create_warp_nswindow` / `create_warp_nspanel` would otherwise be leaked with a +1
 // retain count. Associating it with the window ties its lifetime to the window: the
@@ -27,21 +24,16 @@ static const CGFloat DEFAULT_TITLEBAR_HEIGHT = 28.0;
 static const NSSize MIN_WINDOW_SIZE = {480.0, 192.0};
 static const NSSize TEST_MIN_WINDOW_SIZE = {124.0, 34.0};
 
-static BOOL liquid_glass_enabled(void) {
-    const char *value = getenv("WARP_MACOS_LIQUID_GLASS");
-    return value != NULL && strcmp(value, "1") == 0;
+static BOOL liquid_glass_available(void) {
+    if (@available(macOS 26.0, *)) {
+        return YES;
+    }
+    return NO;
 }
 
-static NSGlassEffectViewStyle liquid_glass_style(void) API_AVAILABLE(macos(26.0));
-
-static NSGlassEffectViewStyle liquid_glass_style(void) {
-    const char *value = getenv("WARP_MACOS_LIQUID_GLASS_STYLE");
-    return value != NULL && strcmp(value, "regular") == 0 ? NSGlassEffectViewStyleRegular
-                                                          : NSGlassEffectViewStyleClear;
-}
-
-static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame) {
-    if (!liquid_glass_enabled()) {
+static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame,
+                                              BOOL liquidGlassEnabled, BOOL liquidGlassClear) {
+    if (!liquidGlassEnabled) {
         return hostView;
     }
 
@@ -55,7 +47,8 @@ static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame) {
         NSGlassEffectView *glassView =
             [[[NSGlassEffectView alloc] initWithFrame:windowContentView.bounds] autorelease];
         glassView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-        glassView.style = liquid_glass_style();
+        glassView.style =
+            liquidGlassClear ? NSGlassEffectViewStyleClear : NSGlassEffectViewStyleRegular;
         glassView.cornerRadius = 14.0;
 
         [windowContentView addSubview:glassView positioned:NSWindowBelow relativeTo:hostView];
@@ -893,7 +886,8 @@ static void attach_warp_window_delegate(NSWindow *window) {
 
 // \return a new, retained WarpPanel with the given content rect.
 id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
-                       uint8 backgroundBlurRadiusPixels, BOOL testMode) {
+                       uint8 backgroundBlurRadiusPixels, BOOL liquidGlassEnabled,
+                       BOOL liquidGlassClear, BOOL testMode) {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
 
     if (testMode) {
@@ -915,9 +909,10 @@ id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
     attach_warp_window_delegate(window);
 
-    window.contentView = wrap_host_view_in_liquid_glass(hostView, contentRect);
+    window.contentView =
+        wrap_host_view_in_liquid_glass(hostView, contentRect, liquidGlassEnabled, liquidGlassClear);
     [window makeFirstResponder:hostView];
-    if (!liquid_glass_enabled()) {
+    if (!liquidGlassEnabled || !liquid_glass_available()) {
         set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
     }
     [pool release];
@@ -926,7 +921,8 @@ id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
 // \return a new, retained WarpWindow with the given content rect.
 id create_warp_nswindow(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
-                        uint8 backgroundBlurRadiusPixels, BOOL testMode) {
+                        uint8 backgroundBlurRadiusPixels, BOOL liquidGlassEnabled,
+                        BOOL liquidGlassClear, BOOL testMode) {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
 
     if (testMode) {
@@ -948,9 +944,10 @@ id create_warp_nswindow(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
     attach_warp_window_delegate(window);
 
-    window.contentView = wrap_host_view_in_liquid_glass(hostView, contentRect);
+    window.contentView =
+        wrap_host_view_in_liquid_glass(hostView, contentRect, liquidGlassEnabled, liquidGlassClear);
     [window makeFirstResponder:hostView];
-    if (!liquid_glass_enabled()) {
+    if (!liquidGlassEnabled || !liquid_glass_available()) {
         set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
     }
     [pool release];

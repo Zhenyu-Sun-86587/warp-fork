@@ -1,10 +1,33 @@
+use serde::{Deserialize, Serialize};
 use settings::macros::define_settings_group;
 use settings::{RespectUserSyncSetting, Setting as _, SupportedPlatforms, SyncToCloud};
 use warp_errors::report_if_error;
-use warpui::platform::WindowBackdrop;
+use warpui::platform::{WindowBackdrop, WindowLiquidGlassStyle};
 use warpui::{AppContext, SingletonEntity, WindowId};
 
 define_settings_group!(WindowSettings, settings: [
+    macos_liquid_glass_enabled: MacOSLiquidGlassEnabled {
+        type: bool,
+        default: true,
+        supported_platforms: SupportedPlatforms::MAC,
+        sync_to_cloud: SyncToCloud::Globally(RespectUserSyncSetting::Yes),
+        surface: settings::SettingSurfaces::GUI,
+        private: false,
+        storage_key: "MacOSLiquidGlassEnabled",
+        toml_path: "appearance.window.macos_liquid_glass_enabled",
+        description: "Whether to use the native macOS Liquid Glass window background.",
+    },
+    macos_liquid_glass_style: MacOSLiquidGlassStyleSetting {
+        type: MacOSLiquidGlassStyle,
+        default: MacOSLiquidGlassStyle::Clear,
+        supported_platforms: SupportedPlatforms::MAC,
+        sync_to_cloud: SyncToCloud::Globally(RespectUserSyncSetting::Yes),
+        surface: settings::SettingSurfaces::GUI,
+        private: false,
+        storage_key: "MacOSLiquidGlassStyle",
+        toml_path: "appearance.window.macos_liquid_glass_style",
+        description: "The native macOS Liquid Glass material style.",
+    },
     background_blur_radius: BackgroundBlurRadius {
         type: u8,
         default: 1,
@@ -99,6 +122,46 @@ define_settings_group!(WindowSettings, settings: [
         description: "The zoom level for the window, as a percentage.",
     },
 ]);
+
+#[derive(
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    PartialEq,
+    Eq,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    settings_value::SettingsValue,
+)]
+#[schemars(
+    description = "The native macOS Liquid Glass material style.",
+    rename_all = "snake_case"
+)]
+pub enum MacOSLiquidGlassStyle {
+    #[default]
+    #[schemars(description = "Highly transparent glass material.")]
+    Clear,
+    #[schemars(description = "Standard glass material.")]
+    Regular,
+}
+
+impl MacOSLiquidGlassStyle {
+    pub fn as_window_style(self) -> WindowLiquidGlassStyle {
+        match self {
+            Self::Clear => WindowLiquidGlassStyle::Clear,
+            Self::Regular => WindowLiquidGlassStyle::Regular,
+        }
+    }
+
+    pub fn as_dropdown_label(self) -> &'static str {
+        match self {
+            Self::Clear => "Clear",
+            Self::Regular => "Regular",
+        }
+    }
+}
 
 pub(crate) fn stage_legacy_background_backdrop(ctx: &mut AppContext) {
     WindowSettings::handle(ctx).update(ctx, |settings, ctx| {
