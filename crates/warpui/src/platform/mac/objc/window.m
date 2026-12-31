@@ -10,6 +10,9 @@
 #import "host_view.h"
 #import "window_blur.h"
 
+#include <stdlib.h>
+#include <string.h>
+
 // NSWindow.delegate is a weak reference, so the WarpWindowDelegate we create in
 // `create_warp_nswindow` / `create_warp_nspanel` would otherwise be leaked with a +1
 // retain count. Associating it with the window ties its lifetime to the window: the
@@ -23,6 +26,41 @@ NSWindowStyleMask warpWindowMask = NSWindowStyleMaskClosable | NSWindowStyleMask
 static const CGFloat DEFAULT_TITLEBAR_HEIGHT = 28.0;
 static const NSSize MIN_WINDOW_SIZE = {480.0, 192.0};
 static const NSSize TEST_MIN_WINDOW_SIZE = {124.0, 34.0};
+
+static BOOL liquid_glass_enabled(void) {
+    const char *value = getenv("WARP_MACOS_LIQUID_GLASS");
+    return value != NULL && strcmp(value, "1") == 0;
+}
+
+static NSGlassEffectViewStyle liquid_glass_style(void) API_AVAILABLE(macos(26.0));
+
+static NSGlassEffectViewStyle liquid_glass_style(void) {
+    const char *value = getenv("WARP_MACOS_LIQUID_GLASS_STYLE");
+    return value != NULL && strcmp(value, "clear") == 0 ? NSGlassEffectViewStyleClear
+                                                        : NSGlassEffectViewStyleRegular;
+}
+
+static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame) {
+    if (!liquid_glass_enabled()) {
+        return hostView;
+    }
+
+    if (@available(macOS 26.0, *)) {
+        NSGlassEffectView *glassView = [[[NSGlassEffectView alloc] initWithFrame:frame] autorelease];
+        glassView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        glassView.style = liquid_glass_style();
+        glassView.cornerRadius = 14.0;
+        glassView.contentView = hostView;
+
+        if (@available(macOS 27.0, *)) {
+            glassView.effectIsInteractive = YES;
+        }
+
+        return glassView;
+    }
+
+    return hostView;
+}
 
 // A back-to-front ordered array of windows, identified by their `windowNumber`
 // property.
@@ -850,9 +888,11 @@ id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
     attach_warp_window_delegate(window);
 
-    window.contentView = hostView;
+    window.contentView = wrap_host_view_in_liquid_glass(hostView, contentRect);
     [window makeFirstResponder:hostView];
-    set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
+    if (!liquid_glass_enabled()) {
+        set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
+    }
     [pool release];
     return window;
 }
@@ -881,9 +921,11 @@ id create_warp_nswindow(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
     attach_warp_window_delegate(window);
 
-    window.contentView = hostView;
+    window.contentView = wrap_host_view_in_liquid_glass(hostView, contentRect);
     [window makeFirstResponder:hostView];
-    set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
+    if (!liquid_glass_enabled()) {
+        set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
+    }
     [pool release];
     return window;
 }

@@ -1,0 +1,68 @@
+name: macOS Liquid Glass Prototype
+
+on:
+  workflow_dispatch:
+    inputs:
+      style:
+        description: "Native macOS glass style"
+        required: true
+        type: choice
+        options:
+          - regular
+          - clear
+        default: regular
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build WarpOss.app on macOS 26
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      CARGO_TERM_COLOR: always
+      WARP_SKIP_COMMON_SKILLS_INSTALL: "1"
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify Xcode and Metal toolchain
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          xcrun --find metal
+
+      - name: Install build dependencies
+        run: |
+          brew install protobuf
+          ./script/install_cargo_bundle
+
+      - name: Build OSS app bundle
+        run: |
+          ./script/run --dont-open --features gui
+
+      - name: Package app bundle
+        run: |
+          APP_PATH="$(find target -type d -path '*/bundle/osx/WarpOss.app' -print -quit)"
+          test -n "$APP_PATH"
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" \
+            "artifacts/WarpOss-liquid-glass-${{ inputs.style }}.zip"
+          cat > artifacts/README.txt <<EOF
+          This bundle was built on GitHub Actions macOS 26 with Xcode and Metal.
+
+          To run the prototype locally, unpack the zip and launch:
+
+          WARP_MACOS_LIQUID_GLASS=1 \\
+          WARP_MACOS_LIQUID_GLASS_STYLE=${{ inputs.style }} \\
+          /path/to/WarpOss.app/Contents/MacOS/warp-oss
+          EOF
+
+      - name: Upload app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: warp-macos-liquid-glass-${{ inputs.style }}
+          path: artifacts/
+          if-no-files-found: error
