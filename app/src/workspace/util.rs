@@ -393,7 +393,26 @@ pub fn get_terminal_background_fill(
     theme.background().with_opacity(terminal_opacity).into()
 }
 
+pub(crate) fn macos_liquid_glass_enabled() -> bool {
+    cfg!(target_os = "macos")
+        && std::env::var_os("WARP_MACOS_LIQUID_GLASS").is_some_and(|value| value == "1")
+}
+
+const MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY: u8 = 64;
+
+pub(crate) fn macos_liquid_glass_background_opacity() -> u8 {
+    std::env::var("WARP_MACOS_LIQUID_GLASS_OPACITY")
+        .ok()
+        .and_then(|value| value.parse::<u8>().ok())
+        .unwrap_or(MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY)
+        .min(100)
+}
+
 fn get_terminal_background_opacity(window_id: WindowId, app: &AppContext) -> u8 {
+    if macos_liquid_glass_enabled() {
+        return 0;
+    }
+
     let theme = Appearance::as_ref(app).theme();
     let background_opacity = WindowSettings::as_ref(app)
         .background_opacity

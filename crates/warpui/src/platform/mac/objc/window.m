@@ -10,6 +10,9 @@
 #import "host_view.h"
 #import "window_blur.h"
 
+#include <stdlib.h>
+#include <string.h>
+
 // NSWindow.delegate is a weak reference, so the WarpWindowDelegate we create in
 // `create_warp_nswindow` / `create_warp_nspanel` would otherwise be leaked with a +1
 // retain count. Associating it with the window ties its lifetime to the window: the
@@ -23,6 +26,68 @@ NSWindowStyleMask warpWindowMask = NSWindowStyleMaskClosable | NSWindowStyleMask
 static const CGFloat DEFAULT_TITLEBAR_HEIGHT = 28.0;
 static const NSSize MIN_WINDOW_SIZE = {480.0, 192.0};
 static const NSSize TEST_MIN_WINDOW_SIZE = {124.0, 34.0};
+
+static BOOL liquid_glass_enabled(void) {
+    const char *value = getenv("WARP_MACOS_LIQUID_GLASS");
+    return value != NULL && strcmp(value, "1") == 0;
+}
+
+static NSGlassEffectViewStyle liquid_glass_style(void) API_AVAILABLE(macos(26.0));
+
+static NSGlassEffectViewStyle liquid_glass_style(void) {
+    const char *value = getenv("WARP_MACOS_LIQUID_GLASS_STYLE");
+    return value != NULL && strcmp(value, "clear") == 0 ? NSGlassEffectViewStyleClear
+                                                        : NSGlassEffectViewStyleRegular;
+}
+
+static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame) {
+    if (!liquid_glass_enabled()) {
+        return hostView;
+    }
+
+    if (@available(macOS 26.0, *)) {
+        NSView *windowContentView = [[[NSView alloc] initWithFrame:frame] autorelease];
+        windowContentView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        hostView.frame = windowContentView.bounds;
+
+        [windowContentView addSubview:hostView];
+
+        NSGlassEffectView *glassView =
+            [[[NSGlassEffectView alloc] initWithFrame:windowContentView.bounds] autorelease];
+        glassView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        glassView.style = liquid_glass_style();
+        glassView.cornerRadius = 14.0;
+
+        [windowContentView addSubview:glassView positioned:NSWindowBelow relativeTo:hostView];
+        return windowContentView;
+    }
+
+    return hostView;
+}
+
+static WarpHostView *find_warp_host_view(NSView *view) {
+    if ([view isKindOfClass:[WarpHostView class]]) {
+        return (WarpHostView *)view;
+    }
+
+    for (NSView *subview in view.subviews) {
+        WarpHostView *hostView = find_warp_host_view(subview);
+        if (hostView != nil) {
+            return hostView;
+        }
+    }
+
+    return nil;
+}
+
+static WarpHostView *warp_host_view_for_window(NSWindow *window) {
+    return find_warp_host_view(window.contentView);
+}
+
+// Returns a retained host view so Rust can use it as the renderer's native view.
+WarpHostView *get_warp_host_view(NSWindow *window) {
+    return [warp_host_view_for_window(window) retain];
+}
 
 // A back-to-front ordered array of windows, identified by their `windowNumber`
 // property.
@@ -161,7 +226,7 @@ static void activate_app_and_focus_window(NSWindow *window) {
 
 - (void)windowWillStartLiveResize:(NSNotification *)notification {
     WarpWindow *warp_window = notification.object;
-    WarpHostView *warp_view = warp_window.contentView;
+    WarpHostView *warp_view = warp_host_view_for_window(warp_window);
 
     // This is a hack to get around `borrowMut` errors within the UI framework
     // caused by the fact that it incorrectly assumes that callbacks cannot
@@ -178,7 +243,7 @@ static void activate_app_and_focus_window(NSWindow *window) {
 
 - (void)windowDidEndLiveResize:(NSNotification *)notification {
     WarpWindow *warp_window = notification.object;
-    WarpHostView *warp_view = warp_window.contentView;
+    WarpHostView *warp_view = warp_host_view_for_window(warp_window);
 
     // Reset state changed in `windowWillStartLiveResize`.
     [warp_view setAsyncCallback:YES];
@@ -494,10 +559,10 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
                 if (_leftMouseDownStartedInNativeWindowChrome) {
                     [super sendEvent:event];
                 } else {
-                    [self.contentView mouseUp:event];
+                    [warp_host_view_for_window(self) mouseUp:event];
                 }
             } else {
-                [self.contentView mouseUp:event];
+                [warp_host_view_for_window(self) mouseUp:event];
             }
             _leftMouseDownStartedInNativeWindowChrome = NO;
             break;
@@ -506,10 +571,10 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
                 if (_leftMouseDownStartedInNativeWindowChrome) {
                     [super sendEvent:event];
                 } else {
-                    [self.contentView mouseDragged:event];
+                    [warp_host_view_for_window(self) mouseDragged:event];
                 }
             } else {
-                [self.contentView mouseDragged:event];
+                [warp_host_view_for_window(self) mouseDragged:event];
             }
             break;
 
@@ -518,7 +583,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
         // locally, though it is unclear why. This breaks the right-click context menu for tabs on
         // local builds, so we propagate the RightMouseDown event manually.
         case NSEventTypeRightMouseDown:
-            [self.contentView rightMouseDown:event];
+            [warp_host_view_for_window(self) rightMouseDown:event];
             break;
         default:
             [super sendEvent:event];
@@ -533,7 +598,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
 }
 
 - (void)setNeedsDisplayAsync {
-    NSView *contentView = [self contentView];
+    NSView *contentView = warp_host_view_for_window(self);
     dispatch_async(dispatch_get_main_queue(), ^{
       [contentView setNeedsDisplay:YES];
     });
@@ -548,7 +613,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
         // keyDownImpl and Rust suppresses the keystroke (composing mode), we return NO, and AppKit
         // proceeds to call keyDown: — running interpretKeyEvents a second time for the same event.
         // See #9709.
-        if ([(WarpHostView *)self.contentView hasMarkedText]) {
+        if ([warp_host_view_for_window(self) hasMarkedText]) {
             return [super performKeyEquivalent:event];
         }
 
@@ -562,7 +627,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
         BOOL triggersCustomAction = warp_app_has_custom_action_for_keystroke(application, event);
 
         if (keyBindingsDisabled || (keystrokeIsAssigned && !triggersCustomAction)) {
-            if ([self.contentView keyDownImpl:event]) {
+            if ([warp_host_view_for_window(self) keyDownImpl:event]) {
                 return YES;
             }
         }
@@ -720,7 +785,7 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
 }
 
 - (void)setNeedsDisplayAsync {
-    NSView *contentView = [self contentView];
+    NSView *contentView = warp_host_view_for_window(self);
     dispatch_async(dispatch_get_main_queue(), ^{
       [contentView setNeedsDisplay:YES];
     });
@@ -850,9 +915,11 @@ id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
     attach_warp_window_delegate(window);
 
-    window.contentView = hostView;
+    window.contentView = wrap_host_view_in_liquid_glass(hostView, contentRect);
     [window makeFirstResponder:hostView];
-    set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
+    if (!liquid_glass_enabled()) {
+        set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
+    }
     [pool release];
     return window;
 }
@@ -881,9 +948,11 @@ id create_warp_nswindow(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
     attach_warp_window_delegate(window);
 
-    window.contentView = hostView;
+    window.contentView = wrap_host_view_in_liquid_glass(hostView, contentRect);
     [window makeFirstResponder:hostView];
-    set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
+    if (!liquid_glass_enabled()) {
+        set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
+    }
     [pool release];
     return window;
 }

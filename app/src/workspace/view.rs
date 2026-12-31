@@ -28058,9 +28058,13 @@ impl View for Workspace {
         let mut stack = Stack::new();
         let theme = appearance.theme();
         let window_settings = WindowSettings::as_ref(app);
-        let background_opacity = window_settings
-            .background_opacity
-            .effective_opacity(self.window_id, app);
+        let background_opacity = if util::macos_liquid_glass_enabled() {
+            util::macos_liquid_glass_background_opacity()
+        } else {
+            window_settings
+                .background_opacity
+                .effective_opacity(self.window_id, app)
+        };
 
         match theme.background_image() {
             Some(img) => {
