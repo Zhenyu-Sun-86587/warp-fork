@@ -1,6 +1,9 @@
 name: macOS Liquid Glass Prototype
 
 on:
+  push:
+    branches:
+      - codex/macos-liquid-glass-prototype
   workflow_dispatch:
     inputs:
       style:
