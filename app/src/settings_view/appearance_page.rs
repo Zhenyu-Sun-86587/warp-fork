@@ -3587,10 +3587,6 @@ struct WindowBlurWidget {
 impl SettingsWidget for WindowBlurWidget {
     type View = AppearanceSettingsPageView;
 
-    fn should_render(&self, app: &AppContext) -> bool {
-        !util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app))
-    }
-
     fn search_terms(&self) -> &str {
         "window blur radius"
     }

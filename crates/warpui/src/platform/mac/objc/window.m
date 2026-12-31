@@ -24,13 +24,6 @@ static const CGFloat DEFAULT_TITLEBAR_HEIGHT = 28.0;
 static const NSSize MIN_WINDOW_SIZE = {480.0, 192.0};
 static const NSSize TEST_MIN_WINDOW_SIZE = {124.0, 34.0};
 
-static BOOL liquid_glass_available(void) {
-    if (@available(macOS 26.0, *)) {
-        return YES;
-    }
-    return NO;
-}
-
 static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame,
                                               BOOL liquidGlassEnabled, BOOL liquidGlassClear) {
     if (!liquidGlassEnabled) {
@@ -912,9 +905,7 @@ id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
     window.contentView =
         wrap_host_view_in_liquid_glass(hostView, contentRect, liquidGlassEnabled, liquidGlassClear);
     [window makeFirstResponder:hostView];
-    if (!liquidGlassEnabled || !liquid_glass_available()) {
-        set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
-    }
+    set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
     [pool release];
     return window;
 }
@@ -947,9 +938,7 @@ id create_warp_nswindow(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
     window.contentView =
         wrap_host_view_in_liquid_glass(hostView, contentRect, liquidGlassEnabled, liquidGlassClear);
     [window makeFirstResponder:hostView];
-    if (!liquidGlassEnabled || !liquid_glass_available()) {
-        set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
-    }
+    set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
     [pool release];
     return window;
 }
