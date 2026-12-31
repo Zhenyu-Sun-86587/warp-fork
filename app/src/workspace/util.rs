@@ -1,3 +1,5 @@
+use std::sync::OnceLock;
+
 use cloud_objects::ids::ServerId;
 use serde::{Deserialize, Serialize};
 use warp_core::ui::appearance::Appearance;
@@ -394,26 +396,45 @@ pub fn get_terminal_background_fill(
 }
 
 pub(crate) fn macos_liquid_glass_enabled() -> bool {
-    cfg!(target_os = "macos")
-        && std::env::var_os("WARP_MACOS_LIQUID_GLASS").is_some_and(|value| value == "1")
+    macos_liquid_glass_environment_config().enabled
 }
 
 const MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY: u8 = 64;
+
+#[derive(Clone, Copy)]
+struct MacosLiquidGlassEnvironmentConfig {
+    enabled: bool,
+    transparency: Option<u8>,
+    opacity: Option<u8>,
+}
+
+static MACOS_LIQUID_GLASS_ENVIRONMENT_CONFIG: OnceLock<MacosLiquidGlassEnvironmentConfig> =
+    OnceLock::new();
+
+fn macos_liquid_glass_environment_config() -> &'static MacosLiquidGlassEnvironmentConfig {
+    MACOS_LIQUID_GLASS_ENVIRONMENT_CONFIG.get_or_init(|| MacosLiquidGlassEnvironmentConfig {
+        enabled: cfg!(target_os = "macos")
+            && std::env::var_os("WARP_MACOS_LIQUID_GLASS").is_some_and(|value| value == "1"),
+        transparency: std::env::var("WARP_MACOS_LIQUID_GLASS_TRANSPARENCY")
+            .ok()
+            .and_then(|value| value.parse::<u8>().ok()),
+        opacity: std::env::var("WARP_MACOS_LIQUID_GLASS_OPACITY")
+            .ok()
+            .and_then(|value| value.parse::<u8>().ok()),
+    })
+}
 
 pub(crate) fn macos_liquid_glass_background_opacity(
     configured_opacity: u8,
     configured_opacity_is_explicit: bool,
 ) -> u8 {
-    if let Some(transparency) = std::env::var("WARP_MACOS_LIQUID_GLASS_TRANSPARENCY")
-        .ok()
-        .and_then(|value| value.parse::<u8>().ok())
-    {
+    let config = macos_liquid_glass_environment_config();
+    if let Some(transparency) = config.transparency {
         return 100 - transparency.min(100);
     }
 
-    std::env::var("WARP_MACOS_LIQUID_GLASS_OPACITY")
-        .ok()
-        .and_then(|value| value.parse::<u8>().ok())
+    config
+        .opacity
         .or_else(|| configured_opacity_is_explicit.then_some(configured_opacity))
         .unwrap_or(MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY)
         .min(100)
