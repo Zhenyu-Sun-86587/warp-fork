@@ -400,10 +400,21 @@ pub(crate) fn macos_liquid_glass_enabled() -> bool {
 
 const MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY: u8 = 64;
 
-pub(crate) fn macos_liquid_glass_background_opacity() -> u8 {
+pub(crate) fn macos_liquid_glass_background_opacity(
+    configured_opacity: u8,
+    configured_opacity_is_explicit: bool,
+) -> u8 {
+    if let Some(transparency) = std::env::var("WARP_MACOS_LIQUID_GLASS_TRANSPARENCY")
+        .ok()
+        .and_then(|value| value.parse::<u8>().ok())
+    {
+        return 100 - transparency.min(100);
+    }
+
     std::env::var("WARP_MACOS_LIQUID_GLASS_OPACITY")
         .ok()
         .and_then(|value| value.parse::<u8>().ok())
+        .or_else(|| configured_opacity_is_explicit.then_some(configured_opacity))
         .unwrap_or(MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY)
         .min(100)
 }

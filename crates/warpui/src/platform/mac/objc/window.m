@@ -36,8 +36,8 @@ static NSGlassEffectViewStyle liquid_glass_style(void) API_AVAILABLE(macos(26.0)
 
 static NSGlassEffectViewStyle liquid_glass_style(void) {
     const char *value = getenv("WARP_MACOS_LIQUID_GLASS_STYLE");
-    return value != NULL && strcmp(value, "clear") == 0 ? NSGlassEffectViewStyleClear
-                                                        : NSGlassEffectViewStyleRegular;
+    return value != NULL && strcmp(value, "regular") == 0 ? NSGlassEffectViewStyleRegular
+                                                          : NSGlassEffectViewStyleClear;
 }
 
 static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame) {
