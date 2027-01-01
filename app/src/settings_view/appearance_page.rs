@@ -67,9 +67,9 @@ use crate::settings::{
     AIFontName, AISettings, AppEditorSettings, CodeSettings, CursorBlink, CursorBlinkEnabled,
     CursorDisplayType, DEFAULT_MONOSPACE_FONT_NAME, EnforceMinimumContrast, FocusPaneOnHover,
     FontSettings, FontSettingsChangedEvent, GPUSettings, InputBoxType, InputModeSettings,
-    InputModeState, InputSettings, InputSettingsChangedEvent, MonospaceFontName, PaneSettings,
-    ShouldDimInactivePanes, ThemeSettings, UseSystemTheme, UseThinStrokes, active_theme_kind,
-    respect_system_theme,
+    InputModeState, InputSettings, InputSettingsChangedEvent, Language, LanguageSettings,
+    MonospaceFontName, PaneSettings, ShouldDimInactivePanes, ThemeSettings, UseSystemTheme,
+    UseThinStrokes, active_theme_kind, respect_system_theme,
 };
 use crate::terminal::block_list_viewport::InputMode;
 use crate::terminal::blockgrid_element::BlockGridElement;
@@ -119,11 +119,12 @@ const MIN_NEW_WINDOW_ROWS_OR_COLS: u16 = 5;
 const MAX_NEW_WINDOW_ROWS_OR_COLS: u16 = 2000;
 
 fn default_font_label(is_ai_font: bool) -> String {
-    if is_ai_font {
-        format!("{} (default)", AIFontName::default_value())
+    let font = if is_ai_font {
+        AIFontName::default_value()
     } else {
-        format!("{} (default)", MonospaceFontName::default_value())
-    }
+        MonospaceFontName::default_value()
+    };
+    crate::t!("settings-appearance-font-default-option", font = font)
 }
 
 pub fn init_actions_from_parent_view<T: Action + Clone>(
@@ -134,7 +135,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     // Add all the toggle settings from the Appearance Page that you want to show up on the Command Palette here.
     let mut toggle_binding_pairs = vec![
         ToggleSettingActionPair::new(
-            "compact mode",
+            crate::t_static!("toggle-suffix-compact-mode"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleCompactMode,
             )),
@@ -142,7 +143,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
             flags::COMPACT_MODE_CONTEXT_FLAG,
         ),
         ToggleSettingActionPair::new(
-            "themes: sync with OS",
+            crate::t_static!("toggle-suffix-themes-sync-os"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleRespectSystemTheme,
             )),
@@ -153,7 +154,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     toggle_binding_pairs.push(
         ToggleSettingActionPair::new(
-            "cursor blink",
+            crate::t_static!("toggle-suffix-cursor-blink"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleCursorBlink,
             )),
@@ -169,7 +170,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     toggle_binding_pairs.push(
         ToggleSettingActionPair::new(
-            "jump to bottom of block button",
+            crate::t_static!("toggle-suffix-jump-bottom-block"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleJumpToBottomOfBlockButton,
             )),
@@ -185,7 +186,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     toggle_binding_pairs.push(
         ToggleSettingActionPair::new(
-            "block dividers",
+            crate::t_static!("toggle-suffix-block-dividers"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleShowBlockDividers,
             )),
@@ -200,7 +201,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     );
 
     toggle_binding_pairs.push(ToggleSettingActionPair::new(
-        "dim inactive panes",
+        crate::t_static!("toggle-suffix-dim-inactive-panes"),
         builder(SettingsAction::AppearancePageToggle(
             AppearancePageAction::ToggleDimInactivePanes,
         )),
@@ -210,7 +211,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     app.register_fixed_bindings(vec![
         FixedBinding::empty(
-            "Start Input at the Top".to_string(),
+            crate::t!("settings-appearance-input-mode-waterfall"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::SetInputMode {
                     new_mode: InputMode::Waterfall,
@@ -224,7 +225,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     app.register_fixed_bindings(vec![
         FixedBinding::empty(
-            "Pin Input to the Top".to_string(),
+            crate::t!("settings-appearance-input-mode-pinned-top"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::SetInputMode {
                     new_mode: InputMode::PinnedToTop,
@@ -237,7 +238,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ]);
 
     app.register_fixed_bindings(vec![FixedBinding::empty(
-        "Pin Input to the Bottom".to_string(),
+        crate::t!("settings-appearance-input-mode-pinned-bottom"),
         builder(SettingsAction::AppearancePageToggle(
             AppearancePageAction::SetInputMode {
                 new_mode: InputMode::PinnedToBottom,
@@ -250,7 +251,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     // Add command palette entry for toggling between Warp and Classic input modes
     app.register_fixed_bindings(vec![
         FixedBinding::empty(
-            "Toggle Input Mode (Warp/Classic)".to_string(),
+            crate::t!("settings-appearance-input-mode-toggle"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleInputMode,
             )),
@@ -259,7 +260,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
         .with_group(bindings::BindingGroup::Settings.as_str()),
     ]);
     toggle_binding_pairs.push(ToggleSettingActionPair::new(
-        "open new windows with custom size",
+        crate::t_static!("toggle-suffix-window-custom-size"),
         builder(SettingsAction::AppearancePageToggle(
             AppearancePageAction::ToggleOpenWindowsAtCustomSize,
         )),
@@ -269,7 +270,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     toggle_binding_pairs.push(
         ToggleSettingActionPair::new(
-            "macOS Liquid Glass",
+            crate::t_static!("settings-appearance-liquid-glass-title"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleMacosLiquidGlass,
             )),
@@ -284,7 +285,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     );
 
     toggle_binding_pairs.push(ToggleSettingActionPair::new(
-        "tools panel visibility across tabs",
+        crate::t_static!("toggle-suffix-tools-panel-consistency"),
         builder(SettingsAction::AppearancePageToggle(
             AppearancePageAction::ToggleLeftPanelVisibility,
         )),
@@ -293,7 +294,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ));
 
     toggle_binding_pairs.push(ToggleSettingActionPair::new(
-        "agent font matching terminal font",
+        crate::t_static!("toggle-suffix-agent-font-match-terminal"),
         builder(SettingsAction::AppearancePageToggle(
             AppearancePageAction::ToggleMatchAIToTerminalFontFamily,
         )),
@@ -302,7 +303,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ));
 
     toggle_binding_pairs.push(ToggleSettingActionPair::new(
-        "notebook font size matching terminal font size",
+        crate::t_static!("toggle-suffix-notebook-font-match-terminal"),
         builder(SettingsAction::AppearancePageToggle(
             AppearancePageAction::ToggleMatchNotebookToMonospaceFontSize,
         )),
@@ -312,7 +313,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     toggle_binding_pairs.push(
         ToggleSettingActionPair::new(
-            "tab indicators",
+            crate::t_static!("toggle-suffix-tab-indicators"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleTabIndicators,
             )),
@@ -328,7 +329,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     toggle_binding_pairs.push(
         ToggleSettingActionPair::new(
-            "focus follows mouse",
+            crate::t_static!("toggle-suffix-focus-follows-mouse"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleFocusPaneOnHover,
             )),
@@ -346,7 +347,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
         // Add bindings for each visibility option.
         app.register_fixed_bindings([
             FixedBinding::empty(
-                "Always show tab bar".to_string(),
+                crate::t!("settings-appearance-zen-decoration-always-command"),
                 builder(SettingsAction::AppearancePageToggle(
                     AppearancePageAction::SetWorkspaceDecorationVisibility(
                         WorkspaceDecorationVisibility::AlwaysShow,
@@ -356,7 +357,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
             )
             .with_group(bindings::BindingGroup::Settings.as_str()),
             FixedBinding::empty(
-                "Hide tab bar if fullscreen".to_string(),
+                crate::t!("settings-appearance-zen-decoration-windowed-command"),
                 builder(SettingsAction::AppearancePageToggle(
                     AppearancePageAction::SetWorkspaceDecorationVisibility(
                         WorkspaceDecorationVisibility::HideFullscreen,
@@ -366,7 +367,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
             )
             .with_group(bindings::BindingGroup::Settings.as_str()),
             FixedBinding::empty(
-                "Only show tab bar on hover".to_string(),
+                crate::t!("settings-appearance-zen-decoration-on-hover-command"),
                 builder(SettingsAction::AppearancePageToggle(
                     AppearancePageAction::SetWorkspaceDecorationVisibility(
                         WorkspaceDecorationVisibility::OnHover,
@@ -380,7 +381,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
         // Add a toggle alias for "Zen mode".
         toggle_binding_pairs.push(
             ToggleSettingActionPair::new(
-                "zen mode",
+                crate::t_static!("toggle-suffix-zen-mode"),
                 builder(SettingsAction::AppearancePageToggle(
                     AppearancePageAction::ToggleWorkspaceDecorationVisibility,
                 )),
@@ -397,7 +398,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     if FeatureFlag::VerticalTabs.is_enabled() {
         toggle_binding_pairs.push(ToggleSettingActionPair::new(
-            "vertical tab layout",
+            crate::t_static!("toggle-suffix-vertical-tabs"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleVerticalTabs,
             )),
@@ -405,7 +406,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
             flags::USE_VERTICAL_TABS_FLAG,
         ));
         toggle_binding_pairs.push(ToggleSettingActionPair::new(
-            "show vertical tabs panel in restored windows",
+            crate::t_static!("toggle-suffix-vertical-tabs-restored"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleShowVerticalTabPanelInRestoredWindows,
             )),
@@ -413,7 +414,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
             flags::SHOW_VERTICAL_TAB_PANEL_IN_RESTORED_WINDOWS_FLAG,
         ));
         toggle_binding_pairs.push(ToggleSettingActionPair::new(
-            "latest user prompt as conversation title in tab names",
+            crate::t_static!("toggle-suffix-latest-prompt-tab-title"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleUseLatestUserPromptAsConversationTitleInTabNames,
             )),
@@ -424,7 +425,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     if FeatureFlag::Ligatures.is_enabled() {
         toggle_binding_pairs.push(ToggleSettingActionPair::new(
-            "ligature rendering",
+            crate::t_static!("toggle-suffix-ligature-rendering"),
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleLigatureRendering,
             )),
@@ -434,7 +435,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     }
 
     toggle_binding_pairs.push(ToggleSettingActionPair::new(
-        "preserve active tab color for new tabs",
+        crate::t_static!("toggle-suffix-preserve-active-tab-color"),
         builder(SettingsAction::AppearancePageToggle(
             AppearancePageAction::TogglePreserveActiveTabColor,
         )),
@@ -443,7 +444,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ));
 
     toggle_binding_pairs.push(ToggleSettingActionPair::new(
-        "custom padding in alt-screen",
+        crate::t_static!("toggle-suffix-alt-screen-custom-padding"),
         builder(SettingsAction::AppearancePageToggle(
             AppearancePageAction::ToggleAltScreenPadding,
         )),
@@ -492,6 +493,7 @@ pub enum AppearancePageAction {
     },
     SetInputType(InputBoxType),
     SetAppIcon(AppIcon),
+    SetLanguage(Language),
     ToggleShowDockIcon,
     SetCursorType(CursorDisplayType),
     SetWorkspaceDecorationVisibility(WorkspaceDecorationVisibility),
@@ -562,6 +564,7 @@ pub struct AppearanceSettingsPageView {
     input_mode_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     window_backdrop_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     macos_liquid_glass_style_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
+    language_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     input_type_radio_state: RadioButtonStateHandle,
     app_icon_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     workspace_decorations_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
@@ -650,6 +653,7 @@ impl TypedActionView for AppearanceSettingsPageView {
             SetWindowBackdrop(backdrop) => self.set_window_backdrop(*backdrop, ctx),
             ToggleMacosLiquidGlass => self.toggle_macos_liquid_glass(ctx),
             SetMacosLiquidGlassStyle(style) => self.set_macos_liquid_glass_style(*style, ctx),
+            SetLanguage(language) => self.set_language(*language, ctx),
             ToggleLeftPanelVisibility => self.toggle_left_panel_visibility(ctx),
             ToggleToolsPanelProjectExplorer => {
                 CodeSettings::handle(ctx).update(ctx, |settings, ctx| {
@@ -988,6 +992,14 @@ impl AppearanceSettingsPageView {
             });
             ctx.notify()
         });
+        ctx.subscribe_to_model(&LanguageSettings::handle(ctx), |me, _, _, ctx| {
+            me.language_dropdown.update(ctx, |dropdown, ctx| {
+                let language = *LanguageSettings::as_ref(ctx).language;
+                dropdown.set_selected_by_name(Self::language_dropdown_item_label(language), ctx);
+                ctx.notify();
+            });
+            ctx.notify()
+        });
         ctx.subscribe_to_model(&SessionSettings::handle(ctx), |_, _, _, ctx| ctx.notify());
         ctx.subscribe_to_model(&BlockListSettings::handle(ctx), |_, _, _, ctx| ctx.notify());
         ctx.subscribe_to_model(&WindowSettings::handle(ctx), |me, _, evt, ctx| {
@@ -1049,6 +1061,7 @@ impl AppearanceSettingsPageView {
                             );
                         });
                 }
+                WindowSettingsChangedEvent::MacOSLiquidGlassEnabled { .. } => {}
                 WindowSettingsChangedEvent::ZoomLevel { .. } => {
                     let zoom_level = *WindowSettings::as_ref(ctx).zoom_level;
 
@@ -1249,6 +1262,34 @@ impl AppearanceSettingsPageView {
             dropdown
         });
 
+        let language_dropdown = ctx.add_typed_action_view(|ctx| {
+            let mut dropdown = Dropdown::new(ctx);
+            dropdown.set_top_bar_max_width(INPUT_MODE_DROPDOWN_WIDTH);
+            dropdown.set_menu_width(INPUT_MODE_DROPDOWN_WIDTH, ctx);
+
+            let values: Vec<Language> = all::<Language>().collect();
+            let current_value = *LanguageSettings::as_ref(ctx).language;
+            let selected_index = values
+                .iter()
+                .position(|value| *value == current_value)
+                .unwrap_or(0);
+
+            dropdown.set_items(
+                values
+                    .into_iter()
+                    .map(|value| {
+                        DropdownItem::new(
+                            Self::language_dropdown_item_label(value),
+                            AppearancePageAction::SetLanguage(value),
+                        )
+                    })
+                    .collect(),
+                ctx,
+            );
+            dropdown.set_selected_by_index(selected_index, ctx);
+            dropdown
+        });
+
         let app_icon_dropdown = ctx.add_typed_action_view(|ctx| {
             let mut dropdown = Dropdown::new(ctx);
             dropdown.set_top_bar_max_width(INPUT_MODE_DROPDOWN_WIDTH);
@@ -1360,6 +1401,7 @@ impl AppearanceSettingsPageView {
             input_mode_dropdown,
             window_backdrop_dropdown: Self::build_window_backdrop_dropdown(ctx),
             macos_liquid_glass_style_dropdown: Self::build_macos_liquid_glass_style_dropdown(ctx),
+            language_dropdown,
             input_type_radio_state,
             app_icon_dropdown,
             enforce_min_contrast_dropdown,
@@ -1388,16 +1430,21 @@ impl AppearanceSettingsPageView {
 
     fn build_page(ctx: &mut ViewContext<Self>) -> PageType<Self> {
         let mut categories = vec![Category::new(
-            "Themes",
+            Box::leak(crate::t!("settings-appearance-category-themes").into_boxed_str()),
             vec![
                 Box::new(CreateCustomThemeWidget::default()),
                 Box::new(ThemeSelectWidget::default()),
             ],
         )];
 
+        categories.push(Category::new(
+            Box::leak(crate::t!("settings-appearance-category-language").into_boxed_str()),
+            vec![Box::new(LanguageWidget::default())],
+        ));
+
         if AppIconSettings::as_ref(ctx).is_supported_on_current_platform() {
             categories.push(Category::new(
-                "Icon",
+                Box::leak(crate::t!("settings-appearance-category-icon").into_boxed_str()),
                 vec![Box::new(CustomAppIconWidget::default())],
             ));
         }
@@ -1448,7 +1495,10 @@ impl AppearanceSettingsPageView {
         }
 
         if !window_settings_widgets.is_empty() {
-            categories.push(Category::new("Window", window_settings_widgets));
+            categories.push(Category::new(
+                Box::leak(crate::t!("settings-appearance-category-window").into_boxed_str()),
+                window_settings_widgets,
+            ));
         }
 
         // Tools panel tab visibility toggles. These control which of the four
@@ -1472,7 +1522,10 @@ impl AppearanceSettingsPageView {
         }
         tools_panel_widgets.push(Box::new(ToolsPanelWarpDriveWidget::default()));
         if !tools_panel_widgets.is_empty() {
-            categories.push(Category::new("Tools panel", tools_panel_widgets));
+            categories.push(Category::new(
+                Box::leak(crate::t!("settings-appearance-category-tools-panel").into_boxed_str()),
+                tools_panel_widgets,
+            ));
         }
 
         // Create the Input category with all widgets
@@ -1484,10 +1537,13 @@ impl AppearanceSettingsPageView {
             Box::new(InputModeWidget::default()),
         ];
 
-        categories.push(Category::new("Input", category_widgets));
+        categories.push(Category::new(
+            Box::leak(crate::t!("settings-appearance-category-input").into_boxed_str()),
+            category_widgets,
+        ));
 
         categories.push(Category::new(
-            "Panes",
+            Box::leak(crate::t!("settings-appearance-category-panes").into_boxed_str()),
             vec![
                 Box::new(DimInactivePanesWidget::default()),
                 Box::new(FocusFollowsMouseWidget::default()),
@@ -1501,7 +1557,10 @@ impl AppearanceSettingsPageView {
         if FeatureFlag::MinimalistUI.is_enabled() {
             block_settings_widgets.push(Box::new(ShowBlockDividersWidget::default()));
         }
-        categories.push(Category::new("Blocks", block_settings_widgets));
+        categories.push(Category::new(
+            Box::leak(crate::t!("settings-appearance-category-blocks").into_boxed_str()),
+            block_settings_widgets,
+        ));
 
         let font_settings = FontSettings::as_ref(ctx);
         let mut text_settings_widgets: Vec<Box<dyn SettingsWidget<View = Self>>> = vec![
@@ -1530,10 +1589,13 @@ impl AppearanceSettingsPageView {
             text_settings_widgets.push(Box::new(LigaturesWidget::default()));
         }
 
-        categories.push(Category::new("Text", text_settings_widgets));
+        categories.push(Category::new(
+            Box::leak(crate::t!("settings-appearance-category-text").into_boxed_str()),
+            text_settings_widgets,
+        ));
 
         categories.push(Category::new(
-            "Cursor",
+            Box::leak(crate::t!("settings-appearance-category-cursor").into_boxed_str()),
             vec![
                 Box::new(CursorTypeWidget::default()),
                 Box::new(BlinkingCursorWidget::default()),
@@ -1579,10 +1641,13 @@ impl AppearanceSettingsPageView {
             tab_settings_widgets.push(Box::new(DirectoryTabColorsWidget { add_picker }));
         }
 
-        categories.push(Category::new("Tabs", tab_settings_widgets));
+        categories.push(Category::new(
+            Box::leak(crate::t!("settings-appearance-category-tabs").into_boxed_str()),
+            tab_settings_widgets,
+        ));
 
         categories.push(Category::new(
-            "Full-screen Apps",
+            Box::leak(crate::t!("settings-appearance-category-fullscreen-apps").into_boxed_str()),
             vec![Box::new(AltScreenPaddingWidget::default())],
         ));
 
@@ -1694,69 +1759,95 @@ impl AppearanceSettingsPageView {
         initial_dropdown_item
     }
 
-    fn input_mode_dropdown_item_label(val: InputMode) -> &'static str {
+    fn input_mode_dropdown_item_label(val: InputMode) -> String {
         match val {
-            InputMode::PinnedToBottom => "Pin to the bottom (Warp mode)",
-            InputMode::PinnedToTop => "Pin to the top (Reverse mode)",
-            InputMode::Waterfall => "Start at the top (Classic mode)",
+            InputMode::PinnedToBottom => crate::t!("settings-appearance-input-mode-pinned-bottom"),
+            InputMode::PinnedToTop => crate::t!("settings-appearance-input-mode-pinned-top"),
+            InputMode::Waterfall => crate::t!("settings-appearance-input-mode-waterfall"),
         }
     }
 
-    fn app_icon_dropdown_item_label(val: AppIcon) -> &'static str {
+    fn app_icon_dropdown_item_label(val: AppIcon) -> String {
         match val {
-            AppIcon::Aurora => "Aurora",
-            AppIcon::Default => "Default",
-            AppIcon::Classic1 => "Classic 1",
-            AppIcon::Classic2 => "Classic 2",
-            AppIcon::Classic3 => "Classic 3",
-            AppIcon::Comets => "Comets",
-            AppIcon::GlassSky => "Glass Sky",
-            AppIcon::Glitch => "Glitch",
-            AppIcon::Cow => "Cow",
-            AppIcon::Glow => "Glow",
-            AppIcon::Holographic => "Holographic",
-            AppIcon::Mono => "Mono",
-            AppIcon::Neon => "Neon",
-            AppIcon::Original => "Original",
-            AppIcon::Starburst => "Starburst",
-            AppIcon::Sticker => "Sticker",
-            AppIcon::WarpOne => "Warp 1",
+            AppIcon::Aurora => crate::t!("settings-appearance-icon-aurora"),
+            AppIcon::Default => crate::t!("settings-appearance-icon-default"),
+            AppIcon::Classic1 => crate::t!("settings-appearance-icon-classic-1"),
+            AppIcon::Classic2 => crate::t!("settings-appearance-icon-classic-2"),
+            AppIcon::Classic3 => crate::t!("settings-appearance-icon-classic-3"),
+            AppIcon::Comets => crate::t!("settings-appearance-icon-comets"),
+            AppIcon::GlassSky => crate::t!("settings-appearance-icon-glass-sky"),
+            AppIcon::Glitch => crate::t!("settings-appearance-icon-glitch"),
+            AppIcon::Cow => crate::t!("settings-appearance-icon-cow"),
+            AppIcon::Glow => crate::t!("settings-appearance-icon-glow"),
+            AppIcon::Holographic => crate::t!("settings-appearance-icon-holographic"),
+            AppIcon::Mono => crate::t!("settings-appearance-icon-mono"),
+            AppIcon::Neon => crate::t!("settings-appearance-icon-neon"),
+            AppIcon::Original => crate::t!("settings-appearance-icon-original"),
+            AppIcon::Starburst => crate::t!("settings-appearance-icon-starburst"),
+            AppIcon::Sticker => crate::t!("settings-appearance-icon-sticker"),
+            AppIcon::WarpOne => crate::t!("settings-appearance-icon-infinishell-1"),
         }
     }
 
-    fn thin_strokes_dropdown_item_label(val: ThinStrokes) -> &'static str {
+    fn thin_strokes_dropdown_item_label(val: ThinStrokes) -> String {
         match val {
-            ThinStrokes::Never => "Never",
-            ThinStrokes::OnLowDpiDisplays => "On low-DPI displays",
-            ThinStrokes::OnHighDpiDisplays => "On high-DPI displays",
-            ThinStrokes::Always => "Always",
+            ThinStrokes::Never => crate::t!("settings-appearance-font-thin-strokes-never"),
+            ThinStrokes::OnLowDpiDisplays => {
+                crate::t!("settings-appearance-font-thin-strokes-low-dpi")
+            }
+            ThinStrokes::OnHighDpiDisplays => {
+                crate::t!("settings-appearance-font-thin-strokes-high-dpi")
+            }
+            ThinStrokes::Always => crate::t!("settings-appearance-font-thin-strokes-always"),
         }
     }
 
-    fn enforce_minimum_contrast_dropdown_item_label(val: EnforceMinimumContrast) -> &'static str {
+    fn enforce_minimum_contrast_dropdown_item_label(val: EnforceMinimumContrast) -> String {
         match val {
-            EnforceMinimumContrast::Always => "Always",
-            EnforceMinimumContrast::OnlyNamedColors => "Only for named colors",
-            EnforceMinimumContrast::Never => "Never",
+            EnforceMinimumContrast::Always => {
+                crate::t!("settings-appearance-font-min-contrast-always")
+            }
+            EnforceMinimumContrast::OnlyNamedColors => {
+                crate::t!("settings-appearance-font-min-contrast-named-only")
+            }
+            EnforceMinimumContrast::Never => {
+                crate::t!("settings-appearance-font-min-contrast-never")
+            }
         }
     }
 
     fn workspace_decoration_visibility_dropdown_item_label(
         value: WorkspaceDecorationVisibility,
-    ) -> &'static str {
+    ) -> String {
         match value {
-            WorkspaceDecorationVisibility::AlwaysShow => "Always",
-            WorkspaceDecorationVisibility::HideFullscreen => "When windowed",
-            WorkspaceDecorationVisibility::OnHover => "Only on hover",
+            WorkspaceDecorationVisibility::AlwaysShow => {
+                crate::t!("settings-appearance-zen-decoration-always")
+            }
+            WorkspaceDecorationVisibility::HideFullscreen => {
+                crate::t!("settings-appearance-zen-decoration-windowed")
+            }
+            WorkspaceDecorationVisibility::OnHover => {
+                crate::t!("settings-appearance-zen-decoration-on-hover")
+            }
         }
     }
 
-    fn tab_close_button_position_dropdown_item_label(
-        value: TabCloseButtonPosition,
-    ) -> &'static str {
+    fn tab_close_button_position_dropdown_item_label(value: TabCloseButtonPosition) -> String {
         match value {
-            TabCloseButtonPosition::Right => "Right",
-            TabCloseButtonPosition::Left => "Left",
+            TabCloseButtonPosition::Right => {
+                crate::t!("settings-appearance-tab-close-position-right")
+            }
+            TabCloseButtonPosition::Left => {
+                crate::t!("settings-appearance-tab-close-position-left")
+            }
+        }
+    }
+
+    fn language_dropdown_item_label(value: Language) -> String {
+        match value {
+            Language::System => crate::t!("language-system"),
+            Language::English => crate::t!("language-english"),
+            Language::SimplifiedChinese => crate::t!("language-simplified-chinese"),
         }
     }
 
@@ -2379,6 +2470,7 @@ impl AppearanceSettingsPageView {
                     .toggle_and_save_value(ctx)
             );
         });
+        util::sync_all_windows_liquid_glass(ctx);
         ctx.notify();
     }
 
@@ -2394,7 +2486,45 @@ impl AppearanceSettingsPageView {
                     .set_value(style, ctx)
             );
         });
+        util::sync_all_windows_liquid_glass(ctx);
         ctx.notify();
+    }
+
+    fn set_language(&mut self, new_language: Language, ctx: &mut ViewContext<Self>) {
+        let previous_language = *LanguageSettings::as_ref(ctx).language;
+        LanguageSettings::handle(ctx).update(ctx, |settings, ctx| {
+            report_if_error!(settings.language.set_value(new_language, ctx));
+        });
+
+        match new_language.to_locale_str() {
+            Some(locale) => crate::i18n::set_locale(locale),
+            None => crate::i18n::reset_to_system_locale(),
+        }
+
+        if previous_language == new_language {
+            return;
+        }
+
+        let dialog = warpui::modals::AlertDialogWithCallbacks::for_app(
+            crate::t!("language-restart-required-title"),
+            crate::t!("language-restart-required-body"),
+            vec![warpui::modals::ModalButton::for_app(
+                crate::t!("common-ok"),
+                |_app| {},
+            )],
+            |_app| {},
+        );
+        let window_id = ctx.window_id();
+        let workspace = ctx
+            .views_of_type::<crate::workspace::Workspace>(window_id)
+            .and_then(|workspaces| workspaces.first().cloned());
+        if let Some(workspace) = workspace {
+            workspace.update(ctx, |view, ctx| {
+                view.show_native_modal(dialog, ctx);
+            });
+        } else {
+            log::warn!("[i18n] no Workspace view in window {window_id:?} to show restart notice");
+        }
     }
 
     pub fn toggle_left_panel_visibility(&mut self, ctx: &mut ViewContext<Self>) {
@@ -2665,12 +2795,12 @@ impl AppearanceSettingsPageView {
         })
     }
 
-    fn window_backdrop_dropdown_item_label(backdrop: WindowBackdrop) -> &'static str {
+    fn window_backdrop_dropdown_item_label(backdrop: WindowBackdrop) -> String {
         match backdrop {
-            WindowBackdrop::None => "No material",
-            WindowBackdrop::Mica => "Mica",
-            WindowBackdrop::Acrylic => "Acrylic",
-            WindowBackdrop::MicaAlt => "Mica Alt",
+            WindowBackdrop::None => crate::t!("settings-appearance-window-backdrop-none"),
+            WindowBackdrop::Mica => crate::t!("settings-appearance-window-backdrop-mica"),
+            WindowBackdrop::Acrylic => crate::t!("settings-appearance-window-backdrop-acrylic"),
+            WindowBackdrop::MicaAlt => crate::t!("settings-appearance-window-backdrop-mica-alt"),
         }
     }
 
@@ -2685,7 +2815,14 @@ impl AppearanceSettingsPageView {
                     .into_iter()
                     .map(|style| {
                         DropdownItem::new(
-                            style.as_dropdown_label(),
+                            match style {
+                                MacOSLiquidGlassStyle::Clear => {
+                                    crate::t!("settings-appearance-liquid-glass-clear")
+                                }
+                                MacOSLiquidGlassStyle::Regular => {
+                                    crate::t!("settings-appearance-liquid-glass-regular")
+                                }
+                            },
                             AppearancePageAction::SetMacosLiquidGlassStyle(style),
                         )
                     })
@@ -2925,7 +3062,7 @@ impl SettingsWidget for CreateCustomThemeWidget {
             appearance
                 .ui_builder()
                 .link(
-                    "Create your own custom theme".to_string(),
+                    crate::t!("settings-appearance-theme-create-custom"),
                     Some("https://docs.warp.dev/terminal/appearance/custom-themes".to_string()),
                     None,
                     self.mouse_state.clone(),
@@ -2960,9 +3097,13 @@ impl ThemeSelectWidget {
     ) -> Box<dyn Element> {
         let theme: WarpTheme = WarpConfig::as_ref(app).theme_config().theme(&theme_kind);
         let mode_ui_label = match theme_chooser_mode {
-            ThemeChooserMode::SystemLight => "Light",
-            ThemeChooserMode::SystemDark => "Dark",
-            ThemeChooserMode::SystemAgnostic => "Current theme",
+            ThemeChooserMode::SystemLight => {
+                crate::t_static!("settings-appearance-theme-mode-light")
+            }
+            ThemeChooserMode::SystemDark => crate::t_static!("settings-appearance-theme-mode-dark"),
+            ThemeChooserMode::SystemAgnostic => {
+                crate::t_static!("settings-appearance-theme-mode-current")
+            }
         };
 
         ConstrainedBox::new(
@@ -3081,7 +3222,7 @@ impl SettingsWidget for ThemeSelectWidget {
         Flex::column()
             .with_cross_axis_alignment(CrossAxisAlignment::Stretch)
             .with_child(render_body_item::<AppearancePageAction>(
-                "Sync with OS".into(),
+                crate::t!("settings-appearance-theme-sync-os-label"),
                 None,
                 LocalOnlyIconState::for_setting(
                     UseSystemTheme::storage_key(),
@@ -3108,10 +3249,7 @@ impl SettingsWidget for ThemeSelectWidget {
             .with_child(
                 appearance
                     .ui_builder()
-                    .span(
-                        "Automatically switch between light and dark themes when your system does."
-                            .to_string(),
-                    )
+                    .span(crate::t!("settings-appearance-theme-sync-os-description"))
                     .with_style(
                         UiComponentStyles::default().set_margin(Coords::default().bottom(10.)),
                     )
@@ -3162,8 +3300,9 @@ impl SettingsWidget for CustomAppIconWidget {
 
         let dropdown = render_dropdown_item(
             appearance,
-            "Customize your app icon",
-            show_bundle_warning.then_some("Changing the app icon requires the app to be bundled."),
+            crate::t_static!("settings-appearance-custom-icon-label"),
+            show_bundle_warning
+                .then(|| crate::t_static!("settings-appearance-custom-icon-bundle-warning")),
             None,
             LocalOnlyIconState::Hidden,
             None,
@@ -3171,7 +3310,7 @@ impl SettingsWidget for CustomAppIconWidget {
         );
 
         let show_dock_icon_toggle = render_body_item::<AppearancePageAction>(
-            "Show Warp in Dock".into(),
+            crate::t!("settings-appearance-show-in-dock"),
             None,
             LocalOnlyIconState::for_setting(
                 ShowDockIconState::storage_key(),
@@ -3211,13 +3350,11 @@ impl SettingsWidget for CustomAppIconWidget {
                     appearance
                         .ui_builder()
                         .wrappable_text(
-                            "You may need to restart Warp for MacOS to apply the preferred icon style.",
+                            crate::t!("settings-appearance-custom-icon-restart-warning"),
                             true,
                         )
                         .with_style(UiComponentStyles {
-                            font_color: Some(
-                                theme.sub_text_color(theme.background()).into_solid(),
-                            ),
+                            font_color: Some(theme.sub_text_color(theme.background()).into_solid()),
                             margin: Some(Coords::default().bottom(8.)),
                             ..Default::default()
                         })
@@ -3267,7 +3404,7 @@ impl SettingsWidget for CustomWindowSizeWidget {
         let row_border_color: Option<Fill> =
             (!view.valid_new_window_rows).then(|| warp_core::ui::theme::Fill::error().into());
         let mut column = Flex::column().with_child(render_body_item::<AppearancePageAction>(
-            "Open new windows with custom size".into(),
+            crate::t!("settings-appearance-window-custom-size-label"),
             None,
             LocalOnlyIconState::for_setting(
                 OpenWindowsAtCustomSize::storage_key(),
@@ -3291,7 +3428,7 @@ impl SettingsWidget for CustomWindowSizeWidget {
         if *window_settings.open_windows_at_custom_size.value() {
             column.add_child(
                 Container::new(render_body_item::<AppearancePageAction>(
-                    "Columns".into(),
+                    crate::t!("settings-appearance-window-columns-label"),
                     None,
                     // We show the local-only icon for this with the toggle, not the individual inputs.
                     LocalOnlyIconState::Hidden,
@@ -3327,7 +3464,7 @@ impl SettingsWidget for CustomWindowSizeWidget {
             );
             column.add_child(
                 Container::new(render_body_item::<AppearancePageAction>(
-                    "Rows".into(),
+                    crate::t!("settings-appearance-window-rows-label"),
                     None,
                     // We show the local-only icon for this with the toggle, not the individual inputs.
                     LocalOnlyIconState::Hidden,
@@ -3367,6 +3504,36 @@ impl SettingsWidget for CustomWindowSizeWidget {
 }
 
 #[derive(Default)]
+struct LanguageWidget;
+
+impl SettingsWidget for LanguageWidget {
+    type View = AppearanceSettingsPageView;
+
+    fn search_terms(&self) -> &str {
+        "language locale 语言 中文 english international i18n"
+    }
+
+    fn render(
+        &self,
+        view: &Self::View,
+        appearance: &Appearance,
+        _app: &AppContext,
+    ) -> Box<dyn Element> {
+        let label = crate::t!("language-widget-label");
+        let secondary = crate::t!("language-widget-secondary");
+        render_dropdown_item(
+            appearance,
+            &label,
+            Some(&secondary),
+            None,
+            LocalOnlyIconState::Hidden,
+            None,
+            &view.language_dropdown,
+        )
+    }
+}
+
+#[derive(Default)]
 struct MacosLiquidGlassWidget {
     switch_state: SwitchStateHandle,
 }
@@ -3385,7 +3552,7 @@ impl SettingsWidget for MacosLiquidGlassWidget {
         app: &AppContext,
     ) -> Box<dyn Element> {
         render_body_item::<AppearancePageAction>(
-            "macOS Liquid Glass".to_owned(),
+            crate::t!("settings-appearance-liquid-glass-title"),
             None,
             LocalOnlyIconState::for_setting(
                 MacOSLiquidGlassEnabled::storage_key(),
@@ -3398,13 +3565,15 @@ impl SettingsWidget for MacosLiquidGlassWidget {
             appearance
                 .ui_builder()
                 .switch(self.switch_state.clone())
-                .check(*WindowSettings::as_ref(app).macos_liquid_glass_enabled)
+                .check(util::macos_liquid_glass_enabled_for_settings(
+                    WindowSettings::as_ref(app),
+                ))
                 .build()
                 .on_click(|ctx, _app, _| {
                     ctx.dispatch_typed_action(AppearancePageAction::ToggleMacosLiquidGlass)
                 })
                 .finish(),
-            Some("Use the native macOS Liquid Glass background for new windows.".to_owned()),
+            Some(crate::t!("settings-appearance-liquid-glass-description")),
         )
     }
 }
@@ -3419,7 +3588,7 @@ impl SettingsWidget for MacosLiquidGlassStyleWidget {
     }
 
     fn should_render(&self, app: &AppContext) -> bool {
-        *WindowSettings::as_ref(app).macos_liquid_glass_enabled
+        util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app))
     }
 
     fn render(
@@ -3430,8 +3599,8 @@ impl SettingsWidget for MacosLiquidGlassStyleWidget {
     ) -> Box<dyn Element> {
         render_dropdown_item(
             appearance,
-            "Liquid Glass style",
-            Some("New windows"),
+            &crate::t!("settings-appearance-liquid-glass-style"),
+            None,
             None,
             LocalOnlyIconState::for_setting(
                 MacOSLiquidGlassStyleSetting::storage_key(),
@@ -3471,7 +3640,7 @@ impl SettingsWidget for WindowOpacityWidget {
             return Flex::column()
                 .with_child(
                     Container::new(render_body_item_label::<AppearancePageAction>(
-                        "Window Opacity:".to_owned(),
+                        crate::t!("settings-appearance-window-opacity-label"),
                         None,
                         None,
                         LocalOnlyIconState::Hidden,
@@ -3483,7 +3652,7 @@ impl SettingsWidget for WindowOpacityWidget {
                 .with_child(
                     Container::new(
                         FormattedTextElement::from_str(
-                            "Transparency is not supported with your graphics drivers.",
+                            crate::t!("settings-appearance-window-opacity-not-supported"),
                             appearance.ui_font_family(),
                             appearance.ui_font_size(),
                         )
@@ -3505,7 +3674,10 @@ impl SettingsWidget for WindowOpacityWidget {
             *window_settings.background_opacity
         };
         let mut col = Flex::column().with_child(render_body_item::<AppearancePageAction>(
-            format!("Window Opacity: {opacity_value}"),
+            crate::t!(
+                "settings-appearance-window-opacity-value",
+                value = opacity_value
+            ),
             // TODO(CORE-3384) add AdditionalInfo here.
             None,
             LocalOnlyIconState::for_setting(
@@ -3541,9 +3713,9 @@ impl SettingsWidget for WindowOpacityWidget {
             // Skip showing the warning for OpenGL since WGPU often incorrectly reports it as not
             // supporting alpha.
             if !window.supports_transparency() && window.graphics_backend() != GraphicsBackend::Gl {
-                let mut message = Cow::Borrowed(
-                    "The selected graphics settings may not support rendering transparent windows.",
-                );
+                let mut message: Cow<'static, str> = Cow::Owned(crate::t!(
+                    "settings-appearance-window-opacity-graphics-warning"
+                ));
                 let gpu_settings = GPUSettings::as_ref(app);
                 if (gpu_settings
                     .prefer_low_power_gpu
@@ -3553,10 +3725,10 @@ impl SettingsWidget for WindowOpacityWidget {
                         .preferred_backend
                         .is_supported_on_current_platform()
                 {
-                    message.to_mut().push_str(
-                        " Try changing the settings for the graphics backend or integrated GPU in \
-                        Features > System.",
-                    );
+                    message.to_mut().push(' ');
+                    message.to_mut().push_str(&crate::t!(
+                        "settings-appearance-window-opacity-graphics-warning-hint"
+                    ));
                 }
 
                 col.add_child(
@@ -3599,6 +3771,12 @@ impl SettingsWidget for WindowBlurWidget {
     ) -> Box<dyn Element> {
         let window_settings = WindowSettings::as_ref(app);
         let blur_value = *window_settings.background_blur_radius;
+        let label =
+            if blur_value == 0 && util::macos_liquid_glass_enabled_for_settings(window_settings) {
+                crate::t!("settings-appearance-window-blur-radius-native")
+            } else {
+                crate::t!("settings-appearance-window-blur-radius", value = blur_value)
+            };
         let label_info = AdditionalInfo {
             mouse_state: self.info_button.clone(),
             on_click_action: Some(AppearancePageAction::OpenUrl(
@@ -3610,7 +3788,7 @@ impl SettingsWidget for WindowBlurWidget {
 
         Flex::column()
             .with_child(render_body_item::<AppearancePageAction>(
-                format!("Window Blur Radius: {blur_value}"),
+                label,
                 Some(label_info),
                 LocalOnlyIconState::for_setting(
                     BackgroundBlurRadius::storage_key(),
@@ -3661,11 +3839,12 @@ impl SettingsWidget for WindowBackdropWidget {
         appearance: &Appearance,
         app: &AppContext,
     ) -> Box<dyn Element> {
+        let backdrop_warning = crate::t!("settings-appearance-window-backdrop-opacity-warning");
         let mut col = Flex::column().with_child(render_dropdown_item(
             appearance,
-            "Window backdrop",
+            &crate::t!("settings-appearance-window-backdrop-label"),
             (*WindowSettings::as_ref(app).background_opacity == BackgroundOpacity::MAX)
-                .then_some("Backdrop is not visible at opacity 100%"),
+                .then_some(backdrop_warning.as_str()),
             None,
             LocalOnlyIconState::for_setting(
                 BackgroundBackdrop::storage_key(),
@@ -3683,7 +3862,7 @@ impl SettingsWidget for WindowBackdropWidget {
             col.add_child(
                 Container::new(
                     FormattedTextElement::from_str(
-                        "The selected hardware may not support rendering transparent windows.",
+                        crate::t!("settings-appearance-window-blur-texture-not-supported"),
                         appearance.ui_font_family(),
                         appearance.ui_font_size(),
                     )
@@ -3720,7 +3899,7 @@ impl SettingsWidget for ToolsPanelStateScopeWidget {
         let is_enabled = *window_settings.left_panel_visibility_across_tabs;
 
         render_body_item::<AppearancePageAction>(
-            "Tools panel visibility is consistent across tabs".to_string(),
+            crate::t!("settings-appearance-tools-panel-consistent-label"),
             None,
             LocalOnlyIconState::for_setting(
                 LeftPanelVisibilityAcrossTabs::storage_key(),
@@ -3767,7 +3946,7 @@ impl SettingsWidget for ToolsPanelProjectExplorerWidget {
         app: &AppContext,
     ) -> Box<dyn Element> {
         render_body_item::<AppearancePageAction>(
-            "Project explorer".to_string(),
+            crate::t!("settings-appearance-tools-panel-project-explorer"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -3783,7 +3962,9 @@ impl SettingsWidget for ToolsPanelProjectExplorerWidget {
                     );
                 })
                 .finish(),
-            Some("Show the project explorer / file tree tab in the tools panel.".to_string()),
+            Some(crate::t!(
+                "settings-appearance-tools-panel-project-explorer-description"
+            )),
         )
     }
 }
@@ -3807,7 +3988,7 @@ impl SettingsWidget for ToolsPanelConversationHistoryWidget {
         app: &AppContext,
     ) -> Box<dyn Element> {
         render_body_item::<AppearancePageAction>(
-            "Agent conversations".to_string(),
+            crate::t!("settings-appearance-tools-panel-agent-conversations"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -3823,7 +4004,9 @@ impl SettingsWidget for ToolsPanelConversationHistoryWidget {
                     );
                 })
                 .finish(),
-            Some("Show the agent conversation history tab in the tools panel.".to_string()),
+            Some(crate::t!(
+                "settings-appearance-tools-panel-agent-conversations-description"
+            )),
         )
     }
 }
@@ -3847,7 +4030,7 @@ impl SettingsWidget for ToolsPanelGlobalSearchWidget {
         app: &AppContext,
     ) -> Box<dyn Element> {
         render_body_item::<AppearancePageAction>(
-            "Global search".to_string(),
+            crate::t!("settings-appearance-tools-panel-global-search"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -3862,7 +4045,9 @@ impl SettingsWidget for ToolsPanelGlobalSearchWidget {
                         .dispatch_typed_action(AppearancePageAction::ToggleToolsPanelGlobalSearch);
                 })
                 .finish(),
-            Some("Show the global file search tab in the tools panel.".to_string()),
+            Some(crate::t!(
+                "settings-appearance-tools-panel-global-search-description"
+            )),
         )
     }
 }
@@ -3886,7 +4071,7 @@ impl SettingsWidget for ToolsPanelWarpDriveWidget {
         app: &AppContext,
     ) -> Box<dyn Element> {
         render_body_item::<AppearancePageAction>(
-            "Warp Drive".to_string(),
+            crate::t!("settings-appearance-tools-panel-warp-drive"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -3900,7 +4085,9 @@ impl SettingsWidget for ToolsPanelWarpDriveWidget {
                     evt_ctx.dispatch_typed_action(AppearancePageAction::ToggleToolsPanelWarpDrive);
                 })
                 .finish(),
-            Some("Show the Warp Drive tab in the tools panel.".to_string()),
+            Some(crate::t!(
+                "settings-appearance-tools-panel-warp-drive-description"
+            )),
         )
     }
 }
@@ -3936,8 +4123,8 @@ impl SettingsWidget for InputTypeWidget {
             .radio_buttons(
                 self.radio_buttons_states.clone(),
                 vec![
-                    RadioButtonItem::text("Warp"),
-                    RadioButtonItem::text("Shell (PS1)"),
+                    RadioButtonItem::text(crate::t!("settings-appearance-input-type-warp")),
+                    RadioButtonItem::text(crate::t!("settings-appearance-input-type-shell")),
                 ],
                 view.input_type_radio_state.clone(),
                 Some(input_type as usize),
@@ -3957,7 +4144,7 @@ impl SettingsWidget for InputTypeWidget {
             .finish();
 
         render_body_item::<AppearancePageAction>(
-            "Input type".into(),
+            crate::t!("settings-appearance-input-type-label"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -3986,7 +4173,7 @@ impl SettingsWidget for InputModeWidget {
     ) -> Box<dyn Element> {
         render_dropdown_item(
             appearance,
-            "Input position",
+            &crate::t!("settings-appearance-input-position-label"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -4098,7 +4285,7 @@ impl SettingsWidget for DimInactivePanesWidget {
     type View = AppearanceSettingsPageView;
 
     fn search_terms(&self) -> &str {
-        "dim inactive panes"
+        crate::t_static!("toggle-suffix-dim-inactive-panes")
     }
 
     fn render(
@@ -4108,7 +4295,7 @@ impl SettingsWidget for DimInactivePanesWidget {
         app: &AppContext,
     ) -> Box<dyn Element> {
         render_body_item::<AppearancePageAction>(
-            "Dim inactive panes".into(),
+            crate::t!("settings-appearance-pane-dim-inactive-label"),
             None,
             LocalOnlyIconState::for_setting(
                 ShouldDimInactivePanes::storage_key(),
@@ -4141,7 +4328,7 @@ impl SettingsWidget for FocusFollowsMouseWidget {
     type View = AppearanceSettingsPageView;
 
     fn search_terms(&self) -> &str {
-        "focus follows mouse"
+        crate::t_static!("toggle-suffix-focus-follows-mouse")
     }
 
     fn render(
@@ -4151,7 +4338,7 @@ impl SettingsWidget for FocusFollowsMouseWidget {
         app: &AppContext,
     ) -> Box<dyn Element> {
         render_body_item::<AppearancePageAction>(
-            "Focus follows mouse".into(),
+            crate::t!("settings-appearance-pane-focus-follows-mouse-label"),
             None,
             LocalOnlyIconState::for_setting(
                 FocusPaneOnHover::storage_key(),
@@ -4199,7 +4386,7 @@ impl SettingsWidget for CompactModeWidget {
         );
 
         render_body_item::<AppearancePageAction>(
-            "Compact mode".into(),
+            crate::t!("settings-appearance-block-compact-label"),
             None,
             LocalOnlyIconState::for_setting(
                 Spacing::storage_key(),
@@ -4232,7 +4419,7 @@ impl SettingsWidget for JumpToBottomOfBlockWidget {
     type View = AppearanceSettingsPageView;
 
     fn search_terms(&self) -> &str {
-        "jump to bottom of block button"
+        crate::t_static!("toggle-suffix-jump-bottom-block")
     }
 
     fn render(
@@ -4246,7 +4433,7 @@ impl SettingsWidget for JumpToBottomOfBlockWidget {
             .show_jump_to_bottom_of_block_button
             .value();
         render_body_item::<AppearancePageAction>(
-            "Show Jump to Bottom of Block button".into(),
+            crate::t!("settings-appearance-block-jump-bottom-label"),
             None,
             LocalOnlyIconState::for_setting(
                 ShowJumpToBottomOfBlockButton::storage_key(),
@@ -4293,7 +4480,7 @@ impl SettingsWidget for ShowBlockDividersWidget {
         let block_list_settings = BlockListSettings::as_ref(app);
         let enabled = block_list_settings.show_block_dividers.value();
         render_body_item::<AppearancePageAction>(
-            "Show block dividers".into(),
+            crate::t!("settings-appearance-block-show-dividers-label"),
             None,
             LocalOnlyIconState::for_setting(
                 ShowBlockDividers::storage_key(),
@@ -4339,7 +4526,7 @@ impl SettingsWidget for AIFontWidget {
         let mut ai_font_row = Flex::row().with_cross_axis_alignment(CrossAxisAlignment::Center);
         let mut ai_font = Flex::column();
         ai_font.add_child(render_body_item_label::<AppearancePageAction>(
-            "Agent font".to_string(),
+            crate::t!("settings-appearance-font-agent-label"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -4375,7 +4562,7 @@ impl SettingsWidget for AIFontWidget {
         ai_font_row.add_child(
             appearance
                 .ui_builder()
-                .span("Match terminal".to_string())
+                .span(crate::t!("settings-appearance-font-match-terminal"))
                 .build()
                 .with_margin_left(2.)
                 .with_margin_right(16.)
@@ -4403,7 +4590,7 @@ impl TerminalFontWidget {
         line_height.add_child(
             appearance
                 .ui_builder()
-                .label("Line height".to_string())
+                .label(crate::t!("settings-appearance-font-line-height-label"))
                 .with_style(UiComponentStyles {
                     margin: Some(Coords {
                         left: 12.,
@@ -4470,7 +4657,7 @@ impl TerminalFontWidget {
                     font_size: Some(appearance.ui_font_size() * 0.8),
                     ..Default::default()
                 })
-                .with_text_label("Reset to default".to_string());
+                .with_text_label(crate::t!("settings-page-reset-to-default"));
 
             button
                 .build()
@@ -4501,7 +4688,7 @@ impl SettingsWidget for TerminalFontWidget {
         // Terminal Font
         let mut terminal_font = Flex::column();
         terminal_font.add_child(render_body_item_label::<AppearancePageAction>(
-            "Terminal font".to_string(),
+            crate::t!("settings-appearance-font-terminal-label"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -4544,7 +4731,7 @@ impl SettingsWidget for TerminalFontWidget {
                             1.,
                             appearance
                                 .ui_builder()
-                                .span("View all available system fonts".to_string())
+                                .span(crate::t!("settings-appearance-font-view-all-system"))
                                 .build()
                                 .with_margin_left(2.)
                                 .finish(),
@@ -4565,7 +4752,7 @@ impl SettingsWidget for TerminalFontWidget {
         font_weight.add_child(
             appearance
                 .ui_builder()
-                .label("Font weight".to_string())
+                .label(crate::t!("settings-appearance-font-weight-label"))
                 .with_style(UiComponentStyles {
                     font_size: Some(CONTENT_FONT_SIZE),
                     ..Default::default()
@@ -4588,7 +4775,7 @@ impl SettingsWidget for TerminalFontWidget {
         font_size.add_child(
             appearance
                 .ui_builder()
-                .label("Font size (px)".to_string())
+                .label(crate::t!("settings-appearance-font-size-label"))
                 .with_style(UiComponentStyles {
                     margin: Some(Coords {
                         left: 2.,
@@ -4672,7 +4859,7 @@ impl SettingsWidget for NotebookFontSizeWidget {
                         Align::new(
                             appearance
                                 .ui_builder()
-                                .span("Notebook font size".to_string())
+                                .span(crate::t!("settings-appearance-font-notebook-size-label"))
                                 .build()
                                 .with_margin_right(16.)
                                 .finish(),
@@ -4698,7 +4885,7 @@ impl SettingsWidget for NotebookFontSizeWidget {
                 .with_child(
                     appearance
                         .ui_builder()
-                        .span("Match terminal".to_string())
+                        .span(crate::t!("settings-appearance-font-match-terminal"))
                         .build()
                         .with_margin_left(2.)
                         .with_margin_right(16.)
@@ -4756,7 +4943,7 @@ impl SettingsWidget for ThinStrokesWidget {
     ) -> Box<dyn Element> {
         render_dropdown_item(
             appearance,
-            "Use thin strokes",
+            &crate::t!("settings-appearance-font-thin-strokes-label"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -4789,7 +4976,7 @@ impl SettingsWidget for MinimumContrastWidget {
     ) -> Box<dyn Element> {
         render_dropdown_item(
             appearance,
-            "Enforce minimum contrast",
+            &crate::t!("settings-appearance-font-min-contrast-label"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -4827,12 +5014,14 @@ impl SettingsWidget for LigaturesWidget {
         let ligature_rendering_enabled = ligature_rendering.value();
 
         render_body_item::<AppearancePageAction>(
-            "Show ligatures in terminal".into(),
+            crate::t!("settings-appearance-font-ligatures-label"),
             Some(AdditionalInfo {
                 mouse_state: self.info_mouse_state.clone(),
                 on_click_action: None,
                 secondary_text: None,
-                tooltip_override_text: Some("Ligatures may reduce performance".to_string()),
+                tooltip_override_text: Some(crate::t!(
+                    "settings-appearance-font-ligatures-perf-tooltip"
+                )),
             }),
             LocalOnlyIconState::for_setting(
                 LigatureRenderingEnabled::storage_key(),
@@ -4892,7 +5081,7 @@ impl SettingsWidget for CursorTypeWidget {
         let cursor_display_types: Vec<CursorDisplayType> = all::<CursorDisplayType>().collect();
 
         render_body_item::<AppearancePageAction>(
-            "Cursor type".into(),
+            crate::t!("settings-appearance-cursor-type-label"),
             None,
             LocalOnlyIconState::for_setting(
                 CursorBlinkEnabled::storage_key(),
@@ -4907,7 +5096,7 @@ impl SettingsWidget for CursorTypeWidget {
                     .with_child(
                         appearance
                             .ui_builder()
-                            .span("Cursor type is disabled in Vim mode".to_string())
+                            .span(crate::t!("settings-appearance-cursor-disabled-vim"))
                             .build()
                             .finish(),
                     )
@@ -4961,7 +5150,7 @@ impl SettingsWidget for BlinkingCursorWidget {
         let settings = AppEditorSettings::as_ref(app);
         let cursor_blink = &settings.cursor_blink;
         render_body_item::<AppearancePageAction>(
-            "Blinking cursor".into(),
+            crate::t!("settings-appearance-cursor-blink-label"),
             None,
             LocalOnlyIconState::for_setting(
                 CursorBlinkEnabled::storage_key(),
@@ -5003,7 +5192,7 @@ impl SettingsWidget for TabCloseButtonPositionWidget {
     ) -> Box<dyn Element> {
         render_dropdown_item(
             appearance,
-            "Tab close button position",
+            &crate::t!("settings-appearance-tab-close-position-label"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -5039,7 +5228,7 @@ impl SettingsWidget for TabIndicatorWidget {
         let tab_settings = TabSettings::as_ref(app);
 
         render_body_item::<AppearancePageAction>(
-            "Show tab indicators".into(),
+            crate::t!("settings-appearance-tab-show-indicators-label"),
             None,
             LocalOnlyIconState::for_setting(
                 ShowIndicatorsButton::storage_key(),
@@ -5084,7 +5273,7 @@ impl SettingsWidget for PreserveActiveTabColorWidget {
         let tab_settings = TabSettings::as_ref(app);
 
         render_body_item::<AppearancePageAction>(
-            "Preserve active tab color for new tabs".into(),
+            crate::t!("settings-appearance-tab-preserve-active-color-label"),
             None,
             LocalOnlyIconState::for_setting(
                 PreserveActiveTabColor::storage_key(),
@@ -5129,7 +5318,7 @@ impl SettingsWidget for VerticalTabsWidget {
         let tab_settings = TabSettings::as_ref(app);
 
         render_body_item::<AppearancePageAction>(
-            "Use vertical tab layout".into(),
+            crate::t!("settings-appearance-tab-vertical-layout-label"),
             None,
             LocalOnlyIconState::for_setting(
                 UseVerticalTabs::storage_key(),
@@ -5174,7 +5363,7 @@ impl SettingsWidget for ShowVerticalTabPanelInRestoredWindowsWidget {
         let tab_settings = TabSettings::as_ref(app);
 
         render_body_item::<AppearancePageAction>(
-            "Show vertical tabs panel in restored windows".into(),
+            crate::t!("settings-appearance-tab-show-vertical-panel-in-restored-windows-label"),
             None,
             LocalOnlyIconState::for_setting(
                 ShowVerticalTabPanelInRestoredWindows::storage_key(),
@@ -5195,10 +5384,9 @@ impl SettingsWidget for ShowVerticalTabPanelInRestoredWindowsWidget {
                     );
                 })
                 .finish(),
-            Some(
-                "When enabled, reopening or restoring a window opens the vertical tabs panel even if it was closed when the window was last saved."
-                    .to_string(),
-            ),
+            Some(crate::t!(
+                "settings-appearance-tab-show-vertical-panel-in-restored-windows-description"
+            )),
         )
     }
 }
@@ -5224,7 +5412,7 @@ impl SettingsWidget for HideTitleBarSearchBarInVerticalTabsWidget {
         let tab_settings = TabSettings::as_ref(app);
 
         render_body_item::<AppearancePageAction>(
-            "Hide search bar in vertical tab layout".into(),
+            crate::t!("settings-appearance-tab-hide-title-bar-search-label"),
             None,
             LocalOnlyIconState::for_setting(
                 HideTitleBarSearchBarInVerticalTabs::storage_key(),
@@ -5245,10 +5433,9 @@ impl SettingsWidget for HideTitleBarSearchBarInVerticalTabsWidget {
                     );
                 })
                 .finish(),
-            Some(
-                "When using the vertical tab layout, hide the search bar in the title bar. Search stays available via the command palette and keyboard shortcuts."
-                    .to_string(),
-            ),
+            Some(crate::t!(
+                "settings-appearance-tab-hide-title-bar-search-description"
+            )),
         )
     }
 }
@@ -5274,7 +5461,7 @@ impl SettingsWidget for UseLatestUserPromptAsConversationTitleInTabNamesWidget {
         let tab_settings = TabSettings::as_ref(app);
 
         render_body_item::<AppearancePageAction>(
-            "Use latest user prompt as conversation title in tab names".into(),
+            crate::t!("settings-appearance-tab-use-prompt-as-title-label"),
             None,
             LocalOnlyIconState::for_setting(
                 UseLatestUserPromptAsConversationTitleInTabNames::storage_key(),
@@ -5298,10 +5485,7 @@ impl SettingsWidget for UseLatestUserPromptAsConversationTitleInTabNamesWidget {
                     );
                 })
                 .finish(),
-            Some(
-                "Show the latest user prompt instead of the generated conversation title for Oz and third-party agent sessions in vertical tabs."
-                    .to_string(),
-            ),
+            Some(crate::t!("settings-appearance-tab-use-prompt-as-title-description")),
         )
     }
 }
@@ -5323,7 +5507,7 @@ impl SettingsWidget for EditToolbarWidget {
         _app: &AppContext,
     ) -> Box<dyn Element> {
         let label = render_body_item_label::<AppearancePageAction>(
-            "Header toolbar layout".to_string(),
+            crate::t!("settings-appearance-tab-toolbar-layout-label"),
             None,
             None,
             LocalOnlyIconState::Hidden,
@@ -5429,7 +5613,7 @@ impl SettingsWidget for DirectoryTabColorsWidget {
             .with_spacing(4.)
             .with_child(
                 Text::new(
-                    "Directory tab colors",
+                    crate::t!("settings-appearance-tab-directory-colors-label"),
                     appearance.ui_font_family(),
                     appearance.ui_font_size(),
                 )
@@ -5439,7 +5623,7 @@ impl SettingsWidget for DirectoryTabColorsWidget {
             )
             .with_child(
                 Text::new(
-                    "Automatically color tabs based on the directory or repo you're working in.",
+                    crate::t!("settings-appearance-tab-directory-colors-description"),
                     appearance.ui_font_family(),
                     appearance.ui_font_size(),
                 )
@@ -5498,7 +5682,7 @@ impl SettingsWidget for DirectoryTabColorsWidget {
                 };
                 let is_selected = current_color == tab_color;
                 let tooltip_text = match ansi_id {
-                    None => "Default (no color)".to_string(),
+                    None => crate::t!("settings-appearance-tab-directory-color-default-tooltip"),
                     Some(id) => id.to_string(),
                 };
                 let dir_path_clone = PathBuf::from(&dir_path);
@@ -5579,7 +5763,7 @@ impl SettingsWidget for ZenModeWidget {
     ) -> Box<dyn Element> {
         render_dropdown_item(
             appearance,
-            "Show the tab bar",
+            &crate::t!("settings-appearance-zen-mode-label"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -5616,7 +5800,7 @@ impl SettingsWidget for AltScreenPaddingWidget {
         let terminal_settings = &TerminalSettings::as_ref(app);
         let theme = appearance.theme();
         let mut column = Flex::column().with_child(render_body_item::<AppearancePageAction>(
-            "Use custom padding in alt-screen".into(),
+            crate::t!("settings-appearance-alt-screen-padding-label"),
             Some(AdditionalInfo {
                 mouse_state: self.additional_info_mouse_state.clone(),
                 on_click_action: Some(AppearancePageAction::OpenUrl(
@@ -5677,7 +5861,7 @@ impl SettingsWidget for AltScreenPaddingWidget {
                     Container::new(
                         Align::new(
                             Text::new(
-                                "Uniform padding (px)",
+                                crate::t!("settings-appearance-alt-screen-uniform-padding-label"),
                                 appearance.ui_font_family(),
                                 appearance.ui_font_size(),
                             )
@@ -5735,8 +5919,8 @@ impl SettingsWidget for ZoomLevelWidget {
 
         render_dropdown_item(
             appearance,
-            "Zoom",
-            Some("Adjusts the default zoom level across all windows"),
+            &crate::t!("settings-appearance-zoom-label"),
+            Some(&crate::t!("settings-appearance-zoom-secondary")),
             Some(reset_button),
             LocalOnlyIconState::for_setting(
                 crate::window_settings::ZoomLevel::storage_key(),

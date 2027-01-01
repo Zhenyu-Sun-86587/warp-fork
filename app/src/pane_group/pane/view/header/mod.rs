@@ -38,7 +38,10 @@ use crate::settings::CodeSettings;
 use crate::tab::tab_position_id;
 use crate::terminal::view::TerminalAction;
 use crate::view_components::{FeaturePopup, NewFeaturePopupEvent, NewFeaturePopupLabel};
-use crate::workspace::{TabBarDropTargetData, TabBarLocation, VerticalTabsPaneDropTargetData};
+use crate::window_settings::WindowSettings;
+use crate::workspace::{
+    TabBarDropTargetData, TabBarLocation, VerticalTabsPaneDropTargetData, util,
+};
 
 mod sharing;
 
@@ -822,7 +825,9 @@ impl<P: BackingView> View for PaneHeader<P> {
         // which requires a button click to trigger.
         self.add_overlays_to_stack(&mut stack, has_overflow_items, app);
 
-        if show_active_pane_indicator {
+        if show_active_pane_indicator
+            && !util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app))
+        {
             add_active_pane_indicator_to_stack(&mut stack, appearance);
         }
 

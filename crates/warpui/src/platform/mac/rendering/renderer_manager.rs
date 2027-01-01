@@ -1,4 +1,5 @@
 use pathfinder_geometry::vector::Vector2F;
+use warpui_core::WindowId;
 
 use super::metal;
 use super::renderer::{Device, Renderer};
@@ -38,5 +39,10 @@ impl RendererManager {
                 .wgpu_renderer_manager
                 .renderer_for_resources(resources, window_size),
         }
+    }
+
+    pub fn release_window_resources(&mut self, window_id: WindowId) {
+        self.metal_renderer_manager
+            .release_window_resources(window_id);
     }
 }

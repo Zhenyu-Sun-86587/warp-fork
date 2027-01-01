@@ -429,7 +429,7 @@ impl PromptRenderHelper {
             let prompt = PromptAndPadding {
                 element: PromptAndPaddingElement::Text(Box::new(
                     Text::new_inline(
-                        "Loading prompt...",
+                        crate::t!("audit-auto-8a92e13c64f1"),
                         appearance.monospace_font_family(),
                         appearance.monospace_font_size(),
                     )

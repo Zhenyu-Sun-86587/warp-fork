@@ -21,7 +21,8 @@ use warpui::{
 use crate::settings_view::keybindings::{KeybindingChangedEvent, KeybindingChangedNotifier};
 use crate::terminal::view::TerminalAction;
 use crate::util::bindings::keybinding_name_to_keystroke;
-use crate::workspace::{Workspace, WorkspaceAction};
+use crate::window_settings::WindowSettings;
+use crate::workspace::{Workspace, WorkspaceAction, util};
 
 const AGENT_TOAST_WIDTH: f32 = 260.;
 const AGENT_TOAST_PADDING: f32 = 12.;
@@ -360,7 +361,7 @@ impl AgentToast {
             .with_max_width(AGENT_TOAST_WIDTH)
             .finish();
 
-        self.render_container(row, appearance, uuid)
+        self.render_container(row, appearance, uuid, app)
     }
 
     fn render_container(
@@ -368,19 +369,32 @@ impl AgentToast {
         content: Box<dyn Element>,
         appearance: &Appearance,
         uuid: Uuid,
+        app: &AppContext,
     ) -> Box<dyn Element> {
         let navigation_action = WorkspaceAction::FocusTerminalViewInWorkspace {
             terminal_view_id: self.terminal_view_id,
         };
+        let theme = appearance.theme();
+        let overlay_glass =
+            util::macos_liquid_glass_overlay_backdrop(theme, WindowSettings::as_ref(app));
+        let overlay_border = util::macos_liquid_glass_overlay_border(theme);
         EventHandler::new(
-            Hoverable::new(self.container_hover_state.clone(), |mouse_state| {
-                let container = Container::new(content)
+            Hoverable::new(self.container_hover_state.clone(), move |mouse_state| {
+                let mut container = Container::new(content)
                     .with_padding(Padding::uniform(AGENT_TOAST_PADDING))
-                    .with_background(appearance.theme().surface_3())
-                    .with_drop_shadow(DropShadow::default())
-                    .with_corner_radius(CornerRadius::with_all(Radius::Pixels(
-                        AGENT_TOAST_CORNER_RADIUS,
-                    )));
+                    .with_drop_shadow(DropShadow::default());
+                if let Some(glass) = overlay_glass {
+                    container = container
+                        .with_backdrop_glass(glass)
+                        .with_border(overlay_border)
+                        .with_corner_radius(CornerRadius::with_all(Radius::Pixels(10.)));
+                } else {
+                    container = container
+                        .with_background(theme.surface_3())
+                        .with_corner_radius(CornerRadius::with_all(Radius::Pixels(
+                            AGENT_TOAST_CORNER_RADIUS,
+                        )));
+                }
 
                 let mut stack = Stack::new().with_child(
                     SavePosition::new(container.finish(), &self.position_id(uuid)).finish(),

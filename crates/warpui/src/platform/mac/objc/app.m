@@ -410,6 +410,8 @@ static BOOL isSystemInitiatedTermination(void) {
 }
 
 - (void)menuNeedsUpdate:(NSMenu *)menu {
+    if (rustWrapper) warp_menu_localize_system_items(menu);
+
     // Trigger warp_menu_item_needs_update for every item with our class set as its represented
     // object.
     Class warpHandlerClass = [WarpCustomMenuItemHandler class];

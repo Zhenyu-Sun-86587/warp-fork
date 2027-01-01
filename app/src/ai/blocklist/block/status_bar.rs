@@ -26,9 +26,9 @@ use super::cli_controller::{CLISubagentController, CLISubagentEvent, UserTakeOve
 use super::model::{AIBlockModel, AIBlockModelImpl, AIBlockOutputStatus};
 use super::view_impl::common::{
     AutoExecuteButtonProps, ButtonProps, ForceRefreshButtonProps, LOAD_OUTPUT_MESSAGE,
-    MaybeShimmeringText, STATUS_MESSAGE_ELLIPSIS, WAITING_FOR_USER_INPUT_MESSAGE,
-    WarpingIndicatorProps, WarpingProps, render_switch_control_to_user_button,
-    render_warping_indicator, render_warping_indicator_base, status_message_naming_model,
+    MaybeShimmeringText, STATUS_MESSAGE_ELLIPSIS, WarpingIndicatorProps, WarpingProps,
+    localized_status_message, render_switch_control_to_user_button, render_warping_indicator,
+    render_warping_indicator_base, status_message_naming_model,
 };
 use crate::BlocklistAIHistoryModel;
 use crate::ai::AgentTip;
@@ -836,7 +836,7 @@ impl BlocklistAIStatusBar {
         let model_warping_message =
             resolve_warping_model_message(current_model_in_use, model.as_ref(), app);
         let default_warping_text = model_warping_message.as_ref().map_or_else(
-            || LOAD_OUTPUT_MESSAGE.to_owned(),
+            || localized_status_message(LOAD_OUTPUT_MESSAGE),
             |message| message.text.clone(),
         );
         let model_in_use_name = model_warping_message
@@ -1170,9 +1170,10 @@ const UNNAMED_FALLBACK_MODEL_WARPING_TEXT: &str = "Warping with another model.";
 /// live. Cleaning the flag up in the "treat as false" direction would silently
 /// flip every fallback message to the ellipsis copy and drop its explanation line.
 fn fallback_warping_text(display_name: &str) -> String {
-    let stem = LOAD_OUTPUT_MESSAGE
+    let localized = localized_status_message(LOAD_OUTPUT_MESSAGE);
+    let stem = localized
         .strip_suffix(STATUS_MESSAGE_ELLIPSIS)
-        .unwrap_or(LOAD_OUTPUT_MESSAGE);
+        .unwrap_or(&localized);
     format!("{stem} with {display_name}.")
 }
 
@@ -1328,7 +1329,7 @@ impl View for BlocklistAIStatusBar {
                         WarpingIndicatorProps {
                             icon: Some(icons::gray_clock_icon(appearance).finish()),
                             warping_indicator_text: MaybeShimmeringText::Static(
-                                WAITING_FOR_USER_INPUT_MESSAGE.into(),
+                                crate::t_static!("ai-status-waiting-for-instructions").into(),
                             ),
                             non_shimmering_text: None,
                             non_shimmering_suffix: None,

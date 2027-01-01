@@ -121,6 +121,7 @@ pub mod ai_assistant;
 pub mod appearance;
 pub mod editor;
 pub mod features;
+pub mod i18n;
 pub mod input_suggestions;
 #[cfg(feature = "integration_tests")]
 pub mod integration_testing;
@@ -303,7 +304,9 @@ use crate::session_management::{RunningSessionSummary, SessionNavigationData};
 use crate::settings::cloud_preferences_syncer::{
     CloudPreferencesSyncerEvent, initialize_cloud_preferences_syncer,
 };
-use crate::settings::{AISettings, AccessibilitySettings, ScrollSettings, SelectionSettings};
+use crate::settings::{
+    AISettings, AccessibilitySettings, LanguageState, ScrollSettings, SelectionSettings,
+};
 use crate::settings_view::DisplayCount;
 use crate::settings_view::keybindings::KeybindingChangedNotifier;
 use crate::suggestions::ignored_suggestions_model::IgnoredSuggestionsModel;
@@ -777,6 +780,10 @@ fn apply_scroll_multiplier(event: &mut Event, app: &AppContext) {
 pub fn run() -> Result<()> {
     // Perform any necessary platform-specific initialization.
     platform::init();
+
+    // Load the system locale before AppBuilder creates the font database and any UI.
+    // The persisted language preference is applied again below once preferences are available.
+    i18n::init(None);
 
     // Ensure feature flags are initialized before parsing command-line arguments.
     features::init_feature_flags();
@@ -1285,6 +1292,14 @@ fn run_internal(mut launch_mode: LaunchMode) -> Result<()> {
         } else {
             private_preferences.deref()
         };
+
+    // Apply an explicit language preference before AppBuilder creates the font database.
+    // This keeps text layout and UI resources on the same locale from the first frame.
+    let language =
+        LanguageState::read_from_preferences(prefs_for_public_settings).unwrap_or_default();
+    if let Some(locale) = language.to_locale_str() {
+        i18n::set_locale(locale);
+    }
 
     #[cfg(enable_crash_recovery)]
     let crash_recovery =

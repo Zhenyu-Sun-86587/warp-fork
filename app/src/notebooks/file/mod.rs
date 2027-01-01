@@ -231,14 +231,14 @@ pub fn init(app: &mut AppContext) {
     app.register_editable_bindings([
         EditableBinding::new(
             "notebookview:focus_terminal_input",
-            "Focus Terminal Input from File",
+            crate::t_static!("keybinding-desc-notebook-focus-terminal-input-from-file"),
             FileNotebookAction::FocusTerminalInput,
         )
         .with_context_predicate(id!("FileNotebookView"))
         .with_key_binding(cmd_or_ctrl_shift("l")),
         EditableBinding::new(
             "notebookview:reload_file",
-            "Reload file",
+            crate::t_static!("keybinding-desc-notebook-reload-file"),
             FileNotebookAction::ReloadFile,
         )
         .with_context_predicate(id!("FileNotebookView")),
@@ -932,7 +932,7 @@ impl FileNotebookView {
             .with_child(
                 appearance
                     .ui_builder()
-                    .paragraph(format!("Could not read {}", source.display_name()))
+                    .paragraph(crate::tf!("audit-auto-850d117e5171", source.display_name()))
                     .with_style(self.state_style(appearance))
                     .build()
                     .finish(),
@@ -970,7 +970,7 @@ impl FileNotebookView {
         Align::new(
             appearance
                 .ui_builder()
-                .paragraph(format!("Loading {}...", source.display_name()))
+                .paragraph(crate::tf!("audit-auto-644282abb82c", source.display_name()))
                 .with_style(self.state_style(appearance))
                 .build()
                 .finish(),
@@ -982,7 +982,7 @@ impl FileNotebookView {
         Align::new(
             appearance
                 .ui_builder()
-                .paragraph("Missing source file".to_string())
+                .paragraph(crate::t_static!("notebook-file-missing-source").to_string())
                 .with_style(self.state_style(appearance))
                 .build()
                 .finish(),

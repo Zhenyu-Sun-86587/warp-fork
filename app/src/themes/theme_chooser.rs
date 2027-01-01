@@ -117,13 +117,13 @@ impl ThemeChooserMode {
         let hint_text = match self {
             ThemeChooserMode::SystemAgnostic => appearance
                 .ui_builder()
-                .paragraph("Change your current theme.".to_string()),
+                .paragraph(crate::t_static!("theme-chooser-current-description").to_string()),
             ThemeChooserMode::SystemLight => appearance
                 .ui_builder()
-                .paragraph("Pick a theme for when your system is in light mode.".to_string()),
+                .paragraph(crate::t_static!("theme-chooser-light-description").to_string()),
             ThemeChooserMode::SystemDark => appearance
                 .ui_builder()
-                .paragraph("Pick a theme for when your system is in dark mode.".to_string()),
+                .paragraph(crate::t_static!("theme-chooser-dark-description").to_string()),
         };
         hint_text
             .build()
@@ -746,7 +746,7 @@ impl ThemeChooser {
                 .with_child(
                     appearance
                         .ui_builder()
-                        .span("No matching themes!".to_string())
+                        .span(crate::t_static!("theme-chooser-no-matching-themes").to_string())
                         .build()
                         .finish(),
                 )

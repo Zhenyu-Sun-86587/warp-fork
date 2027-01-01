@@ -27,6 +27,8 @@ use crate::editor::{
 };
 use crate::server::telemetry::{FindOption, TelemetryEvent};
 use crate::settings::InputModeSettings;
+use crate::window_settings::WindowSettings;
+use crate::workspace::util;
 
 pub const FIND_BAR_WIDTH: f32 = 500.;
 const ICON_PADDING: f32 = 4.;
@@ -133,7 +135,7 @@ pub fn init(app: &mut AppContext) {
     app.register_editable_bindings([
         EditableBinding::new(
             "find:find_next_occurrence",
-            "Find the next occurrence of your search query",
+            crate::t_static!("keybinding-desc-find-next-occurrence"),
             FindAction::CmdG,
         )
         .with_context_predicate(id!("Find"))
@@ -143,7 +145,7 @@ pub fn init(app: &mut AppContext) {
         .with_linux_or_windows_key_binding("f3"),
         EditableBinding::new(
             "find:find_prev_occurrence",
-            "Find the previous occurrence of your search query",
+            crate::t_static!("keybinding-desc-find-prev-occurrence"),
             FindAction::CmdShiftG,
         )
         .with_context_predicate(id!("Find"))
@@ -687,23 +689,36 @@ impl<T: FindModel + Entity<Event = FindEvent> + 'static> View for Find<T> {
             .finish(),
         );
 
-        let find_bar = Container::new(
-            ConstrainedBox::new(
-                Container::new(find_row.finish())
-                    .with_background(appearance.theme().surface_2())
-                    .finish(),
-            )
-            .with_height(editor_height + (2. * FIND_EDITOR_PADDING) + (2. * FIND_BAR_PADDING))
-            .with_width(FIND_BAR_WIDTH)
-            .finish(),
+        let theme = appearance.theme();
+        let overlay_glass =
+            util::macos_liquid_glass_overlay_backdrop(theme, WindowSettings::as_ref(app));
+        let mut inner_row_container = Container::new(find_row.finish());
+        if overlay_glass.is_none() {
+            inner_row_container = inner_row_container.with_background(theme.surface_2());
+        }
+
+        let mut find_bar_container = Container::new(
+            ConstrainedBox::new(inner_row_container.finish())
+                .with_height(editor_height + (2. * FIND_EDITOR_PADDING) + (2. * FIND_BAR_PADDING))
+                .with_width(FIND_BAR_WIDTH)
+                .finish(),
         )
         .with_uniform_padding(FIND_BAR_PADDING)
-        .with_background(appearance.theme().surface_2())
-        .with_corner_radius(CornerRadius::with_all(Radius::Pixels(
-            FIND_EDITOR_BORDER_RADIUS,
-        )))
-        .with_drop_shadow(DropShadow::default())
-        .finish();
+        .with_drop_shadow(DropShadow::default());
+
+        if let Some(glass) = overlay_glass {
+            find_bar_container = find_bar_container
+                .with_backdrop_glass(glass)
+                .with_border(util::macos_liquid_glass_overlay_border(theme))
+                .with_corner_radius(CornerRadius::with_all(Radius::Pixels(10.)));
+        } else {
+            find_bar_container = find_bar_container
+                .with_background(theme.surface_2())
+                .with_corner_radius(CornerRadius::with_all(Radius::Pixels(
+                    FIND_EDITOR_BORDER_RADIUS,
+                )));
+        }
+        let find_bar = find_bar_container.finish();
 
         Align::new(
             Container::new(find_bar)

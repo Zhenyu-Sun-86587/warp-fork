@@ -30,8 +30,6 @@ use crate::terminal::general_settings::GeneralSettings;
 use crate::view_components::{Dropdown, DropdownItem};
 use crate::workspace::tab_settings::TabSettings;
 
-const PAGE_TITLE: &str = "Editor and Code Review";
-
 pub struct EditorAndCodeReviewPageView {
     page: PageType<Self>,
     #[cfg(feature = "local_fs")]
@@ -92,7 +90,12 @@ impl EditorAndCodeReviewPageView {
             Box::new(AutoSaveToggleWidget::default()),
         ]);
 
-        PageType::new_uncategorized(widgets, Some(PageTitle::new(PAGE_TITLE)))
+        PageType::new_uncategorized(
+            widgets,
+            Some(PageTitle::new(crate::t_static!(
+                "settings-section-editor-and-code-review"
+            ))),
+        )
     }
 
     fn update_code_editor_line_number_mode_dropdown(
@@ -385,7 +388,7 @@ impl SettingsWidget for AutoOpenCodeReviewPaneCodeWidget {
     ) -> Box<dyn Element> {
         let general_settings = GeneralSettings::as_ref(app);
         render_body_item::<EditorAndCodeReviewPageAction>(
-            "Auto open code review panel".into(),
+            crate::t!("settings-code-auto-open-review-panel"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -401,7 +404,7 @@ impl SettingsWidget for AutoOpenCodeReviewPaneCodeWidget {
                     );
                 })
                 .finish(),
-            Some("When this setting is on, the code review panel will open on the first accepted diff of a conversation".into()),
+            Some(crate::t!("settings-code-auto-open-review-panel-desc")),
         )
     }
 }
@@ -427,7 +430,7 @@ impl SettingsWidget for CodeReviewPanelToggleWidget {
         let tab_settings = TabSettings::as_ref(app);
 
         render_body_item::<EditorAndCodeReviewPageAction>(
-            "Show code review button".into(),
+            crate::t!("settings-code-show-code-review-button"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -441,10 +444,7 @@ impl SettingsWidget for CodeReviewPanelToggleWidget {
                     ctx.dispatch_typed_action(EditorAndCodeReviewPageAction::ToggleCodeReviewPanel);
                 })
                 .finish(),
-            Some(
-                "Show a button in the top right of the window to toggle the code review panel."
-                    .into(),
-            ),
+            Some(crate::t!("settings-code-show-code-review-button-desc")),
         )
     }
 }
@@ -470,7 +470,7 @@ impl SettingsWidget for CodeReviewDiffStatsToggleWidget {
         let tab_settings = TabSettings::as_ref(app);
 
         render_body_item::<EditorAndCodeReviewPageAction>(
-            "Show diff stats on code review button".into(),
+            crate::t!("settings-code-show-diff-stats"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -486,7 +486,7 @@ impl SettingsWidget for CodeReviewDiffStatsToggleWidget {
                     );
                 })
                 .finish(),
-            Some("Show lines added and removed counts on the code review button.".into()),
+            Some(crate::t!("settings-code-show-diff-stats-desc")),
         )
     }
 }
@@ -512,7 +512,7 @@ impl SettingsWidget for ProjectExplorerToggleWidget {
         let code_settings = CodeSettings::as_ref(app);
 
         render_body_item::<EditorAndCodeReviewPageAction>(
-            "Project explorer".into(),
+            crate::t!("settings-code-project-explorer"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -526,10 +526,7 @@ impl SettingsWidget for ProjectExplorerToggleWidget {
                     ctx.dispatch_typed_action(EditorAndCodeReviewPageAction::ToggleProjectExplorer);
                 })
                 .finish(),
-            Some(
-                "Adds an IDE-style project explorer / file tree to the left side tools panel."
-                    .into(),
-            ),
+            Some(crate::t!("settings-code-project-explorer-desc")),
         )
     }
 }
@@ -555,7 +552,7 @@ impl SettingsWidget for GlobalSearchToggleWidget {
         let code_settings = CodeSettings::as_ref(app);
 
         render_body_item::<EditorAndCodeReviewPageAction>(
-            "Global file search".into(),
+            crate::t!("settings-code-global-search"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -569,7 +566,7 @@ impl SettingsWidget for GlobalSearchToggleWidget {
                     ctx.dispatch_typed_action(EditorAndCodeReviewPageAction::ToggleGlobalSearch);
                 })
                 .finish(),
-            Some("Adds global file search to the left side tools panel.".into()),
+            Some(crate::t!("settings-code-global-search-desc")),
         )
     }
 }
@@ -595,7 +592,7 @@ impl SettingsWidget for ShowHiddenFilesToggleWidget {
         let code_settings = CodeSettings::as_ref(app);
 
         render_body_item::<EditorAndCodeReviewPageAction>(
-            "Show hidden files in project explorer".into(),
+            crate::t!("settings-code-show-hidden-files"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -609,9 +606,7 @@ impl SettingsWidget for ShowHiddenFilesToggleWidget {
                     ctx.dispatch_typed_action(EditorAndCodeReviewPageAction::ToggleShowHiddenFiles);
                 })
                 .finish(),
-            Some(
-                "Show dotfiles and hidden files (starting with .) in the project explorer.".into(),
-            ),
+            Some(crate::t!("settings-code-show-hidden-files-desc")),
         )
     }
 }
@@ -637,7 +632,7 @@ impl SettingsWidget for FormatOnSaveToggleWidget {
         let code_settings = CodeSettings::as_ref(app);
 
         render_body_item::<EditorAndCodeReviewPageAction>(
-            "Format on save (requires an active language server)".into(),
+            crate::t!("settings-code-format-on-save"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -651,10 +646,7 @@ impl SettingsWidget for FormatOnSaveToggleWidget {
                     ctx.dispatch_typed_action(EditorAndCodeReviewPageAction::ToggleFormatOnSave);
                 })
                 .finish(),
-            Some(
-                "Only applies when a language server is active for the file. Automatically formats the file with the language server on save; other LSP features (hover, go-to-definition, references, diagnostics) are unaffected."
-                    .into(),
-            ),
+            Some(crate::t!("settings-code-format-on-save-desc")),
         )
     }
 }
@@ -680,7 +672,7 @@ impl SettingsWidget for AutoSaveToggleWidget {
         let code_settings = CodeSettings::as_ref(app);
 
         render_body_item::<EditorAndCodeReviewPageAction>(
-            "Auto save".into(),
+            crate::t!("settings-code-auto-save"),
             None,
             LocalOnlyIconState::Hidden,
             ToggleState::Enabled,
@@ -694,10 +686,7 @@ impl SettingsWidget for AutoSaveToggleWidget {
                     ctx.dispatch_typed_action(EditorAndCodeReviewPageAction::ToggleAutoSave);
                 })
                 .finish(),
-            Some(
-                "Automatically saves changes in the Warp text editor as you type and when the editor loses focus."
-                    .into(),
-            ),
+            Some(crate::t!("settings-code-auto-save-desc")),
         )
     }
 }
@@ -720,7 +709,7 @@ impl SettingsWidget for CodeEditorLineNumberModeWidget {
     ) -> Box<dyn Element> {
         render_dropdown_item(
             appearance,
-            "Code editor line numbers:",
+            crate::t_static!("settings-code-line-numbers"),
             None,
             None,
             LocalOnlyIconState::Hidden,

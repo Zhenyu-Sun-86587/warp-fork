@@ -74,18 +74,21 @@ impl NodeVersionPopupView {
         ctx: &mut ViewContext<Self>,
     ) -> Self {
         let install_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Install nvm", SecondaryTheme)
+            ActionButton::new(crate::t_static!("context-node-install-nvm"), SecondaryTheme)
                 .with_icon(icons::Icon::Terminal)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(NodeVersionPopupAction::InstallNvm);
                 })
         });
         let install_latest_node_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("nvm install node", SecondaryTheme)
-                .with_icon(icons::Icon::Terminal)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(NodeVersionPopupAction::InstallLatestNodeVersion);
-                })
+            ActionButton::new(
+                crate::t_static!("context-node-install-node"),
+                SecondaryTheme,
+            )
+            .with_icon(icons::Icon::Terminal)
+            .on_click(|ctx| {
+                ctx.dispatch_typed_action(NodeVersionPopupAction::InstallLatestNodeVersion);
+            })
         });
         let has_nvm = detect_nvm_installed();
         let versions = if has_nvm {
@@ -178,7 +181,7 @@ impl NodeVersionPopupView {
 
         col.add_child(
             Text::new(
-                "Install nvm to enable version switching",
+                crate::t_static!("context-node-install-nvm-title"),
                 styles.ui_font_family,
                 styles.detail_font_size + 2.,
             )
@@ -190,7 +193,7 @@ impl NodeVersionPopupView {
         col.add_child(
             Container::new(
                 Text::new(
-                    "This menu helps you switch between Node.js versions — but it requires nvm to be installed.",
+                    crate::t!("audit-auto-62d3877c4e86"),
                     styles.ui_font_family,
                     styles.detail_font_size,
                 )
@@ -239,7 +242,7 @@ impl NodeVersionPopupView {
         // Heading
         col.add_child(
             Text::new(
-                "No node versions installed",
+                crate::t!("audit-auto-3f3b3364a1b7"),
                 styles.ui_font_family,
                 styles.detail_font_size + 2.,
             )
@@ -252,7 +255,7 @@ impl NodeVersionPopupView {
         col.add_child(
             Container::new(
                 Text::new(
-                    "Try installing versions with nvm",
+                    crate::t_static!("context-node-try-installing-versions"),
                     styles.ui_font_family,
                     styles.detail_font_size,
                 )
@@ -283,10 +286,14 @@ impl NodeVersionPopupView {
 
         col.add_child(
             Container::new(
-                Text::new("Installed", styles.ui_font_family, styles.detail_font_size)
-                    .with_style(Properties::default())
-                    .with_color(styles.secondary_text_color)
-                    .finish(),
+                Text::new(
+                    crate::t_static!("settings-code-index-status-installed"),
+                    styles.ui_font_family,
+                    styles.detail_font_size,
+                )
+                .with_style(Properties::default())
+                .with_color(styles.secondary_text_color)
+                .finish(),
             )
             .with_horizontal_padding(12.)
             .finish(),

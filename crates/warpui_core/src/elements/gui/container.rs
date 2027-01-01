@@ -8,10 +8,21 @@ use super::{
     SizeConstraint,
 };
 use crate::event::DispatchedEvent;
-pub use crate::scene::{Border, CornerRadius, Radius};
+use crate::platform::WindowLiquidGlassStyle;
+pub use crate::scene::{
+    BackdropGlass, Border, CornerRadius, NativeGlassRegion, Radius, SpecularRim,
+};
 use crate::text::word_boundaries::WordBoundariesPolicy;
 use crate::text::{IsRect, SelectionDirection, SelectionType};
 use crate::{ClipBounds, Gradient};
+
+struct NativeGlassRegionSpec {
+    id: u64,
+    corner_radius: f32,
+    style: WindowLiquidGlassStyle,
+    tint_color: Option<ColorU>,
+    interactive: bool,
+}
 
 pub struct Container {
     margin: Margin,
@@ -21,8 +32,11 @@ pub struct Container {
     border: Border,
     corner_radius: CornerRadius,
     drop_shadow: Option<DropShadow>,
+    backdrop_glass: Option<BackdropGlass>,
+    native_glass_region: Option<NativeGlassRegionSpec>,
     foreground_overlay: Option<Fill>,
     foreground_border: Option<Border>,
+    foreground_specular_rim: Option<SpecularRim>,
     child: Box<dyn Element>,
     size: Option<Vector2F>,
     origin: Option<Point>,
@@ -43,7 +57,10 @@ impl Container {
             corner_radius: CornerRadius::default(),
             foreground_overlay: None,
             foreground_border: None,
+            foreground_specular_rim: None,
             drop_shadow: None,
+            backdrop_glass: None,
+            native_glass_region: None,
             child,
             size: None,
             origin: None,
@@ -54,6 +71,33 @@ impl Container {
 
     pub fn with_drop_shadow(mut self, drop_shadow: DropShadow) -> Self {
         self.drop_shadow = Some(drop_shadow);
+        self
+    }
+
+    /// Renders this container's background as an in-window refracting Liquid Glass surface over
+    /// the rendered content underneath it.
+    pub fn with_backdrop_glass(mut self, backdrop_glass: BackdropGlass) -> Self {
+        self.backdrop_glass = Some(backdrop_glass);
+        self
+    }
+
+    /// Registers this container's layout bounds as a native macOS `NSGlassEffectView` region in
+    /// the backing `NSGlassEffectContainerView` behind the Metal canvas.
+    pub fn with_native_glass_region(
+        mut self,
+        id: u64,
+        corner_radius: f32,
+        style: WindowLiquidGlassStyle,
+        tint_color: Option<ColorU>,
+        interactive: bool,
+    ) -> Self {
+        self.native_glass_region = Some(NativeGlassRegionSpec {
+            id,
+            corner_radius,
+            style,
+            tint_color,
+            interactive,
+        });
         self
     }
 
@@ -70,6 +114,13 @@ impl Container {
     /// width).
     pub fn with_foreground_border(mut self, border: impl Into<Border>) -> Self {
         self.foreground_border = Some(border.into());
+        self
+    }
+
+    /// Draws a directional SDF glass specular rim highlight on top of the container without
+    /// reserving layout space.
+    pub fn with_foreground_specular_rim(mut self, specular_rim: SpecularRim) -> Self {
+        self.foreground_specular_rim = Some(specular_rim);
         self
     }
 
@@ -303,14 +354,29 @@ impl Element for Container {
         ctx.scene
             .set_location_for_panic_logging(self.construction_location);
 
+        let bounds = RectF::new(origin, size);
+        if let Some(region) = &self.native_glass_region {
+            ctx.scene.add_native_glass_region(NativeGlassRegion {
+                id: region.id,
+                bounds,
+                corner_radius: region.corner_radius,
+                style: region.style,
+                tint_color: region.tint_color,
+                interactive: region.interactive,
+            });
+        }
+
         let rect = ctx
             .scene
-            .draw_rect_with_hit_recording(RectF::new(origin, size))
+            .draw_rect_with_hit_recording(bounds)
             .with_background(self.background)
             .with_border(self.border)
             .with_corner_radius(self.corner_radius);
         if let Some(drop_shadow) = self.drop_shadow {
             rect.with_drop_shadow(drop_shadow);
+        }
+        if let Some(backdrop_glass) = self.backdrop_glass {
+            rect.with_backdrop_glass(backdrop_glass);
         }
 
         let mut child_origin = origin
@@ -352,6 +418,21 @@ impl Element for Container {
             ctx.scene
                 .draw_rect_with_hit_recording(RectF::new(origin, size))
                 .with_border(foreground_border)
+                .with_corner_radius(self.corner_radius);
+            ctx.scene.stop_layer();
+        }
+
+        if let Some(specular_rim) = self.foreground_specular_rim {
+            ctx.scene.start_layer(ClipBounds::ActiveLayer);
+            ctx.scene.set_active_layer_click_through();
+
+            #[cfg(debug_assertions)]
+            ctx.scene
+                .set_location_for_panic_logging(self.construction_location);
+
+            ctx.scene
+                .draw_rect_without_hit_recording(RectF::new(origin, size))
+                .with_specular_rim(specular_rim)
                 .with_corner_radius(self.corner_radius);
             ctx.scene.stop_layer();
         }

@@ -562,8 +562,8 @@ impl ProfileModelSelector {
         );
 
         let manage_api_key_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Manage", SecondaryTheme)
-                .with_tooltip("Manage API keys")
+            ActionButton::new(crate::t_static!("common-manage"), SecondaryTheme)
+                .with_tooltip(crate::t_static!("terminal-manage-api-keys-tooltip"))
                 .with_size(ButtonSize::XSmall)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(WorkspaceAction::ShowSettingsPageWithSearch {
@@ -576,7 +576,7 @@ impl ProfileModelSelector {
         let manage_chatgpt_usage_button = ctx.add_typed_action_view(|_ctx| {
             let source = ByoKeySource::ChatGPTSubscription;
             ActionButton::new(source.manage_button_label(), SecondaryTheme)
-                .with_tooltip("Manage ChatGPT usage")
+                .with_tooltip(crate::t!("audit-auto-72e1a91773be"))
                 .with_size(ButtonSize::XSmall)
                 .on_click(move |ctx| {
                     if let Some(url) = source.manage_url() {

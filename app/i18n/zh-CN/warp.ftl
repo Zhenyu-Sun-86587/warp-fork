@@ -1,0 +1,10994 @@
+# 简体中文资源。缺少的 key 会回退到 en。
+
+app-name = Warp
+reward-title = 恭喜！
+reward-subtitle-sent-referral = 你因邀请他人使用 Warp 获得了专属 Warp 主题。
+reward-subtitle-received-referral = 你因被邀请使用 Warp 获得了专属 Warp 主题。
+reward-button-try-it = 试试看！
+reward-accessibility-help = 按 Enter 打开主题选择器，按 Escape 关闭。
+common-ok = 确定
+common-cancel = 取消
+common-today = 今天
+common-log-out = 登出
+common-free = 免费
+common-search = 搜索
+common-sign-up = 注册
+common-upgrade = 升级
+common-share = 分享...
+common-tooltip-enter-edit-mode = 点击开始编辑
+common-tooltip-exit-edit-mode = 点击退出编辑
+settings-nav-agents = 智能体
+settings-nav-code = 代码
+settings-nav-cloud-platform = 云平台
+settings-title = 设置
+
+language-widget-label = 语言
+language-widget-secondary = 重启 Warp 以让此更改完全生效。
+language-restart-required-title = 语言已切换
+language-restart-required-body = Warp 的界面语言已更新。重启 Warp 后，所有界面都会使用新语言。
+language-system = 系统默认
+language-english = 英语
+language-simplified-chinese = 简体中文
+
+settings-appearance-category-language = 语言
+
+settings-appearance-liquid-glass-title = macOS Liquid Glass
+settings-appearance-liquid-glass-description = 启用 macOS 原生 Liquid Glass 悬浮分层外观与折射毛玻璃界面。
+settings-appearance-liquid-glass-style = Liquid Glass 样式
+settings-appearance-liquid-glass-new-windows = 新窗口
+settings-appearance-liquid-glass-clear = 透明
+settings-appearance-liquid-glass-regular = 常规
+settings-appearance-window-blur-radius-native = 窗口模糊半径：原生玻璃 (0px)
+
+app-menu-new-window = 新建窗口
+app-menu-warp = Warp
+app-menu-file = 文件
+app-menu-edit = 编辑
+app-menu-view = 视图
+app-menu-tab = 标签页
+app-menu-ai = AI
+app-menu-blocks = 命令块
+app-menu-drive = 云盘
+app-menu-window = 窗口
+app-menu-help = 帮助
+
+app-menu-preferences = 偏好设置
+app-menu-privacy-policy = 隐私政策...
+app-menu-debug = 调试
+app-menu-set-default-terminal = 将 Warp 设为默认终端
+app-menu-open-recent = 打开最近项目
+app-menu-use-warp-prompt = 使用 Warp 提示符
+app-menu-copy-on-select-terminal = 在终端中选中即复制
+app-menu-synchronize-inputs = 同步输入
+app-menu-toggle-mouse-reporting = 切换鼠标上报
+app-menu-toggle-scroll-reporting = 切换滚动上报
+app-menu-toggle-focus-reporting = 切换焦点上报
+app-menu-compact-mode = 紧凑模式
+app-menu-show-in-band-command-blocks = 显示内嵌命令块
+app-menu-hide-in-band-command-blocks = 隐藏内嵌命令块
+app-menu-show-warpified-ssh-blocks = 显示 Warp 化 SSH 命令块
+app-menu-hide-warpified-ssh-blocks = 隐藏 Warp 化 SSH 命令块
+app-menu-show-initialization-block = 显示初始化命令块
+app-menu-hide-initialization-block = 隐藏初始化命令块
+app-menu-enable-shell-debug-mode = 为新会话启用 Shell 调试模式 (-x)
+app-menu-disable-shell-debug-mode = 为新会话停用 Shell 调试模式 (-x)
+app-menu-enable-pty-recording = 启用 PTY 录制模式 (warp.pty.recording)
+app-menu-disable-pty-recording = 停用 PTY 录制模式 (warp.pty.recording)
+app-menu-enable-in-band-generators = 为新会话启用内嵌生成器
+app-menu-disable-in-band-generators = 为新会话停用内嵌生成器
+app-menu-manually-toggle-network-status = 手动切换网络状态
+app-menu-export-default-settings-csv = 将默认设置导出为 CSV 到主目录
+app-menu-create-anonymous-user = 创建匿名用户
+app-menu-send-feedback = 发送反馈...
+app-menu-warp-documentation = Warp 文档...
+app-menu-github-issues = GitHub Issues...
+app-menu-warp-slack-community = 加入 Slack 社区...
+app-menu-save-new = 另存为新配置...
+app-menu-launch-configurations = 启动配置
+workspace-new-session-terminal = 终端
+workspace-new-session-agent = 智能体
+workspace-new-session-cloud-agent = 云端智能体
+workspace-reopen-closed-session = 重新打开已关闭的会话
+workspace-sso-required-heading = 你的组织要求使用 SSO。
+workspace-sso-required-description = 请使用 SSO 登录后继续。
+workspace-sso-required-button = 使用 SSO 登录
+workspace-reauth-required-heading = 登录已过期。
+workspace-reauth-required-description = 请重新登录以恢复云端功能访问权限。
+
+settings-section-about = 关于
+settings-section-account = 账户
+settings-section-billing-and-usage = 账单与用量
+settings-section-appearance = 外观
+settings-section-features = 功能
+settings-section-keybindings = 快捷键
+settings-section-privacy = 隐私
+settings-section-scripting = 脚本
+settings-section-shared-blocks = 共享命令块
+settings-section-teams = 团队
+settings-section-warp-drive = 云盘
+settings-section-warpify = Warpify
+settings-section-warp-agent = Warp 智能体
+settings-section-agent-profiles = 配置
+settings-section-agent-mcp-servers = MCP 服务器
+settings-section-knowledge = 知识库
+settings-section-third-party-cli-agents = 第三方 CLI 智能体
+settings-section-code-indexing = 索引与项目
+settings-section-editor-and-code-review = 编辑器与代码评审
+settings-section-cloud-environments = 环境
+settings-section-oz-cloud-api-keys = Cloud Agent API 密钥
+settings-appearance-category-tools-panel = 工具面板
+settings-appearance-window-backdrop-none = 无材质
+settings-appearance-window-backdrop-mica = Mica
+settings-appearance-window-backdrop-acrylic = Acrylic
+settings-appearance-window-backdrop-mica-alt = Mica Alt
+settings-appearance-window-backdrop-label = 窗口材质
+settings-appearance-window-backdrop-opacity-warning = 不透明度为 100% 时材质不可见
+settings-appearance-tools-panel-project-explorer = 项目浏览器
+settings-appearance-tools-panel-project-explorer-description = 在工具面板中显示项目浏览器或文件树标签页。
+settings-appearance-tools-panel-agent-conversations = 智能体对话
+settings-appearance-tools-panel-agent-conversations-description = 在工具面板中显示智能体对话历史标签页。
+settings-appearance-tools-panel-global-search = 全局搜索
+settings-appearance-tools-panel-global-search-description = 在工具面板中显示全局文件搜索标签页。
+settings-appearance-tools-panel-warp-drive = Warp 云盘
+settings-appearance-tools-panel-warp-drive-description = 在工具面板中显示 Warp 云盘标签页。
+settings-features-confirm-before-closing-shared-session = 关闭共享会话前确认
+settings-features-clipboard-access-osc52 = 剪贴板访问（OSC 52）
+settings-about-copyright = 版权所有 2026 Warp
+toggle-suffix-warp-completions = Warp 补全
+toggle-suffix-native-shell-completions = Shell 原生补全
+toggle-suffix-ssh-reuse-control-master = 在 Warp SSH 包装器中复用现有 SSH ControlMaster
+toggle-suffix-long-running-notifications = 长时间运行命令通知
+toggle-suffix-agent-task-completion-notifications = 智能体任务完成通知
+toggle-suffix-needs-attention-notifications = 需要关注的通知
+toggle-suffix-notification-sounds = 通知声音
+toggle-suffix-in-app-agent-notifications = 应用内智能体通知
+toggle-suffix-vim-mode = 使用 Vim 快捷键编辑命令
+toggle-suffix-vim-system-clipboard = 将 Vim 未命名寄存器设为系统剪贴板
+toggle-suffix-help-block-new-sessions = 新会话中的帮助命令块
+toggle-suffix-preserve-input-focus = 选中命令块时保留输入焦点
+toggle-suffix-outline-codebase-symbols = 「@」上下文菜单中的代码库符号
+toggle-suffix-global-workflows = 命令搜索中的全局工作流
+toggle-suffix-autosuggestion-ignore-button = 自动建议忽略按钮
+toggle-suffix-mouse-reporting = 鼠标上报
+toggle-suffix-at-context-menu = 终端模式中的「@」上下文菜单
+
+
+# Settings keys reused from Zap for the first full localization batch.
+new-session-direction-down = 下
+new-session-direction-left = 左
+new-session-direction-right = 右
+new-session-direction-up = 上
+settings-appearance-alt-screen-padding-label = 在 alt 屏幕中使用自定义内边距
+settings-appearance-alt-screen-uniform-padding-label = 统一内边距（像素）
+settings-appearance-block-compact-label = 紧凑模式
+settings-appearance-block-jump-bottom-label = 显示「跳到命令块底部」按钮
+settings-appearance-block-show-dividers-label = 显示命令块分隔线
+settings-appearance-category-blocks = 命令块
+settings-appearance-category-cursor = 光标
+settings-appearance-category-fullscreen-apps = 全屏应用
+settings-appearance-category-icon = 图标
+settings-appearance-category-input = 输入
+settings-appearance-category-panes = 窗格
+settings-appearance-category-tabs = 标签页
+settings-appearance-category-text = 文本
+settings-appearance-category-themes = 主题
+settings-appearance-category-window = 窗口
+settings-appearance-cursor-blink-label = 闪烁光标
+settings-appearance-cursor-disabled-vim = Vim 模式下光标类型已禁用
+settings-appearance-cursor-type-label = 光标类型
+settings-appearance-custom-icon-bundle-warning = 修改应用图标需要应用以 bundle 形式运行。
+settings-appearance-custom-icon-label = 自定义应用图标
+settings-appearance-custom-icon-restart-warning = 你可能需要重启 Warp 才能让 macOS 应用所选图标样式。
+settings-appearance-font-agent-label = Agent 字体
+settings-appearance-font-fallback-system = 系统自动回滚
+settings-appearance-font-ligatures-label = 在终端显示连字
+settings-appearance-font-ligatures-perf-tooltip = 连字可能影响性能
+settings-appearance-font-line-height-label = 行高
+settings-appearance-font-match-terminal = 匹配终端
+settings-appearance-font-min-contrast-always = 始终
+settings-appearance-font-min-contrast-label = 强制最低对比度
+settings-appearance-font-min-contrast-named-only = 仅命名颜色
+settings-appearance-font-min-contrast-never = 从不
+settings-appearance-font-notebook-size-label = 笔记本字号
+settings-appearance-font-reset-default = 恢复默认
+settings-appearance-font-size-label = 字号（像素）
+settings-appearance-font-terminal-fallback-label = 回滚字体
+settings-appearance-font-terminal-label = 终端字体
+settings-appearance-font-thin-strokes-always = 始终
+settings-appearance-font-thin-strokes-high-dpi = 仅高 DPI 显示器
+settings-appearance-font-thin-strokes-label = 使用细笔画
+settings-appearance-font-thin-strokes-low-dpi = 仅低 DPI 显示器
+settings-appearance-font-thin-strokes-never = 从不
+settings-appearance-font-ui-label = UI 字体
+settings-appearance-font-view-all-system = 查看所有可用系统字体
+settings-appearance-font-weight-label = 字重
+settings-appearance-input-mode-pinned-bottom = 固定在底部（Warp 模式）
+settings-appearance-input-mode-pinned-top = 固定在顶部（反转模式）
+settings-appearance-input-mode-waterfall = 从顶部开始（经典模式）
+settings-appearance-input-position-label = 输入位置
+settings-appearance-input-type-label = 输入类型
+settings-appearance-input-type-shell = Shell (PS1)
+settings-appearance-input-type-warp = Warp
+settings-appearance-markdown-heading-h1-label = H1 倍率
+settings-appearance-markdown-heading-h2-label = H2 倍率
+settings-appearance-markdown-heading-h3-label = H3 倍率
+settings-appearance-markdown-heading-h4-label = H4 倍率
+settings-appearance-markdown-heading-h5-label = H5 倍率
+settings-appearance-markdown-heading-h6-label = H6 倍率
+settings-appearance-markdown-heading-scale-description = 此倍率以等宽（终端）字体字号为基准，实际字号 = 等宽字体字号 × 倍率
+settings-appearance-markdown-heading-scale-label = Markdown 标题字号倍率
+settings-appearance-pane-dim-inactive-label = 暗化非活动窗格
+settings-appearance-pane-focus-follows-mouse-label = 焦点跟随鼠标
+settings-appearance-tab-close-position-label = 标签页关闭按钮位置
+settings-appearance-tab-close-position-left = 左侧
+settings-appearance-tab-close-position-right = 右侧
+settings-appearance-tab-directory-color-default-tooltip = 默认（无颜色）
+settings-appearance-tab-directory-colors-description = 根据当前目录或仓库自动为标签页着色。
+settings-appearance-tab-directory-colors-label = 目录标签页颜色
+settings-appearance-tab-preserve-active-color-label = 新标签页保留当前标签页颜色
+settings-appearance-tab-show-code-review-label = 显示代码审查按钮
+settings-appearance-tab-show-indicators-label = 显示标签页指示器
+settings-appearance-tab-show-title-bar-search-bar-description = 在标签栏中央显示「搜索会话、智能体、文件...」搜索框，点击打开命令面板。关闭后该位置留空。仅在垂直标签页布局下生效。
+settings-appearance-tab-show-title-bar-search-bar-label = 在标题栏显示搜索框
+settings-appearance-tab-show-vertical-panel-in-restored-windows-description = 启用后，重新打开或恢复窗口时会展开垂直标签页面板，即使上次保存时该面板是关闭的。
+settings-appearance-tab-show-vertical-panel-in-restored-windows-label = 恢复窗口时显示垂直标签页面板
+settings-appearance-tab-toolbar-layout-label = 标题栏工具条布局
+settings-appearance-tab-use-prompt-as-title-description = 在垂直标签页中，对内置 AI 与第三方 agent 会话显示最近的用户提示，而不是生成的对话标题。
+settings-appearance-tab-use-prompt-as-title-label = 在标签页名称中使用最近的用户提示作为对话标题
+settings-appearance-tab-vertical-layout-label = 使用垂直标签页布局
+settings-appearance-theme-create-custom = 创建你自己的自定义主题
+settings-appearance-theme-mode-current = 当前主题
+settings-appearance-theme-mode-dark = 深色
+settings-appearance-theme-mode-light = 浅色
+settings-appearance-theme-sync-os-description = 当系统切换浅色/深色时自动跟随。
+settings-appearance-theme-sync-os-label = 跟随系统
+settings-appearance-tools-panel-consistent-label = 工具面板在所有标签页保持一致显示
+settings-appearance-window-blur-radius = 窗口模糊半径：{ $value }
+settings-appearance-window-blur-texture-label = 启用窗口模糊（Acrylic 纹理）
+settings-appearance-window-blur-texture-not-supported = 当前硬件可能不支持透明窗口渲染。
+settings-appearance-window-columns-label = 列数
+settings-appearance-window-custom-size-label = 以自定义尺寸打开新窗口
+settings-appearance-window-opacity-graphics-warning = 当前图形设置可能不支持透明窗口渲染。
+settings-appearance-window-opacity-graphics-warning-hint = 请尝试在 Features > System 中调整图形后端或集成 GPU 设置。
+settings-appearance-window-opacity-label = 窗口不透明度：
+settings-appearance-window-opacity-not-supported = 当前显卡驱动不支持透明效果。
+settings-appearance-window-opacity-value = 窗口不透明度：{ $value }
+settings-appearance-window-rows-label = 行数
+settings-appearance-zen-decoration-always = 始终
+settings-appearance-zen-decoration-on-hover = 仅悬停时
+settings-appearance-zen-decoration-windowed = 仅在窗口模式
+settings-appearance-zen-mode-label = 显示标签栏
+settings-appearance-zen-decoration-always-command = 始终显示标签栏
+settings-appearance-zen-decoration-on-hover-command = 仅在悬停时显示标签栏
+settings-appearance-zen-decoration-windowed-command = 全屏时隐藏标签栏
+settings-appearance-zoom-label = 缩放
+settings-appearance-zoom-secondary = 调整所有窗口的默认缩放级别
+settings-features-active-screen = 当前屏幕
+settings-features-allowed-values-1-20 = 允许的取值范围：1-20
+settings-features-at-context-menu = 在终端模式下启用「@」上下文菜单
+settings-features-auto-open-code-review = 自动打开代码评审面板
+settings-features-auto-open-code-review-description = 打开此设置后，对话中第一次接受 diff 时会自动打开代码评审面板
+settings-features-autocomplete-symbols = 自动补全引号、圆括号和方括号
+settings-features-autohide-on-focus-loss = 键盘焦点丢失时自动隐藏
+settings-features-block-rows-description = 将上限设置为超过 10 万行可能影响性能。最大支持行数为 { $max_rows }。
+settings-features-cancel = 取消
+settings-features-category-general = 通用
+settings-features-category-keys = 按键
+settings-features-category-notifications = 通知
+settings-features-category-session = 会话
+settings-features-category-system = 系统
+settings-features-category-terminal = 终端
+settings-features-category-terminal-input = 终端输入
+settings-features-category-text-editing = 文本编辑
+settings-features-category-workflows = 工作流
+settings-features-change-keybinding = 更改快捷键
+settings-features-changes-apply-new-windows = 更改会应用到新窗口。
+settings-features-click-set-global-hotkey = 点击设置全局快捷键
+settings-features-command-corrections = 建议修正后的命令
+settings-features-completions-open-while-typing-or-key = 输入时会自动打开补全菜单（或按 { $keybinding }）。
+settings-features-completions-open-while-typing-sentence = 输入时会自动打开补全菜单。
+settings-features-completions-while-typing = 输入时自动打开补全菜单
+settings-features-configure-global-hotkey = 配置全局快捷键
+settings-features-confirm-close-shared-session = 关闭只读会话前确认
+settings-features-copy-on-select = 选中即复制
+settings-features-ctrl-tab-behavior-label = Ctrl+Tab 行为：
+settings-features-default-option = 默认
+settings-features-default-session-mode = 新会话默认模式
+settings-features-default-shell-header = 新会话默认 shell
+settings-features-default-terminal-current = Warp 已是默认终端
+settings-features-double-click-smart-selection = 双击智能选择
+settings-features-enable-focus-reporting = 启用焦点事件上报
+settings-features-enable-mouse-reporting = 启用鼠标事件上报
+settings-features-enable-scroll-reporting = 启用滚动事件上报
+settings-features-error-underlining = 命令错误下划线提示
+settings-features-expand-aliases = 输入时展开别名
+settings-features-extra-meta-key-left-mac = 左 Option 键作为 Meta
+settings-features-extra-meta-key-left-other = 左 Alt 键作为 Meta
+settings-features-extra-meta-key-right-mac = 右 Option 键作为 Meta
+settings-features-extra-meta-key-right-other = 右 Alt 键作为 Meta
+settings-features-global-hotkey-label = 全局快捷键：
+settings-features-global-hotkey-not-supported-on-wayland = Wayland 下不支持。
+settings-features-graphics-backend-current = 当前后端：{ $backend }
+settings-features-graphics-backend-label = 首选图形后端
+settings-features-height-percent = 高度 %
+settings-features-keybinding-label = 快捷键
+settings-features-linux-selection-clipboard = 兼容 Linux 选区剪贴板
+settings-features-linux-selection-clipboard-tooltip = 是否支持 Linux 主选区剪贴板。
+settings-features-long-running-prefix = 当命令执行时间超过
+settings-features-long-running-suffix = 秒时完成
+settings-features-make-default-terminal = 将 Warp 设为默认终端
+settings-features-max-rows-per-block = 命令块最大行数
+settings-features-middle-click-paste = 中键点击粘贴
+settings-features-native-shell-completions = Shell 原生补全
+settings-features-native-shell-completions-description = Shell 原生补全不会在输入时生成，请按 { $keystroke } 获取补全。
+settings-features-mouse-scroll-multiplier = 鼠标滚轮每次滚动的行数
+settings-features-new-tab-placement = 新标签页位置
+settings-features-new-tab-placement-all = 在所有标签页之后
+settings-features-new-tab-placement-current = 在当前标签页之后
+settings-features-notify-agent-task-completed = Agent 完成任务时通知
+settings-features-notify-needs-attention = 命令或 Agent 需要继续操作时通知
+settings-features-open-completions-unbound = 打开补全菜单未绑定快捷键。
+settings-features-open-links-in-desktop = 在桌面应用中打开链接
+settings-features-open-links-in-desktop-tooltip = 尽可能自动在桌面应用中打开链接。
+settings-features-outline-codebase-symbols = 为「@」上下文菜单提取代码库符号大纲
+settings-features-persist-conversations = 保存智能体对话到本地历史
+settings-features-pin-bottom = 固定到底部
+settings-features-pin-left = 固定到左侧
+settings-features-pin-right = 固定到右侧
+settings-features-pin-top = 固定到顶部
+settings-features-play-notification-sounds = 播放通知声音
+settings-features-prefer-low-power-gpu = 新窗口优先使用集成 GPU 渲染（低功耗）
+settings-features-press-new-shortcut = 按下新的键盘快捷键
+settings-features-quit-on-last-window-closed = 关闭所有窗口时退出应用
+settings-features-receive-desktop-notifications = 接收来自 Warp 的桌面通知
+settings-features-right-click-label = 右键点击：
+settings-features-right-click-context-menu-description = 按住 Shift 再右键点击可打开上下文菜单。
+settings-features-right-click-context-menu = 打开上下文菜单
+settings-features-right-click-paste = 从剪贴板粘贴
+settings-features-restart-warp-to-apply = 重启 Warp 以使更改生效。
+settings-features-restore-session = 启动时恢复窗口、标签页和面板
+settings-features-save = 保存
+settings-features-seconds = 秒
+settings-features-see-docs = 查看文档。
+settings-features-show-autosuggestion-hint = 显示自动建议快捷键提示
+settings-features-show-autosuggestion-ignore = 显示自动建议忽略按钮
+settings-features-show-changelog-after-update = 更新后显示更新日志提示
+settings-features-show-global-workflows-in-command-search = 在命令搜索（ctrl-r）中显示全局工作流
+settings-features-show-help-block-in-new-sessions = 新会话中显示帮助命令块
+settings-features-show-in-app-agent-notifications = 显示应用内 Agent 通知
+settings-features-show-input-message-bar = 显示终端输入消息行
+settings-features-show-link-tooltip = 点击链接时显示提示
+settings-features-show-quit-warning = 退出/登出前显示警告
+settings-features-show-sticky-command-header = 显示固定的命令标题栏
+settings-features-slash-commands-in-terminal = 在终端模式下启用斜杠命令
+settings-features-ssh-auto-discovery = 自动发现 SSH 主机
+settings-features-ssh-wrapper = Warp SSH 包装器
+settings-features-supports-floating-1-20 = 支持 1 到 20 之间的浮点数。
+settings-features-syntax-highlighting = 命令语法高亮
+settings-features-tab-behavior-autosuggestions = 接受自动建议
+settings-features-tab-behavior-completions = 打开补全菜单
+settings-features-tab-behavior-key-accepts = { $keybinding } 可接受自动建议。
+settings-features-tab-behavior-key-opens-completions = { $keybinding } 可打开补全菜单。
+settings-features-tab-behavior-right-arrow-accepts = 按右箭头可接受自动建议。
+settings-features-tab-behavior-user-defined = 用户自定义
+settings-features-tab-key-behavior = Tab 键行为
+settings-features-takes-effect-new-sessions = 此更改会在新会话中生效
+settings-features-toast-duration-label = Toast 通知保持显示时长
+settings-features-undo-close-enable = 启用重新打开已关闭的会话
+settings-features-undo-close-grace-period = 宽限期（秒）
+settings-features-use-audible-bell = 启用响铃
+settings-features-use-wayland = 使用 Wayland 进行窗口管理
+settings-features-use-wayland-tooltip = 启用 Wayland 支持
+settings-features-vim-mode = 使用 Vim 快捷键编辑代码和命令
+settings-features-vim-status-bar = 显示 Vim 状态栏
+settings-features-vim-system-clipboard = 将未命名寄存器设为系统剪贴板
+settings-features-wayland-description = 启用此设置会禁用全局快捷键支持。禁用时，如果 Wayland 合成器使用分数缩放（例如 125%），文本可能会发虚。
+settings-features-wayland-window-restore-warning = 在 Wayland 下不会恢复窗口位置。
+settings-features-width-percent = 宽度 %
+settings-features-word-characters-label = 视为单词一部分的字符
+settings-features-working-dir-custom = 自定义目录
+settings-features-working-dir-home = 用户主目录
+settings-features-working-dir-previous = 上一个会话的目录
+settings-features-working-directory-header = 新会话工作目录
+settings-keybindings-button-cancel = 取消
+settings-keybindings-button-clear = 清除
+settings-keybindings-button-default = 默认
+settings-keybindings-button-save = 保存
+settings-keybindings-command-column = 命令
+settings-keybindings-conflict-warning = 此快捷键与其他快捷键冲突
+settings-keybindings-description = 在下方为已有操作添加你自己的自定义快捷键。
+settings-keybindings-not-synced-tooltip = 快捷键仅保存在本机
+settings-keybindings-press-new-shortcut = 按下新的快捷键
+settings-keybindings-search-placeholder = 按名称或按键搜索（例如 "cmd d"）
+settings-keybindings-subheader = 配置键盘快捷键
+settings-keybindings-use-prefix = 使用
+settings-keybindings-use-suffix = 可随时在侧边栏中参考这些快捷键。
+settings-page-info-icon-tooltip = 点击查看文档详情
+settings-page-local-only-icon-tooltip = 此设置不会同步到你的其他设备
+settings-page-reset-to-default = 重置为默认值
+toggle-suffix-active-ai = 主动式 AI
+toggle-suffix-ai-input-autodetect-agent = Agent 输入中的终端命令检测
+toggle-suffix-ai-input-autodetect-nld = 自然语言检测
+toggle-suffix-alias-expansion = 别名展开
+toggle-suffix-app-analytics = 本地诊断
+toggle-suffix-audible-bell = 终端响铃
+toggle-suffix-auto-indexing = 自动索引
+toggle-suffix-autocomplete-symbols = 自动补全引号、圆括号和方括号
+toggle-suffix-autosuggestion-keybinding-hint = 自动建议快捷键提示
+toggle-suffix-autosuggestions = 自动建议
+toggle-suffix-block-dividers = 块分隔线
+toggle-suffix-code-as-default-editor = VS Code 作为默认编辑器
+toggle-suffix-code-suggestions = 代码建议
+toggle-suffix-codebase-index = 代码库索引
+toggle-suffix-command-corrections = 命令纠错
+toggle-suffix-compact-mode = 紧凑模式
+toggle-suffix-completions-while-typing = 输入时补全
+toggle-suffix-copy-on-select = 终端内选中即复制
+toggle-suffix-crash-reporting = 崩溃上报
+toggle-suffix-cursor-blink = 光标闪烁
+toggle-suffix-debug-network = 网络状态调试
+toggle-suffix-dim-inactive-panes = 非活动面板调暗
+toggle-suffix-error-underlining = 错误下划线
+toggle-suffix-focus-follows-mouse = 焦点跟随鼠标
+toggle-suffix-focus-reporting = 焦点上报
+toggle-suffix-inband-generators = 新会话使用 in-band 生成器
+toggle-suffix-input-hint-text = 输入提示文字
+toggle-suffix-input-message-line = 终端输入提示行
+toggle-suffix-integrated-gpu = 集成 GPU 渲染（低功耗）
+toggle-suffix-jump-bottom-block = 跳到块底部按钮
+toggle-suffix-left-alt-meta = 左 Alt 键作为 Meta
+toggle-suffix-left-option-meta = 左 Option 键作为 Meta
+toggle-suffix-ligature-rendering = 连字渲染
+toggle-suffix-link-tooltip = 点击链接显示提示
+toggle-suffix-linux-selection-clipboard = Linux 主选择剪贴板
+toggle-suffix-memory-stats = 内存统计
+toggle-suffix-middle-click-paste = 中键粘贴
+toggle-suffix-next-command = Next Command 补全
+toggle-suffix-nl-autosuggestions = 自然语言自动建议
+toggle-suffix-nld-in-terminal = 终端输入中的 Agent 提示词检测
+toggle-suffix-prompt-suggestions = 提示词建议
+toggle-suffix-quit-warning = 退出警告弹窗
+toggle-suffix-recording-mode = 录制模式
+toggle-suffix-restore-session = 启动时恢复窗口、标签页和面板
+toggle-suffix-right-alt-meta = 右 Alt 键作为 Meta
+toggle-suffix-right-option-meta = 右 Option 键作为 Meta
+toggle-suffix-scroll-reporting = 滚动事件上报
+toggle-suffix-secret-redaction = 敏感信息脱敏
+toggle-suffix-settings-sync = 设置同步
+toggle-suffix-slash-commands-terminal = 终端模式斜杠命令
+toggle-suffix-smart-select = 智能选择
+toggle-suffix-ssh-auto-discovery = 自动发现 SSH 主机
+toggle-suffix-ssh-wrapper = Warp SSH 包装器
+toggle-suffix-syntax-highlighting = 语法高亮
+toggle-suffix-tab-indicators = 标签页指示器
+toggle-suffix-themes-sync-os = 主题：跟随系统
+toggle-suffix-vertical-tabs = 垂直标签栏布局
+toggle-suffix-vim-clipboard = Vim 默认寄存器使用系统剪贴板
+toggle-suffix-vim-keybindings = 用 Vim 快捷键编辑命令
+toggle-suffix-vim-status-bar = Vim 状态栏
+toggle-suffix-voice-input = 语音输入
+toggle-suffix-wayland = Wayland 窗口管理
+toggle-suffix-zen-mode = 禅模式
+
+
+settings-warpify-added-commands = 已添加的命令
+settings-warpify-command-placeholder = 命令（支持正则）
+settings-warpify-denylisted-commands = 拒绝列表中的命令
+settings-warpify-denylisted-hosts = 拒绝列表中的主机
+settings-warpify-description-prefix = 配置 Warp 是否尝试对特定 Shell 执行 "Warpify"（为其添加命令块、输入模式等支持）。
+settings-warpify-enable-ssh = 对 SSH 会话启用 Warpify
+settings-warpify-host-placeholder = 主机（支持正则）
+settings-warpify-install-ssh-extension = 安装 SSH 扩展
+settings-warpify-install-ssh-extension-description = 控制远程主机未安装 Warp 的 SSH 扩展时的安装行为。
+settings-warpify-learn-more = 了解更多
+settings-warpify-page-title = Warpify
+settings-warpify-section-ssh = SSH
+settings-warpify-section-ssh-subtitle = 对交互式 SSH 会话启用 Warpify。
+settings-warpify-section-subshells = 子 Shell
+settings-warpify-section-subshells-subtitle = 支持的子 Shell:bash、zsh、fish。
+settings-warpify-ssh-tmux-toggle-binding-label = 用于 Warpify 的 SSH 会话检测
+settings-warpify-tmux-description = tmux ssh 包装器在许多默认方式无效的场景下能正常工作，但可能需要你手动点击按钮才能 Warpify。在新标签页中生效。
+settings-warpify-use-tmux = 使用 Tmux Warpify
+toggle-suffix-ssh-warpification = SSH Warpify
+settings-warpify-reuse-control-master = 复用现有 SSH ControlMaster
+settings-warpify-reuse-control-master-description = 连接目标主机上已配置的活动 SSH ControlMaster，而不是创建 Warp 自有的连接。在新标签页中生效。
+
+
+global-search-description = 在当前目录的文件中搜索。
+global-search-failed = 全局搜索失败。
+global-search-label = 搜索
+global-search-no-results-gitignore = 未找到结果。请检查你的 gitignore 文件。
+global-search-placeholder = 在文件中搜索
+global-search-remote-description = 全局搜索需要访问本地工作区，远程会话不支持此功能
+global-search-result-count-many = { $n } 个结果，位于 { $files } 个文件中
+global-search-result-count-one = 1 个结果，位于 { $files } 个文件中
+global-search-subset-warning = 结果集仅包含所有匹配项的一部分。请使用更具体的搜索词来缩小结果范围。
+global-search-title = 全局搜索
+global-search-toggle-case-sensitivity = 切换大小写敏感
+global-search-toggle-regex = 切换正则表达式
+global-search-unavailable-description = 全局搜索需要访问本地工作区。请打开新会话或切换到活动会话后查看。
+global-search-unavailable-title = 全局搜索不可用
+global-search-unsupported-session-description = 全局搜索目前不支持 Git Bash 或 WSL。
+menu-tab-close = 关闭标签页
+menu-tab-close-below = 关闭下方标签页
+menu-tab-close-other = 关闭其他标签页
+menu-tab-close-right = 关闭右侧标签页
+menu-tab-copy-link = 复制链接
+menu-tab-share-session = 共享会话
+menu-tab-default-no-color = 默认（无颜色）
+menu-tab-move-down = 向下移动标签页
+menu-tab-move-left = 向左移动标签页
+menu-tab-move-right = 向右移动标签页
+menu-tab-move-up = 向上移动标签页
+menu-tab-rename = 重命名标签页
+menu-tab-reset-name = 重置标签页名称
+menu-tab-save-as-new-config = 另存为新配置
+menu-tab-stop-sharing = 停止共享
+menu-tab-stop-sharing-all = 停止共享全部
+vertical-tabs-pane-kind-code = 代码
+vertical-tabs-pane-kind-code-diff = 代码差异
+vertical-tabs-pane-kind-environment-variables = 环境变量
+vertical-tabs-pane-kind-environments = 环境
+vertical-tabs-pane-kind-execution-profile = 执行配置
+vertical-tabs-pane-kind-file = 文件
+vertical-tabs-pane-kind-notebook = Notebook
+vertical-tabs-pane-kind-other = 其他
+vertical-tabs-pane-kind-plan = 计划
+vertical-tabs-pane-kind-rules = 规则
+vertical-tabs-pane-kind-terminal = 终端
+vertical-tabs-pane-kind-workflow = 工作流
+workspace-add-new-repo = {" "}+ 添加新仓库
+workspace-agent-management-panel-tooltip = 智能体管理面板
+workspace-app-out-of-date-needs-update = 你的应用已过期，需要更新。
+workspace-auto-reload = 自动重载
+workspace-close-session = 关闭会话
+workspace-code-review-panel-tooltip = 代码评审面板
+workspace-conversation-list-active = 当前
+workspace-conversation-list-delete = 删除
+workspace-conversation-list-delete-ambient-tooltip = 无法删除环境智能体对话
+workspace-conversation-list-delete-in-progress-error = 对话进行中时无法删除。
+workspace-conversation-list-empty-description = 你与本地和环境智能体的当前及历史对话会显示在这里。
+workspace-conversation-list-empty-title = 暂无对话
+workspace-conversation-list-fallback-title = 对话
+workspace-conversation-list-fork-new-pane = 在新窗格中派生
+workspace-conversation-list-fork-new-tab = 在新标签页中派生
+workspace-conversation-list-new-conversation = 新建对话
+workspace-conversation-list-no-matching = 没有匹配的对话
+workspace-conversation-list-past = 历史
+workspace-conversation-list-search = 搜索
+workspace-conversation-list-show-less = 收起
+workspace-conversation-list-view-all = 查看全部
+workspace-left-panel-agent-conversations = 智能体对话
+workspace-left-panel-close-panel = 关闭面板
+workspace-left-panel-global-search = 全局搜索
+workspace-left-panel-project-explorer = 项目浏览器
+workspace-left-panel-unavailable-title = 功能不可用
+workspace-left-panel-unavailable-description = 此功能当前不可用。
+workspace-left-panel-warp-drive-sign-in-title = 登录后访问 Warp 云盘
+workspace-left-panel-warp-drive-sign-in-description = 创建账户即可保存和共享工作流、笔记本、提示词等内容。
+workspace-left-panel-agent-conversations-sign-in-title = 登录后访问智能体对话
+workspace-left-panel-agent-conversations-sign-in-description = 创建账户并启用 AI，即可访问对话历史记录。
+workspace-left-panel-agent-conversations-ai-title = 开启 AI 后访问智能体对话
+workspace-left-panel-agent-conversations-ai-description = 启用 Warp AI，即可访问对话历史记录。
+workspace-left-panel-server-file-browser = 服务器文件
+workspace-left-panel-skill-manager = Skill 管理器
+workspace-left-panel-ssh-manager = SSH 管理器
+workspace-left-panel-ssh-manager-auth-key = 私钥
+workspace-left-panel-ssh-manager-auth-onekey = OneKey
+workspace-left-panel-ssh-manager-auth-password = 密码
+workspace-left-panel-ssh-manager-candidates-add = 添加到 SSH 管理器
+workspace-left-panel-ssh-manager-candidates-added = 已添加
+workspace-left-panel-ssh-manager-candidates-empty = { $path } 中没有可导入的主机
+workspace-left-panel-ssh-manager-candidates-error = 读取 SSH 配置失败 { $path }:{ $error }
+workspace-left-panel-ssh-manager-candidates-header = 来自 { $path }
+workspace-left-panel-ssh-manager-candidates-not-found = 未找到 SSH 配置文件:{ $path }
+workspace-left-panel-ssh-manager-candidates-refresh = 从 ~/.ssh/config 重新加载
+workspace-left-panel-ssh-manager-connect = 连接
+workspace-left-panel-ssh-manager-detail-auth = 认证方式
+workspace-left-panel-ssh-manager-detail-empty = 选择左侧的服务器以查看详情。
+workspace-left-panel-ssh-manager-detail-host = 主机
+workspace-left-panel-ssh-manager-detail-key-path = 私钥路径
+workspace-left-panel-ssh-manager-detail-port = 端口
+workspace-left-panel-ssh-manager-detail-user = 用户
+workspace-left-panel-ssh-manager-error-host-required = 主机不能为空。
+workspace-left-panel-ssh-manager-error-name-required = 名称不能为空。
+workspace-left-panel-ssh-manager-error-port-invalid = 端口必须是 1 到 65535 之间的数字。
+workspace-left-panel-ssh-manager-field-group = 分组
+workspace-left-panel-ssh-manager-field-name = 名称
+workspace-left-panel-ssh-manager-group-root = 根目录
+workspace-left-panel-ssh-manager-menu-clone = 克隆
+workspace-left-panel-ssh-manager-menu-connect = 连接
+workspace-left-panel-ssh-manager-menu-delete = 删除
+workspace-left-panel-ssh-manager-menu-edit = 编辑
+workspace-left-panel-ssh-manager-menu-new-folder = 新建文件夹
+workspace-left-panel-ssh-manager-menu-new-server = 新建 SSH 服务器
+workspace-left-panel-ssh-manager-menu-rename = 重命名
+workspace-left-panel-ssh-manager-menu-sftp = 文件管理
+workspace-left-panel-ssh-manager-notes = 备注
+workspace-left-panel-ssh-manager-notes-placeholder = 备注信息
+workspace-left-panel-ssh-manager-onekey-add = 新增
+workspace-left-panel-ssh-manager-onekey-credential = 账密
+workspace-left-panel-ssh-manager-onekey-delete = 删除
+workspace-left-panel-ssh-manager-onekey-key-path = 私钥路径
+workspace-left-panel-ssh-manager-onekey-key-path-required = 私钥账密必须填写私钥路径。
+workspace-left-panel-ssh-manager-onekey-label = 账密名称
+workspace-left-panel-ssh-manager-onekey-label-required = 账密名称不能为空。
+workspace-left-panel-ssh-manager-onekey-manage = 管理 OneKey
+workspace-left-panel-ssh-manager-onekey-manager-title = OneKey 管理器
+workspace-left-panel-ssh-manager-onekey-new = 新建账密
+workspace-left-panel-ssh-manager-onekey-password = 账密密码
+workspace-left-panel-ssh-manager-onekey-password-required = 新建 OneKey 账密必须填写密码。
+workspace-left-panel-ssh-manager-onekey-save = 保存
+workspace-left-panel-ssh-manager-onekey-save-before-connect = 连接前请先保存 OneKey 账密。
+workspace-left-panel-ssh-manager-onekey-secret = 密码
+workspace-left-panel-ssh-manager-onekey-select = 选择账密
+workspace-left-panel-ssh-manager-onekey-select-required = 请选择 OneKey 账密。
+workspace-left-panel-ssh-manager-onekey-type = 类型
+workspace-left-panel-ssh-manager-onekey-type-key = 私钥
+workspace-left-panel-ssh-manager-onekey-type-password = 密码
+workspace-left-panel-ssh-manager-onekey-user = 账密用户
+workspace-left-panel-ssh-manager-pane-folder-body = 文件夹。在此文件夹内选择某个服务器查看详情;右键此节点可以新建/删除。
+workspace-left-panel-ssh-manager-pane-hint = 字段编辑与「连接」按钮将在下一迭代加入。目前此面板仅展示已保存的配置。
+workspace-left-panel-ssh-manager-passphrase = 私钥口令
+workspace-left-panel-ssh-manager-placeholder = SSH 管理器 — 功能开发中
+workspace-left-panel-ssh-manager-root-password = Root 密码
+workspace-left-panel-ssh-manager-root-password-placeholder = 切换 root 时的密码
+workspace-left-panel-ssh-manager-save = 保存
+workspace-left-panel-ssh-manager-server-missing = 找不到该服务器。可能已经从其他窗口被删除。
+workspace-left-panel-ssh-manager-startup-command = 启动命令
+workspace-left-panel-ssh-manager-startup-command-placeholder = 连接成功后自动执行的命令
+workspace-left-panel-ssh-manager-status-offline = 离线
+workspace-left-panel-ssh-manager-status-online = 在线
+workspace-left-panel-ssh-manager-status-saved = 已保存。
+workspace-left-panel-ssh-manager-status-unknown = 未知
+workspace-left-panel-ssh-manager-test = 测试
+workspace-left-panel-ssh-manager-testing = 测试中...
+workspace-left-panel-ssh-manager-tree-empty = 还没有 SSH 服务器。点击 📁 新建文件夹，+ 新建服务器。
+workspace-left-panel-warp-drive = Warp Drive
+workspace-log-export-channel = channel: { $channel }
+workspace-log-export-execution-mode = 执行模式: { $mode }
+workspace-log-export-generated-at = 生成时间: { $time }
+workspace-log-export-header = Warp 日志导出
+workspace-log-export-log-dir = 日志目录: { $dir }
+workspace-log-export-version = 版本: { $version }
+workspace-menu-documentation = 文档
+workspace-menu-feedback = 反馈
+workspace-menu-keyboard-shortcuts = 快捷键
+workspace-menu-settings = 设置
+workspace-menu-slack = 加入 Slack 社区
+workspace-menu-update-warp-manually = 手动更新 Warp
+workspace-menu-view-warp-logs = 查看 Warp 日志
+workspace-menu-whats-new = 最新变化
+workspace-new-session-cloud-oz = 智能体标签页
+workspace-new-session-local-docker-sandbox = 本地 Docker 沙箱
+workspace-new-tab-config = 新建标签页配置
+workspace-new-tab-tooltip = 新建标签页
+workspace-new-version-unable-to-update-banner = 有新版本可用，但 Warp 无法执行更新。
+workspace-new-worktree-config = 新建 worktree 配置
+workspace-notification-permission-denied-toast = Warp 没有发送桌面通知的权限。
+workspace-notifications-tooltip = 通知
+workspace-offline-tooltip = 离线时部分功能可能不可用
+workspace-plan-synced-to-warp-drive-toast = 计划已同步到你的 Warp Drive
+workspace-rearrange-toolbar-items = 重新排列工具栏项目
+workspace-remote-control-link-copied-toast = 远程控制链接已复制。
+workspace-restart-app-and-update-now = 重启应用并立即更新
+workspace-right-panel-close-panel = 关闭面板
+workspace-right-panel-code-review = 代码评审
+workspace-right-panel-maximize = 最大化
+workspace-right-panel-minimize = 最小化
+workspace-right-panel-open-repository = 打开仓库
+workspace-right-panel-open-repository-tooltip = 导航到仓库并将其初始化用于编码
+workspace-right-panel-unknown = 未知
+workspace-sampling-process-toast = 正在采样进程，持续 3 秒...
+workspace-search-repos-placeholder = 搜索仓库
+workspace-search-tabs-placeholder = 搜索标签页...
+workspace-tab-configs-tooltip = 标签页配置
+workspace-tabs-panel-tooltip = 标签页面板
+workspace-title-bar-search-placeholder = 搜索会话、智能体、文件...
+workspace-toast-cannot-open-terminal-session = 无法打开新的终端会话
+workspace-toast-command-still-running = 此会话中仍有命令正在运行。
+workspace-toast-conversation-deleted = 对话已删除
+workspace-toast-conversation-forking-failed = 对话 fork 失败。
+workspace-toast-disabled-synchronized-inputs = 已停用所有同步输入。
+workspace-toast-failed-load-conversation = 加载对话失败。
+workspace-toast-failed-load-conversation-for-forking = 加载要 fork 的对话失败。
+workspace-toast-no-terminal-pane-for-context = 没有打开的终端窗格。请打开新窗格后再附加为上下文。
+workspace-toast-out-of-ai-credits = 你的 AI 额度似乎已用完。
+workspace-toast-plan-already-in-context = 此计划已在上下文中。
+workspace-toast-upgrade-more-credits = 升级以获取更多额度。
+workspace-view-changelog = 查看更新日志
+workspace-updated = Warp 已更新！
+workspace-menu-browse-teams = 浏览团队
+workspace-new-tab-group = 新建标签页组
+workspace-new-group = 新建组
+workspace-group-move-up = 上移组
+workspace-group-move-down = 下移组
+workspace-group-move-left = 左移组
+workspace-group-move-right = 右移组
+workspace-group-close-all-tabs = 关闭组内所有标签页
+workspace-group-close-other-tabs = 关闭其他标签页
+workspace-group-close-tabs-above = 关闭上方标签页
+workspace-group-close-tabs-below = 关闭下方标签页
+workspace-group-close-tabs-left = 关闭左侧标签页
+workspace-group-close-tabs-right = 关闭右侧标签页
+workspace-group-pin = 固定组
+workspace-group-unpin = 取消固定组
+menu-block-open-link = 打开链接
+menu-block-share-block = 分享命令块...
+menu-block-clear-blocks = 清除命令块
+menu-ai-block-fork-from-dev = 从此处分叉（仅开发版）
+workspace-tools-panel-tooltip = 工具面板
+workspace-troubleshoot-notifications-link = 排查通知问题
+workspace-unable-to-launch-new-installed-version = Warp 无法启动新安装的版本。
+workspace-update-and-relaunch-warp = 更新并重启 Warp
+workspace-update-now = 立即更新
+workspace-update-warp = 更新 Warp
+workspace-update-warp-manually = 手动更新 Warp
+workspace-updating-to-version = 正在更新到（{ $version }）
+workspace-version-deprecation-banner = 你的应用已过期，部分功能可能无法正常工作。请立即更新。
+workspace-version-deprecation-without-permissions-banner = 若不立即更新，部分 Warp 功能可能无法正常工作，但 Warp 无法执行更新。
+
+
+common-add = 添加
+common-all = 全部
+common-apply = 应用
+common-approve = 批准
+common-back = 返回
+common-close = 关闭
+common-commit = 提交
+common-configure = 配置
+common-confirm = 确认
+common-continue = 继续
+common-continued = 已继续
+common-copied-to-clipboard = 已复制到剪贴板
+common-copy = 复制
+common-copy-link = 复制链接
+common-create = 创建
+common-current = 当前
+common-current-directory = 当前目录
+common-cut = 剪切
+common-default = 默认
+common-delete = 删除
+common-deleted = 已删除
+common-deny = 拒绝
+common-disabled = 停用
+common-discard = 放弃
+common-dismiss = 忽略
+common-do-not-show-again = 不再显示
+common-done = 已完成
+common-dont-show-again-with-period = 不再显示。
+common-duplicate = 复制一份
+common-edit = 编辑
+common-editing = 正在编辑
+common-enabled = 启用
+common-error = 错误
+common-export = 导出
+common-failed = 失败
+common-get-warping = 开始使用 Warp
+common-hide = 隐藏
+common-import = 导入
+common-info = 提示
+common-learn-more = 了解更多
+common-list-prefix = {" - "}
+common-loading = 加载中…
+common-manage = 管理
+common-maximize = 最大化
+common-name = 名称
+common-never = 从不
+common-new = 新增
+common-next = 下一步
+common-no = 否
+common-no-results = 无结果
+common-no-results-found = 未找到结果。
+common-none = 无
+common-open = 打开
+common-open-file = 打开文件
+common-open-folder = 打开文件夹
+common-open-link = 打开链接
+common-paste = 粘贴
+common-premium = 高级版
+common-previous = 上一个
+common-publish = 发布
+common-push = 推送
+common-recommended = 推荐
+common-refresh = 刷新
+common-reject = 拒绝
+common-remove = 移除
+common-rename = 重命名
+common-reset = 重置
+common-resource-not-found-or-access-denied = 资源不存在或无访问权限
+common-restore = 恢复
+common-restored = 已恢复
+common-retry = 重试
+common-rule = 规则
+common-save = 保存
+common-save-changes = 保存更改
+common-send-feedback = 发送反馈
+common-settings = 设置
+common-skip = 跳过
+common-skip-for-now = 暂时跳过
+common-something-went-wrong = 出了点问题
+common-subscribe = 订阅
+common-success = 成功
+common-suggested = 推荐
+common-trash = 移到废纸篓
+common-try-again = 重试
+common-undo = 撤销
+common-unknown = 未知
+common-untitled = 未命名
+common-update = 更新
+common-view = 查看
+common-viewing = 正在查看
+common-warning = 警告
+common-working = 进行中
+common-yes = 是
+menu-ai-block-copy = 复制
+menu-ai-block-copy-command = 复制命令
+menu-ai-block-copy-conversation-text = 复制对话文本
+menu-ai-block-copy-git-branch = 复制 git 分支
+menu-ai-block-copy-output-as-markdown = 复制输出为 Markdown
+menu-ai-block-copy-path = 复制路径
+menu-ai-block-copy-prompt = 复制提示词
+menu-ai-block-copy-url = 复制 URL
+menu-ai-block-fork-from-here = 从此处分叉
+menu-ai-block-fork-from-last-query = 从上一次提问分叉
+menu-ai-block-fork-from-query = 从「{ $query }」分叉
+menu-ai-block-rewind-to-before-here = 回退到此处之前
+menu-ai-block-save-as-prompt = 另存为提示词
+menu-block-ask-warp-ai = 询问 Warp AI
+menu-block-close-pane = 关闭面板
+menu-block-copy = 复制
+menu-block-copy-command = 复制命令
+menu-block-copy-commands = 复制命令
+menu-block-copy-filtered-output = 复制过滤后的输出
+menu-block-copy-git-branch = 复制 git 分支
+menu-block-copy-output = 复制输出
+menu-block-copy-path = 复制路径
+menu-block-copy-prompt = 复制提示符
+menu-block-copy-right-prompt = 复制右侧提示符
+menu-block-copy-url = 复制 URL
+menu-block-copy-working-directory = 复制工作目录
+menu-block-edit-agent-toolbelt = 编辑 Agent 工具带
+menu-block-edit-cli-agent-toolbelt = 编辑 CLI Agent 工具带
+menu-block-edit-prompt = 编辑提示符
+menu-block-find-within-block = 在块内查找
+menu-block-find-within-blocks = 在块内查找
+menu-block-insert-into-input = 插入到输入框
+menu-block-open-in-editor = 在编辑器中打开
+menu-block-open-in-warp = 在 Warp 中打开
+menu-block-save-as-workflow = 另存为工作流
+menu-block-scroll-to-bottom-of-block = 滚动到块底部
+menu-block-scroll-to-bottom-of-blocks = 滚动到块底部
+menu-block-scroll-to-top-of-block = 滚动到块顶部
+menu-block-scroll-to-top-of-blocks = 滚动到块顶部
+menu-block-show-containing-folder = 显示所在文件夹
+menu-block-show-in-finder = 在 Finder 中显示
+menu-block-split-pane-down = 向下分割面板
+menu-block-split-pane-left = 向左分割面板
+menu-block-split-pane-right = 向右分割面板
+menu-block-split-pane-up = 向上分割面板
+menu-block-toggle-block-filter = 切换块过滤器
+menu-block-toggle-bookmark = 切换收藏
+menu-filetree-attach-as-context = 附加为上下文
+menu-filetree-cd-to-directory = cd 到该目录
+menu-filetree-copy-path = 复制路径
+menu-filetree-copy-relative-path = 复制相对路径
+menu-filetree-delete = 删除
+menu-filetree-new-file = 新建文件
+menu-filetree-open-file = 打开文件
+menu-filetree-open-in-new-pane = 在新面板中打开
+menu-filetree-open-in-new-tab = 在新标签页中打开
+menu-filetree-rename = 重命名
+menu-filetree-reveal-explorer = 在资源管理器中显示
+menu-filetree-reveal-file-manager = 在文件管理器中显示
+menu-filetree-reveal-finder = 在 Finder 中显示
+menu-input-ai-command-search = AI 命令搜索
+menu-input-ask-warp-ai = 询问 Warp AI
+menu-input-command-search = 命令搜索
+menu-input-copy = 复制
+menu-input-cut = 剪切
+menu-input-hide-hint-text = 隐藏输入框提示文本
+menu-input-paste = 粘贴
+menu-input-save-as-workflow = 另存为工作流
+menu-input-select-all = 全选
+menu-input-show-hint-text = 显示输入框提示文本
+terminal-agent-header-for-terminal = 用于终端
+terminal-agent-mode-setup-description = 让智能体理解你的代码库并为其生成规则，以获得更智能、更一致的响应。你也可以随时运行 /init 来完成。
+terminal-agent-mode-setup-optimize = 优化
+terminal-agent-mode-setup-title = 为此代码库优化 Warp？
+terminal-always-install = 始终安装
+terminal-attach-file-tooltip = 附加文件
+terminal-authenticate-with-github = 使用 GitHub 认证
+terminal-banner-completions-not-working-middle = ）。在{" "}
+terminal-banner-completions-not-working-prefix = 你的补全看起来没有正常工作（
+terminal-banner-completions-not-working-suffix = 中启用 tmux warpification 可能会解决此问题。
+terminal-banner-did-you-intend = 你是否想用{" "}
+terminal-banner-more-info = 更多信息
+terminal-banner-more-info-lower = 更多信息
+terminal-banner-move-cursor = 移动光标？
+terminal-banner-p10k-older-version-prefix = 你似乎正在运行较旧（不受支持）的版本，请按照
+terminal-banner-p10k-supported = Powerlevel10k 现在支持 Warp！{"  "}
+terminal-banner-pure-unsupported = Warp 尚不支持 Pure。你可以考虑改用受支持的提示符。{"  "}
+terminal-banner-settings = 设置
+terminal-banner-shell-config-incompatible = 你的 shell 配置与 Warp 不兼容...{"  "}
+terminal-banner-these-instructions = 这些说明
+terminal-banner-update-latest-suffix = {" "}更新到最新版本。
+terminal-bootstrapping-checking = 正在检查...
+terminal-bootstrapping-initializing = 正在初始化...
+terminal-bootstrapping-installing = 正在安装...
+terminal-bootstrapping-installing-progress = 正在安装...（{ $p }%）
+terminal-bootstrapping-installing-warp-ssh-extension = 正在安装 Warp SSH 扩展...
+terminal-bootstrapping-installing-warp-ssh-extension-progress = 正在安装 Warp SSH 扩展...（{ $p }%）
+terminal-bootstrapping-starting-shell-name = 正在启动 { $shell }...
+terminal-bootstrapping-updating = 正在更新...
+terminal-bootstrapping-updating-warp-ssh-extension = 正在更新 Warp SSH 扩展...
+terminal-choose-agent-model-tooltip = 选择智能体模型
+terminal-choose-execution-profile-tooltip = 选择 AI 执行配置
+terminal-clear-upload = 清除上传
+terminal-cloud-agent-run = 智能体运行
+terminal-continue-locally = 在本地继续
+terminal-continue-without-warpification = 不进行 Warpification 继续
+terminal-copy-error = 复制错误
+terminal-copy-secret = 复制密钥
+terminal-copy-session-sharing-link = 复制会话分享链接
+terminal-create-environment = 创建环境
+terminal-create-team = 创建团队
+terminal-dont-ask-again = 不再询问
+terminal-file-issue = 提交 issue
+terminal-filter-block-output-placeholder = 筛选命令块输出
+terminal-fork-conversation-locally-tooltip = 将此对话 fork 到本地
+terminal-free-credits = 免费额度
+terminal-give-control-back-to-agent = 将控制权交还给智能体
+terminal-hide-secret = 隐藏密钥
+terminal-history-tab-commands = 命令
+terminal-history-tab-prompts = 提示词
+terminal-input-a11y-helper = 输入 shell 命令，按 Enter 执行。按 cmd-up 导航到之前执行命令的输出。按 cmd-l 重新聚焦命令输入框。
+terminal-input-a11y-label = 命令输入。
+terminal-input-agent-hint-ab-testing = 让 Warp 处理任何任务，例如为 Web 应用搭建 A/B 测试基础设施
+terminal-input-agent-hint-backup-postgres = 让 Warp 处理任何任务，例如为 PostgreSQL 数据库创建备份脚本并设置定时任务
+terminal-input-agent-hint-bigquery-pipeline = 让 Warp 处理任何任务，例如构建数据流水线来处理 CSV 文件并加载到 BigQuery
+terminal-input-agent-hint-build-fastapi = 让 Warp 处理任何任务，例如用 FastAPI 为移动应用构建 REST API
+terminal-input-agent-hint-debug-python-ci = 让 Warp 处理任何任务，例如帮我调试 Python 测试在 CI 中失败的原因
+terminal-input-agent-hint-deploy-react-vercel = 让 Warp 处理任何任务，例如将 React 应用部署到 Vercel 并配置环境变量
+terminal-input-agent-hint-elk-logs = 让 Warp 处理任何任务，例如为分布式系统设置 ELK 日志聚合
+terminal-input-agent-hint-fix-node-memory-leak = 让 Warp 处理任何任务，例如查找并修复 Node.js 应用中的内存泄漏
+terminal-input-agent-hint-github-actions = 让 Warp 处理任何任务，例如创建 GitHub Actions 工作流，在合并后自动部署
+terminal-input-agent-hint-kubernetes-pods = 让 Warp 处理任何任务，例如帮我排查 Kubernetes Pod 持续崩溃的原因
+terminal-input-agent-hint-migrate-mysql-postgres = 让 Warp 处理任何任务，例如帮我把数据从 MySQL 迁移到 PostgreSQL
+terminal-input-agent-hint-monitor-aws = 让 Warp 处理任何任务，例如为 AWS 基础设施设置监控和告警
+terminal-input-agent-hint-oauth-express = 让 Warp 处理任何任务，例如帮我在 Express.js 应用中实现 OAuth2 认证
+terminal-input-agent-hint-optimize-docker = 让 Warp 处理任何任务，例如优化 Docker 镜像以减少构建时间和体积
+terminal-input-agent-hint-optimize-sql = 让 Warp 处理任何任务，例如帮我优化运行缓慢的 SQL 查询
+terminal-input-agent-hint-redis-cache = 让 Warp 处理任何任务，例如为 Web 应用设置 Redis 缓存
+terminal-input-agent-hint-refactor-legacy-code = 让 Warp 处理任何任务，例如帮我将这段遗留代码重构为现代设计模式
+terminal-input-agent-hint-setup-microservice = 让 Warp 处理任何任务，例如用 Docker 搭建新的微服务并创建部署流水线
+terminal-input-agent-hint-ssl-https = 让 Warp 处理任何任务，例如设置 SSL 证书并为域名配置 HTTPS
+terminal-input-agent-hint-unit-tests = 让 Warp 处理任何任务，例如为认证服务创建单元测试
+terminal-input-ai-command-search-hint = 输入 '#' 获取 AI 命令建议
+terminal-input-choose-agent-model = 选择智能体模型
+terminal-input-cli-agent-rich-input-hint = 告诉智能体要构建什么...
+terminal-input-cloud-agent-hint = 启动智能体
+terminal-input-enter-prompt-for-agent = 输入给 { $agent } 的提示...
+terminal-input-follow-up-backspace-hint = 继续追问，或按 Backspace 退出
+terminal-input-follow-up-hint = 继续追问
+terminal-input-no-skills-found = 未找到技能
+terminal-input-run-commands-hint = 运行命令
+terminal-input-search-commands = 搜索命令
+terminal-input-search-conversations = 搜索对话
+terminal-input-search-indexed-repos = 搜索已索引仓库
+terminal-input-search-models = 搜索模型
+terminal-input-search-plans = 搜索计划
+terminal-input-search-profiles = 搜索配置
+terminal-input-search-prompts = 搜索提示
+terminal-input-search-queries = 搜索查询
+terminal-input-search-queries-rewind = 搜索要回退到的查询
+terminal-input-search-skills = 搜索技能
+terminal-input-steer-agent-backspace-hint = 指导正在运行的智能体，或按 Backspace 退出
+terminal-input-steer-agent-hint = 指导正在运行的智能体
+terminal-loading-session = 正在加载会话...
+terminal-live-session-unavailable = 实时会话不可用
+terminal-live-session-transcript-pending = 子任务完成后将显示记录。
+terminal-upgrade-ai-usage = 升级 AI 用量
+terminal-manage-api-keys-tooltip = 管理 API 密钥
+terminal-manage-defaults = 管理默认值
+terminal-manage-profiles = 管理配置
+terminal-message-agent-for-new-conversation = /agent 用于新建对话
+terminal-message-autodetected = {" "}（已自动识别）{" "}
+terminal-message-continue-conversation = {" "}继续对话
+terminal-message-new-agent-conversation = {" "}新建 /agent 对话
+terminal-message-new-conversation = {" "}新建对话
+terminal-message-open-conversation-title = {" "}打开「{ $title }」
+terminal-message-open-plan = {" "}打开计划
+terminal-message-plan-with-agent = {" "}让智能体规划
+terminal-message-select-save-profile = {" "}选择并保存到配置
+terminal-message-selected-text-attached = 已将所选文本附加为上下文
+terminal-message-to-cycle-tabs = {" "}切换标签页
+terminal-message-to-dismiss = {" "}以关闭
+terminal-message-to-execute = {" "}执行
+terminal-message-to-navigate = {" "}导航
+terminal-message-to-override = {" "}覆盖
+terminal-message-to-remove = {" "}以移除
+terminal-message-to-select = {" "}选择
+terminal-message-to-send = {" "}发送
+terminal-model-auto-mode-description = 自动模式会为任务选择最佳模型。Cost-efficiency 会优化成本，Responsiveness 会优化响应速度。
+terminal-model-auto-mode-title = 自动模式
+terminal-model-banner-base-agent = 你正在使用基础智能体。完整终端使用模型仅适用于完整终端使用智能体。
+terminal-model-banner-full-terminal-agent = 你正在使用完整终端使用智能体。基础模型仅适用于基础智能体。
+terminal-model-specs-description = Warp 对模型在执行器中的表现、额度消耗速率和任务速度的基准测试。
+terminal-model-specs-reasoning-level-description = 更高推理级别会消耗更多额度并带来更高延迟，但在复杂任务上表现更好。
+terminal-model-specs-reasoning-level-title = 推理级别
+terminal-model-specs-title = 模型规格
+terminal-more-info = 更多信息
+terminal-never-install = 从不安装
+terminal-no-active-conversation-to-export = 没有可导出的活动对话
+terminal-onekey-search-no-results = 未匹配到任何 SSH 凭据
+terminal-onekey-search-placeholder = 搜索已保存的 SSH 凭据…
+terminal-open-conversation-in-warp-tooltip = 在 Warp 桌面端打开此对话
+terminal-open-in-warp = 在 Warp 中打开
+terminal-pane-new-agent-conversation-title = 新建智能体对话
+terminal-pane-new-cloud-agent-title = 新建智能体
+terminal-profiles = 配置
+terminal-regenerate-agents-file = 重新生成 AGENTS.md 文件
+terminal-resume-agent-tooltip = 让 Warp 智能体继续
+terminal-reveal-secret = 显示密钥
+terminal-save-as-workflow-secrets-tooltip = 包含密钥的 Block 无法保存。
+terminal-shared-session-cancel-request = 取消请求
+terminal-shared-session-change-role = 更改角色
+terminal-shared-session-continue-sharing = 继续分享
+terminal-shared-session-make-editor = 设为编辑者
+terminal-shared-session-make-viewer = 设为查看者
+terminal-shared-session-reconnecting = 已离线，正在尝试重新连接...
+terminal-shared-session-request-edit-access = 请求编辑权限
+terminal-shared-session-environment-started = 环境已启动
+terminal-shared-session-remote-control-active = 远程控制已启用
+terminal-shared-session-sharing-started = 已开始共享
+terminal-shared-session-environment-ended = 环境已结束
+terminal-shared-session-remote-control-stopped = 远程控制已停止
+terminal-shared-session-sharing-ended = 已停止共享
+terminal-shell-premature-subtext = 启动 { $shell_detail } 并对其进行 Warpify 时出错，导致进程终止。这里显示了 Warpify 脚本输出，可能能帮助定位原因。
+terminal-shell-process-could-not-start = Shell 进程无法启动！
+terminal-shell-process-exited = Shell 进程已退出
+terminal-shell-process-exited-prematurely = Shell 进程过早退出！
+terminal-show-initialization-block = 显示初始化 Block
+terminal-slash-commands-tooltip = 斜杠命令
+terminal-slow-shell-startup-banner-prefix = 你的 shell 启动时间似乎有点久...{"  "}
+terminal-ssh-close-upload-session = 关闭上传会话
+terminal-ssh-file-uploads-title = 文件上传
+terminal-ssh-report-issue-link = 提交 issue
+terminal-ssh-report-issue-prefix = 我们正在积极改进 Warp 中 SSH 的稳定性。请考虑
+terminal-ssh-report-issue-suffix = ，方便我们更好地定位问题。
+terminal-ssh-view-upload-session = 查看上传会话
+terminal-ssh-why-need-tmux = 为什么需要 tmux？
+terminal-starting-shell = 正在启动 shell...
+terminal-stop-sharing = 停止分享
+terminal-su-root-password-cancel = 取消
+terminal-su-root-password-confirm = 自动输入 Root 密码
+terminal-su-root-password-confirm-subtitle = 点击确认后自动填入保存的 Root 密码
+terminal-tag-agent-for-assistance = 标记智能体协助
+terminal-toast-powershell-subshells-not-supported = 不支持 PowerShell 子 shell
+terminal-use-agent = 使用智能体
+terminal-use-agent-tooltip = 让 Warp 智能体协助
+terminal-view-index-status = 查看索引状态
+terminal-voice-input-tooltip = 语音输入
+terminal-warpify-subshell = Warpify subshell
+terminal-warpify-subshell-tooltip = 在此会话中启用 Warp shell 集成
+terminal-warpify-without-tmux = 不使用 TMUX 进行 Warpify
+terminal-zero-state-autodetect-prompts = 在终端会话中自动检测 Agent 提示
+terminal-zero-state-cycle-history = 翻阅历史命令与对话
+terminal-zero-state-dismiss = 不再显示
+terminal-zero-state-open-code-review = 打开代码评审
+terminal-zero-state-start-agent = 开始新的 Agent 对话
+terminal-zero-state-title = 新建终端会话
+
+
+ai-block-accept = 接受
+ai-block-always-allow = 始终允许
+ai-block-auto-approve = 自动批准
+ai-block-check-now = · 立即检查
+ai-block-check-now-tooltip = 让智能体现在检查此命令，跳过计时器。
+ai-block-continue-conversation = 继续对话
+ai-block-dont-show-again = 不再显示
+ai-block-follow-up-existing-conversation = 跟进已有对话
+ai-block-fork-conversation = Fork 对话
+ai-block-manage-agent-permissions = 管理智能体权限
+ai-block-manage-rules = 管理规则
+ai-block-open-all-in-code-review = 在代码评审中全部打开
+ai-block-open-in-code-review = 在代码评审中打开
+ai-block-open-in-github = 在 GitHub 中打开
+ai-block-remove-queued-prompt = 移除排队提示
+ai-block-resume-conversation = 继续对话
+ai-block-review-changes = 查看更改
+ai-block-rewind = 回退
+ai-block-rewind-tooltip = 回退到此命令块之前
+ai-block-send-now = 立即发送
+ai-block-show-credit-usage-details = 显示额度使用详情
+ai-footer-agent-environment = 智能体环境
+ai-footer-auto-approve-agent-actions-for-task = 为此任务自动批准所有智能体操作
+ai-footer-choose-environment = 选择环境
+ai-footer-choose-environment-tooltip = 选择环境
+ai-footer-context-window-usage-tooltip = 上下文窗口使用情况
+ai-footer-disable-terminal-command-autodetection = 停用终端命令自动检测
+ai-footer-enable-notifications = 启用通知
+ai-footer-enable-notifications-tooltip = 安装 Warp 插件以在 Warp 中启用丰富的智能体通知
+ai-footer-enable-terminal-command-autodetection = 启用终端命令自动检测
+ai-footer-failed-install-warp-plugin = 安装 Warp 插件失败
+ai-footer-failed-update-warp-plugin = 更新 Warp 插件失败
+ai-footer-file-explorer = 文件浏览器
+ai-footer-hide-rich-input = 隐藏富输入
+ai-footer-install-plugin-instructions-tooltip = 查看安装 Warp 插件的说明
+ai-footer-installing-warp-plugin = 正在安装 Warp 插件...
+ai-footer-login-required-remote-control = 登录后使用 /remote-control
+ai-footer-notifications-setup-instructions = 通知设置说明
+ai-footer-open-coding-agent-settings = 打开编码智能体设置
+ai-footer-open-file-explorer = 打开文件浏览器
+ai-footer-open-rich-input = 打开富输入
+ai-footer-plugin-installed-restart-session = Warp 插件已安装。请重启会话以启用。
+ai-footer-plugin-update-available-tooltip = Warp 插件有新版本可用
+ai-footer-plugin-update-instructions = 插件更新说明
+ai-footer-plugin-update-instructions-tooltip = 查看更新 Warp 插件的说明
+ai-footer-plugin-updated-restart-session = Warp 插件已更新。请重启会话以启用。
+ai-footer-reasoning-depth-tooltip = 推理深度
+ai-footer-rich-input = 富输入
+ai-footer-see-logs-for-details = 查看日志详情
+ai-footer-start-remote-control = 开始远程控制
+ai-footer-turn-off-auto-approve-agent-actions = 关闭所有智能体操作的自动批准
+ai-footer-update-warp-plugin = 更新 Warp 插件
+ai-footer-updating-warp-plugin = 正在更新 Warp 插件...
+settings-about-automatic-updates-description = 开启后，Warp 会在后台定期检查是否有新版本;发现新版本后自动下载安装包到本地缓存,等您主动点击「立即安装」时才会启动安装程序,期间不会改动当前正在运行的 Warp。
+settings-about-automatic-updates-label = 自动检查更新
+settings-about-export-logs = 导出日志…
+settings-about-export-logs-description = 将最近的应用日志(以及存在时的 MCP / 自动更新日志)和一份诊断摘要打包为 zip，由您选择保存位置，便于分享给排查人员。
+settings-about-export-logs-failure = 导出日志失败：{ $error }
+settings-about-export-logs-success = 日志已导出到 { $path }
+settings-about-update-available = 发现新版本 { $version }。
+settings-about-update-check-now = 检查更新
+settings-about-update-checking = 正在检查更新…
+settings-about-update-downloading = 正在下载 { $version }… { $progress }
+settings-about-update-downloading-init = 正在下载 { $version }…
+settings-about-update-install-hint-linux = AppImage 将就地更新并重启 Warp。
+settings-about-update-install-hint-macos = 安装包将打开,请把 Warp 拖到「应用程序」文件夹完成升级。
+settings-about-update-install-hint-windows = 安装向导将启动,按提示完成升级。
+settings-about-update-install-now = 立即安装
+settings-about-update-open-release = 前往 GitHub 下载
+settings-about-update-ready = { $version } 已下载,可立即安装。
+settings-about-update-up-to-date = 已是最新版本。
+settings-ai-active-ai = 主动 AI
+settings-ai-active-ai-section = 主动 AI
+settings-ai-add-profile = 新建配置
+settings-ai-add-server = 添加服务器
+settings-ai-agents-description = 设定智能体的运行边界：它能访问什么、拥有多少自主权、以及何时必须征得你的同意。你也可以微调自然语言输入、代码库感知等行为。
+settings-ai-agents-header = 智能体
+settings-ai-anonymous-create-account = 本地 AI 功能不需要账户。
+settings-ai-apply-code-diffs = 应用代码 diff
+settings-ai-auto-dismiss-rich-input = 提交提示后自动关闭富输入
+settings-ai-auto-open-rich-input = 编码智能体会话启动时自动打开富输入
+settings-ai-auto-show-rich-input = 根据智能体状态自动显示/隐藏富输入
+settings-ai-auto-show-rich-input-tooltip = 需要为你的编码智能体安装 Warp 插件
+settings-ai-autodetect-agent-prompts = 在终端输入中自动检测智能体提示
+settings-ai-autodetect-terminal-commands = 在智能体输入中自动检测终端命令
+settings-ai-aws-auto-login = 自动运行登录命令
+settings-ai-aws-auto-login-description = 启用后，AWS Bedrock 凭证过期时将自动运行登录命令。
+settings-ai-aws-bedrock-description = Warp 加载并发送本地 AWS CLI 凭证以使用 Bedrock 支持的模型。
+settings-ai-aws-bedrock-description-managed = Warp 加载并发送本地 AWS CLI 凭证以使用 Bedrock 支持的模型。此设置由你的组织管理。
+settings-ai-aws-bedrock-section = AWS Bedrock
+settings-ai-aws-bedrock-toggle = 使用 AWS Bedrock 凭证
+settings-ai-aws-login-command = 登录命令
+settings-ai-aws-login-placeholder = aws login
+settings-ai-aws-profile = AWS Profile
+settings-ai-base-model = 基础模型
+settings-ai-base-model-description = 此模型作为 Warp 智能体背后的主要引擎，驱动大部分交互，并在需要时调用其他模型完成规划或代码生成等任务。Warp 可能根据模型可用性自动切换备用模型，或将其用于会话摘要等辅助任务。
+settings-ai-call-mcp-servers = 调用 MCP 服务器
+settings-ai-cloud-agent-computer-use = 在智能体中启用计算机使用
+settings-ai-cloud-agent-computer-use-description = 在 Warp 应用中启动的智能体会话中启用计算机使用。
+settings-ai-codebase-context = 代码库上下文
+settings-ai-codebase-context-description = 允许 Warp 智能体生成代码库的概要作为上下文。代码从不存储到我们的服务器。
+settings-ai-coding-agent-other = 其他
+settings-ai-coding-agent-select-header = 选择编码智能体
+settings-ai-command-allowlist = 命令允许列表
+settings-ai-command-allowlist-description = 匹配命令的正则表达式，Warp 智能体可自动执行这些命令。
+settings-ai-command-denylist = 命令拒绝列表
+settings-ai-command-denylist-description = 匹配命令的正则表达式，Warp 智能体执行这些命令前必须征得许可。
+settings-ai-command-supports-regex-placeholder = 命令（支持正则）
+settings-ai-commands-comma-separated-placeholder = 命令，英文逗号分隔
+settings-ai-conversation-layout-label = 打开已有智能体会话时的首选布局
+settings-ai-conversation-layout-newtab = 新标签页
+settings-ai-conversation-layout-splitpane = 拆分窗格
+settings-ai-credits-label = 额度
+settings-ai-default-placeholder = default
+settings-ai-directory-allowlist = 目录允许列表
+settings-ai-directory-allowlist-description = 授予智能体对指定目录的文件访问权限。
+settings-ai-execute-commands = 执行命令
+settings-ai-experimental-section = 实验性
+settings-ai-file-based-mcp-supported-providers = 查看支持的提供商。
+settings-ai-file-based-mcp-toggle = 从第三方智能体自动启动服务器
+settings-ai-git-operations-autogen-description = 让 AI 自动生成提交信息以及 Pull Request 的标题与描述。
+settings-ai-git-operations-autogen-label = 提交与 Pull Request 生成
+settings-ai-include-agent-commands-in-history = 将智能体执行的命令纳入历史
+settings-ai-info-banner-managed-by-workspace = 你的部分权限由工作区管理。
+settings-ai-input-autodetection = 智能体输入框中的终端命令自动识别
+settings-ai-input-autodetection-legacy = 自然语言识别
+settings-ai-input-section = 输入
+settings-ai-interact-running-commands = 与运行中的命令交互
+settings-ai-knowledge-section = Rules
+settings-ai-learn-more = 了解更多
+settings-ai-let-us-know = 告诉我们
+settings-ai-manage-mcp-servers = 管理 MCP 服务器
+settings-ai-manage-rules = 管理规则
+settings-ai-mcp-allowlist = MCP 允许列表
+settings-ai-mcp-allowlist-description = 允许 Warp 智能体调用这些 MCP 服务器。
+settings-ai-mcp-denylist = MCP 拒绝列表
+settings-ai-mcp-denylist-description = Warp 智能体调用此列表中的任何 MCP 服务器前都必须征得许可。
+settings-ai-mcp-dropdown-header = 选择 MCP 服务器
+settings-ai-mcp-servers-section = MCP 服务器
+settings-ai-models-subheader = 模型
+settings-ai-natural-language-autosuggestions = 让 AI 根据最近命令与输出，提供自然语言自动建议。
+settings-ai-natural-language-autosuggestions-label = 自然语言自动建议
+settings-ai-natural-language-denylist = 自然语言拒绝列表
+settings-ai-natural-language-denylist-description = 列出的命令永远不会触发自然语言检测。
+settings-ai-natural-language-detection = 自然语言检测
+settings-ai-next-command-description = 根据你的历史命令、输出与常见工作流，让 AI 推荐下一条要执行的命令。
+settings-ai-next-command-label = 下一条命令
+settings-ai-org-enforced-tooltip = 此选项由你所在组织的设置强制启用，无法自定义。
+settings-ai-other-section = 其他
+settings-ai-per-agent-agent-col = 智能体
+settings-ai-per-agent-empty = 未找到已安装的 CLI 智能体。
+settings-ai-per-agent-scanning = 正在查找已安装的智能体...
+settings-ai-per-agent-section = 已安装的智能体
+settings-ai-per-agent-tab-menu-col = 新标签页
+settings-ai-per-agent-titlebar-col = 标题栏
+settings-ai-per-agent-toolbar-col = 工具栏
+settings-ai-permission-agent-decides = 智能体决定
+settings-ai-permission-allow-specific-dirs = 在指定目录中允许
+settings-ai-permission-always-allow = 始终允许
+settings-ai-permission-always-ask = 始终询问
+settings-ai-permission-ask-on-first-write = 首次写入时询问
+settings-ai-permission-read-only = 只读
+settings-ai-permission-supervised = 受监督
+settings-ai-permissions-subheader = 权限
+settings-ai-profiles-description = 配置让你定义智能体的运行方式 —— 包括它可执行的动作、何时需要审批，以及编码、规划等任务使用的模型。你也可以将其作用于具体项目。
+settings-ai-profiles-header = 配置
+settings-ai-prompt-suggestions-description = 让 AI 根据最近命令与输出，在输入框中以行内横幅形式建议自然语言提示。
+settings-ai-prompt-suggestions-label = 提示建议
+settings-ai-read-files = 读取文件
+settings-ai-refresh = 刷新
+settings-ai-regex-example-placeholder = 例如 ls .*
+settings-ai-repo-placeholder = 例如 ~/code-repos/repo
+settings-ai-restricted-billing = 因账单问题受限
+settings-ai-rules-description = 规则帮助 Warp 智能体遵循你的约定，无论是针对代码库还是特定工作流。
+settings-ai-rules-label = 规则
+settings-ai-show-agent-tips = 显示智能体提示
+settings-ai-show-agent-zero-state-hints = 显示 Agent 快捷键提示
+settings-ai-show-coding-agent-toolbar = 显示编码智能体工具栏
+settings-ai-show-conversation-history = 在工具面板中显示会话历史
+settings-ai-show-input-hint-text = 显示输入提示文本
+settings-ai-show-model-picker-in-prompt = 在提示中显示模型选择器
+settings-ai-show-use-agent-footer = 显示「使用智能体」页脚
+settings-ai-sign-up = 启用本地 AI
+settings-ai-suggested-code-banners-description = 让 AI 根据最近命令与输出，在命令块列表中以行内横幅形式建议代码差异与查询。
+settings-ai-suggested-code-banners-label = 代码建议横幅
+settings-ai-suggested-rules-description = 让 AI 根据你的交互建议要保存的规则。
+settings-ai-suggested-rules-label = 规则建议
+settings-ai-thinking-display = 智能体思考显示
+settings-ai-thinking-display-description = 控制推理/思考过程的显示方式。
+settings-ai-third-party-cli-section = 第三方 CLI 智能体
+settings-ai-title = AI
+settings-ai-cloud-handoff-section = 云端交接
+settings-ai-enable-hash-trigger = 启用“#”触发 AI 命令搜索
+settings-ai-include-agent-commands-history = 将智能体执行的命令加入历史记录
+settings-ai-auto-approve-bypass-denylist = 允许自动批准绕过命令拒绝列表
+settings-ai-auto-approve-bypass-denylist-description = 启用后，快速执行和自动批准会直接运行拒绝列表中的命令，不再请求确认。
+settings-ai-cloud-handoff-requires-conversations = 云端交接需要先启用云端对话。
+settings-ai-cloud-handoff-label = 云端交接
+settings-ai-cloud-handoff-description = 将本地智能体对话交接到云端智能体。
+settings-ai-auto-handoff-before-sleep-label = 睡眠前自动交接
+settings-ai-auto-handoff-before-sleep-description = macOS 即将睡眠时，自动将最近聚焦且正在运行的本地 Warp 智能体对话移动到云端模式，以便继续工作。
+settings-ai-ampersand-handoff-label = 使用 & 触发交接
+settings-ai-ampersand-handoff-description = 以 & 作为首字符进入云端交接输入模式。
+settings-ai-custom-inference-provider-description = 使用模型提供商提供的 API 密钥来调用 Warp 智能体。API 密钥会用于向你选择的模型提供商发起请求。使用自动模型或没有可用 API 密钥的模型会消耗 Warp 点数。
+settings-ai-custom-inference-endpoint-description = 添加自定义端点以使用第三方模型。自定义端点必须支持 OpenAI Chat Completions、OpenAI Responses 或 Anthropic Messages。
+settings-ai-custom-inference-storage-description = 此处添加的 API 密钥只存储在本设备上，不会上传到 Warp 服务器。
+settings-ai-custom-inference-learn-more = 了解更多
+settings-ai-custom-inference-section = 自定义推理
+settings-ai-gemini-enterprise-section = Gemini Enterprise
+settings-ai-custom-routers-section = 自定义路由
+settings-ai-agent-attribution-section = 智能体归属
+settings-ai-add-router = + 添加路由
+settings-ai-add-custom-model = + 添加自定义模型
+settings-ai-default-model-updated = 默认模型已更新
+settings-privacy-page-title = 隐私
+settings-privacy-secret-redaction-title = 敏感信息隐藏
+settings-privacy-secret-redaction-description = 启用后，Warp 会扫描命令块、Warp 云盘对象内容和智能体提示词中的潜在敏感信息，并阻止将这些数据保存或发送到任何服务器。你可以通过正则表达式自定义列表。
+settings-privacy-custom-secret-redaction-title = 自定义敏感信息隐藏
+settings-privacy-custom-secret-redaction-description = 使用正则表达式定义要隐藏的其他敏感信息或数据。下次命令运行时生效。可以在正则表达式前加内联标志 (?i) 以忽略大小写。
+settings-privacy-telemetry-title = 帮助改进 Warp
+settings-privacy-telemetry-description-old = 应用分析帮助我们改进产品。我们只收集应用使用元数据，从不收集终端输入或输出。
+settings-privacy-telemetry-description = 应用分析帮助我们改进产品。我们可能会收集部分终端交互，以改进 Warp 的 AI 能力。
+settings-privacy-data-management-title = 管理你的数据
+settings-privacy-data-management-description = 你可以随时永久删除 Warp 账户。删除后将无法继续使用 Warp。
+settings-privacy-data-management-link = 访问数据管理页面
+settings-privacy-policy-title = 隐私政策
+settings-privacy-policy-link = 阅读 Warp 隐私政策
+settings-privacy-recommended = 推荐
+settings-privacy-add-all = 全部添加
+settings-privacy-add-regex = 添加正则
+settings-privacy-read-more-data = 进一步了解 Warp 的数据使用方式
+settings-privacy-add-regex-modal-title = 添加正则表达式
+billing-overage-details = 查看超额用量详情
+billing-overage-admin-header = 启用高级模型超额用量
+billing-overage-user-enabled = 已启用高级模型超额用量
+billing-overage-user-disabled = 未启用高级模型超额用量
+billing-overage-description = 超出套餐限额后继续使用高级模型。用量按每 20 美元递增计费，直到达到消费上限，剩余余额会在计划账单日收取。
+billing-overage-user-description = 请联系团队管理员启用超额用量，以获得更多 AI 用量。
+billing-sort-a-to-z = A 到 Z
+billing-sort-z-to-a = Z 到 A
+billing-sort-usage-ascending = 用量升序
+billing-sort-usage-descending = 用量降序
+billing-tab-overview = 概览
+billing-tab-usage-history = 用量历史
+billing-load-more = 加载更多
+billing-buy-more = 购买更多
+billing-no-usage-history = 没有用量历史
+billing-usage = 用量
+billing-credits = 额度
+billing-base = 基础
+billing-payg = 按量付费
+billing-total-usage = 总用量
+billing-team = 团队
+billing-members = 成员
+billing-auto-reload = 自动充值
+billing-update = 更新
+billing-buy = 购买
+billing-not-set = 未设置
+billing-cloud-agent-trial = 云端智能体试用
+billing-upgrade = 升级
+account-up-to-date = 已是最新版本
+account-check-for-updates = 检查更新
+account-checking-for-update = 正在检查更新...
+account-downloading-update = 正在下载更新...
+account-update-available = 有可用更新
+account-relaunch-warp = 重启 Warp
+account-updating = 正在更新...
+account-installed-update = 更新已安装
+account-update-uninstallable = 有新版本的 Warp，但无法安装
+account-update-unlaunchable = 新版本的 Warp 已安装，但无法启动。
+account-update-manually = 手动更新 Warp
+account-iap-not-loaded = 尚未加载
+account-iap-refreshing = 正在刷新…
+account-iap-refresh = 刷新
+account-iap-staging = 暂存 IAP 凭据
+settings-ai-toolbar-commands-description = 添加正则表达式，匹配的命令将显示编码智能体工具栏。
+settings-ai-toolbar-commands-label = 启用工具栏的命令
+settings-ai-toolbar-layout = 工具栏布局
+settings-ai-unlimited = 不限量
+settings-ai-usage-header = 使用量
+settings-ai-use-agent-footer-description = 在长时间运行的命令中提示使用启用了「完整终端使用」的智能体。
+settings-ai-voice-input-label = 语音输入
+settings-ai-voice-key = 激活语音输入的按键
+settings-ai-voice-key-hint = 按住以激活。
+settings-ai-voice-section = 语音
+settings-ai-warp-agent-header = Warp 智能体
+settings-mcp-card-button-edit-config = 编辑配置
+settings-mcp-card-button-set-up = 设置
+settings-mcp-card-button-view-logs = 查看日志
+settings-mcp-card-status-authenticating = 正在认证…
+settings-mcp-card-status-offline = 离线
+settings-mcp-card-status-shutting-down = 正在关闭…
+settings-mcp-card-status-starting = 正在启动服务器…
+settings-mcp-card-tools-available = { $count } 个可用工具
+settings-mcp-card-tools-none = 暂无可用工具
+settings-mcp-card-tooltip-edit = 编辑
+settings-mcp-card-tooltip-log-out = 登出
+settings-mcp-card-tooltip-share-server = 共享服务器
+settings-mcp-card-tooltip-show-logs = 查看日志
+settings-mcp-card-tooltip-update-available = 有可用的服务器更新
+settings-mcp-confirm-cancel-button = 取消
+settings-mcp-confirm-delete-button = 删除 MCP
+settings-mcp-confirm-delete-local-description = 这将从本设备卸载并移除此 MCP 服务器。
+settings-mcp-confirm-delete-local-title = 删除 MCP 服务器？
+settings-mcp-confirm-delete-shared-description = 此操作会从这台设备移除已保存的 MCP 服务器。
+settings-mcp-confirm-delete-shared-title = 删除 MCP 服务器？
+settings-mcp-confirm-remove-from-team-button = 移除本地副本
+settings-mcp-confirm-unshare-description = 此操作会从这台设备移除已保存的 MCP 服务器。
+settings-mcp-confirm-unshare-title = 移除已保存的 MCP 服务器？
+settings-mcp-edit-add-new-title = 添加新 MCP 服务器
+settings-mcp-edit-delete = 删除 MCP
+settings-mcp-edit-edit-named-title = 编辑 { $name } MCP 服务器
+settings-mcp-edit-edit-title = 编辑 MCP 服务器
+settings-mcp-edit-edit-variables = 编辑变量
+settings-mcp-edit-editing-disabled-banner = 此视图无法编辑该 MCP 服务器。
+settings-mcp-edit-logout-tooltip = 登出
+settings-mcp-edit-multiple-servers-error = 编辑单个服务器时无法添加多个 MCP 服务器。
+settings-mcp-edit-no-server-error = 未指定 MCP 服务器。
+settings-mcp-edit-remove-from-team = 移除本地副本
+settings-mcp-edit-save = 保存
+settings-mcp-edit-secrets-error = 此 MCP 服务器包含敏感信息。请前往 设置 > 隐私 修改你的敏感信息脱敏设置。
+settings-mcp-install-from-link-failed = MCP 服务器 '{$name}' 无法通过此链接安装。
+settings-mcp-install-modal-busy = 请先完成当前 MCP 安装，然后再打开另一个安装链接。
+settings-mcp-install-modal-cancel = 取消
+settings-mcp-install-modal-install = 安装
+settings-mcp-install-modal-no-server = 未选择 MCP 服务器
+settings-mcp-install-modal-source-other-device = 来自其他设备
+settings-mcp-install-modal-source-shared = 已保存预设
+settings-mcp-install-modal-title = 安装 { $name }
+settings-mcp-list-add-button = 添加
+settings-mcp-list-chip-from-another-device = 来自其他设备
+settings-mcp-list-chip-global = 全局
+settings-mcp-list-chip-shared-by-creator = 由 { $creator } 共享
+settings-mcp-list-chip-shared-by-team-member = 已保存预设
+settings-mcp-list-description = 添加 MCP 服务器以扩展 Warp Agent 的能力。MCP 服务器通过标准化接口向 agent 暴露数据源或工具，本质上类似插件。你可以添加自定义服务器，或使用预设快速开始使用流行的服务器。
+settings-mcp-list-empty-state = 添加 MCP 服务器后，它将显示在此处。
+settings-mcp-list-file-based-description = 自动检测并启动来自全局范围的第三方 AI agent 配置文件（例如位于你的主目录）中的 MCP 服务器。在仓库内部检测到的服务器永远不会自动启动，必须在下方「检测自」分组中单独启用。
+settings-mcp-list-file-based-detected = 来自配置文件的检测
+settings-mcp-list-file-based-supported-providers = 查看支持的 provider。
+settings-mcp-list-file-based-toggle-label = 自动启动来自第三方 agent 的服务器
+settings-mcp-list-learn-more = 了解更多。
+settings-mcp-list-no-search-results = 未找到搜索结果
+settings-mcp-list-search-placeholder = 搜索 MCP 服务器
+settings-mcp-list-section-detected-from = 检测自 { $provider }
+settings-mcp-list-section-my-mcps = 我的 MCP
+settings-mcp-list-section-shared-by-warp-and-other-devices = 由 Warp 和其他设备共享
+settings-mcp-list-section-shared-by-warp-and-team = 来自 Warp 和 { $name }
+settings-mcp-list-section-shared-from-warp = 来自 Warp 的共享
+settings-mcp-list-template-available-to-install = 可安装
+settings-mcp-list-toast-server-updated = MCP 服务器已更新
+settings-mcp-logout-success = 已成功登出 MCP 服务器
+settings-mcp-logout-success-named = 已成功登出 {$name} MCP 服务器
+settings-mcp-page-title = MCP 服务器
+settings-mcp-unknown-server = 未知的 MCP 服务器 '{$name}'
+settings-mcp-update-modal-cancel = 取消
+settings-mcp-update-modal-default-name = 服务器
+settings-mcp-update-modal-description = 此服务器有 { $count } 个可用更新，你想使用哪一个？
+settings-mcp-update-modal-no-updates = 暂无可用更新
+settings-mcp-update-modal-publisher-another-device = 其他设备
+settings-mcp-update-modal-publisher-team-member = 本地来源
+settings-mcp-update-modal-title = 更新 { $name }
+settings-mcp-update-modal-update = 更新
+settings-mcp-update-modal-update-from = 来自 { $publisher } 的更新
+settings-mcp-update-modal-version = 版本 { $version }
+settings-platform-column-created = 创建时间
+settings-platform-column-expires-at = 过期时间
+settings-platform-column-key = 密钥
+settings-platform-column-last-used = 最近使用
+settings-platform-column-name = 名称
+settings-platform-column-scope = 范围
+settings-platform-create-api-key-copied = 已复制
+settings-platform-create-api-key-create = 创建密钥
+settings-platform-create-api-key-creating = 正在创建…
+settings-platform-create-api-key-description-personal = 此 API 密钥与你的用户绑定，可用于向你的 Warp 账户发起请求。
+settings-platform-create-api-key-description-team = 此 API 密钥与你的团队绑定，可用于代表你的团队发起请求。
+settings-platform-create-api-key-done = 完成
+settings-platform-create-api-key-error-create-failed = API 密钥创建失败。请重试。
+settings-platform-create-api-key-error-no-current-team = 无法创建团队 API 密钥，因为当前没有团队。
+settings-platform-create-api-key-expiration-ninety-days = 90 天
+settings-platform-create-api-key-expiration-one-day = 1 天
+settings-platform-create-api-key-expiration-thirty-days = 30 天
+settings-platform-create-api-key-label-expiration = 过期时间
+settings-platform-create-api-key-label-type = 类型
+settings-platform-create-api-key-name-placeholder = Warp API 密钥
+settings-platform-create-api-key-secret-once = 此密钥只会显示一次。请复制并安全保存。
+settings-platform-create-api-key-toast-secret-copied = 密钥已复制。
+settings-platform-create-button = + 创建 API 密钥
+settings-platform-description = 创建并管理 API 密钥，允许本地 agent 访问你的 Warp 账户。
+settings-platform-documentation-link = 文档。
+settings-platform-modal-title-new = 新建 API 密钥
+settings-platform-modal-title-save = 保存你的密钥
+settings-platform-scope-personal = 个人
+settings-platform-scope-team = 团队
+settings-platform-section-title = Agent API 密钥
+settings-platform-toast-deleted = API 密钥已删除
+settings-platform-value-never = 从未
+settings-platform-zero-state-description = 创建密钥以管理对 Warp 的外部访问
+settings-platform-zero-state-title = 暂无 API 密钥
+
+settings-working-directory-path-placeholder = 路径
+
+settings-startup-shell-executable-path-placeholder = 可执行文件路径
+
+settings-agent-providers-base-url-placeholder = https://api.deepseek.com/v1
+
+settings-environment-delete-button = 删除环境
+
+settings-language-system-default = 系统默认
+
+settings-language-english = 英文
+
+settings-section-mcp-servers = MCP 服务器
+
+settings-section-referrals = 推荐
+
+settings-section-network = 网络
+
+settings-section-cloud-sync = 云同步
+
+settings-section-ai = AI
+
+settings-section-agent-providers = 提供商
+
+settings-section-code = 代码
+
+settings-pane-split-right = 向右拆分窗格
+
+settings-pane-split-left = 向左拆分窗格
+
+settings-pane-split-down = 向下拆分窗格
+
+settings-pane-split-up = 向上拆分窗格
+
+settings-pane-close = 关闭窗格
+
+# 调试开关设置描述（命令面板）
+
+settings-debug-show-init-block = 显示初始化命令块
+
+settings-debug-hide-init-block = 隐藏初始化命令块
+
+settings-debug-show-inband-blocks = 显示行内命令块
+
+settings-debug-hide-inband-blocks = 隐藏行内命令块
+
+# --- ANCHOR-SUB-ABOUT (agent-settings-about) ---
+
+# about_page.rs
+
+settings-referrals-page-title = 邀请朋友加入 Warp
+
+settings-referrals-anonymous-header = 本地 Warp 构建不提供推荐计划
+
+settings-referrals-sign-up = 本地不可用
+
+settings-referrals-link-label = 链接
+
+settings-referrals-email-label = 邮箱
+
+settings-referrals-link-error = 加载邀请码失败。
+
+settings-referrals-loading = 加载中...
+
+settings-referrals-copy-link-button = 复制链接
+
+settings-referrals-email-send-button = 发送
+
+settings-referrals-email-sending-button = 发送中...
+
+settings-referrals-link-copied-toast = 链接已复制。
+
+settings-referrals-email-success-toast = 邮件发送成功。
+
+settings-referrals-email-failure-toast = 邮件发送失败，请重试。
+
+settings-referrals-email-empty-error = 请输入邮箱。
+
+settings-referrals-email-invalid-error = 请确认下列邮箱有效：{ $email }
+
+settings-referrals-reward-intro = 推荐朋友即可获得 Warp 专属周边*
+
+settings-referrals-claimed-count-singular = 当前推荐
+
+settings-referrals-claimed-count-plural = 当前推荐
+
+settings-referrals-terms-link = 部分条款适用。
+
+settings-referrals-terms-contact = { " " }如对推荐计划有任何疑问，请联系 referrals@warp.dev。
+
+settings-referrals-reward-theme = 专属主题
+
+settings-referrals-reward-keycaps = 键帽 + 贴纸
+
+settings-referrals-reward-tshirt = T 恤
+
+settings-referrals-reward-notebook = 笔记本
+
+settings-referrals-reward-cap = 棒球帽
+
+settings-referrals-reward-hoodie = 连帽衫
+
+settings-referrals-reward-hydroflask = 高级 Hydro Flask 水壶
+
+settings-referrals-reward-backpack = 双肩包
+
+# --- ANCHOR-SUB-WARPIFY (agent-settings-warpify) ---
+
+settings-network-page-title = 网络
+
+settings-network-header = HTTP 代理
+
+settings-network-description = 为所有出站 HTTP / WebSocket 请求配置全局代理。改完字段后按回车保存。\n新发起的请求(BYOP 拉模型列表 / 测试连接 / 对话加载 等)立即生效;autoupdate / changelog 等启动时构造的长周期 Client 需重启应用后生效。
+
+settings-network-mode-label = 代理模式
+
+settings-network-mode-description = System 跟随系统 / 环境变量(默认);Custom 使用下方 URL;Off 完全禁用代理。
+
+settings-network-mode-system = 系统代理
+
+settings-network-mode-custom = 自定义
+
+settings-network-mode-off = 关闭
+
+settings-network-url-label = 代理 URL
+
+settings-network-url-placeholder = http://proxy.example.com:8080
+
+settings-network-url-description = 例:http://proxy.corp:8080
+
+settings-network-username-label = 用户名
+
+settings-network-username-placeholder = 用户名(可选)
+
+settings-network-username-description = 若代理需要 Basic Auth,在此填用户名。
+
+settings-network-password-label = 密码
+
+settings-network-password-placeholder = 密码(提交后保存到系统密钥库)
+
+settings-network-password-description = 提交后保存到 OS 密钥库(不写入 settings.toml)。
+
+settings-network-no-proxy-label = 例外列表 (no_proxy)
+
+settings-network-no-proxy-placeholder = localhost,127.0.0.1,.internal
+
+settings-network-no-proxy-description = 逗号分隔的 host 列表。
+
+settings-network-save = 保存
+
+settings-network-clear = 清除
+
+settings-network-test-button = 测试连接
+
+settings-network-test-idle-tcp = 对代理 host:port 做 TCP 探测,只验证代理本身可达不验证出网 — 适合只能走内网的代理。
+
+settings-network-test-idle-http = 用当前配置对 {$url} 发一次 GET。验证出网连通性。
+
+settings-network-test-running = 测试中…
+
+settings-network-test-success-tcp = ✅ 代理可达(耗时 {$latency} 毫秒)
+
+settings-network-test-success-http = ✅ 出网正常(耗时 {$latency} 毫秒)
+
+settings-network-test-failed-tcp = ❌ 代理不可达:{$error}
+
+settings-network-test-failed-http = ❌ 连接失败:{$error}
+
+# --- ANCHOR-SUB-CLOUD-SYNC (agent-settings-cloud-sync) ---
+# 云同步设置页面
+
+settings-cloud-sync-description = 通过 GitHub Gist 或 Gitee Gist 配置云同步。您的设置将被加密并存储为私密 Gist。
+
+settings-cloud-sync-scope-note = 当前仅同步 SSH 管理的服务器配置数据。
+
+settings-cloud-sync-platform-label = 同步平台
+
+settings-cloud-sync-platform-description = 选择用于同步的云服务
+
+settings-cloud-sync-token-label = 访问令牌
+
+settings-cloud-sync-token-description = 具有 gist 权限的个人访问令牌
+
+settings-cloud-sync-token-placeholder = 输入访问令牌...
+
+settings-cloud-sync-operations-header = 同步操作
+
+settings-cloud-sync-upload-label = 上传
+
+settings-cloud-sync-download-label = 下载
+
+settings-cloud-sync-status-header = 同步状态
+
+settings-cloud-sync-local-version-label = 本地版本
+
+settings-cloud-sync-last-time-label = 上次同步时间
+
+settings-cloud-sync-last-platform-label = 上次同步平台
+
+settings-cloud-sync-local-version = 本地版本：{$version}
+
+settings-cloud-sync-last-time = 上次同步时间：{$time}
+
+settings-cloud-sync-last-platform = 上次同步平台：{$platform}
+
+settings-cloud-sync-na = 不可用
+
+settings-cloud-sync-never = 从未同步
+
+settings-cloud-sync-syncing-upload = 正在上传到 {$platform}...
+
+settings-cloud-sync-syncing-download = 正在从 {$platform} 下载...
+
+settings-cloud-sync-success-upload = 上传到 {$platform} 成功（版本 v{$version}）
+
+settings-cloud-sync-success-download = 从 {$platform} 下载成功（版本 v{$version}）
+
+settings-cloud-sync-already-up-to-date = 已是最新版本（v{$version}），无需同步
+
+settings-cloud-sync-failed = 失败：{$error}
+
+settings-cloud-sync-conflict-status = 版本冲突：本地 v{$local} vs 远程 v{$remote}
+
+settings-cloud-sync-conflict-status-equal = 版本相同：本地 v{$local} = 远程 v{$remote}
+
+settings-cloud-sync-token-not-configured = {$platform} Token 未配置
+
+settings-cloud-sync-conflict-title = 版本冲突
+
+settings-cloud-sync-conflict-description = 远程版本（v{$remote}）比本地（v{$local}）更新。强制上传将覆盖远程数据。
+
+settings-cloud-sync-conflict-description-equal = 远程版本与本地版本相同。强制上传将覆盖远程数据。
+
+settings-cloud-sync-force-upload = 强制上传
+
+settings-cloud-sync-download-confirm-title = 确认下载
+
+settings-cloud-sync-download-confirm-description = 下载将用远程版本替换所有本地 SSH 服务器配置。此操作无法撤销。
+
+settings-cloud-sync-download-confirm-button = 确认下载
+
+settings-cloud-sync-upload-confirm-title = 确认上传
+
+settings-cloud-sync-upload-confirm-description = 上传将用本地版本覆盖远程的所有 SSH 服务器配置。Gist 不保留历史版本,此操作无法撤销。
+
+settings-cloud-sync-upload-confirm-button = 确认上传
+
+settings-cloud-sync-clear = 清除
+
+settings-cloud-sync-validating = 正在验证令牌...
+
+settings-cloud-sync-token-valid = 令牌有效（{$username}）
+
+settings-cloud-sync-token-invalid = 无效令牌：{$error}
+
+settings-cloud-sync-auto-sync-label = 自动同步
+
+settings-cloud-sync-auto-sync-description = 启用后，配置变更时自动上传到云端，应用启动时自动从云端下载
+
+# --- ANCHOR-SUB-AI-PAGE (agent-settings-ai-page) ---
+# 章节 / 副标题
+
+settings-confirm-cancel = 取消
+
+settings-confirm-delete-environment-button = 删除环境
+
+settings-confirm-delete-environment-title = 删除环境？
+
+settings-confirm-delete-environment-description = 确定要删除 { $name } 环境吗？
+
+# ---- directory_color_add_picker.rs ----
+
+settings-color-picker-add-directory-footer = + 添加目录…
+
+settings-color-picker-add-directory-color = 添加目录颜色
+
+# ---- settings_file_footer.rs ----
+
+settings-footer-open-file = 打开设置文件
+
+settings-footer-alert-open-file = 打开文件
+
+settings-footer-alert-fix-with-oz = 用 Oz 修复
+
+# --- ANCHOR-SUB-CODE (agent-settings-code) ---
+
+settings-code-auto-open-review-panel = 自动打开代码评审面板
+
+settings-code-auto-open-review-panel-desc = 启用后，代码评审面板将在会话首次接受 diff 时自动打开。
+
+settings-code-show-code-review-button = 显示代码评审按钮
+
+settings-code-show-code-review-button-desc = 在窗口右上角显示用于切换代码评审面板的按钮。
+
+settings-code-show-diff-stats = 在代码评审按钮上显示差异统计
+
+settings-code-show-diff-stats-desc = 在代码评审按钮上显示新增与删除行数。
+
+settings-code-project-explorer = 项目浏览器
+
+settings-code-project-explorer-desc = 在左侧工具面板添加 IDE 风格的项目浏览器 / 文件树。
+
+settings-code-global-search = 全局文件搜索
+
+settings-code-global-search-desc = 在左侧工具面板添加全局文件搜索。
+
+# --- ANCHOR-SUB-EXEC-MODAL-BLOCKS (agent-settings-misc) ---
+# ---- execution_profile_view ----
+
+settings-exec-profile-edit-button = 编辑
+
+settings-exec-profile-auto = 自动
+
+settings-exec-profile-section-models = 模型
+
+settings-exec-profile-section-permissions = 权限
+
+settings-exec-profile-base-model = 基础模型：
+
+settings-exec-profile-full-terminal-use = 完整终端使用：
+
+settings-exec-profile-title-model = 标题生成：
+
+settings-exec-profile-active-ai-model = 主动式 AI:
+
+settings-exec-profile-next-command-model = Next Command:
+
+settings-exec-profile-computer-use = 电脑使用：
+
+settings-exec-profile-apply-code-diffs = 应用代码 diff:
+
+settings-exec-profile-read-files = 读取文件：
+
+settings-exec-profile-execute-commands = 执行命令：
+
+settings-exec-profile-interact-running-commands = 与运行中命令交互：
+
+settings-exec-profile-ask-questions = 提问：
+
+settings-exec-profile-call-mcp-servers = 调用 MCP 服务器：
+
+settings-exec-profile-call-web-tools = 调用 Web 工具：
+
+settings-exec-profile-chips-none = 无
+
+settings-exec-profile-perm-agent-decides = Agent 自行决定
+
+settings-exec-profile-perm-always-allow = 始终允许
+
+settings-exec-profile-perm-always-ask = 始终询问
+
+settings-exec-profile-perm-unknown = 未知
+
+settings-exec-profile-perm-ask-on-first-write = 首次写入时询问
+
+settings-exec-profile-perm-never = 从不
+
+settings-exec-profile-perm-never-ask = 从不询问
+
+settings-exec-profile-perm-ask-unless-auto-approve = 除非自动批准否则询问
+
+settings-exec-profile-perm-on = 开
+
+settings-exec-profile-perm-off = 关
+
+settings-exec-profile-directory-allowlist = 目录允许列表：
+
+settings-exec-profile-command-allowlist = 命令允许列表：
+
+settings-exec-profile-command-denylist = 命令拒绝列表：
+
+settings-exec-profile-mcp-allowlist = MCP 允许列表：
+
+settings-exec-profile-mcp-denylist = MCP 拒绝列表：
+
+# ---- execution_profile_editor (Profile Editor pane) ----
+
+settings-exec-profile-editor-header = 配置文件编辑器
+settings-exec-profile-editor-frontier-models-upgrade = 免费方案无法使用前沿模型。请升级
+ai-execution-profile-select-mcp-servers = 选择 MCP 服务器
+
+settings-exec-profile-editor-title = 编辑配置文件
+
+settings-exec-profile-editor-name-label = 名称
+
+settings-exec-profile-editor-default-name-info = 默认配置文件的名称无法修改。
+
+settings-exec-profile-editor-workspace-override-tooltip = 该选项由你所在组织的设置强制指定，无法自定义。
+
+settings-exec-profile-editor-section-models = 模型
+
+settings-exec-profile-editor-section-permissions = 权限
+
+settings-exec-profile-editor-base-model = 基础模型
+
+settings-exec-profile-editor-base-model-desc = 该模型作为智能体的主要引擎，驱动绝大多数交互，并在需要时调用其他模型完成规划或代码生成等任务。Warp 可能基于模型可用性或辅助任务（如对话摘要）自动切换到备选模型。
+settings-exec-profile-editor-context-window = 上下文窗口
+settings-exec-profile-editor-context-window-desc = 基础模型的工作记忆，也就是它一次可以考虑的对话、代码和文档 token 数量。更大的窗口可以支持更长的对话，并提升大型代码库中的连贯性，但会增加延迟和计算开销。
+
+settings-exec-profile-editor-full-terminal-use-model = 完整终端使用模型
+
+settings-exec-profile-editor-full-terminal-use-model-desc = 智能体在交互式终端应用（如数据库 shell、调试器、REPL、开发服务器）内运行时使用的模型 —— 读取实时输出并向 PTY 写入命令。
+
+settings-exec-profile-editor-title-model = 标题生成模型
+
+settings-exec-profile-editor-title-model-desc = 用于生成简洁对话标题的模型。默认沿用基础模型 —— 在此选择更便宜 / 更快的模型可在不影响智能体主推理的前提下节省标题摘要的 token。
+
+settings-exec-profile-editor-active-ai-model = 主动式 AI 模型
+
+settings-exec-profile-editor-active-ai-model-desc = 主动式 AI 功能使用的模型：命令完成后的提示建议、智能体输入框中的自然语言自动补全，以及代码库相关性排序。默认沿用基础模型 —— 在此选择小型 / 快速模型可让这些功能保持流畅，而不影响智能体的主推理。
+
+settings-exec-profile-editor-next-command-model = Next Command 模型
+
+settings-exec-profile-editor-next-command-model-desc = 用于预测你下一条 shell 命令的模型（灰色行内自动建议 + 块结束后的零状态建议）。对延迟敏感 —— 请选择你拥有的最小 / 最快 BYOP 模型。默认沿用基础模型。
+
+settings-exec-profile-editor-computer-use-model = 电脑使用模型
+
+settings-exec-profile-editor-computer-use-model-desc = 智能体接管你的电脑、通过鼠标移动、点击和键盘输入与图形化应用交互时使用的模型。
+
+settings-exec-profile-editor-apply-code-diffs = 应用代码 diff
+
+settings-exec-profile-editor-read-files = 读取文件
+
+settings-exec-profile-editor-execute-commands = 执行命令
+
+settings-exec-profile-editor-interact-running-commands = 与运行中命令交互
+
+settings-exec-profile-editor-computer-use = 电脑使用
+
+settings-exec-profile-editor-ask-questions = 提问
+
+settings-exec-profile-editor-call-mcp-servers = 调用 MCP 服务器
+settings-exec-profile-editor-run-orchestrated-agents = 运行编排智能体
+
+settings-exec-profile-editor-call-web-tools = 调用 Web 工具
+
+settings-exec-profile-editor-call-web-tools-desc = 智能体可在有助于完成任务时使用 Web 搜索。
+settings-exec-profile-editor-plan-auto-sync = 计划自动同步
+settings-exec-profile-editor-plan-auto-sync-desc = 智能体创建的计划会自动添加并同步到 Warp 云盘。
+
+settings-exec-profile-editor-directory-allowlist = 目录允许列表
+
+settings-exec-profile-editor-directory-allowlist-desc = 授予智能体对特定目录的文件访问权限。
+
+settings-exec-profile-editor-command-allowlist = 命令允许列表
+
+settings-exec-profile-editor-command-allowlist-desc = 用于匹配可被 Oz 自动执行的命令的正则表达式。
+
+settings-exec-profile-editor-command-denylist = 命令拒绝列表
+
+settings-exec-profile-editor-command-denylist-desc = 用于匹配 Oz 必须每次询问权限才能执行的命令的正则表达式。
+
+settings-exec-profile-editor-mcp-allowlist = MCP 允许列表
+
+settings-exec-profile-editor-mcp-allowlist-desc = 允许被 Oz 调用的 MCP 服务器。
+
+settings-exec-profile-editor-mcp-denylist = MCP 拒绝列表
+
+settings-exec-profile-editor-mcp-denylist-desc = 不允许被 Oz 调用的 MCP 服务器。
+
+# ---- agent_assisted_environment_modal ----
+
+settings-env-modal-add-repo = 添加仓库
+
+settings-env-modal-cancel = 取消
+
+settings-env-modal-create-environment = 创建环境
+
+settings-env-modal-selected-repos = 已选仓库
+
+settings-env-modal-no-repos-selected = 尚未选择仓库
+
+settings-env-modal-available-repos = 可用的已索引仓库
+
+settings-env-modal-loading = 正在加载本地已索引仓库…
+
+settings-env-modal-empty-no-indexed = 尚未发现本地已索引仓库。请先索引一个仓库后再试。
+
+settings-env-modal-unavailable-build = 当前构建不支持选择本地仓库。
+
+settings-env-modal-all-selected = 所有本地已索引仓库均已选中。
+
+settings-env-modal-unknown-repo-name = （未知）
+
+settings-env-modal-not-git-repo = 所选文件夹不是 Git 仓库：{ $path }
+
+settings-env-modal-no-directory-selected = 未选择目录
+
+settings-env-modal-dialog-title = 为你的环境选择仓库
+
+settings-env-modal-dialog-description-indexed = 选择本地已索引仓库，为环境创建 agent 提供上下文。
+
+settings-env-modal-dialog-description-default = 选择仓库，为环境创建 agent 提供上下文。
+
+# ---- show_blocks_view ----
+
+settings-show-blocks-page-title = 共享命令块
+
+settings-show-blocks-unshare-menu-item = 取消共享
+
+settings-show-blocks-copy-link = 复制链接
+
+settings-show-blocks-deleting = 正在删除...
+
+settings-show-blocks-executed-on = 执行于：{ $time }
+
+settings-show-blocks-empty = 你还没有任何共享命令块。
+
+settings-show-blocks-loading = 正在获取命令块...
+
+settings-show-blocks-load-failed = 加载命令块失败，请重试。
+
+settings-show-blocks-link-copied = 链接已复制。
+
+settings-show-blocks-unshare-success = 命令块已成功取消共享。
+
+settings-show-blocks-unshare-failed = 取消共享命令块失败，请重试。
+
+settings-show-blocks-confirm-dialog-title = 取消共享命令块
+
+settings-show-blocks-confirm-dialog-text = 确定要取消共享此命令块吗？
+
+    取消后将无法通过链接访问，并将从 Warp 服务器永久删除。
+
+settings-show-blocks-confirm-cancel = 取消
+
+settings-show-blocks-confirm-unshare = 取消共享
+
+# --- ANCHOR-SUB-APPEARANCE (agent-settings-appearance) ---
+
+# Categories
+
+settings-environments-page-title = 环境
+
+settings-environments-page-description = 环境定义了你的 ambient agent 在哪里运行。可通过 GitHub（推荐）、Warp 辅助配置或手动配置在几分钟内创建一个。
+
+settings-environments-search-placeholder = 搜索环境...
+
+settings-environments-no-matches = 没有符合搜索条件的环境。
+
+settings-environments-section-personal = 个人
+
+settings-environments-section-team-default = 由 Warp 和本地设备提供
+
+settings-environments-section-team-named = 由 Warp 和 { $team } 共享
+
+settings-environments-env-id-prefix = 环境 ID:{ $id }
+
+settings-environments-detail-image = 镜像：{ $image }
+
+settings-environments-detail-repos = 仓库：{ $repos }
+
+settings-environments-detail-setup-commands = 初始命令：{ $commands }
+
+settings-environments-last-edited = 最近编辑：{ $time }
+
+settings-environments-last-used = 最近使用：{ $time }
+
+settings-environments-last-used-never = 最近使用：从未
+
+settings-environments-view-my-runs = 查看我的运行记录
+
+settings-environments-tooltip-share = 分享
+
+settings-environments-tooltip-edit = 编辑
+
+settings-environments-empty-header = 你还没有创建任何环境。
+
+settings-environments-empty-subheader = 选择你想要的环境创建方式：
+
+settings-environments-empty-quick-setup-title = 快速创建
+
+settings-environments-empty-suggested-badge = 推荐
+
+settings-environments-empty-quick-setup-subtitle = 选择你想要使用的 GitHub 仓库，我们会为你建议基础镜像与配置
+
+settings-environments-empty-use-agent-title = 使用 agent
+
+settings-environments-empty-use-agent-subtitle = 选择一个本地已配置好的项目，我们会基于它帮你创建环境
+
+settings-environments-button-loading = 加载中...
+
+settings-environments-button-retry = 重试
+
+settings-environments-button-authorize = 授权
+
+settings-environments-button-get-started = 开始使用
+
+settings-environments-button-launch-agent = 启动 agent
+
+settings-environments-toast-update-success = 环境更新成功
+
+settings-environments-toast-create-success = 环境创建成功
+
+settings-environments-toast-delete-success = 环境删除成功
+
+settings-environments-toast-share-success = 环境分享成功
+
+settings-environments-toast-share-failure = 环境分享给团队失败
+
+settings-environments-toast-create-not-logged-in = 无法创建环境：未登录。
+
+settings-environments-toast-save-not-found = 无法保存：环境已不存在。
+
+settings-environments-toast-share-no-team = 无法分享环境：你当前未加入任何团队。
+
+settings-environments-toast-share-not-synced = 无法分享环境：环境尚未同步。
+
+settings-update-environment-name-placeholder = 环境名称
+
+settings-update-environment-docker-image-placeholder = 例如 python:3.11、node:20-alpine
+
+settings-update-environment-repos-placeholder-authed = 输入仓库（owner/repo 格式）
+
+settings-update-environment-repos-placeholder-unauthenticated = 粘贴仓库 URL
+
+settings-update-environment-setup-command-placeholder = 例如 cd my-repo && pip install -r requirements.txt
+
+settings-update-environment-description-placeholder = 例如，这个环境适用于所有偏前端的智能体
+
+# --- ANCHOR-SUB-AGENT-PROVIDERS (agent-settings-agent-providers) ---
+
+settings-agent-providers-title = Agent 提供商
+
+settings-agent-providers-description = 配置自定义 Agent 提供商，支持多协议 —— OpenAI 兼容（DeepSeek、智谱 GLM、Moonshot、通义千问 DashScope、SiliconFlow、OpenRouter 等）、Anthropic、Gemini、本地 Ollama。可以手动添加模型（显示名 + 模型 ID 映射），也可以从 API 自动抓取。提供商元数据存储在本地 settings.toml，API 密钥安全存储在系统密钥库。
+
+settings-agent-providers-empty = 尚未配置任何提供商。点击右上角 [+ 添加提供商] 按钮添加。
+
+settings-agent-providers-add-button = + 添加提供商
+
+settings-agent-providers-search-placeholder = 搜索提供商…
+
+settings-agent-providers-quick-add-title = 快速添加
+
+settings-agent-providers-refresh-catalog = 刷新目录
+
+settings-agent-providers-loading-catalog = 正在拉取 models.dev 目录…（第一次可能需要几秒）
+
+settings-agent-providers-catalog-empty = models.dev 目录为空，点 [刷新目录] 重试。
+
+settings-agent-providers-catalog-load-failed = models.dev 目录拉取失败，点 [刷新目录] 重试。
+
+settings-agent-providers-no-match = 无匹配「{ $query }」
+
+settings-agent-providers-collapse = 收起 ▲
+
+settings-agent-providers-expand-remaining = 展开剩余 { $count } 个 ▼
+
+settings-agent-providers-row-missing = （此提供商还未关联编辑器：{ $id }）
+
+settings-agent-providers-field-name = 名称
+
+settings-agent-providers-field-base-url = 接口地址
+
+settings-agent-providers-field-api-key = API 密钥
+
+settings-agent-providers-field-api-type = API 协议
+
+settings-agent-providers-api-type-hint = （genai 据此显式绑定 adapter，避免按模型名误识别。接口地址留空将使用默认：{ $url }）
+
+settings-agent-providers-name-placeholder = 自定义提供商名称（例如：DeepSeek、本地 Ollama）
+
+settings-agent-providers-api-key-placeholder = sk-...（可选，本地无认证服务如 ollama 留空即可）
+
+settings-agent-providers-models-label = 模型列表（{ $count } 个）
+
+settings-agent-providers-models-empty-hint = 还未配置模型。点 [+ 添加模型] 手动添加，或点 [Fetch from API] 自动抓取。
+
+settings-agent-providers-models-header-name = 显示名
+
+settings-agent-providers-models-header-id = 模型 ID
+
+settings-agent-providers-models-header-context = 上下文（tok）
+
+settings-agent-providers-models-header-output = 输出（tok）
+
+settings-agent-providers-model-name-placeholder = 显示名（例如：DS-V3 通用）
+
+settings-agent-providers-model-id-placeholder = 模型 ID（发给 API 的 model 字段，如：deepseek-chat）
+
+settings-agent-providers-model-context-placeholder = 上下文（tokens）
+
+settings-agent-providers-model-output-placeholder = 输出（tokens）
+
+settings-agent-providers-add-model = + 添加模型
+
+settings-agent-providers-fetch-from-api = 从 API 抓取
+
+settings-agent-providers-sync-models-dev = 从 models.dev 同步
+
+settings-agent-providers-remove = 移除
+
+settings-agent-providers-save = 保存
+
+settings-agent-providers-saved-toast = 已保存
+
+# ---- AI 子页 ----
+
+settings-external-editor-choose-default = 选择打开文件链接的编辑器
+
+settings-external-editor-choose-code-panels = 选择从代码评审面板、项目浏览器和全局搜索打开文件的编辑器
+
+settings-external-editor-choose-layout = 选择在 Warp 中打开文件的布局
+
+settings-external-editor-tabbed-header = 多个文件合并到同一编辑器面板
+
+settings-external-editor-tabbed-desc = 开启后，同一标签页中打开的文件会自动归并到单一编辑器面板。
+
+settings-external-editor-prefer-markdown = 默认用 Warp Markdown 查看器打开 Markdown 文件
+
+settings-external-editor-layout-split-pane = 分屏面板
+
+settings-external-editor-layout-new-tab = 新建标签页
+
+settings-external-editor-default-app = 系统默认
+
+# =============================================================================
+# SECTION: context-menu (Owner: agent-context-menu)
+# 鼠标右键弹出菜单
+# =============================================================================
+
+# --- block 右键菜单（terminal/view.rs） ---
+
+settings-import-reset-to-warp-defaults = 重置为 Warp 默认设置
+
+settings-import-type-theme = 主题
+
+settings-import-type-theme-with-comma = 主题，
+
+settings-import-type-option-as-meta = Option 作为 Meta
+
+settings-import-type-mouse-scroll-reporting = 鼠标/滚动上报
+
+settings-import-type-font = 字体
+
+settings-import-type-default-shell = 默认 Shell
+
+settings-import-type-working-directory = 工作目录
+
+settings-import-type-global-hotkey = 全局热键
+
+settings-import-type-window-dimensions = 窗口尺寸
+
+settings-import-type-copy-on-select = 选中即复制
+
+settings-import-type-window-opacity = 窗口透明度
+
+settings-import-type-cursor-blinking = 光标闪烁
+
+settings-import-one-other-setting = 1 项其他设置
+
+settings-import-other-settings = { $count } 项其他设置
+
+settings-share-with-team = 本地保存
+
+settings-platform-no-search-results = 没有匹配搜索条件的 API 密钥
+settings-code-index-page-title = 代码库索引
+settings-code-index-initialization-settings = 初始化设置
+settings-code-index-codebase-label = 代码库索引
+settings-code-index-codebase-description = Warp 会在你浏览代码仓库时自动建立索引，帮助 Agent 快速理解上下文并提供解决方案。代码不会存储在服务器上。如果代码库无法建立索引，Warp 仍然可以通过 grep 和 find 工具浏览代码并获取信息。
+settings-code-index-ignore-description = 如果要排除特定文件或目录，请将它们添加到仓库目录中的 .warpindexingignore 文件。这些文件仍可被 AI 功能访问，但不会包含在代码库嵌入中。
+settings-code-index-auto-label = 默认索引新文件夹
+settings-code-index-auto-description = 开启后，Warp 会在你浏览代码仓库时自动建立索引，帮助 Agent 快速理解上下文并提供更有针对性的解决方案。
+settings-code-index-disabled-admin = 团队管理员已禁用代码库索引。
+settings-code-index-enabled-admin = 团队管理员已启用代码库索引。
+settings-code-index-disabled-ai = 必须启用 AI 功能才能使用代码库索引。
+settings-code-index-limit = 已达到当前套餐允许的代码库索引数量上限。删除现有索引后才能自动索引新的代码库。
+settings-code-index-action-index-folder = 索引新文件夹
+settings-code-index-action-open-rules = 打开项目规则
+settings-code-index-action-restart-server = 重启服务器
+settings-code-index-action-view-logs = 查看日志
+settings-code-index-status-syncing = 正在同步…
+settings-code-index-status-syncing-progress = 正在同步 - { $completed } / { $total }
+settings-code-index-status-synced = 已同步
+settings-code-index-status-too-large = 代码库过大
+settings-code-index-status-disabled = 已禁用
+settings-code-index-status-available = 可下载
+settings-code-index-status-installed = 已安装
+settings-code-index-status-installing = 正在安装…
+settings-code-index-status-checking = 正在检查…
+
+settings-teams-team-name-placeholder = 团队名称
+settings-teams-create-description = 创建团队后，你可以通过共享云端 Agent 运行、环境、自动化和制品来协作进行 Agent 驱动的开发，也可以为团队成员和 Agent 创建共享知识库。
+settings-teams-or-join-team-header = 或加入公司内已有的团队
+settings-teams-join-team-header = 加入公司内已有的团队
+settings-teams-browse-button = 浏览团队
+settings-teams-switch-button = 切换团队
+settings-teams-join-workspace-or-team-header = 加入公司内已有的工作区或团队
+settings-teams-or-join-workspace-or-team-header = 或加入公司内已有的工作区或团队
+settings-teams-no-joinable-header = 当前没有可加入的团队。
+settings-teams-no-joinable-description = 请联系管理员加入团队以使用更多功能。
+settings-teams-admin-panel-link = 访问管理面板
+settings-teams-admin-panel-trailing = 以管理和创建新团队。
+settings-teams-leave-button = 离开团队
+settings-teams-delete-button = 删除团队
+settings-teams-create-button = 创建
+settings-teams-emails-placeholder = 输入邮箱地址
+settings-teams-send-invites-button = 发送
+settings-teams-invite-by-email-instructions = 发送邮件邀请加入团队。请用逗号分隔多个地址。邀请有效期为 7 天。
+settings-teams-invalid-emails-instructions = 部分邮箱地址无效、已发送邀请或已经是团队成员。
+settings-teams-offline = 你当前处于离线状态。
+settings-teams-disabled-member-tooltip = 此用户的账号已停用
+settings-code-index-disabled-admin-with-team = 由于 { $team } 已禁用代码库索引，因此当前无法使用该功能。
+settings-code-index-status-discovered = 已发现 { $count } 个代码块
+settings-code-index-status-no-index-created = 尚未创建索引
+settings-code-index-status-no-index-built = 尚未建立索引
+settings-code-index-status-stale = 已过期
+settings-code-index-status-failed = 失败
+settings-code-index-status-limit-reached = 已达到索引数量上限
+settings-code-index-status-unavailable = 不可用
+settings-code-index-status-queued = 已排队
+settings-code-index-status-indexing-progress = 正在索引 - { $completed } / { $total }
+settings-code-index-status-indexing-count = 正在索引 - { $completed }
+settings-code-index-status-indexing = 正在索引…
+settings-ai-warp-drive-context-label = 将 Warp Drive 作为 Agent 上下文
+settings-ai-warp-drive-context-description = Warp Agent 可以利用 Warp Drive 内容，根据你的个人和团队开发工作流与环境定制回答，其中包括工作流、笔记本和环境变量。
+settings-ai-third-party-toolbar-description = 运行 Claude、Codex 或 Gemini 等编程 Agent 时显示带有快捷操作的工具栏。
+settings-ai-submit-rich-input = 使用 Ctrl+Enter 提交富输入
+settings-scripting-installing = 正在安装…
+settings-scripting-installed = 已安装
+settings-scripting-install = 安装
+settings-scripting-warp-control-cli-label = Warp Control CLI 命令
+settings-scripting-warp-control-cli-description = 安装 warpctrl 命令，以便在终端中编写 Warp 自动化脚本。
+settings-scripting-warpctrl-label = warpctrl CLI
+settings-scripting-warpctrl-description = warpctrl 可以编写 Warp UI 的自动化脚本，请谨慎使用。
+settings-code-show-hidden-files = 在项目浏览器中显示隐藏文件
+settings-code-show-hidden-files-desc = 在项目浏览器中显示以 . 开头的文件和其他隐藏文件。
+settings-code-format-on-save = 保存时格式化（需要启用语言服务器）
+settings-code-format-on-save-desc = 仅在文件有活动语言服务器时生效。保存时使用语言服务器自动格式化文件，其他 LSP 功能不受影响。
+settings-code-auto-save = 自动保存
+settings-code-auto-save-desc = 在你输入时以及编辑器失去焦点时自动保存 Warp 文本编辑器中的更改。
+settings-code-line-numbers = 代码编辑器行号：
+settings-environment-docker-image-label = Docker 镜像
+settings-environment-docker-image-placeholder-short = 例如 node:20-alpine
+settings-environment-repos-placeholder-authed-short = 浏览 GitHub 仓库…
+settings-environment-setup-command-placeholder-short = 例如 node start
+settings-environment-setup-command-helper = 按 Enter 或点击提交按钮来添加每条命令。
+settings-environment-create = 创建
+settings-environment-create-full = 创建环境
+settings-environment-save = 保存
+settings-environment-save-full = 保存环境
+settings-environment-edit-full = 编辑环境
+settings-environment-setup-commands-label = 设置命令
+settings-environment-description-label = 描述
+settings-environment-repos-label = 仓库
+settings-custom-endpoint-name-placeholder = 例如 Zach 的外部模型
+settings-custom-endpoint-url-placeholder = 请包含“https://”
+settings-custom-endpoint-api-key-placeholder = 例如 sk-...
+settings-custom-endpoint-remove = 移除
+settings-custom-endpoint-model-name-placeholder = 例如 GLM-5-FP8
+settings-custom-endpoint-model-alias-placeholder = 例如 GLM-5
+settings-custom-endpoint-description = 在下方填写端点信息。你可以从端点添加任意数量的模型，也可以为输入框中的模型选择器提供别名。
+settings-custom-endpoint-schema-label = API 方案
+settings-custom-endpoint-name-label = 端点名称
+settings-custom-endpoint-url-label = 端点 URL
+settings-custom-endpoint-api-key-label = API 密钥
+settings-custom-endpoint-model-name-label = 模型名称
+settings-custom-endpoint-model-alias-label = 模型别名（可选）
+settings-custom-endpoint-add-model = + 添加模型
+settings-custom-endpoint-cancel = 取消
+settings-custom-endpoint-save = 保存
+settings-custom-endpoint-add-endpoint = 添加端点
+settings-custom-router-open-file = 打开文件
+settings-custom-router-edit = 编辑
+settings-custom-router-delete = 删除
+settings-custom-router-complexity-routing = 基于复杂度路由
+settings-custom-router-prompt-routing = 基于提示词路由
+settings-custom-router-default = 默认：
+settings-custom-router-easy = 简单：
+settings-custom-router-medium = 中等：
+settings-custom-router-hard = 困难：
+settings-custom-router-rule-singular = 1 条规则
+settings-custom-router-rule-plural = { $count } 条规则
+
+
+# Additional Zap-compatible messages imported during localization completion.
+app-tagline = 面向个人与团队的本地智能终端
+
+agent-management-filter-all-tooltip = 查看你的智能体任务以及所有共享的团队任务
+
+agent-management-filter-personal = 个人
+
+agent-management-filter-personal-tooltip = 查看你创建的智能体任务
+
+agent-management-get-started = 开始使用
+
+agent-management-view-agents = 查看智能体
+
+agent-management-clear-filters = 清除筛选
+
+agent-management-clear-all = 全部清除
+
+agent-management-new-agent = 新建智能体
+
+agent-management-status = 状态
+
+agent-management-source = 来源
+
+agent-management-created-on = 创建时间
+
+agent-management-has-artifact = 包含产物
+
+agent-management-harness = 执行器
+
+agent-management-environment = 环境
+
+agent-management-created-by = 创建者
+
+agent-management-last-24-hours = 最近 24 小时
+
+agent-management-past-3-days = 最近 3 天
+
+agent-management-last-week = 最近一周
+
+agent-management-artifact-pull-request = Pull Request
+
+agent-management-artifact-plan = 计划
+
+agent-management-artifact-screenshot = 截图
+
+agent-management-artifact-file = 文件
+
+agent-management-source-scheduled = 定时
+
+agent-management-source-local-agent = Warp（本地智能体）
+
+agent-management-source-cloud-agent = Warp（本地智能体）
+
+agent-management-source-oz-web = Oz Web
+
+agent-management-source-github-action = GitHub Action
+
+agent-management-no-session-available = 无可用会话
+
+agent-management-session-expired = 会话已过期
+
+agent-management-session-expired-tooltip = 会话会在一周后过期，且无法再打开。
+
+agent-management-metadata-source = 来源：{ $source }
+
+agent-management-metadata-harness = 执行器：{ $harness }
+
+agent-management-metadata-run-time = 运行时长：{ $run_time }
+
+agent-management-metadata-credits-used = 已用额度：{ $usage }
+
+agent-management-environment-selected = 环境：{ $environment }
+
+agent-management-loading-cloud-runs = 正在加载智能体运行
+
+# =============================================================================
+# SECTION: workspace-runtime (Owner: agent-i18n-remaining)
+# =============================================================================
+
+pane-get-started-title = 开始使用
+
+pane-new-tab-title = 新建标签页
+
+# =============================================================================
+# SECTION: terminal-runtime (Owner: agent-i18n-remaining)
+# =============================================================================
+
+ssh-remote-choice-title = 为此远程会话选择体验：
+
+ssh-remote-choice-install-extension = 安装 Warp 的 SSH 扩展
+
+ssh-remote-choice-install-extension-desc = 安装 Warp 扩展以在此会话中启用文件浏览、代码评审和智能命令补全等智能体功能。
+
+ssh-remote-choice-continue-without-installing = 不安装并继续
+
+ssh-remote-choice-continue-without-installing-desc = 你仍可获得 Warp 化体验，但不包含智能体功能。
+
+ssh-remote-choice-manage-warpify-settings = 管理 Warpify 设置
+
+ai-document-show-version-history = 显示版本历史
+
+ai-document-update-agent = 更新智能体
+
+ai-document-save-and-sync-tooltip = 保存并将此计划自动同步到你的 Warp Drive
+
+ai-document-show-in-warp-drive = 在 Warp Drive 中查看
+
+ai-document-save-as-markdown-file = 另存为 markdown 文件
+
+ai-document-attach-to-active-session = 附加到当前会话
+
+ai-document-copy-plan-id = 复制计划 ID
+
+ai-document-plan-id-copied = 计划 ID 已复制到剪贴板
+
+ai-conversation-view-in-oz = 在 Oz 中查看
+
+ai-conversation-view-in-oz-tooltip = 在 Oz Web 应用中查看此运行
+
+ai-artifact-prepare-download-failed = 准备文件下载失败。
+
+ai-rule-add-rule = 添加规则
+
+ai-rule-edit-rule = 编辑规则
+
+ai-rule-delete-rule = 删除规则
+
+ai-aws-refresh-credentials = 刷新 AWS 凭据
+
+ai-ask-user-question-placeholder = 输入答案后按 Enter
+
+ai-ask-user-questions-skipped = 已跳过问题
+
+ai-ask-user-answered-question = 已回答问题
+
+ai-ask-user-answered-all-questions = 已回答全部 { $total } 个问题
+
+ai-ask-user-answered-count = 已回答 { $answered_count } / { $total } 个问题
+
+ai-code-diff-requested-edit-title = 请求的编辑
+
+ai-cloud-setup-visit-oz = 访问 Oz
+
+ai-inline-code-diff-review-changes = 查看更改
+
+ai-execution-profile-name-placeholder = 例如 "YOLO code"
+
+ai-execution-profile-delete-profile = 删除配置
+
+ai-notifications-mark-all-as-read = 全部标为已读
+
+ai-assistant-copy-transcript-tooltip = 复制转录内容到剪贴板
+
+code-comment = 评论
+
+code-copy-file-path = 复制文件路径
+
+code-select-all = 全选
+
+code-replace-all = 全部替换
+
+code-goto-line-placeholder = 行号:列号
+
+code-open-file-unavailable-remote-tooltip = 远程会话无法打开文件
+
+code-view-markdown-preview = 查看 Markdown 预览
+
+markdown-display-mode-rendered = 预览
+
+markdown-display-mode-raw = 源码
+
+code-review-commit-and-create-pr = 提交并创建 PR
+
+notebook-link-text-placeholder = 文本
+
+notebook-link-url-placeholder = 链接（网页或文件）
+
+notebook-block-embed = 嵌入
+
+notebook-block-divider = 分割线
+
+notebook-insert-block-tooltip = 插入块
+
+notebook-refresh-notebook = 刷新笔记
+
+notebook-refresh-file = 刷新文件
+
+notebook-open-in-editor = 在编辑器中打开
+
+notebook-sign-in-to-edit = 登录后编辑
+
+editor-custom-keybinding = 自定义...
+
+editor-change-keybinding = 更改快捷键
+
+autosuggestion-ignore-this-suggestion = 忽略此建议
+
+codex-use-latest-model = 使用最新 Codex 模型
+
+zap-launch-visit-repo = 访问仓库
+
+zap-launch-title = Warp 现已开源
+
+zap-launch-description = 你和我们的社区现在可以使用智能体优先的工作流参与构建 Warp。
+
+zap-launch-contribute-title = 参与贡献
+
+zap-launch-contribute-description = Warp 客户端代码现已开源。你可以先使用 /feedback skill 创建 issue，并阅读这里的贡献指南。
+
+zap-launch-contribute-link-text = 这里
+
+zap-launch-oad-title = 开放自动化开发
+
+zap-launch-oad-description = Warp 仓库由智能体优先的本地工作流管理，并由 Oz 本地智能体体验提供支持。
+
+zap-launch-auto-model-title = 介绍「auto（开放权重）」
+
+zap-launch-auto-model-description = 我们新增了一个 auto 模型，可为任务选择最佳开放权重模型，例如 Kimi 或 MiniMax。
+
+hoa-see-whats-new = 查看新变化
+
+hoa-finish = 完成
+
+session-config-get-warping = 开始使用 Warp
+
+uri-custom-uri-invalid = 自定义 URI 无效。
+
+context-node-install-nvm = 安装 nvm
+
+context-node-install-node = nvm install node
+
+context-node-installed = 已安装
+
+context-chip-change-git-branch = 切换 Git 分支
+
+context-chip-view-pull-request = 查看 Pull Request
+
+context-chip-change-working-directory = 更改工作目录
+
+context-chip-working-directory = 工作目录
+
+drive-sharing-only-people-invited = 仅受邀者
+
+drive-sharing-anyone-with-link = 拥有链接的任何人
+
+drive-sharing-only-invited-teammates = 仅限本地访问
+
+drive-sharing-teammates-with-link = 拥有链接的本地访问
+
+code-review-tooltip-show-file-navigation = 显示文件导航
+
+code-review-discard-changes = 放弃更改
+
+code-review-create-pr = 创建 PR
+
+code-review-add-diff-set-context = 将 diff 集添加为上下文
+
+code-review-show-saved-comment = 显示已保存评论
+
+code-review-add-comment = 添加评论
+
+code-review-discard-all = 放弃全部
+
+code-review-initialize-codebase = 初始化代码库
+
+code-review-initialize-codebase-tooltip = 启用代码库索引和 WARP.md
+
+code-review-open-repository = 打开仓库
+
+code-review-open-repository-tooltip = 前往仓库并初始化用于编码
+
+code-review-open-file = 打开文件
+
+code-review-add-file-diff-context = 将文件 diff 添加为上下文
+
+code-review-copy-file-path = 复制文件路径
+
+code-review-no-open-changes = 没有打开的变更
+
+code-review-header-reviewing-changes = 正在查看代码变更
+
+code-review-search-diff-placeholder = 搜索要比较的 diff 集或分支…
+
+code-review-one-comment = 1 条评论
+
+code-review-copy-text = 复制文本
+
+code-review-file-level-comment-cannot-edit = 暂不支持编辑文件级评论。
+
+code-review-outdated-comment-cannot-edit = 无法编辑已过期评论。
+
+code-review-view-in-github = 在 GitHub 中查看
+
+notebook-menu-attach-active-session = 附加到当前会话
+
+object-menu-open-on-desktop = 在桌面端打开
+
+notebook-tooltip-restore-from-trash = 从废纸篓恢复笔记
+
+notebook-tooltip-copy-to-personal = 将笔记内容复制到你的个人工作区
+
+notebook-copy-to-personal = 复制到个人空间
+
+notebook-tooltip-copy-to-clipboard = 将笔记内容复制到剪贴板
+
+notebook-copy-all = 全部复制
+
+object-toast-link-copied = 链接已复制到剪贴板
+
+drive-toast-finished-exporting = 对象导出完成
+
+# =============================================================================
+# SECTION: remaining-settings-tabs-env (Owner: agent-i18n-remaining)
+# =============================================================================
+
+tab-config-open-tab = 打开标签页
+
+tab-config-make-default = 设为默认
+
+tab-config-already-default = 已是默认
+
+tab-config-edit-config = 编辑配置
+
+env-vars-restore-tooltip = 从废纸篓恢复环境变量
+
+env-vars-variables-label = 变量
+
+# =============================================================================
+# SECTION: onboarding-callout (Owner: agent-i18n-remaining)
+# =============================================================================
+
+onboarding-callout-meet-input-title = 认识 Warp 输入框
+
+onboarding-callout-meet-input-text-prefix = 你的终端输入框同时支持终端命令和智能体提示，并会自动识别你的输入类型。使用
+
+onboarding-callout-meet-input-text-suffix = 可将输入锁定为智能体模式（自然语言）或终端模式（命令）。
+
+onboarding-callout-talk-agent-title = 与智能体对话
+
+onboarding-callout-talk-agent-text = 你可以直接输入自然语言来使用智能体。提交下方查询即可开始：这个仓库里有哪些测试？它们是如何组织的？覆盖了哪些内容？
+
+onboarding-callout-skip = 跳过
+
+onboarding-callout-submit = 提交
+
+onboarding-callout-finish = 完成
+
+onboarding-callout-meet-terminal-title = 认识你的终端输入框
+
+onboarding-callout-meet-updated-terminal-title = 认识升级后的终端输入框
+
+onboarding-callout-meet-terminal-text-prefix = 你可以在终端中运行命令，也可以使用
+
+onboarding-callout-meet-terminal-text-suffix = 来启动智能体或发送给智能体。
+
+onboarding-callout-nl-overrides-title = 自然语言覆盖
+
+onboarding-callout-nl-overrides-text-prefix = 你始终可以使用
+
+onboarding-callout-nl-support-title = 自然语言支持
+
+onboarding-callout-nl-support-text-prefix = 默认情况下自然语言输入处于关闭状态。启用后，你可以直接用自然语言输入请求，Warp 会为智能体自动识别查询。你也始终可以使用
+
+onboarding-callout-enable-nl-detection = 启用自然语言识别
+
+onboarding-callout-new-agent-title = 认识 Warp 全新的智能体体验
+
+onboarding-callout-new-agent-text = 智能体对话现在会作为终端之外的独立视图存在。你可以随时按 ESC 返回终端。
+
+onboarding-callout-updated-agent-input-title = 升级后的智能体输入框
+
+onboarding-callout-updated-agent-input-project-text = 默认情况下，你的智能体输入框会同时识别自然语言和命令。使用 ! 可将输入锁定为 bash 模式以编写命令。\n\n提交下方查询即可让智能体初始化此项目，或按 ⊗ 清空输入后自行开始！
+
+onboarding-callout-skip-initialization = 跳过初始化
+
+onboarding-callout-initialize = 初始化
+
+onboarding-callout-updated-agent-input-text = 默认情况下，你的智能体输入框会同时识别自然语言和命令。使用 ! 可将输入锁定为 bash 模式以编写命令。
+
+onboarding-callout-back-terminal = 返回终端
+
+# =============================================================================
+# SECTION: language (Owner: foundation)
+# =============================================================================
+
+banner-dont-show-again = 不再显示
+
+
+# =============================================================================
+# SECTION: quit-warning (Owner: agent-quit-warning)
+# Files: app/src/quit_warning/mod.rs
+# =============================================================================
+
+# ---- 对话框标题 ----
+
+quit-warning-title-pane = 关闭窗格？
+
+quit-warning-title-tab-singular = 关闭标签页？
+
+quit-warning-title-tab-plural = 关闭标签页？
+
+quit-warning-title-window = 关闭窗口？
+
+quit-warning-title-app = 退出 Warp？
+
+quit-warning-title-editor-tab = 保存更改？
+
+# ---- 按钮 ----
+
+quit-warning-button-confirm-close = 确定关闭
+
+quit-warning-button-confirm-quit = 确定退出
+
+quit-warning-button-save = 保存
+
+quit-warning-button-discard = 不保存
+
+quit-warning-button-show-processes = 查看运行中的进程
+
+quit-warning-button-cancel = 取消
+
+# ---- 提示正文 ----
+
+quit-warning-suffix-tab = { " " }（此标签页）。
+
+quit-warning-suffix-window = { " " }（此窗口）。
+
+quit-warning-suffix-pane = { " " }（此窗格）。
+
+quit-warning-suffix-default = 。
+
+quit-warning-processes-running = 你有 { $count } 个进程正在运行
+
+quit-warning-processes-in-windows = ，分布在 { $count } 个窗口
+
+quit-warning-processes-in-tabs = ，分布在 { $count } 个标签页
+
+quit-warning-shared-sessions = 你正在共享 { $count } 个会话
+
+quit-warning-unsaved-changes = 你有未保存的文件更改
+
+quit-warning-unsaved-editor-tab = 是否保存对 { $file } 所做的更改？如果不保存，这些更改将被丢弃。
+
+quit-warning-unsaved-editor-tab-fallback-name = 此文件
+
+# --- ANCHOR-SUB-RULES-PAGE (agent-rules-page) ---
+# Manage Rules 页面（Warp Drive 中的 AI Fact Collection）。
+
+rules-collection-name = 规则
+
+# --- ANCHOR-SUB-KEYBINDING-DESC (agent-keybinding-descriptions) ---
+# 键盘快捷键设置页 / 命令面板里每个 binding 的 description 文案。
+# binding name（如 `workspace:open_settings_file`）是协议字段（用户自定义快捷键持久化用），
+# **不翻译**。
+
+# 标签页 / 会话
+
+keybinding-desc-workspace-cycle-next-session = 切换到下一个标签页
+
+keybinding-desc-workspace-cycle-prev-session = 切换到上一个标签页
+
+keybinding-desc-workspace-add-window = 创建新窗口
+
+keybinding-desc-workspace-new-file = 新建文件
+
+keybinding-desc-workspace-zoom-in = 放大
+
+keybinding-desc-workspace-zoom-out = 缩小
+
+keybinding-desc-workspace-reset-zoom = 重置缩放
+
+keybinding-desc-workspace-increase-font-size = 增大字号
+
+keybinding-desc-workspace-decrease-font-size = 减小字号
+
+keybinding-desc-workspace-reset-font-size = 重置字号为默认值
+
+keybinding-desc-workspace-increase-zoom = 放大缩放级别
+
+keybinding-desc-workspace-decrease-zoom = 缩小缩放级别
+
+keybinding-desc-workspace-reset-zoom-level = 重置缩放级别为默认值
+
+keybinding-desc-workspace-save-launch-config = 保存新启动配置
+
+# 项目浏览器 / 面板
+
+keybinding-desc-workspace-toggle-project-explorer = 切换项目浏览器
+
+keybinding-desc-workspace-toggle-project-explorer-menu = 项目浏览器
+
+keybinding-desc-workspace-show-theme-chooser = 打开主题选择器
+
+keybinding-desc-workspace-toggle-tab-configs-menu = 打开标签页配置菜单
+
+# 切换到第 N 个标签页
+
+keybinding-desc-workspace-activate-1st-tab = 切换到第 1 个标签页
+
+keybinding-desc-workspace-activate-2nd-tab = 切换到第 2 个标签页
+
+keybinding-desc-workspace-activate-3rd-tab = 切换到第 3 个标签页
+
+keybinding-desc-workspace-activate-4th-tab = 切换到第 4 个标签页
+
+keybinding-desc-workspace-activate-5th-tab = 切换到第 5 个标签页
+
+keybinding-desc-workspace-activate-6th-tab = 切换到第 6 个标签页
+
+keybinding-desc-workspace-activate-7th-tab = 切换到第 7 个标签页
+
+keybinding-desc-workspace-activate-8th-tab = 切换到第 8 个标签页
+
+keybinding-desc-workspace-activate-last-tab = 切换到最后一个标签页
+
+keybinding-desc-workspace-activate-prev-tab = 激活上一个标签页
+
+keybinding-desc-workspace-activate-next-tab = 激活下一个标签页
+
+# 窗格导航
+
+keybinding-desc-pane-group-navigate-prev = 激活上一个窗格
+
+keybinding-desc-pane-group-navigate-next = 激活下一个窗格
+
+# 鼠标 / 笔记本 / 工作流 / 文件夹
+
+keybinding-desc-workspace-toggle-mouse-reporting = 切换鼠标报告
+
+keybinding-desc-workspace-create-personal-notebook = 新建个人笔记本
+
+keybinding-desc-workspace-create-personal-notebook-menu = 新建个人笔记本
+
+keybinding-desc-workspace-create-personal-workflow = 新建个人工作流
+
+keybinding-desc-workspace-create-personal-workflow-menu = 新建个人工作流
+
+keybinding-desc-workspace-create-personal-folder = 新建个人文件夹
+
+keybinding-desc-workspace-create-personal-folder-menu = 新建个人文件夹
+
+# 新建标签页变体
+
+keybinding-desc-workspace-new-tab = 创建新标签页
+
+keybinding-desc-workspace-new-terminal-tab = 新建终端标签页
+
+keybinding-desc-workspace-new-agent-tab = 新建 Agent 标签页
+
+keybinding-desc-workspace-new-cloud-agent-tab = 新建 Agent 标签页
+
+new-session-create-new-tab = 新建标签页
+
+new-session-create-new-window = 新建窗口
+
+new-session-split-pane-down = 向下拆分窗格
+
+new-session-split-pane-right = 向右拆分窗格
+
+new-session-split-pane-up = 向上拆分窗格
+
+new-session-split-pane-left = 向左拆分窗格
+
+new-session-create-new-tab-with-shell = 新建标签页: { $shell }
+
+new-session-create-new-window-with-shell = 新建窗口: { $shell }
+
+new-session-split-pane-with-shell = 向{ $direction }拆分窗格: { $shell }
+
+keybinding-desc-workspace-toggle-left-panel = 打开左侧面板
+
+keybinding-desc-workspace-toggle-right-panel = 切换代码评审
+
+keybinding-desc-workspace-toggle-right-panel-menu = 切换代码评审
+
+keybinding-desc-workspace-toggle-vertical-tabs = 切换垂直标签页面板
+
+keybinding-desc-workspace-toggle-vertical-tabs-menu = 切换垂直标签页面板
+
+keybinding-desc-workspace-left-panel-agent-conversations = 左侧面板：Agent 对话
+
+keybinding-desc-workspace-left-panel-project-explorer = 左侧面板：项目浏览器
+
+keybinding-desc-workspace-left-panel-global-search = 左侧面板：全局搜索
+
+keybinding-desc-workspace-left-panel-warp-drive = 左侧面板：Warp Drive
+
+keybinding-desc-workspace-left-panel-ssh-manager = 左侧面板：SSH 管理器
+
+keybinding-desc-workspace-left-panel-skill-manager = 左侧面板：Skill 管理器
+
+keybinding-desc-workspace-open-global-search = 打开全局搜索
+
+keybinding-desc-workspace-open-global-search-menu = 全局搜索
+
+keybinding-desc-workspace-toggle-warp-drive = 切换 Warp Drive
+
+keybinding-desc-workspace-toggle-warp-drive-menu = Warp Drive
+
+keybinding-desc-workspace-toggle-conversation-list-view = 切换 Agent 对话列表视图
+
+keybinding-desc-workspace-toggle-conversation-list-view-menu = Agent 对话列表视图
+
+keybinding-desc-workspace-close-panel = 关闭聚焦面板
+
+# 命令面板 / 导航
+
+keybinding-desc-workspace-toggle-command-palette = 切换命令面板
+
+keybinding-desc-workspace-toggle-command-palette-menu = 命令面板
+
+keybinding-desc-workspace-toggle-navigation-palette = 切换导航面板
+
+keybinding-desc-workspace-toggle-navigation-palette-menu = 导航面板
+
+keybinding-desc-workspace-toggle-launch-config-palette = 启动配置面板
+
+keybinding-desc-workspace-toggle-files-palette = 切换文件面板
+
+keybinding-desc-workspace-search-drive = 搜索 Warp Drive
+
+keybinding-desc-workspace-move-tab-left = 标签页左移
+
+keybinding-desc-workspace-move-tab-up = 标签页上移
+
+keybinding-desc-workspace-move-tab-right = 标签页右移
+
+keybinding-desc-workspace-move-tab-down = 标签页下移
+
+# 快捷键设置
+
+keybinding-desc-workspace-toggle-keybindings-page = 切换键盘快捷键
+
+keybinding-desc-workspace-show-keybinding-settings = 打开快捷键编辑器
+
+keybinding-desc-workspace-toggle-block-snackbar = 切换粘性命令头
+
+# 窗口 / 标签页关闭
+
+keybinding-desc-workspace-rename-active-tab = 重命名当前标签页
+
+keybinding-desc-workspace-terminate-app = 退出 Warp
+
+keybinding-desc-workspace-close-window = 关闭窗口
+
+keybinding-desc-workspace-close-active-tab = 关闭当前标签页
+
+keybinding-desc-workspace-close-other-tabs = 关闭其他标签页
+
+keybinding-desc-workspace-close-tabs-right = 关闭右侧的标签页
+
+keybinding-desc-workspace-close-tabs-below = 关闭下方的标签页
+
+# 通知
+
+keybinding-desc-workspace-toggle-notifications-on = 开启通知
+
+keybinding-desc-workspace-toggle-notifications-off = 关闭通知
+
+# 更新 / 更新日志
+
+keybinding-desc-workspace-update-and-relaunch = 安装更新并重启
+
+keybinding-desc-workspace-check-for-updates = 检查更新
+
+keybinding-desc-workspace-view-changelog = 查看最新更新日志
+
+# 资源中心 / Drive 导出 / CLI
+
+keybinding-desc-workspace-toggle-resource-center = 切换资源中心
+
+keybinding-desc-workspace-export-all-warp-drive-objects = 导出所有 Warp Drive 对象
+
+keybinding-desc-workspace-install-cli = 安装 Oz CLI 命令
+
+keybinding-desc-workspace-uninstall-cli = 卸载 Oz CLI 命令
+
+# AI 助手 / agent
+
+keybinding-desc-workspace-toggle-ai-assistant = 切换 Warp AI
+
+# 环境变量 / Prompt
+
+keybinding-desc-workspace-create-personal-env-vars = 新建个人环境变量
+
+keybinding-desc-workspace-create-personal-env-vars-menu = 新建个人环境变量
+
+keybinding-desc-workspace-create-personal-ai-prompt = 新建个人 Prompt
+
+keybinding-desc-workspace-create-personal-ai-prompt-menu = 新建个人 Prompt
+
+# 焦点 / 导入
+
+keybinding-desc-workspace-shift-focus-left = 切换焦点到左侧面板
+
+keybinding-desc-workspace-shift-focus-right = 切换焦点到右侧面板
+
+keybinding-desc-workspace-import-to-personal-drive = 导入到个人 Drive
+
+# Drive / 仓库 / AI Rules / MCP
+
+keybinding-desc-workspace-open-repository = 打开仓库
+
+keybinding-desc-workspace-open-repository-menu = 打开仓库
+
+keybinding-desc-workspace-open-ai-fact-collection = 打开 AI Rules
+
+keybinding-desc-workspace-open-mcp-servers = 打开 MCP 服务器
+
+keybinding-desc-workspace-jump-to-latest-toast = 跳转到最新 agent 任务
+
+keybinding-desc-workspace-toggle-notification-mailbox = 切换通知邮箱
+
+# 设置页面
+
+keybinding-desc-workspace-show-settings = 打开设置
+
+keybinding-desc-workspace-show-settings-menu = 设置
+# Warp：keybinding-desc-workspace-show-settings-account 随 Account 设置页一同删除。
+
+keybinding-desc-workspace-show-settings-appearance = 打开设置：外观
+
+keybinding-desc-workspace-show-settings-appearance-menu = 外观...
+
+keybinding-desc-workspace-show-settings-features = 打开设置：功能
+
+keybinding-desc-workspace-show-settings-shared-blocks = 打开设置：共享命令块
+
+keybinding-desc-workspace-show-settings-shared-blocks-menu = 查看共享命令块...
+
+keybinding-desc-workspace-show-settings-keyboard-shortcuts = 打开设置：键盘快捷键
+
+keybinding-desc-workspace-show-settings-keyboard-shortcuts-menu = 配置键盘快捷键...
+
+keybinding-desc-workspace-show-settings-about = 打开设置：关于
+
+keybinding-desc-workspace-show-settings-about-menu = 关于 Warp
+
+keybinding-desc-workspace-show-settings-warpify = 打开设置：Warpify
+
+keybinding-desc-workspace-show-settings-warpify-menu = 配置 Warpify...
+
+keybinding-desc-workspace-show-settings-ai = 打开设置：AI
+
+keybinding-desc-workspace-show-settings-code = 打开设置：代码
+
+keybinding-desc-workspace-show-settings-referrals = 打开设置：推荐
+
+keybinding-desc-workspace-show-settings-environments = 打开设置：环境
+
+keybinding-desc-workspace-show-settings-mcp-servers = 打开设置：MCP 服务器
+
+keybinding-desc-workspace-open-settings-file = 打开设置文件
+
+# 溢出菜单 / 外部链接
+
+keybinding-desc-workspace-link-to-slack = 加入我们的 Slack 社区（打开外部链接）
+
+keybinding-desc-workspace-link-to-user-docs = 查看用户文档（打开外部链接）
+
+keybinding-desc-workspace-send-feedback = 发送反馈（打开外部链接）
+
+keybinding-desc-workspace-send-feedback-oz = 用 Oz 发送反馈
+
+keybinding-desc-workspace-view-logs = 查看 Warp 日志
+
+keybinding-desc-workspace-link-to-privacy-policy = 查看隐私政策（打开外部链接）
+
+# 输入 / 终端 / 项目相关 binding（注册在 workspace/mod.rs 之外）
+
+keybinding-desc-input-edit-prompt = 编辑 Prompt
+
+keybinding-desc-terminal-attach-block-as-context = 将所选块作为 Agent 上下文附加
+
+keybinding-desc-terminal-attach-text-as-context = 将所选文本作为 Agent 上下文附加
+
+keybinding-desc-terminal-attach-as-context-menu = 将所选内容作为 Agent 上下文附加
+
+keybinding-desc-workspace-init-project = 为 Warp 初始化项目
+
+keybinding-desc-workspace-add-current-folder = 将当前文件夹添加为项目
+
+# Workspace 调试 / crash / 堆分析相关 binding
+
+keybinding-desc-workspace-crash-macos = 触发崩溃（用于测试本地 crash reporting）
+
+keybinding-desc-workspace-crash-other = 触发崩溃（用于测试本地 crash reporting）
+
+keybinding-desc-workspace-log-review-comment-send-status = [调试] 记录当前标签页的评审评论发送状态
+
+keybinding-desc-workspace-panic = 触发 panic（用于测试本地 panic 日志）
+
+keybinding-desc-workspace-open-view-tree-debugger = 打开视图树调试器
+
+keybinding-desc-workspace-view-first-time-user-experience = [调试] 查看首次启动引导体验
+
+keybinding-desc-workspace-undismiss-aws-login-banner = [调试] 取消关闭 AWS 登录提示条
+
+keybinding-desc-workspace-open-oz-launch-modal = [调试] 打开 Oz 启动弹窗
+
+keybinding-desc-workspace-reset-oz-launch-modal-state = [调试] 重置 Oz 启动弹窗状态
+
+keybinding-desc-workspace-open-zap-launch-modal = [调试] 打开 Warp 启动弹窗
+
+keybinding-desc-workspace-reset-zap-launch-modal-state = [调试] 重置 Warp 启动弹窗状态
+
+keybinding-desc-workspace-install-opencode-warp-plugin = [调试] 安装 OpenCode Warp 插件
+
+keybinding-desc-workspace-use-local-opencode-warp-plugin = [调试] 使用本地 OpenCode Warp 插件（仅测试用）
+
+keybinding-desc-workspace-open-session-config-modal = [调试] 打开会话配置弹窗
+
+keybinding-desc-workspace-start-hoa-onboarding-flow = [调试] 启动 HOA 引导流程
+
+keybinding-desc-workspace-sample-process = 采样进程
+
+keybinding-desc-workspace-dump-heap-profile = 导出堆分析（只能执行一次）
+
+# 终端输入相关 binding
+
+keybinding-desc-input-show-network-log = 显示 Warp 网络日志
+
+keybinding-desc-input-clear-screen = 清屏
+
+keybinding-desc-input-toggle-classic-completions = （实验性）切换经典补全模式
+
+keybinding-desc-input-command-search = 命令搜索
+
+keybinding-desc-input-history-search = 历史记录搜索
+
+keybinding-desc-input-open-completions-menu = 打开补全菜单
+
+keybinding-desc-input-workflows = 工作流
+
+keybinding-desc-input-open-ai-command-suggestions = 打开 AI 命令建议
+
+keybinding-desc-input-new-agent-conversation = 新建智能体对话
+
+keybinding-desc-input-trigger-auto-detection = 触发自动识别
+
+keybinding-desc-input-clear-and-reset-ai-context-menu-query = 清空并重置 AI 上下文菜单查询
+
+# 终端视图相关 binding
+
+keybinding-desc-terminal-alternate-paste = 终端备用粘贴
+
+keybinding-desc-terminal-toggle-cli-agent-rich-input = 切换 CLI 智能体富文本输入
+
+keybinding-desc-terminal-warpify-subshell = Warpify 子 shell
+
+keybinding-desc-terminal-warpify-ssh-session = Warpify SSH 会话
+
+keybinding-desc-terminal-accept-prompt-suggestion = 接受 Prompt 建议
+
+keybinding-desc-terminal-cancel-process-windows = 复制文本或取消正在运行的进程
+
+keybinding-desc-terminal-cancel-process = 取消正在运行的进程
+
+keybinding-desc-terminal-focus-input = 聚焦终端输入
+
+keybinding-desc-terminal-paste = 粘贴
+
+keybinding-desc-terminal-copy = 复制
+
+keybinding-desc-terminal-reinput-commands = 重新输入所选命令
+
+keybinding-desc-terminal-reinput-commands-sudo = 以 root 身份重新输入所选命令
+
+keybinding-desc-terminal-find = 在终端中查找
+
+keybinding-desc-terminal-select-bookmark-up = 选择上方最近的书签
+
+keybinding-desc-terminal-select-bookmark-down = 选择下方最近的书签
+
+keybinding-desc-terminal-open-block-context-menu = 打开命令块上下文菜单
+
+keybinding-desc-terminal-toggle-workflows-modal = 切换工作流弹窗
+
+keybinding-desc-terminal-copy-git-branch = 复制 git 分支
+
+keybinding-desc-terminal-clear-blocks = 清空命令块
+
+keybinding-desc-terminal-cursor-word-left = 在执行中的命令内向左移动一个单词
+
+keybinding-desc-terminal-cursor-word-right = 在执行中的命令内向右移动一个单词
+
+keybinding-desc-terminal-cursor-home = 在执行中的命令内移动到行首
+
+keybinding-desc-terminal-cursor-end = 在执行中的命令内移动到行尾
+
+keybinding-desc-terminal-delete-word-left = 在执行中的命令内向左删除一个单词
+
+keybinding-desc-terminal-delete-line-start = 在执行中的命令内删除到行首
+
+keybinding-desc-terminal-delete-line-end = 在执行中的命令内删除到行尾
+
+keybinding-desc-terminal-backward-tabulation = 在执行中的命令内反向跳格
+
+keybinding-desc-terminal-select-previous-block = 选择上一个命令块
+
+keybinding-desc-terminal-select-next-block = 选择下一个命令块
+
+keybinding-desc-terminal-share-selected-block = 分享所选命令块
+
+keybinding-desc-terminal-bookmark-selected-block = 收藏所选命令块
+
+keybinding-desc-terminal-find-within-selected-block = 在所选命令块内查找
+
+keybinding-desc-terminal-copy-command-and-output = 复制命令与输出
+
+keybinding-desc-terminal-copy-command-output = 复制命令输出
+
+keybinding-desc-terminal-copy-command = 复制命令
+
+keybinding-desc-terminal-scroll-up-one-line = 终端输出向上滚动一行
+
+keybinding-desc-terminal-scroll-down-one-line = 终端输出向下滚动一行
+
+keybinding-desc-terminal-scroll-up-one-page = 终端输出向上滚动一页
+
+keybinding-desc-terminal-scroll-down-one-page = 终端输出向下滚动一页
+
+keybinding-desc-terminal-scroll-to-top-of-block = 滚动到所选命令块顶部
+
+keybinding-desc-terminal-scroll-to-bottom-of-block = 滚动到所选命令块底部
+
+keybinding-desc-terminal-select-all-blocks = 选择全部命令块
+
+keybinding-desc-terminal-expand-blocks-above = 向上扩展所选命令块
+
+keybinding-desc-terminal-expand-blocks-below = 向下扩展所选命令块
+
+keybinding-desc-terminal-insert-command-correction = 插入命令纠错
+
+keybinding-desc-terminal-setup-guide = 设置向导
+
+keybinding-desc-terminal-onboarding-warp-input-terminal = [调试] 引导提示：WarpInput - 终端
+
+keybinding-desc-terminal-onboarding-warp-input-project = [调试] 引导提示：WarpInput - 项目
+
+keybinding-desc-terminal-onboarding-warp-input-no-project = [调试] 引导提示：WarpInput - 无项目
+
+keybinding-desc-terminal-onboarding-modality-project = [调试] 引导提示：Modality - 项目
+
+keybinding-desc-terminal-onboarding-modality-no-project = [调试] 引导提示：Modality - 无项目
+
+keybinding-desc-terminal-onboarding-modality-terminal = [调试] 引导提示：Modality - 终端
+
+keybinding-desc-terminal-import-external-settings = 导入外部设置
+
+keybinding-desc-terminal-share-current-session = 分享当前会话
+
+keybinding-desc-terminal-stop-sharing-current-session = 停止分享当前会话
+
+keybinding-desc-terminal-toggle-block-filter = 在所选或最近的命令块上切换块过滤
+
+keybinding-desc-terminal-toggle-sticky-command-header = 在当前面板切换粘性命令头
+
+keybinding-desc-terminal-toggle-autoexecute-mode = 切换自动执行模式
+
+keybinding-desc-terminal-toggle-queue-next-prompt = 切换排队下一条 Prompt
+
+# 面板组相关 binding
+
+keybinding-desc-pane-group-close-current-session = 关闭当前会话
+
+keybinding-desc-pane-group-split-left = 向左分屏
+
+keybinding-desc-pane-group-split-up = 向上分屏
+
+keybinding-desc-pane-group-split-down = 向下分屏
+
+keybinding-desc-pane-group-split-right = 向右分屏
+
+keybinding-desc-pane-group-switch-left = 切换到左侧面板
+
+keybinding-desc-pane-group-switch-right = 切换到右侧面板
+
+keybinding-desc-pane-group-switch-up = 切换到上方面板
+
+keybinding-desc-pane-group-switch-down = 切换到下方面板
+
+keybinding-desc-pane-group-resize-left = 调整面板 > 分隔条左移
+
+keybinding-desc-pane-group-resize-right = 调整面板 > 分隔条右移
+
+keybinding-desc-pane-group-resize-up = 调整面板 > 分隔条上移
+
+keybinding-desc-pane-group-resize-down = 调整面板 > 分隔条下移
+
+keybinding-desc-pane-group-toggle-maximize = 切换最大化当前面板
+
+# 根视图相关 binding
+
+keybinding-desc-root-view-toggle-fullscreen = 切换全屏
+
+keybinding-desc-root-view-enter-onboarding-state = [调试] 进入引导状态
+
+# 工作流视图相关 binding
+
+keybinding-desc-workflow-view-save = 保存工作流
+
+keybinding-desc-workflow-view-close = 关闭
+
+# 编辑器视图 binding desc（由 editor/view/mod.rs、code/editor/view/actions.rs、notebooks/editor/view.rs 共用）
+
+keybinding-desc-editor-copy = 复制
+
+keybinding-desc-editor-cut = 剪切
+
+keybinding-desc-editor-paste = 粘贴
+
+keybinding-desc-editor-undo = 撤销
+
+keybinding-desc-editor-redo = 重做
+
+keybinding-desc-editor-select-left-by-word = 向左按词选择
+
+keybinding-desc-editor-select-right-by-word = 向右按词选择
+
+keybinding-desc-editor-select-left = 向左选中一个字符
+
+keybinding-desc-editor-select-right = 向右选中一个字符
+
+keybinding-desc-editor-select-up = 向上选择
+
+keybinding-desc-editor-select-down = 向下选择
+
+keybinding-desc-editor-select-all = 全选
+
+keybinding-desc-editor-select-to-line-start = 选中到行首
+
+keybinding-desc-editor-select-to-line-end = 选中到行尾
+
+keybinding-desc-editor-select-to-line-start-cap = 选中到行首
+
+keybinding-desc-editor-select-to-line-end-cap = 选中到行尾
+
+keybinding-desc-editor-clear-and-copy-lines = 复制并清除选中行
+
+keybinding-desc-editor-add-next-occurrence = 添加下一处匹配到选区
+
+keybinding-desc-editor-up = 光标上移
+
+keybinding-desc-editor-down = 光标下移
+
+keybinding-desc-editor-left = 光标左移
+
+keybinding-desc-editor-right = 光标右移
+
+keybinding-desc-editor-move-to-line-start = 移动到行首
+
+keybinding-desc-editor-move-to-line-end = 移动到行尾
+
+keybinding-desc-editor-move-to-line-start-short = 移动到行首
+
+keybinding-desc-editor-move-to-line-end-short = 移动到行尾
+
+keybinding-desc-editor-home = 行首
+
+keybinding-desc-editor-end = 行尾
+
+keybinding-desc-editor-cmd-down = 移动到末尾
+
+keybinding-desc-editor-cmd-up = 移动到开头
+
+keybinding-desc-editor-move-to-and-select-buffer-start = 选中并移动到开头
+
+keybinding-desc-editor-move-to-and-select-buffer-end = 选中并移动到末尾
+
+keybinding-desc-editor-move-forward-one-word = 向后移动一个词
+
+keybinding-desc-editor-move-backward-one-word = 向前移动一个词
+
+keybinding-desc-editor-move-forward-one-word-cap = 向后移动一个词
+
+keybinding-desc-editor-move-backward-one-word-cap = 向前移动一个词
+
+keybinding-desc-editor-move-to-paragraph-start = 移动到段落开头
+
+keybinding-desc-editor-move-to-paragraph-end = 移动到段落末尾
+
+keybinding-desc-editor-move-to-paragraph-start-short = 移动到段落开头
+
+keybinding-desc-editor-move-to-paragraph-end-short = 移动到段落末尾
+
+keybinding-desc-editor-move-to-buffer-start = 移动到缓冲区开头
+
+keybinding-desc-editor-move-to-buffer-end = 移动到缓冲区末尾
+
+keybinding-desc-editor-cursor-at-buffer-start = 光标移到缓冲区开头
+
+keybinding-desc-editor-cursor-at-buffer-end = 光标移到缓冲区末尾
+
+keybinding-desc-editor-backspace = 删除前一个字符
+
+keybinding-desc-editor-cut-word-left = 剪切左侧词
+
+keybinding-desc-editor-cut-word-right = 剪切右侧词
+
+keybinding-desc-editor-delete-word-left = 删除左侧词
+
+keybinding-desc-editor-delete-word-right = 删除右侧词
+
+keybinding-desc-editor-cut-all-left = 剪切左侧全部
+
+keybinding-desc-editor-cut-all-right = 剪切右侧全部
+
+keybinding-desc-editor-delete-all-left = 删除左侧全部
+
+keybinding-desc-editor-delete-all-right = 删除右侧全部
+
+keybinding-desc-editor-delete = 删除
+
+keybinding-desc-editor-clear-lines = 清除选中行
+
+keybinding-desc-editor-insert-newline = 插入换行
+
+keybinding-desc-editor-fold = 折叠
+
+keybinding-desc-editor-unfold = 展开
+
+keybinding-desc-editor-fold-selected-ranges = 折叠选中范围
+
+keybinding-desc-editor-insert-last-word-prev-cmd = 插入上一条命令的最后一个词
+
+keybinding-desc-editor-move-backward-one-subword = 向前移动一个子词
+
+keybinding-desc-editor-move-forward-one-subword = 向后移动一个子词
+
+keybinding-desc-editor-select-left-by-subword = 向左按子词选择
+
+keybinding-desc-editor-select-right-by-subword = 向右按子词选择
+
+keybinding-desc-editor-accept-autosuggestion = 接受自动建议
+
+keybinding-desc-editor-inspect-command = 检查命令
+
+keybinding-desc-editor-clear-buffer = 清空命令编辑器
+
+keybinding-desc-editor-add-cursor-above = 在上方添加光标
+
+keybinding-desc-editor-add-cursor-below = 在下方添加光标
+
+keybinding-desc-editor-insert-nonexpanding-space = 插入不可扩展空格
+
+keybinding-desc-editor-vim-exit-insert-mode = 退出 Vim 插入模式
+
+keybinding-desc-editor-toggle-comment = 切换注释
+
+keybinding-desc-editor-go-to-line = 跳转到行
+
+keybinding-desc-editor-find-in-code-editor = 在代码编辑器中查找
+
+# 代码编辑器（Code） binding desc
+
+keybinding-desc-code-save-as = 文件另存为
+
+keybinding-desc-code-close-all-tabs = 关闭所有标签页
+
+keybinding-desc-code-close-saved-tabs = 关闭已保存的标签页
+
+# 欢迎视图 binding desc
+
+keybinding-desc-welcome-terminal-session = 终端会话
+
+keybinding-desc-welcome-add-repository = 添加仓库
+
+# AI 助手面板 binding desc
+
+keybinding-desc-ai-assistant-close = 关闭 Warp AI
+
+keybinding-desc-ai-assistant-focus-terminal-input = 从 Warp AI 切回终端输入
+
+keybinding-desc-ai-assistant-restart = 重启 Warp AI
+
+# 代码审阅 binding desc
+
+keybinding-desc-code-review-save-all = 保存代码审阅中所有未保存的文件
+
+keybinding-desc-code-review-show-find = 在代码审阅中显示查找栏
+
+# 项目按钮 binding desc
+
+keybinding-desc-project-buttons-open-repository = 打开仓库
+
+keybinding-desc-project-buttons-create-new-project = 创建新项目
+
+# 查找视图 binding desc
+
+keybinding-desc-find-next-occurrence = 查找下一处匹配
+
+keybinding-desc-find-prev-occurrence = 查找上一处匹配
+
+# Notebook 文件 / 笔记本 binding desc
+
+keybinding-desc-notebook-focus-terminal-input-from-file = 从文件切回终端输入
+
+keybinding-desc-notebook-reload-file = 重新加载文件
+
+keybinding-desc-notebook-increase-font-size = 增大笔记本字号
+
+keybinding-desc-notebook-decrease-font-size = 减小笔记本字号
+
+keybinding-desc-notebook-reset-font-size = 重置笔记本字号
+
+keybinding-desc-notebook-focus-terminal-input = 从笔记本切回终端输入
+
+keybinding-desc-notebook-fb-increase-font-size = 增大字号
+
+keybinding-desc-notebook-fb-decrease-font-size = 减小字号
+
+# Notebook 编辑器 binding desc（在共享编辑器 key 之外的）
+
+keybinding-desc-nbeditor-deselect-command = 取消选中 shell 命令
+
+keybinding-desc-nbeditor-select-command = 选中光标处的 shell 命令
+
+keybinding-desc-nbeditor-select-previous-command = 选中上一条命令
+
+keybinding-desc-nbeditor-select-next-command = 选中下一条命令
+
+keybinding-desc-nbeditor-run-commands = 运行选中的命令
+
+keybinding-desc-nbeditor-toggle-debug = 切换富文本调试模式
+
+keybinding-desc-nbeditor-debug-copy-buffer = 复制富文本缓冲区
+
+keybinding-desc-nbeditor-debug-copy-selection = 复制富文本选区
+
+keybinding-desc-nbeditor-log-state = 输出编辑器状态日志
+
+keybinding-desc-nbeditor-edit-link = 创建或编辑链接
+
+keybinding-desc-nbeditor-inline-code = 切换行内代码样式
+
+keybinding-desc-nbeditor-strikethrough = 切换删除线样式
+
+keybinding-desc-nbeditor-underline = 切换下划线样式
+
+keybinding-desc-nbeditor-find = 在笔记本中查找
+
+keybinding-desc-nbeditor-next-find-match = 聚焦下一处匹配
+
+keybinding-desc-nbeditor-previous-find-match = 聚焦上一处匹配
+
+keybinding-desc-nbeditor-toggle-regex-find = 切换正则表达式搜索
+
+keybinding-desc-nbeditor-toggle-case-sensitive-find = 切换大小写敏感搜索
+
+# 面板组 / 撤销关闭 binding desc
+
+keybinding-desc-get-started-terminal-session = 终端会话
+
+keybinding-desc-undo-close-reopen-session = 重新打开已关闭的会话
+
+keybinding-desc-right-panel-toggle-maximize-code-review = 切换最大化代码审阅面板
+
+# 工作区输入同步 binding desc
+
+keybinding-desc-workspace-disable-sync-inputs = 停止同步所有面板
+
+keybinding-desc-workspace-toggle-sync-inputs-tab = 切换同步当前标签页所有面板
+
+keybinding-desc-workspace-toggle-sync-inputs-all-tabs = 切换同步所有标签页中的所有面板
+
+# 工作区辅助功能 / 调试 binding desc
+
+keybinding-desc-workspace-a11y-concise = [a11y] 设为简洁辅助播报
+
+keybinding-desc-workspace-a11y-verbose = [a11y] 设为详细辅助播报
+
+keybinding-desc-workspace-copy-access-token = 复制访问令牌到剪贴板
+
+# 环境变量集合 binding desc
+
+keybinding-desc-env-var-collection-close = 关闭
+
+# 鉴权 / 分享模态 binding desc
+
+keybinding-desc-share-block-copy = 复制
+
+keybinding-desc-auth-paste-token = 粘贴
+
+keybinding-desc-conversation-details-copy = 复制
+
+# 终端补充 binding desc
+
+keybinding-desc-terminal-show-history = 显示历史
+
+keybinding-desc-terminal-ask-ai-selection = 就所选内容询问 Warp AI
+
+keybinding-desc-terminal-ask-ai-last-block = 就最近的命令块询问 Warp AI
+
+keybinding-desc-terminal-ask-ai = 询问 Warp AI
+
+keybinding-desc-terminal-load-agent-conversation = 加载智能体模式会话（从剪贴板调试链接）
+
+keybinding-desc-terminal-toggle-session-recording = 切换会话 PTY 录制
+
+# Notebook 编辑器补充
+
+keybinding-desc-nbeditor-select-to-paragraph-start = 选中到段落开头
+
+keybinding-desc-nbeditor-select-to-paragraph-end = 选中到段落末尾
+
+# 杂项 binding desc（收尾批次：常量/LazyLock/动态描述去硬编码）
+
+keybinding-desc-save-file = 保存文件
+
+keybinding-desc-new-agent-pane = 新建 Agent 窗格
+
+keybinding-desc-edit-code-diff = 编辑代码差异
+
+keybinding-desc-edit-requested-command = 编辑请求的命令
+
+keybinding-desc-set-input-mode-agent = 切换输入模式为 Agent 模式
+
+keybinding-desc-set-input-mode-terminal = 切换输入模式为终端模式
+
+keybinding-desc-toggle-hide-cli-responses = 切换隐藏 CLI 回应
+
+keybinding-desc-slash-command = 斜杠命令：{ $name }
+
+keybinding-desc-take-control-of-running-command = 接管正在运行的命令
+
+# --- 终端零状态块（欢迎提示） ---
+
+rules-description = Rules 通过提供结构化指引来增强 Agent，帮助保持一致性、贯彻最佳实践，并适应特定工作流，包括代码库或更宏观的任务。
+
+rules-search-placeholder = 搜索规则
+
+rules-name-placeholder = 例如 Rust 规则
+
+rules-description-placeholder = 例如 不要在 Rust 中使用 unwrap
+
+rules-zero-state-global = 添加规则后，它将显示在这里。
+
+rules-zero-state-project = 为项目生成 WARP.md 规则文件后，它将显示在这里。
+
+rules-disabled-banner-prefix = 你的规则已禁用，不会在会话中作为上下文使用。你可以随时
+
+rules-disabled-banner-link = 重新开启
+
+rules-disabled-banner-suffix = 。
+
+rules-tab-global = 全局
+
+rules-tab-project = 项目级
+
+rules-add-button = 添加
+
+rules-init-project-button = 初始化项目
+
+# --- Agent 视图零状态 + 消息栏 ---
+
+agent-zero-state-title = 新建 Warp Agent 对话
+# Warp 已移除远端 Agent 入口，此 key 实际不会被渲染;保留以匹配 en 兜底链。
+
+agent-zero-state-title-cloud = 新建云端 Agent 对话
+
+agent-zero-state-description = 在下方输入提示开始新的对话
+
+agent-zero-state-description-with-location = 在下方输入提示，于 `{ $location }` 开始新的对话
+
+agent-zero-state-recent-activity = 最近活动
+
+agent-zero-state-hide-hints-tooltip = 隐藏快捷键提示（可在设置中重新开启）
+
+inline-agent-header-prompt-to-interact-command = 提示智能体与 `{ $command }` 交互
+
+inline-agent-header-prompt-to-interact-running-command = 提示智能体与正在运行的命令交互
+
+inline-agent-header-waiting-on-instructions = 智能体正在等待指令
+
+inline-agent-header-waiting-for-command = 智能体正在等待命令退出
+
+inline-agent-header-agent-blocked = 智能体需要你的权限才能继续
+
+inline-agent-header-agent-in-control = 智能体正在控制
+
+inline-agent-header-user-in-control = 用户正在控制
+
+agent-toolbar-edit-agent-toolbelt = 编辑智能体工具带
+
+agent-toolbar-edit-cli-agent-toolbelt = 编辑 CLI 智能体工具带
+
+agent-toolbar-available-chips = 可用控件
+
+agent-message-bar-get-figma-mcp = 获取 Figma MCP
+
+agent-message-bar-enable-figma-mcp = 启用 Figma MCP
+
+agent-message-bar-enabling = 正在启用...
+
+child-agent-default-name = 智能体
+
+agent-zero-state-switch-model = 切换模型
+
+agent-zero-state-go-back-to-terminal = 返回终端
+
+agent-message-bar-for-help = 查看帮助
+
+agent-message-bar-for-commands = 查看命令
+
+agent-message-bar-open-conversation = 打开对话
+
+agent-message-bar-for-code-review = 进入代码评审
+
+agent-message-bar-resume-conversation = 继续对话
+
+agent-message-bar-hide-plan = 隐藏计划
+
+agent-message-bar-view-plans = 查看计划
+
+agent-message-bar-view-plan = 查看计划
+
+agent-message-bar-fork-continue = 分叉并继续
+
+agent-message-bar-new-pane = {" "}新窗格
+
+agent-message-bar-new-tab = {" "}新标签页
+
+agent-message-bar-current-pane = {" "}当前窗格
+
+agent-message-bar-hide-help = 隐藏帮助
+
+agent-message-bar-autodetected-shell-command-prefix = 已自动识别为 shell 命令，{" "}
+
+agent-message-bar-autodetected-shell-command = 已自动识别为 shell 命令
+
+agent-message-bar-override = {" "}覆盖
+
+agent-message-bar-exit-shell-mode = 退出 shell 模式
+
+agent-message-bar-again-stop-exit = 再按一次停止并退出
+
+agent-message-bar-again-exit = 再按一次退出
+
+agent-message-bar-again-start-new-conversation = 再按一次开始新对话
+
+agent-shortcuts-input-shell-command = 输入 shell 命令
+
+agent-shortcuts-slash-commands = 打开斜杠命令
+
+agent-shortcuts-file-paths-context = 添加文件路径和其他上下文
+
+agent-shortcuts-open-code-review = 打开代码评审
+
+agent-shortcuts-toggle-conversation-list = 切换对话列表
+
+agent-shortcuts-search-continue-conversations = 搜索并继续对话
+
+agent-shortcuts-start-new-conversation = 开始新的对话
+
+agent-shortcuts-toggle-auto-accept = 切换自动接受
+
+agent-shortcuts-pause-agent = 暂停 Agent
+
+agent-error-will-resume-when-network-restored = 网络恢复后将继续对话...
+
+agent-error-attempting-resume-conversation = 正在尝试继续对话...
+
+# --- ANCHOR-SUB-TOGGLE-PAIR (settings-toggle-pair) ---
+
+toggle-setting-enable = 启用{ $suffix }
+
+toggle-setting-disable = 禁用{ $suffix }
+
+agent-thinking-display-show-collapse = 设置 Agent 思考展示：展示并折叠
+
+agent-thinking-display-always-show = 设置 Agent 思考展示：始终展示
+
+agent-thinking-display-never-show = 设置 Agent 思考展示：从不展示
+
+# --- ANCHOR-SUB-EXTERNAL-EDITOR (settings-external-editor) ---
+
+menu-pane-copy-link = 复制链接
+
+menu-pane-stop-sharing-session = 停止会话广播
+
+menu-pane-open-on-desktop = 在桌面端打开
+
+# --- 文件树右键菜单（code/file_tree/view.rs） ---
+
+menu-codeeditor-go-to-definition = 跳转到定义
+
+menu-codeeditor-find-references = 查找引用
+
+# --- 共享标签：附加为 agent 上下文（blocklist/view_util.rs） ---
+
+menu-attach-as-agent-context = 附加为 agent 上下文
+
+# --- ANCHOR-SUB-SLASH-COMMANDS (agent-slash-commands) ---
+# 斜杠命令面板的描述与参数提示
+# (app/src/search/slash_command_menu/static_commands/commands.rs)
+
+slash-cmd-agent-desc = 开始新对话
+
+slash-cmd-add-mcp-desc = 添加新的 MCP 服务器
+
+slash-cmd-pr-comments-desc = 拉取 GitHub PR 评审评论
+
+slash-cmd-create-environment-desc = 通过引导式流程创建 Oz 环境（Docker 镜像 + 仓库）
+
+slash-cmd-create-environment-hint = <可选：仓库路径或 GitHub URL>
+
+slash-cmd-docker-sandbox-desc = 创建新的 Docker 沙盒终端会话
+
+slash-cmd-create-new-project-desc = 由 Oz 引导你创建新的代码项目
+
+slash-cmd-create-new-project-hint = <描述你想构建什么>
+
+slash-cmd-open-skill-desc = 在 Warp 内置编辑器中打开技能的 markdown 文件
+
+slash-cmd-skills-desc = 调用技能
+
+slash-cmd-add-prompt-desc = 添加新的智能体提示词
+
+slash-cmd-add-rule-desc = 为智能体添加新的全局规则
+
+slash-cmd-open-file-desc = 在 Warp 代码编辑器中打开文件
+
+slash-cmd-open-file-hint = <path/to/file[:line[:col]]> 或输入「@」搜索
+
+slash-cmd-rename-tab-desc = 重命名当前标签页
+
+slash-cmd-rename-tab-hint = <标签页名称>
+
+slash-cmd-fork-desc = 在新窗格或新标签页中分叉当前对话
+
+slash-cmd-fork-hint = <可选：在分叉后的对话中发送的提示词>
+
+slash-cmd-open-code-review-desc = 打开代码评审
+
+slash-cmd-init-desc = 生成或更新 AGENTS.md 文件
+
+slash-cmd-open-project-rules-desc = 打开项目规则文件（AGENTS.md）
+
+slash-cmd-open-mcp-servers-desc = 打开 MCP 服务器
+
+slash-cmd-open-settings-file-desc = 打开设置文件（TOML）
+
+slash-cmd-changelog-desc = 打开最新更新日志
+
+slash-cmd-open-repo-desc = 切换到另一个已索引的仓库
+
+slash-cmd-open-rules-desc = 查看你的全部全局规则与项目规则
+
+slash-cmd-new-desc = 开始新对话（/agent 的别名）
+
+slash-cmd-model-desc = 切换基础智能体模型
+
+slash-cmd-profile-desc = 切换当前激活的执行配置
+
+slash-cmd-plan-desc = 让智能体调研并为任务创建计划
+
+slash-cmd-plan-hint = <描述你的任务>
+
+slash-cmd-compact-desc = 通过摘要对话历史来释放上下文
+
+slash-cmd-compact-hint = <可选：自定义摘要指令>
+
+slash-cmd-compact-and-desc = 压缩对话并随后发送一条后续提示词
+
+slash-cmd-compact-and-hint = <压缩后要发送的提示词>
+
+slash-cmd-queue-desc = 排队一条提示词，在智能体完成响应后再发送
+
+slash-cmd-queue-hint = <智能体完成后要发送的提示词>
+
+slash-cmd-fork-and-compact-desc = 分叉当前对话并在分叉副本中压缩
+
+slash-cmd-fork-and-compact-hint = <可选：压缩后要发送的提示词>
+
+slash-cmd-fork-from-desc = 从特定查询处分叉对话
+
+slash-cmd-remote-control-desc = 为此会话启动远程控制
+
+slash-cmd-conversations-desc = 打开对话历史
+
+slash-cmd-prompts-desc = 搜索已保存的提示词
+
+slash-cmd-rewind-desc = 倒回到对话中的上一个节点
+
+slash-cmd-export-to-clipboard-desc = 以 markdown 格式将当前对话导出到剪贴板
+
+slash-cmd-export-to-file-desc = 将当前对话导出为 markdown 文件
+
+slash-cmd-export-to-file-hint = <可选：文件名>
+
+# --- ANCHOR-SUB-PROMPT-TIPS ---
+# 提示词编辑弹窗（app/src/prompt/editor_modal.rs）
+
+prompt-editor-title = 编辑提示词
+
+prompt-editor-warp-prompt-section = Warp 终端提示词
+
+prompt-editor-shell-prompt-section = Shell 提示符（PS1）
+
+prompt-editor-restore-default = 恢复默认
+
+prompt-editor-same-line-prompt = 同行提示词
+
+prompt-editor-separator = 分隔符
+
+prompt-editor-cancel = 取消
+
+prompt-editor-save-changes = 保存更改
+
+# 欢迎提示（app/src/tips/tip_view.rs）
+
+welcome-tips-command-palette-title = 命令面板
+
+welcome-tips-command-palette-description = 无需双手离开键盘，即可轻松发现 Warp 的全部功能。
+
+welcome-tips-split-pane-title = 拆分窗格
+
+welcome-tips-split-pane-description = 将标签页拆分为多个窗格，创建理想布局。
+
+welcome-tips-history-search-title = 历史搜索
+
+welcome-tips-history-search-description = 查找、编辑并重新运行之前执行过的命令。
+
+welcome-tips-ai-command-search-title = AI 命令搜索
+
+welcome-tips-ai-command-search-description = 用自然语言生成 shell 命令。
+
+welcome-tips-theme-picker-title = 主题选择器
+
+welcome-tips-theme-picker-description = 选择内置主题，让 Warp 更符合你的风格。也可以创建自己的主题。
+
+welcome-tips-shortcut-label = 快捷键
+
+welcome-tips-skip = 跳过欢迎提示
+
+welcome-tips-complete-title = 完成！
+
+welcome-tips-complete-description = 欢迎提示已完成，做得不错！
+
+welcome-tips-close = 关闭欢迎提示
+
+# --- ANCHOR-SUB-SMALL-DIALOGS ---
+# 倒回确认弹窗（app/src/workspace/rewind_confirmation_dialog.rs）
+
+rewind-dialog-title = 倒回
+
+rewind-dialog-body = 确定要倒回吗？这会将你的代码和对话恢复到此节点之前，并取消智能体当前正在运行的任何命令。原始对话的副本将保存到你的对话历史中。
+
+rewind-dialog-info = 倒回不会影响手动编辑或通过 shell 命令编辑的文件。
+
+rewind-dialog-cancel = 取消
+
+rewind-dialog-confirm = 倒回
+
+# --- ANCHOR-SUB-SEARCH-PALETTES ---
+# 搜索面板（app/src/search/command_palette/view.rs, app/src/search/welcome_palette/view.rs）
+
+command-palette-search-placeholder = 搜索命令
+
+command-palette-no-results = 未找到结果
+
+command-palette-toast-cannot-switch-conversations = 智能体正在监控命令时，无法切换对话。
+
+command-palette-toast-cannot-start-new-conversation = 智能体正在监控命令时，无法开始新对话。
+
+command-palette-zero-state-recent = 最近使用
+
+command-palette-zero-state-suggested = 推荐
+
+welcome-palette-search-placeholder = 编码、构建，或搜索任意内容...
+
+welcome-palette-no-results = 未找到结果
+
+search-filter-placeholder-history = 搜索历史记录
+
+search-filter-placeholder-workflows = 搜索工作流
+
+search-filter-placeholder-agent-mode-workflows = 搜索提示词
+
+search-filter-placeholder-notebooks = 搜索笔记本
+
+search-filter-placeholder-plans = 搜索计划
+
+search-filter-placeholder-natural-language = 例如：替换文件中的字符串
+
+search-filter-placeholder-actions = 搜索操作
+
+search-filter-placeholder-sessions = 搜索会话
+
+search-filter-placeholder-conversations = 搜索对话
+
+search-filter-placeholder-historical-conversations = 搜索历史对话
+
+search-filter-placeholder-launch-configurations = 搜索启动配置
+
+search-filter-placeholder-drive = 搜索 Drive 中的对象
+
+search-filter-placeholder-environment-variables = 搜索环境变量
+
+search-filter-placeholder-prompt-history = 搜索提示词历史
+
+search-filter-placeholder-files = 搜索文件
+
+search-filter-placeholder-commands = 搜索命令
+
+search-filter-placeholder-blocks = 搜索命令块
+
+search-filter-placeholder-code = 搜索代码符号
+
+search-filter-placeholder-rules = 搜索 AI 规则
+
+search-filter-placeholder-repos = 搜索代码仓库
+
+search-filter-placeholder-diff-sets = 搜索差异集
+
+search-filter-placeholder-static-slash-commands = 搜索静态斜杠命令
+
+search-filter-placeholder-skills = 搜索技能
+
+search-filter-placeholder-base-models = 搜索基础模型
+
+search-filter-placeholder-full-terminal-use-models = 搜索完整终端使用模型
+
+search-filter-placeholder-current-directory-conversations = 搜索当前目录中的对话
+
+search-filter-display-history = 历史记录
+
+search-filter-display-workflows = 工作流
+
+search-filter-display-agent-mode-workflows = 提示词
+
+search-filter-display-notebooks = 笔记本
+
+search-filter-display-plans = 计划
+
+search-filter-display-natural-language = AI 命令建议
+
+search-filter-display-actions = 操作
+
+search-filter-display-sessions = 会话
+
+search-filter-display-conversations = 对话
+
+search-filter-display-launch-configurations = 启动配置
+
+search-filter-display-drive = Warp Drive
+
+search-filter-display-environment-variables = 环境变量
+
+search-filter-display-prompt-history = 提示词历史
+
+search-filter-display-files = 文件
+
+search-filter-display-commands = 命令
+
+search-filter-display-blocks = 命令块
+
+search-filter-display-code = 代码
+
+search-filter-display-rules = 规则
+
+search-filter-display-repos = 仓库
+
+search-filter-display-diff-sets = 差异集
+
+search-filter-display-static-slash-commands = 斜杠命令
+
+search-filter-display-historical-conversations = 历史对话
+
+search-filter-display-skills = 技能
+
+search-filter-display-base-models = 基础模型
+
+search-filter-display-full-terminal-use-models = 完整终端使用模型
+
+search-filter-display-current-directory-conversations = 当前目录对话
+
+search-results-menu-no-results = 未找到结果
+
+search-results-menu-prompts-title = 提示词
+
+ai-context-diffset-uncommitted-changes = 未提交的更改
+
+ai-context-diffset-changes-vs-main-branch = 与 main 分支相比的更改
+
+ai-context-diffset-changes-vs-branch = 与 { $branch } 相比的更改
+
+ai-context-diffset-uncommitted-changes-description = 工作目录中所有未提交的更改
+
+ai-context-diffset-changes-vs-main-branch-description = 与 main 分支相比的所有更改
+
+ai-context-diffset-changes-vs-branch-description = 与 { $branch } 相比的所有更改
+
+ai-context-code-search-failed = 代码搜索失败
+
+ai-context-files-directory-accessibility-label = 目录：{ $path }
+
+ai-context-files-file-accessibility-label = 文件：{ $path }
+
+ai-context-blocks-just-now = 刚刚
+
+ai-context-blocks-minutes-ago = { $count } 分钟前
+
+ai-context-blocks-hours-ago = { $count } 小时前
+
+ai-context-blocks-days-ago = { $count } 天前
+
+ai-context-blocks-no-output = 无输出
+
+ai-context-blocks-accessibility-label = 命令块：{ $command }
+
+# --- ANCHOR-SUB-DRIVE-NAMING-IMPORT ---
+# Drive 命名弹窗（app/src/drive/cloud_object_naming_dialog.rs）
+
+drive-naming-notebook-name = 笔记本名称
+
+drive-naming-folder-name = 文件夹名称
+
+drive-naming-collection-name = 集合名称
+
+drive-naming-create = 创建
+
+drive-naming-cancel = 取消
+
+drive-naming-rename = 重命名
+
+# Drive 导入弹窗（app/src/drive/import/modal.rs, app/src/drive/import/modal_body.rs）
+
+drive-import-title = 导入
+
+drive-import-close = 关闭
+
+drive-import-cancel = 取消
+
+drive-import-preparing = 正在准备...
+
+drive-import-choose-files = 选择文件...
+
+drive-import-learn-file-support = 了解文件支持和格式设置
+
+drive-import-file-upload-error = 文件上传到服务器失败
+
+drive-import-folder-upload-error = 文件夹上传到服务器失败
+
+# Drive 主面板和 workflow 编辑器（app/src/drive/index.rs, app/src/drive/workflows/*）
+
+drive-title = Drive
+
+drive-environment-variables = 环境变量
+
+drive-folder = 文件夹
+
+drive-notebook = 笔记本
+
+drive-workflow = workflow
+
+drive-prompt = 提示词
+
+drive-import = 导入
+
+drive-remove = 移除
+
+drive-new-folder = 新建文件夹
+
+drive-new-notebook = 新建笔记本
+
+drive-new-workflow = 新建 workflow
+
+drive-new-prompt = 新建提示词
+
+drive-new-environment-variables = 新建环境变量
+
+drive-offline-banner = 你已离线。部分文件将为只读。
+
+drive-sort-by = 排序方式
+
+drive-retry-sync = 重试同步
+
+drive-empty-trash = 清空废纸篓
+
+drive-trash-section-title = 废纸篓
+
+drive-trash-title = 废纸篓
+
+drive-trash-deletion-warning = 废纸篓中的项目将在 30 天后永久删除。
+
+drive-team-space-zero-state = 本地版不提供团队空间。请在个人空间管理 workflow 和笔记本。
+
+drive-sign-up-storage-limit = 本地存储上限会在此设备上生效。
+
+drive-local-storage-limit-description = 本地存储上限会在此设备上生效。请移除不再需要的项目，为新的 Warp Drive 对象腾出空间。
+
+drive-sign-up = 本地管理
+
+drive-copy-link = 复制链接
+
+drive-collapse-all = 全部折叠
+
+drive-revert-to-server = 恢复为服务器版本
+
+drive-attach-to-active-session = 附加到活动会话
+
+drive-copy-prompt = 复制提示词
+
+drive-copy-workflow-text = 复制 workflow 文本
+
+drive-copy-id = 复制 ID
+
+drive-copy-variables = 复制变量
+
+drive-load-in-subshell = 在子 shell 中加载
+
+drive-delete-forever = 永久删除
+
+drive-rename = 重命名
+
+drive-retry = 重试
+
+drive-move-to-space = 移动到 { $space }
+
+drive-open-on-desktop = 在桌面端打开
+
+drive-duplicate = 复制副本
+
+drive-export = 导出
+
+drive-trash-menu = 移到废纸篓
+
+drive-open = 打开
+
+drive-edit = 编辑
+
+drive-restore = 恢复
+
+drive-compare-plans = 比较套餐
+
+drive-manage-billing = 管理账单
+
+drive-object-type-notebook-plural = 笔记本
+
+drive-object-type-workflow-plural = workflow
+
+drive-object-type-folder-plural = 文件夹
+
+drive-object-type-env-var-collection-plural = 环境变量集合
+
+drive-object-type-object-plural = 对象
+
+drive-object-type-notebooks = 笔记本
+
+drive-object-type-workflows = workflow
+
+drive-object-type-environment-variables = 环境变量
+
+drive-object-type-folders = 文件夹
+
+drive-object-type-agent-workflows = Agent workflow
+
+drive-object-type-ai-fact = AI 事实
+
+drive-object-type-rules = 规则
+
+drive-object-type-mcp-server = MCP 服务器
+
+drive-object-type-mcp-servers = MCP 服务器
+
+drive-shared-object-limit-hit-banner-prefix = 你已达到本地 { $object_type } 数量上限。
+
+drive-shared-object-limit-hit-banner = 你已达到本地 { $object_type } 数量上限。
+
+drive-payment-issue-banner-prefix = 由于订阅付款问题，共享对象已受限。
+
+drive-payment-issue-banner-admin = 由于订阅付款问题，共享对象已受限。请更新付款信息以恢复访问。
+
+drive-payment-issue-banner-admin-enterprise = 由于订阅付款问题，共享对象已受限。请联系 support@warp.dev 恢复访问。
+
+drive-payment-issue-banner-nonadmin = 由于订阅付款问题，共享对象已受限。请联系团队管理员恢复访问。
+
+drive-empty-trash-title = 确定要清空废纸篓吗？
+
+drive-empty-trash-body = 此操作无法撤销。
+
+drive-empty-trash-confirm = 是，清空废纸篓
+
+drive-empty-trash-cancel = 取消
+
+workflow-title-placeholder = 未命名 workflow
+
+workflow-description-placeholder = 添加描述
+
+workflow-title-input-placeholder = 添加标题
+
+workflow-description-input-placeholder = 添加描述
+
+workflow-new-argument = 新增参数
+
+workflow-arguments-label = 参数
+
+workflow-argument-description-placeholder = 描述
+
+workflow-argument-value-placeholder = 值（可选）
+
+workflow-default-value-placeholder = 默认值（可选）
+
+workflow-agent-mode-query-placeholder = 在此输入你的提示...（例如，「创建一个按日期排序对象数组的函数」或「帮我调试这个 React 组件」）。
+
+workflow-save = 保存 workflow
+
+workflow-unsaved-changes = 你有未保存的更改。
+
+workflow-keep-editing = 继续编辑
+
+workflow-discard-changes = 放弃更改
+
+workflow-ai-assist-autofill = 自动填充
+
+workflow-ai-assist-loading = 加载中
+
+workflow-ai-assist-tooltip = 使用 Warp AI 生成标题、描述或参数
+
+workflow-tooltip-restore-from-trash = 从废纸篓恢复 workflow
+
+workflow-ai-assist-error-byop-required = 自动填充需要 BYOP 模型。请在「设置 → AI」中配置 provider 与模型。
+
+workflow-ai-assist-error-bad-command = 无法生成元数据。请换一个命令后重试。
+
+workflow-ai-assist-error-generic = 出错了。请重试。
+
+workflow-ai-assist-error-rate-limited = 看起来你的 AI 额度已用完。请稍后重试。
+
+workflow-enum-new = 新建
+
+workflow-alias-name-placeholder = 别名
+
+workflow-add-argument-tooltip = 添加工作流参数
+
+# 工作区面板（app/src/workspace/view/*）
+
+conversation-untitled = 未命名对话
+
+conversation-deleted = 已删除的对话
+
+command-palette-conversations-active-pane = 当前窗格中的对话
+
+command-palette-conversations-other-active = 其他活动对话
+
+command-palette-conversations-past = 历史对话
+
+command-palette-conversations-fork-current = 派生当前对话
+
+command-palette-conversations-fork-current-with-title = 派生当前对话（{ $title }）
+
+command-palette-conversations-a11y-navigate = 按 Enter 导航到对话
+
+command-palette-conversations-a11y-fork = 按 Enter 将当前对话派生为新对话。
+
+command-palette-conversations-a11y-new = 按 Enter 创建新对话。
+
+project-explorer-unavailable-title = 项目浏览器不可用
+
+project-explorer-unavailable-disabled-description = 项目浏览器需要访问本地工作区。请打开新会话或切换到活动会话后查看。
+
+project-explorer-unavailable-remote-description = 项目浏览器需要访问本地工作区,远程会话暂不支持。
+
+project-explorer-unavailable-wsl-description = 项目浏览器当前不支持 WSL。
+
+skill-manager-search-placeholder = 搜索 skill
+
+skill-manager-filter-all = 全部
+
+skill-manager-filter-provider = 来源
+
+skill-manager-meta-default = 默认
+
+skill-manager-meta-duplicate = 重复
+
+skill-manager-empty = 当前过滤条件下没有 skill。
+
+skill-manager-preview-empty = 选择一个 skill 预览 SKILL.md。
+
+search-filter-placeholder-ssh-servers = 搜索 SSH 服务器…
+
+search-filter-display-ssh-servers = SSH 服务器
+
+server-file-browser-path-placeholder = 远端路径
+
+server-file-browser-empty = 连接 SSH 会话后即可浏览服务器文件。
+
+server-file-browser-no-session = 当前没有已连接的远端服务器会话。
+
+server-file-browser-connection-lost = 与远程服务器的连接已断开。请重新连接 SSH 会话后，刷新或重新打开此面板。
+
+server-file-browser-loading = 加载中…
+
+server-file-browser-empty-directory = 此目录为空。
+
+server-file-browser-empty-response = 远端服务器返回了空响应。
+
+server-file-browser-unsupported-path = 暂不支持此远端路径类型。
+
+server-file-browser-copied-path = 路径已复制。
+
+server-file-browser-transfer-complete = 传输完成。
+
+server-file-browser-modified = 已修改
+
+server-file-browser-menu-refresh = 刷新
+
+server-file-browser-menu-upload = 上传
+
+server-file-browser-menu-new = 新建
+
+server-file-browser-menu-download = 下载
+
+server-file-browser-menu-upload-file = 上传文件
+
+server-file-browser-menu-upload-folder = 上传文件夹
+
+server-file-browser-menu-new-file = 新建文件
+
+server-file-browser-menu-new-folder = 新建文件夹
+
+server-file-browser-menu-copy-path = 复制路径
+
+server-file-browser-menu-terminal = 终端
+
+server-file-browser-menu-cd-to-terminal = 执行 CD 到终端
+
+server-file-browser-menu-other = 其他
+
+server-file-browser-menu-copy-filename = 复制文件名
+
+server-file-browser-menu-rename = 重命名
+
+server-file-browser-menu-delete = 删除
+
+server-file-browser-copied-name = 已复制文件名
+
+server-file-browser-delete-title = 删除“{ $name }”?
+
+server-file-browser-delete-info-file = 该文件将从远程主机上删除。
+
+server-file-browser-delete-info-directory = 该文件夹及其内容将从远程主机上删除。
+
+server-file-browser-renamed = 重命名成功。
+
+server-file-browser-deleted = 删除成功。
+
+server-file-browser-created-file = 文件已创建。
+
+server-file-browser-created-folder = 文件夹已创建。
+
+server-file-browser-default-file-name = untitled
+
+server-file-browser-default-folder-name = untitled folder
+
+server-file-browser-rename-empty = 名称不能为空。
+
+server-file-browser-rename-invalid-name = 名称不能包含 /。
+
+server-file-browser-rename-unchanged = 名称未改变。
+
+server-file-browser-operation-failed = 操作失败：{ $error }
+
+server-file-browser-rename-requires-session = 重命名需要已连接的远端服务。
+
+server-file-browser-create-requires-session = 新建文件需要已连接的远端服务。
+
+server-file-browser-delete-requires-session = 删除文件夹需要已连接的 SSH 会话。
+
+server-file-browser-upload-progress-title = 上传进度
+
+server-file-browser-transfer-progress-title = 传输进度
+
+server-file-browser-transfer-progress-empty = 暂无传输任务
+
+server-file-browser-transfer-overall = { $done } / { $total } 个文件
+
+server-file-browser-upload-progress-empty = 暂无上传任务
+
+server-file-browser-upload-status-pending = 等待中
+
+server-file-browser-upload-status-uploading = 上传中 { $percent }%
+
+server-file-browser-upload-status-completed = 已完成
+
+server-file-browser-upload-status-failed = 失败：{ $error }
+
+server-file-browser-download-status-pending = 等待中
+
+server-file-browser-download-status-downloading = 下载中 { $percent }%
+
+server-file-browser-download-status-completed = 已完成
+
+server-file-browser-download-status-failed = 失败：{ $error }
+
+server-file-browser-upload-clear-completed = 清除已完成
+
+server-file-browser-upload-overall = { $done } / { $total } 个文件
+
+server-file-browser-upload-phase-uploading = 上传中
+
+server-file-browser-upload-phase-verifying = 校验中
+
+server-file-browser-upload-phase-promoting = 应用中
+
+server-file-browser-upload-status-verifying = 校验中
+
+server-file-browser-upload-status-promoting = 应用中
+
+server-file-browser-upload-status-skipped = 已跳过
+
+server-file-browser-upload-all-skipped = 所有文件均已存在，未上传。
+
+server-file-browser-upload-queued = 已加入上传队列，将在当前任务完成后开始。
+
+server-file-browser-upload-promote-not-replacing = 目标路径已存在且未选择覆盖，无法完成上传：{ $path }
+
+server-file-browser-upload-promote-not-replacing-generic = 目标路径已存在且未选择覆盖，无法完成上传。
+
+server-file-browser-upload-conflict-title = 发现同名文件或文件夹
+
+server-file-browser-upload-conflict-info = 目标目录中已存在以下路径。请选择如何处理：
+
+server-file-browser-upload-conflict-overwrite = 全部覆盖
+
+server-file-browser-upload-conflict-skip = 跳过已有
+
+server-file-browser-upload-conflict-kind-file = 文件
+
+server-file-browser-upload-conflict-kind-directory = 文件夹
+
+server-file-browser-upload-conflict-kind-symlink = 符号链接
+
+server-file-browser-upload-conflict-kind-other = 其他
+
+server-file-browser-upload-conflict-more = …另有 { $count } 项
+
+server-file-browser-upload-verify-missing = 校验失败：远端缺少 { $path }
+
+server-file-browser-upload-verify-size = 校验失败：{ $path } 大小不一致
+
+vertical-tabs-no-tabs-open = 没有打开的标签页
+
+vertical-tabs-untitled-tab = 未命名标签页
+
+vertical-tabs-view-options-tooltip = 查看选项
+
+vertical-tabs-new-session = 新建会话
+
+vertical-tabs-terminal-kind-oz = Oz
+
+vertical-tabs-setting-view-as = 显示为
+
+vertical-tabs-setting-panes = 窗格
+
+vertical-tabs-setting-tabs = 标签页
+
+vertical-tabs-setting-tab-item = 标签项
+
+vertical-tabs-setting-focused-session = 当前会话
+
+vertical-tabs-setting-summary = 摘要
+
+vertical-tabs-setting-density = 密度
+
+vertical-tabs-setting-pane-title-as = 窗格标题显示为
+
+vertical-tabs-setting-command-conversation = 命令 / 对话
+
+vertical-tabs-setting-working-directory = 工作目录
+
+vertical-tabs-setting-branch = 分支
+
+vertical-tabs-setting-additional-metadata = 附加元数据
+
+vertical-tabs-setting-show = 显示
+
+vertical-tabs-setting-pr-link-requires-gh = 需要安装并认证 GitHub CLI
+
+vertical-tabs-setting-pr-link = PR 链接
+
+vertical-tabs-setting-diff-stats = Diff 统计
+
+vertical-tabs-setting-show-details-on-hover = 悬停时显示详情
+
+wasm-nux-open-desktop-title = 在 Warp 桌面版中打开？
+
+wasm-nux-open-desktop-detail = 之后的链接会自动在桌面版中打开。
+
+wasm-nux-open-desktop-confirm = 在 Warp 中打开
+
+wasm-nux-download-title = 下载 Warp 桌面版？
+
+wasm-nux-download-description = Warp 是一款内置 AI 和团队知识的智能终端。
+
+wasm-nux-learn-more = 了解更多
+
+wasm-nux-download-confirm = 下载
+
+wasm-nux-object-kind-drive-objects = Warp Drive 对象
+
+wasm-nux-object-kind-shared-sessions = 共享会话
+
+wasm-nux-object-kind-warp-links = Warp 链接
+
+wasm-nux-always-open-on-web-title = 始终在网页中打开 { $object_kind } 吗？
+
+wasm-nux-always-open-on-web-detail = 你可以随时在设置中更改此项。
+
+wasm-nux-yes = 是
+
+# Auth override warning (app/src/auth/auth_override_warning_body.rs)
+
+auth-override-warning-title = 检测到新的登录
+
+auth-override-warning-confirm-title = 要删除个人 Warp Drive 对象和偏好吗？
+
+auth-override-warning-description = 看起来你刚刚通过网页浏览器登录了一个 Warp 账号。如果继续，当前匿名会话中的所有个人 Warp Drive 对象和偏好都将被永久删除。
+
+auth-override-warning-cannot-undo = 此操作无法撤销。
+
+auth-override-warning-export = 导出你的数据
+
+auth-override-warning-export-description = ，稍后可再导入。
+
+auth-override-warning-cancel = 取消
+
+auth-override-warning-continue = 继续
+
+auth-override-warning-accessibility-help = Warp 检测到你通过网页浏览器进行了新的登录。按 Esc 键取消，并继续在未登录状态下使用 Warp。
+
+# Auth SSO link/login failures/paste token/logout/offline/privacy
+
+auth-needs-sso-link-button = 关联 SSO
+
+auth-needs-sso-link-title = 你的组织已为该账号启用 SSO
+
+auth-needs-sso-link-detail = 点击下方按钮，将你的 Warp 账号关联到你的 SSO 提供商。
+
+auth-login-failure-troubleshooting-prefix =  这已经不是第一次了？请查看我们的
+
+auth-login-failure-troubleshooting-link = 故障排查文档
+
+auth-login-failure-troubleshooting-suffix = 。
+
+auth-login-failure-invalid-token = 你在弹窗中输入了无效的认证令牌。
+
+auth-login-failure-copy-token-manually = 登录失败。请尝试从认证网页手动复制认证令牌并粘贴到弹窗中。
+
+auth-login-failure-login-request = 登录请求失败。
+
+auth-login-failure-signup-request = 注册请求失败。
+
+auth-login-failure-wrong-redirect-url = 你粘贴的重定向 URL 不是从当前应用发起的。请点击下方按钮重试。
+
+auth-paste-token-placeholder = 输入认证令牌
+
+auth-paste-token-title = 在下方粘贴你的认证令牌
+
+auth-paste-token-detail = 从浏览器粘贴你的认证令牌，以完成登录。
+
+auth-paste-token-cancel = 取消
+
+auth-paste-token-continue = 继续
+
+auth-offline-first-use-description = 你当前处于离线状态。首次使用 Warp 时需要联网。
+
+auth-offline-first-use-learn-more = 了解更多
+
+auth-offline-overlay-title = 离线使用 Warp
+
+auth-offline-overlay-paragraph-1 = Warp 的本地功能可以离线使用。
+
+auth-offline-overlay-paragraph-2 = 首次使用时可能需要联网完成依赖初始化，之后本地智能体和终端功能不依赖 Warp 云服务。
+
+auth-offline-overlay-paragraph-3 = Warp 会把必要状态保存在本机，用于本地会话、设置和智能体功能。
+
+auth-offline-overlay-dismiss = 关闭
+
+auth-privacy-settings-title = 隐私设置
+
+auth-privacy-settings-done = 完成
+
+auth-privacy-settings-help-improve = 帮助改进 Warp
+
+auth-privacy-settings-help-improve-description = 高层级的功能使用数据可以帮助 Warp 产品团队确定路线图优先级。
+
+auth-privacy-settings-learn-more = 了解更多
+
+auth-privacy-settings-send-crash-reports = 发送崩溃报告
+
+auth-privacy-settings-crash-reports-description = 崩溃报告能帮助 Warp 工程团队了解稳定性情况并改进性能。
+
+auth-logout-confirm = 是，退出登录
+
+auth-logout-show-running-processes = 显示正在运行的进程
+
+auth-logout-cancel = 取消
+
+auth-logout-title = 要退出登录吗？
+
+auth-logout-running-processes-warning = 你有 { $count } 个正在运行的进程。
+
+auth-logout-shared-sessions-warning = 你有 { $count } 个远端会话。
+
+auth-logout-unsynced-drive-objects-warning = 你有 { $count } 个未同步的 Warp Drive 对象。退出登录后将失去这些对象。
+
+auth-logout-unsaved-files-warning = 你有 { $count } 个未保存的文件。退出登录后将失去这些文件。
+
+# CLI agent plugin instructions
+
+cli-agent-plugin-run-on-remote = 请确认在远程机器上运行这些命令。
+
+cli-agent-plugin-codex-install-title = 为 Codex 启用 Warp 通知
+
+cli-agent-plugin-codex-install-subtitle = 将 Codex 更新到最新版本，然后启用聚焦时通知，这样你工作时 Warp 就能显示通知。
+
+cli-agent-plugin-codex-update-step = 将 Codex 更新到最新版本。
+
+cli-agent-plugin-codex-notification-step = 在 Codex 配置中将通知条件设为 "always"。打开或创建 ~/.codex/config.toml 并添加：
+
+cli-agent-plugin-codex-restart-note = 重启 Codex 以应用更改。
+
+cli-agent-plugin-deepseek-install-title = 为 DeepSeek 启用 Warp 通知
+
+cli-agent-plugin-deepseek-install-subtitle = 在 DeepSeek 配置文件（~/.deepseek/config.toml）中添加以下内容，以启用对话完成通知。
+
+cli-agent-plugin-deepseek-notification-step = 在 ~/.deepseek/config.toml 中将通知条件设为 "always"：
+
+cli-agent-plugin-deepseek-restart-note = 重启 DeepSeek 以应用更改。
+
+cli-agent-plugin-claude-install-title = 安装 Claude Code 的 Warp 插件
+
+cli-agent-plugin-claude-install-subtitle = 确保你的机器已安装 jq，然后运行这些命令。
+
+cli-agent-plugin-claude-add-marketplace-step = 添加 Warp 插件市场仓库
+
+cli-agent-plugin-install-warp-plugin-step = 安装 Warp 插件
+
+cli-agent-plugin-claude-restart-note = 重启 Claude Code 以启用插件。
+
+cli-agent-plugin-claude-known-issues-note = Claude Code 的插件系统存在一些已知问题。如果第 1 步后找不到插件，可以尝试手动向 ~/.claude/settings.json 添加 "extraKnownMarketplaces" 条目。
+
+cli-agent-plugin-claude-update-title = 更新 Claude Code 的 Warp 插件
+
+cli-agent-plugin-run-following-commands = 运行以下命令。
+
+cli-agent-plugin-remove-existing-marketplace-step = 移除已有市场仓库（如果存在）
+
+cli-agent-plugin-readd-marketplace-step = 重新添加市场仓库
+
+cli-agent-plugin-install-latest-version-step = 安装最新插件版本
+
+cli-agent-plugin-claude-restart-update-note = 重启 Claude Code 以启用更新。
+
+cli-agent-plugin-gemini-install-title = 安装 Gemini CLI 的 Warp 插件
+
+cli-agent-plugin-gemini-run-command-restart = 运行以下命令，然后重启 Gemini CLI。
+
+cli-agent-plugin-install-warp-extension-step = 安装 Warp 扩展
+
+cli-agent-plugin-gemini-restart-note = 重启 Gemini CLI 以启用插件。
+
+cli-agent-plugin-gemini-update-title = 更新 Gemini CLI 的 Warp 插件
+
+cli-agent-plugin-update-warp-extension-step = 更新 Warp 扩展
+
+cli-agent-plugin-gemini-restart-update-note = 重启 Gemini CLI 以启用更新。
+
+cli-agent-plugin-opencode-install-title = 安装 OpenCode 的 Warp 插件
+
+cli-agent-plugin-opencode-install-subtitle = 将 Warp 插件加入 OpenCode 配置，然后重启 OpenCode。
+
+cli-agent-plugin-opencode-open-config-step = 打开或创建你的 opencode.json。它可以位于项目根目录，也可以位于全局配置路径：
+
+cli-agent-plugin-opencode-add-plugin-step = 将 "@warp-dot-dev/opencode-warp" 添加到顶层 JSON 对象的 "plugin" 数组中：
+
+cli-agent-plugin-opencode-restart-note = 重启 OpenCode 以启用插件。
+
+cli-agent-plugin-opencode-update-title = 更新 OpenCode 的 Warp 插件
+
+cli-agent-plugin-opencode-update-subtitle = 在 opencode.json 中将插件固定到最新版本。OpenCode 会按版本规格缓存插件，修改固定版本会强制它在重启时重新拉取。
+
+cli-agent-plugin-opencode-replace-plugin-step = 将 "plugin" 数组中现有的 "@warp-dot-dev/opencode-warp" 条目替换为显式版本：
+
+cli-agent-plugin-opencode-restart-update-note = 重启 OpenCode 以加载更新后的插件。
+
+# Remaining visible UI strings
+
+ai-ask-user-questions-unavailable = 问题不可用
+
+ai-ask-user-questions-skipped-auto-approve = 已因自动批准跳过问题
+
+agent-tip-prefix = 提示：
+
+agent-tip-slash-menu = 输入 `/` 打开斜杠菜单并访问快捷智能体操作。
+
+agent-tip-toggle-input-mode = 按 <keybinding> 切换自然语言检测，在智能体输入和终端输入之间切换。
+
+agent-tip-plan = 输入 `/plan` <prompt>，先为智能体创建计划再执行。
+
+agent-tip-command-palette = 按 <keybinding> 打开命令面板，访问 Warp 操作和快捷方式。
+
+agent-tip-warp-drive = 将可复用的工作流、Notebook 和提示词存入你的
+
+agent-tip-redirect-running-agent = 输入新的提示词即可在智能体运行时重定向它。
+
+agent-tip-add-context = 输入 `@` 将文件、块或 Warp Drive 对象作为上下文添加到提示词。
+
+agent-tip-attach-prior-output = 按 <keybinding> 将上一条命令输出作为智能体上下文附加。
+
+agent-tip-init-index = 输入 `/init` 索引仓库，让智能体理解你的代码库。
+
+agent-tip-agent-profiles = 添加智能体配置，按会话自定义权限和模型。
+
+agent-tip-fork-block = 右键点击块，可从该位置 fork 对话。
+
+agent-tip-copy-output = 右键点击块，可复制对话输出。
+
+agent-tip-drag-image = 将图片拖入面板，可作为智能体上下文附加。
+
+agent-tip-interactive-tools = 可以让智能体控制 node、python、postgres、gdb 或 vim 等交互式工具。
+
+agent-tip-code-review-panel = 按 <keybinding> 打开代码审查面板并审查智能体的改动。
+
+agent-tip-add-mcp = 输入 `/add-mcp` 将 MCP 服务器添加到工作区。
+
+agent-tip-open-mcp-servers = 输入 `/open-mcp-servers` 查看并管理本地 MCP 服务器。
+
+agent-tip-create-environment = 输入 `/create-environment` 将仓库转换为智能体可运行的远程 docker 环境。
+
+agent-tip-add-prompt = 输入 `/add-prompt` 创建可复用提示词，用于重复工作流。
+
+agent-tip-add-rule = 输入 `/add-rule` 创建全局智能体规则。
+
+agent-tip-fork = 输入 `/fork` 创建当前对话的新副本，也可以附带新提示词。
+
+agent-tip-open-code-review = 输入 `/open-code-review` 打开代码审查面板并检查智能体生成的 diff。
+
+agent-tip-new-conversation = 输入 `/new` 用干净上下文开始新的智能体对话。
+
+agent-tip-compact = 输入 `/compact` 总结当前对话，释放上下文窗口空间。
+
+agent-tip-usage = 输入 `/usage` 查看当前 AI credits 用量。
+
+agent-tip-oz-headless = 使用 `oz` 命令以 headless 模式运行 Oz 智能体，适合远程机器。
+
+agent-tip-selected-text-context = 右键点击选中文本，可作为智能体上下文附加。
+
+agent-tip-project-rules = 使用 `AGENTS.md` 或 `CLAUDE.md` 应用项目级规则。
+
+agent-tip-url-context = 粘贴 URL 即可将网页作为智能体上下文附加。
+
+agent-tip-warpify-ssh = 对远程 SSH 会话执行 Warpify，即可在该环境中启用 Oz。
+
+agent-tip-switch-profiles = 切换智能体配置，快速更改模型和智能体权限。
+
+agent-tip-init-rules = 输入 `/init` 生成 `WARP.md` 文件并为智能体定义项目规则。
+
+agent-tip-auto-approve = 按 <keybinding> 可在本会话剩余时间内自动批准智能体命令和 diff。
+
+agent-tip-desktop-notifications = 启用桌面通知，当智能体需要你处理时收到提醒。
+
+agent-tip-cancel-task = 按 <keybinding> 取消当前智能体任务。
+agent-tip-handoff-cloud = 输入 `&` 或使用转交标签，将本地对话转移到云端。
+
+agent-tip-action-open-palette = 打开命令面板
+
+agent-tip-action-warp-drive = Warp Drive。
+
+agent-tip-action-show-diff-view = 显示 diff 视图
+
+agent-tip-voice-input = 按住 <keybinding>，直接用语音向智能体输入提示词。
+
+hoa-welcome-banner-title = 引入通用智能体支持：用 Warp 增强任何编码智能体
+
+hoa-feature-vertical-tabs-title = 垂直标签页
+
+hoa-feature-vertical-tabs-description = 丰富的标签标题和元数据，如 git 分支、worktree 和 PR。完全可自定义。
+
+hoa-feature-tab-configs-title = 标签页配置
+
+hoa-feature-tab-configs-description = 标签页级 schema，一键设置目录、启动命令、主题和 worktree
+
+hoa-feature-agent-inbox-title = 智能体收件箱
+
+hoa-feature-agent-inbox-description = 任一智能体需要你处理时收到通知，也可在集中收件箱中访问
+
+hoa-feature-native-code-review-title = 原生代码审查
+
+hoa-feature-native-code-review-description = 将 Warp 代码审查中的行内评论直接发送到 Claude Code、Codex 或 OpenCode
+
+resource-center-whats-new-section = 新变化
+
+resource-center-getting-started-section = 入门
+
+resource-center-maximize-warp-section = 充分使用 Warp
+
+resource-center-advanced-setup-section = 高级设置
+
+resource-center-create-first-block-title = 创建第一个块
+
+resource-center-create-first-block-description = 运行命令，查看命令和输出如何分组。
+
+resource-center-navigate-blocks-title = 导航块
+
+resource-center-navigate-blocks-description = 点击选择块，并使用方向键导航。
+
+resource-center-block-action-title = 对块执行操作
+
+resource-center-block-action-description = 右键点击块即可复制/粘贴、共享或查看更多操作。
+
+resource-center-command-palette-title = 打开命令面板
+
+resource-center-command-palette-description = 通过键盘访问 Warp 的全部功能。
+
+resource-center-set-theme-title = 设置主题
+
+resource-center-set-theme-description = 选择主题，让 Warp 符合你的偏好。
+
+resource-center-custom-prompt-title = 使用自定义提示符
+
+resource-center-custom-prompt-description = 设置 Warp 以遵循你的 PS1 设置
+
+resource-center-view-documentation = 查看文档
+
+resource-center-integrate-ide-title = 将 Warp 与 IDE 集成
+
+resource-center-integrate-ide-description = 配置 Warp，从你最常用的开发工具中启动
+
+resource-center-how-warp-uses-warp-title = Warp 如何使用 Warp
+
+resource-center-how-warp-uses-warp-description = 了解 Warp 工程团队如何使用他们最喜欢的功能
+
+resource-center-read-article = 阅读文章
+
+resource-center-command-search-title = 命令搜索
+
+resource-center-command-search-description = 查找并运行之前执行过的命令、工作流等。
+
+resource-center-ai-command-search-title = AI 命令搜索
+
+resource-center-ai-command-search-description = 用自然语言生成 shell 命令。
+
+resource-center-split-panes-title = 拆分面板
+
+resource-center-split-panes-description = 将标签页拆分为多个面板，组成理想布局。
+
+resource-center-launch-configuration-title = 启动配置
+
+resource-center-launch-configuration-description = 保存当前窗口、标签页和面板配置。
+
+notebook-link-new-session = 新会话
+
+notebook-link-new-session-tooltip = 在此目录中打开新的终端会话
+
+notebook-link-open-terminal-session = 在终端会话中打开
+
+notebook-link-open-in-editor = 在编辑器中打开
+
+notebook-link-edit-markdown-file = 编辑 Markdown 文件
+
+auth-token-placeholder = Auth Token
+
+sharing-inherited-from-prefix = 继承自
+
+sharing-inherited-permission-label = 继承的权限
+
+sharing-inherited-permissions-edit-parent-tooltip = 在父文件夹上编辑继承权限
+
+sharing-inherited-permissions-cannot-edit-tooltip = 无法编辑继承权限
+
+command-palette-navigation-running = 正在运行...
+
+command-palette-navigation-completed-over-hour = 1 小时前已完成
+
+command-palette-navigation-completed-minute-ago = { $mins } 分钟前已完成
+
+command-palette-navigation-completed-minutes-ago = { $mins } 分钟前已完成
+
+command-palette-navigation-no-timestamp = 未找到时间戳
+
+command-palette-navigation-completed = 已完成
+
+command-palette-navigation-empty-session = 空会话
+
+auth-browser-token-placeholder = 浏览器认证 token
+
+requested-script-expand-to-show = 展开以显示脚本
+
+agent-message-bar-again-send-to-agent = 再次发送给智能体
+
+# =============================================================================
+# SECTION: remaining-ui-surfaces (Owner: codex-i18n-remaining-ui-surfaces)
+# =============================================================================
+
+onboarding-intention-title = 欢迎使用 Warp
+
+onboarding-intention-subtitle = 你想如何工作？
+
+onboarding-intention-agent-title = 使用 AI 智能体更快构建
+
+onboarding-intention-agent-description = 以智能体优先的体验，同时保留一流终端能力。可使用这些终端与智能体驱动开发能力：
+
+onboarding-intention-terminal-title = 只使用终端
+
+onboarding-intention-terminal-badge = 不启用 AI 功能
+
+onboarding-intention-terminal-description = 现代化终端，专注速度、上下文和控制，不启用 AI。
+
+onboarding-ai-feature-warp-agents = Warp 智能体
+
+onboarding-ai-feature-oz-cloud-agents-platform = Oz 本地智能体平台
+
+onboarding-ai-feature-next-command-predictions = 下一条命令预测
+
+onboarding-ai-feature-prompt-suggestions = 提示词建议
+
+onboarding-ai-feature-remote-control-agents = 通过 Claude Code、Codex 等智能体进行远程控制
+
+onboarding-ai-feature-agents-over-ssh = SSH 上的智能体
+
+onboarding-agent-title = 自定义你的 Warp 智能体
+
+onboarding-agent-subtitle = 选择应用内智能体的默认设置。
+
+onboarding-agent-default-model = 默认模型
+
+onboarding-agent-autonomy = 自主程度
+
+onboarding-agent-set-by-team-workspace = 由本地工作区策略管理
+
+onboarding-agent-team-workspace-autonomy-description = 自主程度设置由本地工作区策略配置。
+
+onboarding-agent-autonomy-full-title = 完全
+
+onboarding-agent-autonomy-full-subtitle = 无需询问即可运行命令、编写代码和读取文件。
+
+onboarding-agent-autonomy-partial-title = 部分
+
+onboarding-agent-autonomy-partial-subtitle = 可以规划、读取文件并执行低风险命令；在改动文件或执行敏感命令前会询问。
+
+onboarding-agent-autonomy-none-title = 无
+
+onboarding-agent-autonomy-none-subtitle = 未经你批准不会执行任何操作。
+
+onboarding-agent-disable-warp-agent = 禁用 Warp 智能体
+
+onboarding-agent-upgrade-title = 升级以使用高级模型。
+
+onboarding-agent-upgrade-subtitle = 前沿模型需要付费套餐。
+
+onboarding-agent-paste-token-link = 点击这里
+
+onboarding-agent-open-page-manually = {" "}并手动打开页面。{" "}
+
+onboarding-agent-paste-token-suffix = {" "}以粘贴浏览器中的 token。
+
+onboarding-agent-plan-activated = 套餐已成功激活。所有高级模型均可使用。
+
+onboarding-project-title = 打开项目
+
+onboarding-project-subtitle = 设置项目，让 Warp 更适合编码。
+
+onboarding-project-open-local-folder = 打开本地文件夹
+
+onboarding-project-initialize-automatically = 自动初始化项目
+
+onboarding-project-initialize-description = 准备项目环境、构建代码索引并生成项目规则，让智能体理解更深入、表现更好。
+
+onboarding-intro-already-have-account = 已有账号？{" "}
+
+onboarding-intro-subtitle = 内置先进智能体的现代终端。
+
+onboarding-get-started = 开始使用
+
+onboarding-theme-title = 选择主题
+
+onboarding-theme-subtitle = 点击或使用方向键选择，按 Enter 确认。
+
+onboarding-theme-sync-with-os = 跟随系统切换浅色/深色主题
+
+onboarding-third-party-title = 自定义第三方智能体
+
+onboarding-third-party-subtitle = 为 Claude Code、Codex、Gemini 等智能体设置默认行为。
+
+onboarding-third-party-cli-toolbar = CLI 智能体工具栏
+
+onboarding-third-party-notifications = 通知
+
+onboarding-customize-title = 自定义你的 Warp
+
+onboarding-customize-subtitle = 根据你的工作方式定制功能和界面。
+
+onboarding-customize-tab-styling = 标签页样式
+
+onboarding-customize-vertical = 垂直
+
+onboarding-customize-horizontal = 水平
+
+onboarding-customize-conversation-history = 对话历史
+
+onboarding-customize-file-explorer = 文件浏览器
+
+onboarding-customize-global-file-search = 全局文件搜索
+
+onboarding-customize-warp-drive = Warp Drive
+
+onboarding-customize-tools-panel = 工具面板
+
+onboarding-customize-code-review = 代码评审
+
+onboarding-free-user-title = 开始使用吧。
+
+onboarding-free-user-agent-title = 使用 Warp 内置智能体进行开发
+
+onboarding-free-user-agent-description = 使用 Oz（Warp 内置智能体）迭代、规划和构建。本地运行，不依赖 Warp 云服务。
+
+onboarding-free-user-terminal-title = 搭配第三方智能体的经典终端
+
+onboarding-free-user-terminal-description = 现代终端，支持第三方智能体（Claude Code、Codex、Gemini CLI）和经典终端工作流。
+
+onboarding-free-user-subscribe-title = 订阅后即可使用 Warp 的智能体开发能力。
+
+onboarding-free-user-subscribe-item-credits = 每月 1,500 点额度
+
+onboarding-free-user-subscribe-item-models = 使用 OpenAI、Anthropic 和 Google 的前沿模型
+
+onboarding-free-user-subscribe-item-reload = 使用 Reload 额度和按量折扣
+
+onboarding-free-user-subscribe-item-cloud-agents = 更长的智能体访问权限
+
+onboarding-free-user-subscribe-item-indexing = 最高代码库索引额度
+
+onboarding-free-user-subscribe-item-drive = 不限量 Warp Drive 对象和协作
+
+onboarding-free-user-subscribe-item-support = 私人邮件支持
+
+onboarding-free-user-subscribe-item-cloud-storage = 本地对话存储
+
+auth-opt-out-line-1 = Warp 会把引导选择保存在本机。
+
+auth-opt-out-line-2-prefix = 你可以调整你的
+
+auth-privacy-settings-prefix = 你可以调整你的{" "}
+
+auth-privacy-settings-ai-prefix = 你可以在这里调整本地 AI 偏好：{" "}
+
+auth-privacy-settings = 隐私设置
+
+auth-local-privacy-note = Warp 会把引导选择保存在本设备。
+
+auth-terms-prefix = 继续后，此设置仍保留在本机。{" "}
+
+auth-terms-of-service = 本地设置
+
+auth-log-in = 登录
+
+auth-paste-token-from-browser = 点击这里粘贴浏览器中的 token
+
+auth-login-slide-title-warp-drive = 开始使用 Warp Drive
+
+auth-login-slide-title-ai = 开始使用 AI
+
+auth-login-slide-subtitle-warp-drive = 连接你的账号，以便跨设备保存和分享笔记、工作流等内容。
+
+auth-login-slide-subtitle-ai = 连接你的账号，以启用 AI 驱动的规划、编码和自动化。
+
+auth-disable-warp-drive = 停用 Warp Drive
+
+auth-disable-ai-features = 停用 AI 功能
+
+auth-enable-warp-drive = 启用 Warp Drive
+
+auth-enable-ai-features = 启用 AI 功能
+
+auth-browser-sign-in-one-line-title = 在浏览器中登录以继续
+
+auth-open-page-manually-line-prefix = {" "}并打开
+
+auth-open-page-manually-line-suffix = 手动打开页面。
+
+auth-disable-warp-drive-confirm-title = 确定要停用 Warp Drive 吗？
+
+auth-disable-ai-features-confirm-title = 确定要停用 AI 功能吗？
+
+auth-disable-warp-drive-confirm-body = Warp Drive 可让你跨设备保存工作流和知识，并与团队分享。继续后，你将无法使用以下功能：
+
+auth-disable-ai-features-confirm-body = 开启 AI 后 Warp 会更强大。继续后，你将无法使用以下功能：
+
+auth-feature-session-sharing = 会话分享
+
+auth-sign-up = 继续本地使用
+
+auth-sign-in = 登录
+
+auth-already-have-account = 已有账号？{" "}
+
+auth-dont-want-sign-in-now = 现在不想登录？{" "}
+
+auth-skip-for-now = 暂时跳过
+
+auth-skip-login-confirm-title = 确定要跳过登录吗？
+
+auth-skip-login-confirm-line-1 = 你可以稍后注册，但部分功能（例如 AI）
+
+auth-skip-login-confirm-line-2-prefix = 仅登录用户可用。{" "}
+
+auth-yes-skip-login = 是，跳过登录
+
+auth-require-login-ai-collaboration = 本地 AI 功能不需要 Warp 账户。
+
+auth-require-login-drive-limit = Warp 会将 Warp Drive 对象保存在本机。
+
+auth-require-login-share = 本地 Warp 构建不提供分享功能。
+
+auth-welcome-title = 欢迎使用 Warp！
+
+auth-sign-up-for-warp = 继续使用 Warp
+
+auth-browser-sign-in-title = 在浏览器中登录\n以继续
+
+auth-browser-not-launched-prefix = 如果浏览器没有打开，{" "}
+
+auth-copy-url = 复制 URL
+
+auth-open-page-manually-suffix = 然后手动打开页面。
+
+voice-try-input = 试用语音输入
+
+voice-input-enabled-toast = 语音输入已启用。你也可以按住 `{ $key }` 键激活语音输入（可在 设置 > AI > 语音 中配置）
+
+voice-input-microphone-access-error = 无法启动语音输入（可能需要启用麦克风访问权限）
+
+voice-transcription-disabled-microphone = 由于未授予麦克风访问权限，语音转写已禁用。
+
+voice-transcription = 语音转写
+
+voice-transcription-hold-key = 语音转写（按住 `{ $key }` 键）
+
+get-started-welcome-title = 欢迎使用 Warp
+
+get-started-subtitle = 智能体开发环境
+
+theme-creator-theme-name = 主题名称
+
+theme-creator-background-color = 背景色
+
+theme-creator-image-subheader = 根据图片（.png、.jpg）中提取的颜色自动生成主题。
+
+theme-creator-select-image = 选择图片
+
+theme-creator-selecting-image = 正在选择图片...
+
+theme-creator-select-new-image = 选择新图片
+
+theme-creator-create-theme = 创建主题
+
+theme-creator-process-image-failed = 无法处理所选图片。请换一张图片后重试。
+
+theme-chooser-current-description = 更改当前主题。
+
+theme-chooser-light-description = 选择系统处于浅色模式时使用的主题。
+
+theme-chooser-dark-description = 选择系统处于深色模式时使用的主题。
+
+theme-chooser-no-matching-themes = 没有匹配的主题！
+
+resource-center-keyboard-shortcuts = 键盘快捷键
+
+resource-center-keybindings-essentials = 基础
+
+resource-center-keybindings-blocks = 命令块
+
+resource-center-keybindings-input-editor = 输入编辑器
+
+resource-center-keybindings-terminal = 终端
+
+resource-center-keybindings-fundamentals = 基本操作
+
+launch-config-save-success-prefix = 已成功保存到
+
+launch-config-save-failure-already-exists = 保存失败。已存在同名启动配置。
+
+launch-config-save-failure-other = 保存时遇到问题。
+
+launch-config-save-configuration = 保存配置
+
+launch-config-open-yaml-file = 打开 YAML 文件
+
+launch-config-save-current-configuration = 保存当前配置
+
+launch-config-link-to-documentation = 文档链接
+
+launch-config-save-modal-a11y-title = 保存配置弹窗
+
+launch-config-save-modal-a11y-description = 输入要保存当前窗口、标签页和面板配置的文件名。按 Enter 保存启动配置，按 Esc 退出保存配置弹窗。
+
+launch-config-save-description-no-keybinding = 这会将当前窗口、标签页和面板配置保存到文件中，方便之后再次打开。
+
+launch-config-save-description-with-keybinding = 这会将当前窗口、标签页和面板配置保存到文件中，之后可通过 { $keybinding } 再次打开。
+
+launch-config-yaml-saved-to-prefix = \nYAML 文件会保存到
+
+notebook-file-could-not-read = 无法读取 { $name }
+
+notebook-file-loading = 正在加载 { $name }...
+
+notebook-file-missing-source = 缺少源文件
+
+voice-input-limit-reached = 语音输入额度已达上限
+
+voice-input-transcription-failed = 语音输入转写失败
+
+ai-toolbar-context-chip = 上下文 Chip
+
+ai-toolbar-model-selector = 模型选择器
+
+ai-toolbar-autodetection = 自动检测
+
+ai-toolbar-voice-input = 语音输入
+
+ai-toolbar-attach-file = 附加文件
+
+ai-toolbar-context-usage = 上下文用量
+
+ai-toolbar-file-explorer = 文件浏览器
+
+ai-toolbar-rich-input = 富输入
+
+ai-toolbar-fast-forward = 快进
+
+ai-tool-output-grep-for = Grep{" "}
+
+ai-tool-output-grepping-for = 正在 grep{" "}
+
+ai-tool-output-in-path-cancelled = {" "}于 { $path } 中已取消
+
+ai-tool-output-in-path = {" "}于 { $path } 中
+
+ai-tool-output-grep-patterns-cancelled = 已取消在 { $path } 中 grep 以下模式
+
+ai-tool-output-grep-patterns-queued = 在 { $path } 中 grep 以下模式
+
+ai-tool-output-grep-patterns-running = 正在 { $path } 中 grep 以下模式
+
+ai-tool-output-search-files-match = 搜索匹配以下模式的文件{" "}
+
+ai-tool-output-finding-files-match = 正在查找匹配以下模式的文件{" "}
+
+ai-tool-output-file-patterns-cancelled = 已取消在 { $path } 中搜索匹配以下模式的文件
+
+ai-tool-output-file-patterns-queued = 在 { $path } 中查找匹配以下模式的文件
+
+ai-tool-output-file-patterns-running = 正在 { $path } 中查找匹配以下模式的文件
+
+ai-tool-output-listing-messages = 正在列出消息
+
+ai-tool-output-grepping-patterns = 正在 grep 模式
+
+ai-tool-output-grepping-patterns-with-query = 正在 grep 模式：{ $query }
+
+ai-tool-output-reading-messages = 正在读取 { $count } 条消息
+
+code-review-discard-uncommitted-changes-title = 放弃未提交的更改？
+
+code-review-discard-file-uncommitted-changes-title = 放弃此文件的所有未提交更改？
+
+code-review-discard-all-changes-title = 放弃所有更改？
+
+code-review-discard-file-changes-title = 放弃此文件的所有更改？
+
+code-review-discard-uncommitted-changes-description = 你将放弃所有尚未提交的本地更改。
+
+code-review-discard-file-uncommitted-changes-description = 这会将此文件恢复到上次提交的版本，并放弃本地编辑。
+
+code-review-discard-all-changes-description = 你将放弃所有已提交和未提交的更改。
+
+code-review-discard-file-main-branch-description = 这会将此文件恢复到 main 分支版本，并放弃所有已提交和未提交的编辑。
+
+code-review-discard-file-branch-description = 这会将此文件重置为 { $branch } 分支版本，并放弃所有已提交和未提交的编辑。
+
+code-review-stash-changes = 暂存更改
+
+code-review-no-changes-to-commit = 没有可提交的更改
+
+code-review-no-git-actions-available = 没有可用的 Git 操作
+
+command-search-out-of-credits-contact-admin = 你的额度似乎已用完。请联系团队管理员升级以获取更多额度。
+
+command-search-out-of-credits-prefix = 你的额度似乎已用完。{" "}
+
+command-search-for-more-credits-suffix = {" "}以获取更多额度。
+
+search-not-visible-to-other-users = 其他用户不可见
+
+sharing-invite = 邀请
+
+sharing-who-has-access = 有权访问的用户
+
+workflow-argument-editor-helper = 填写此工作流的参数，并复制到终端会话中运行
+
+workflow-add-environment-variables = 添加环境变量
+
+workflow-environment-variables = 环境变量
+
+workflow-new-environment-variables = 新建环境变量
+
+ai-history-completed-successfully = 已成功完成
+
+ai-history-pending = 等待中
+
+ai-history-cancelled-by-user = 已由用户取消
+
+ai-cancel-summarization = 取消摘要
+
+ai-continue-summarization = 继续摘要
+
+ai-dont-show-suggested-code-banners-again = 不再显示建议代码横幅
+
+ai-inline-code-diff-no-file-name = 无文件名
+
+ai-tool-call-cancelled = 工具调用已取消
+
+ai-agent-view-open-in-different-pane = 已在其他窗格打开
+
+passive-suggestion-feature-or-bug-label = 在 {1} 中开发功能或修复 bug
+
+passive-suggestion-help-feature-or-bug-label = 帮我在 {1} 中开发功能或修复 bug
+
+passive-suggestion-implement-feature-or-bug-query = 在 {1} 中实现功能或修复 bug。请询问你需要的所有细节。
+
+passive-suggestion-create-pull-request-query = 帮我创建 Pull Request。
+
+passive-suggestion-start-new-project-label = 帮我启动新项目
+
+passive-suggestion-start-new-project-query = 帮我启动新项目。请询问你需要的所有细节。
+
+passive-suggestion-node-project-label = 帮我启动 Node.js 项目
+
+passive-suggestion-node-project-query = 帮我启动 Node.js 项目。请询问你需要的所有细节。
+
+passive-suggestion-react-app-label = 帮我创建新的 React 应用
+
+passive-suggestion-react-app-query = 帮我创建名为 {1} 的新 React 应用。请询问你需要的所有细节。
+
+passive-suggestion-next-app-label = 帮我创建新的 Next.js 应用
+
+passive-suggestion-next-app-query = 帮我创建名为 {1} 的新 Next.js 应用。请询问你需要的所有细节。
+
+passive-suggestion-rust-project-label = 帮我为 {1} 启动 Rust 项目
+
+passive-suggestion-rust-project-query = 帮我为 {1} 启动 Rust 项目。请询问你需要的所有细节。
+
+passive-suggestion-poetry-project-label = 帮我为 {1} 启动 Poetry 项目
+
+passive-suggestion-poetry-project-query = 帮我为 {1} 启动 Poetry 项目。请询问你需要的所有细节。
+
+passive-suggestion-django-project-label = 帮我为 {1} 启动 Django 项目
+
+passive-suggestion-django-project-query = 帮我为 {1} 启动 Django 项目。请询问你需要的所有细节。
+
+passive-suggestion-rails-app-label = 帮我为 {1} 启动 Rails 应用
+
+passive-suggestion-rails-app-query = 帮我为 {1} 启动 Rails 应用。请询问你需要的所有细节。
+
+passive-suggestion-gradle-maven-project-label = 帮我启动 Gradle/Maven 项目
+
+passive-suggestion-gradle-maven-project-query = 帮我启动 Gradle/Maven 项目。请询问你需要的所有细节。
+
+passive-suggestion-go-project-label = 帮我为 {1} 启动 Go 项目
+
+passive-suggestion-go-project-query = 帮我为 {1} 启动 Go 项目。请询问你需要的所有细节。
+
+passive-suggestion-swift-project-label = 帮我启动 Swift 项目
+
+passive-suggestion-swift-project-query = 帮我启动 Swift 项目。请询问你需要的所有细节。
+
+passive-suggestion-terraform-config-label = 帮我启动 Terraform 配置
+
+passive-suggestion-terraform-config-query = 帮我启动 Terraform 配置。请询问你需要的所有细节。
+
+passive-suggestion-prisma-setup-label = 帮我在此项目中设置 Prisma
+
+passive-suggestion-prisma-setup-query = 帮我在此项目中设置 Prisma。
+
+passive-suggestion-install-dependencies-query = 帮我为 {1} 安装依赖。
+
+passive-suggestion-ruby-project-label = 帮我设置新的 Ruby 项目
+
+passive-suggestion-ruby-project-query = 帮我设置新的 Ruby 项目。请询问你需要的所有细节。
+
+passive-suggestion-modelfile-query = 帮我为 {1} 设置 Modelfile。
+
+passive-suggestion-kubernetes-utilization-query = 帮我理解集群中的资源使用情况。
+
+passive-suggestion-kubernetes-inspect-query = 帮我检查 Kubernetes 资源。
+
+passive-suggestion-docker-containers-query = 帮我管理正在运行的容器。
+
+passive-suggestion-docker-images-query = 帮我管理 Docker 镜像。
+
+passive-suggestion-docker-compose-label = 帮我用 Docker Compose 管理或排查 {1}
+
+passive-suggestion-docker-compose-query = 帮我用 Docker Compose 管理或排查 {1}。
+
+passive-suggestion-docker-network-query = 帮我配置容器使用 {1}。
+
+passive-suggestion-vagrant-box-query = 帮我设置或自定义 Vagrant box {1}。
+
+passive-suggestion-vagrant-up-query = 帮我预配环境或排查 Vagrant 启动问题。
+
+passive-suggestion-grep-search-query = 帮我在文件中搜索 {1}。
+
+passive-suggestion-find-search-query = 帮我使用 {1} 在文件中搜索代码。
+
+passive-suggestion-ssh-keygen-query = 带我完成 SSH key 生成。
+
+# =============================================================================
+# SECTION: remaining-ui-surfaces (Owner: agent-i18n-remaining)
+# =============================================================================
+
+tab-config-session-type = 会话类型
+
+notifications-banner-troubleshoot = 排查问题
+
+notifications-banner-dismissed-title = 我们不会再显示此横幅，但你仍可随时前往设置启用通知。
+
+notifications-banner-disabled-title = 通知已关闭，但你仍可随时前往设置启用通知。
+
+notifications-banner-enable = 启用
+
+notifications-banner-permissions-accepted-title = 成功！你现在可以接收桌面通知了。
+
+notifications-banner-permissions-denied-title = Warp 被拒绝发送通知的权限。
+
+notifications-banner-permissions-error-title = 请求权限时出错。
+
+notifications-banner-allow-permissions-title = 别忘了在权限请求中点击「允许」以完成通知设置。
+
+notifications-banner-configure-notifications = 配置通知
+
+notifications-banner-set-permissions = 设置权限
+
+ai-edit-api-keys = 编辑 API Key
+
+agent-zero-state-cloud-agents-description = 使用本地智能体并行运行多个智能体，构建可自主运行的智能体，并在本机查看智能体状态。
+
+agent-zero-state-visit-docs = 查看文档
+
+ai-execution-profile-agent-decides = 由智能体决定
+
+ai-execution-profile-always-ask = 始终询问
+
+ai-execution-profile-ask-on-first-write = 首次写入时询问
+
+ai-execution-profile-never-ask = 从不询问
+
+ai-execution-profile-ask-unless-auto-approve = 自动批准以外均询问
+
+code-accept-and-save = 接受并保存
+
+code-hunk-label = 代码块：
+
+code-discard-this-version = 放弃此版本
+
+code-overwrite = 覆盖
+
+code-review-send-to-agent = 发送给智能体
+
+code-review-open-pr = 打开 PR
+
+code-review-pr-created-toast = PR 创建成功。
+
+code-review-comments-sent-to-agent = 评论已发送给智能体
+
+code-review-could-not-submit-comments = 无法将评论提交给智能体
+
+code-review-tooltip-view-changes = 查看变更
+
+code-review-diffs-local-workspaces-only = Diff 仅适用于本地工作区。
+
+code-review-diffs-git-repositories-only = Diff 仅适用于 Git 仓库。
+
+code-review-diffs-wsl-unsupported = WSL 暂不支持 Diff。
+
+code-review-generating-commit-message-placeholder = 正在生成提交信息…
+
+code-review-type-commit-message-placeholder = 输入提交信息
+
+code-review-committing-loading = 正在提交…
+
+code-review-commit-message-label = 提交信息
+
+code-review-no-non-outdated-comments-to-send = 没有可发送的未过期评论
+
+code-review-send-diff-comments-to = 将 diff 评论发送给 { $label }
+
+code-review-ai-must-be-enabled-to-send-comments = 必须启用 AI 才能将评论发送给智能体
+
+code-review-agent-code-review-requires-ai-credits = 智能体代码评审需要 AI 额度
+
+code-review-all-terminals-are-busy = 所有终端都正忙
+
+code-review-send-diff-comments-to-agent = 将 diff 评论发送给智能体
+
+code-failed-to-load-file-toast = 文件加载失败。
+
+code-failed-to-save-file-toast = 文件保存失败。
+
+code-file-saved-toast = 文件已保存。
+
+notebook-apply-link = 应用链接
+
+notebook-sync-conflict-resolution-message = 此 Notebook 无法保存，因为你编辑时内容已被其他更改更新。请复制你的内容并刷新。
+
+notebook-sync-feature-not-available-message = 此 Notebook 无法保存到服务器，因为该功能暂时不可用。更改已保存在本地，请稍后重试。
+
+notebook-link-copied-toast = 链接已复制
+
+tooltip-secrets-not-sent-to-warp-server = *密钥不会发送到 Warp 服务器。
+
+editor-voice-limit-hit-toast = 你已达到语音请求额度上限。额度将在下个周期刷新。
+
+editor-voice-error-toast = 处理语音输入时出错。
+
+ai-copied-branch-name-toast = 分支名称已复制
+
+workflow-new-enum = 新建枚举
+
+workflow-edit-enum = 编辑枚举
+
+workflow-enum-variant-placeholder = 变体
+
+workflow-enum-variants = 变体
+
+quit-warning-dont-save = 不保存
+
+quit-warning-show-running-processes = 显示运行中的进程
+
+quit-warning-save-changes-title = 保存更改？
+
+# --- ANCHOR-SUB-SFTP-MANAGER (i18n-cjk-sweep) ---
+# SFTP 文件管理器:browser / dialogs / context_menu / transfer_panel / file_list。
+# 命名前缀:sftp-*
+
+sftp-pane-title = 文件管理
+
+sftp-dialog-current-name = 当前名称: { $name }
+
+sftp-dialog-delete-title = 确认删除
+
+sftp-dialog-delete-one = 确定要删除 "{ $name }" 吗？此操作不可撤销。
+
+sftp-dialog-delete-many = 确定要删除 { $count } 个项目吗？此操作不可撤销。
+
+sftp-dialog-create-folder-title = 新建文件夹
+
+sftp-dialog-create = 创建
+
+sftp-dialog-details-title = 文件详情
+
+sftp-dialog-details-type = 类型
+
+sftp-dialog-details-size = 大小
+
+sftp-dialog-details-modified = 修改时间
+
+sftp-dialog-details-permissions = 权限
+
+sftp-dialog-details-path = 路径
+
+sftp-dialog-move-title = 移动文件
+
+sftp-dialog-move-confirm = 移动
+
+sftp-dialog-move-description = 将 "{ $source }" 移动到 { $target }
+
+sftp-dialog-overwrite-title = 确认覆盖
+
+sftp-dialog-overwrite-confirm = 覆盖
+
+sftp-dialog-overwrite-upload = 远程文件 { $name } 已存在，是否覆盖？
+
+sftp-dialog-overwrite-download = 目标文件 { $name } 已存在，是否覆盖？
+
+sftp-dialog-close-transfer-title = 关闭传输面板
+
+sftp-dialog-close-transfer-body = 有正在进行的传输任务，关闭将中断所有传输并清空记录。确定要关闭吗？
+
+sftp-file-type-file = 文件
+
+sftp-file-type-directory = 目录
+
+sftp-file-type-symlink = 符号链接
+
+sftp-file-type-other = 其他
+
+sftp-menu-open = 打开
+
+sftp-menu-download = 下载
+
+sftp-menu-details = 详细信息
+
+sftp-column-name = 名称
+
+sftp-column-size = 大小
+
+sftp-column-modified = 修改时间
+
+sftp-transfer-status-waiting = 等待中
+
+sftp-transfer-status-active = 传输中
+
+sftp-transfer-status-done = 已完成
+
+sftp-transfer-status-failed = 失败
+
+sftp-transfer-status-cancelled = 已取消
+
+sftp-transfer-panel-title = 传输 ({ $count })
+
+sftp-transfer-panel-close-tooltip = 关闭传输面板
+
+sftp-drop-to-upload = 拖放文件以上传
+
+sftp-error-channel-failed = 创建 SFTP 通道失败: { $error }
+
+sftp-error-connection-cancelled = 连接已取消
+
+sftp-error-server-config-missing = 未找到服务器配置
+
+sftp-error-server-config-read = 读取服务器配置失败: { $error }
+
+sftp-error-not-connected = 未连接到服务器
+
+sftp-error-list-dir = 列出目录失败: { $error }
+
+sftp-error-delete = 删除失败: { $error }
+
+sftp-error-illegal-filename = 文件名包含非法字符
+
+sftp-error-name-empty = 名称不能为空
+
+sftp-error-name-separator = 名称不合法：不能包含路径分隔符
+
+sftp-error-rename = 重命名失败: { $error }
+
+sftp-error-folder-name-empty = 文件夹名称不能为空
+
+sftp-error-create-folder = 创建文件夹失败: { $error }
+
+sftp-error-invalid-target-path = 目标路径不合法
+
+sftp-error-move = 移动失败: { $error }
+
+# --- ANCHOR-SUB-BYOP-MISC (i18n-cjk-sweep) ---
+# BYOP provider picker 占位条目 + autofill / 日志导出 / Drive 计划提示。
+# 命名前缀:byop-* / workflow-autofill-* / workspace-log-export-* / ai-plan-*
+
+byop-placeholder-no-provider = 未配置自定义提供商 — 请到 设置 → AI 添加
+
+byop-placeholder-not-configured = 未配置
+
+workflow-autofill-requires-byop = Autofill 需要 BYOP 模型。请到 设置 → AI 中配置一个 provider 与模型。
+
+ai-plan-saved-locally-tooltip = 计划已自动保存到本地。
+
+sftp-error-upload = 上传失败: { $error }
+
+sftp-error-upload-not-connected = 上传失败: 未连接到服务器
+
+sftp-error-download = 下载失败: { $error }
+
+sftp-error-download-not-connected = 下载失败: 未连接到服务器
+
+sftp-ops-error-connection = 连接错误: { $detail }
+
+sftp-ops-error-operation = 操作错误: { $detail }
+
+sftp-ops-error-local-io = 本地 IO 错误: { $detail }
+
+sftp-ops-error-no-credentials = 未找到凭据: { $detail }
+
+sftp-ops-error-cancelled = 传输已取消
+
+cloud-sync-error-crypto = 加密错误: { $detail }
+
+cloud-sync-error-gist = Gist 错误: { $detail }
+
+cloud-sync-error-provider = 数据提供者错误: { $detail }
+
+cloud-sync-error-serialization = 序列化错误: { $detail }
+
+cloud-sync-error-version-store = 版本存储错误: { $detail }
+
+cloud-sync-gist-error-request = 网络请求失败: { $detail }
+
+cloud-sync-gist-error-not-found = Gist 未找到
+
+cloud-sync-gist-error-no-token = Token 未配置
+
+cloud-sync-gist-error-api = API 错误: { $status } { $body }
+agent-message-bar-send-task-to-cloud = 将任务发送到云端
+agent-message-bar-hand-off-cloud = 交给云端处理
+agent-message-bar-dismiss = 关闭
+agent-zero-state-cloud-run-description = 在隔离的云端环境中运行 Agent 任务。
+agent-zero-state-start-new = 开始新的 Agent 对话
+agent-zero-state-start-cloud = 开始新的云端 Agent 对话
+agent-zero-state-init-callout = 索引当前代码库并生成 AGENTS.md，以获得最佳效果
+ai-footer-fast-forward-always-enabled = 云端 Agent 对话始终启用快速执行
+ai-footer-live-remote-vm-tooltip = 已连接到正在运行的云端 Agent 会话。下一条提示会继续在远程机器上执行。
+ai-footer-new-cloud-vm-tooltip = 尚未连接云端 Agent。下一条提示会启动一台新的云端机器来继续当前对话。
+ai-footer-enable-agent-notifications = 启用 { $agent } 通知
+ai-footer-plugin-manager-unavailable = 没有可用的插件管理器
+ai-footer-conversation-usage = 对话用量
+ai-footer-conversation-usage-with-value = 对话用量：{ $usage }
+settings-share-stop = 停止共享
+
+
+# InfiniShell-compatible messages imported from the complete localization baseline.
+common-user = 用户
+
+common-show-in-file-explorer = 在文件管理器中显示
+
+workspace-application-menu-tooltip = 应用菜单
+
+workspace-session-config-tab-config-chip = 可在此访问标签页配置。
+
+workspace-toast-failed-remove-tab-config = 移除标签页配置失败：{ $error }
+
+workspace-toast-failed-load-tab-config = 加载标签页配置 { $path } 失败：{ $error }
+
+workspace-toast-failed-load-model-config = 加载模型配置 { $path } 失败：{ $error }
+
+workspace-heap-profile-written = 堆分析文件已写入 { $path }
+
+workspace-heap-profile-write-failed = 写入堆分析文件失败：{ $error }
+
+workspace-local-conversation-unavailable = 本地 Warp 历史记录中没有此对话。
+
+workspace-untitled-pane = 未命名窗格
+
+workspace-switch-team = 切换团队
+
+workspace-open-tab-config-title = 打开：{ $name }
+
+workspace-rename-pane = 重命名窗格
+
+workspace-reset-pane-name = 重置窗格名称
+
+workspace-rename-active-pane = 重命名活动窗格
+
+workspace-reset-active-pane-name = 重置活动窗格名称
+
+workspace-current-version = 当前版本：{ $version }
+
+workspace-install-update = 安装更新（{ $version }）
+
+workspace-cli-agent-installed = Warp Agent CLI 已全局安装。现在可在 Warp 外的任意终端中运行“{ $command }”。
+
+workspace-cli-agent-removed = 已移除全局安装的 Warp Agent CLI；它仍可在 Warp 内使用。
+
+workspace-cli-agent-install-failed = 安装 Warp Agent CLI 命令失败
+
+workspace-cli-agent-uninstall-failed = 卸载 Warp Agent CLI 命令失败
+
+workspace-auto-handoff-success = 会话已转交到云端
+
+workspace-toast-forked-conversation = 已分叉「{ $title }」
+
+workspace-toast-mouse-reporting-enabled = 已启用鼠标报告。
+
+workspace-toast-mouse-reporting-disabled = 已停用鼠标报告。
+
+workspace-toast-sync-all-enabled = 已启用所有标签页的同步输入。
+
+workspace-toast-sync-all-disabled = 已停用所有标签页的同步输入。
+
+workspace-toast-sync-tab-enabled = 已启用当前标签页的同步输入。
+
+workspace-toast-sync-tab-disabled = 已停用当前标签页的同步输入。
+
+workspace-toast-press-to-undo = 按 { $key } 可撤销。
+
+workspace-process-sample-saved = 进程采样已保存至 { $path }
+
+workspace-process-sample-failed = 进程采样失败（请查看日志）
+
+ai-conversation-renamed = 对话已重命名为「{ $title }」
+
+ai-recording-open-failed = 无法打开录制文件。
+
+ai-code-diff-revert-failed = 无法撤销对 { $file } 的更改
+
+ai-requested-command-request = 请求
+
+ai-requested-command-response = 响应
+
+ai-requested-command-no-arguments = （无参数）
+
+ai-requested-command-cancelled = 已取消
+
+ai-requested-command-error = 错误：{ $error }
+
+ai-requested-command-copy-json = 复制 JSON
+
+ai-orchestration-new-environment = 新建环境
+
+ai-usage-credits-spent-total = 消耗点数（总计）
+
+ai-usage-credits-spent = 消耗点数
+
+ai-usage-tool-calls = 工具调用
+
+ai-usage-context-window-used = 上下文窗口用量
+
+ai-usage-files-changed = 已更改文件
+
+ai-usage-diffs-applied = 已应用差异
+
+ai-usage-commands-executed = 已执行命令
+
+ai-usage-time-to-first-token = 首个词元响应时间
+
+ai-usage-total-response-time = 智能体总响应时间
+
+terminal-custom-models = 自定义模型
+
+terminal-custom-model-router-title = 自定义模型路由器
+
+terminal-custom-model-router-description = 根据路由规则将每个请求分配给具体模型，而不是始终使用单一固定模型。
+
+terminal-save-ssh-access-path = 保存 SSH 访问路径
+
+terminal-secrets-search-or-create = 搜索密钥或新建密钥
+
+terminal-secrets-new = 新建 { $name }
+
+terminal-secrets-none-found = 未找到密钥
+
+terminal-secrets-load-failed = 无法加载密钥
+
+terminal-queued-to-send = 发送
+
+app-menu-cleanup-storage = 清理存储空间…
+
+storage-cleanup-title = 清理存储空间
+
+storage-cleanup-no-remote = 请打开并聚焦一个已连接的 SSH 会话，以扫描该远端安装的 Warp 扩展版本。
+
+storage-cleanup-unsupported-shell = 远端存储清理目前仅支持 POSIX SSH 主机。
+
+storage-cleanup-scan-failed = 无法扫描远端服务器：{ $error }
+
+storage-cleanup-no-unused = { $host } 上没有可清理的远端扩展版本。
+
+storage-cleanup-confirm-title = 清理 { $host } 上未使用的扩展？
+
+storage-cleanup-confirm-info = 以下版本既不是当前版本，也没有正在运行，将被删除（{ $size }）：
+
+storage-cleanup-confirm-button = 清理
+
+storage-cleanup-success = 已删除 { $count } 个未使用的远端扩展版本，释放 { $size }。
+
+storage-cleanup-failed = 清理远端扩展版本失败：{ $error }
+
+storage-cleanup-partial = 已删除 { $removed } 个版本；另有 { $skipped } 个版本受保护或无法删除。
+
+ai-document-copy-as-markdown = 复制为 Markdown
+
+ai-document-copied-as-markdown = 已将 Markdown 复制到剪贴板
+
+ai-block-run = 运行
+
+ai-block-auto-approve-this-conversation = 为此对话自动批准
+
+ai-block-full-access-this-conversation = 为此对话启用完全访问
+
+ai-block-full-access-description = 跳过本地审批提示，并可按设置绕过本地命令拒绝列表。组织策略和沙箱策略仍然生效。
+
+ai-footer-turn-off-full-access = 完全访问已开启。点击恢复审批提示。
+
+settings-ai-full-access-bypass-command-denylist = 允许完全访问绕过命令拒绝列表
+
+settings-ai-full-access-bypass-command-denylist-description = 启用后，完全访问可直接运行本地拒绝列表中的命令，不再请求确认。组织策略和沙箱策略仍然生效。
+
+settings-ai-auto-approve-bypass-command-denylist = 允许自动批准绕过命令拒绝列表
+
+settings-ai-auto-approve-bypass-command-denylist-description = 启用后，快进和自动批准可直接运行拒绝列表中的命令，不再请求确认。
+
+infinishell-launch-visit-repo = 访问仓库
+
+infinishell-launch-title = Warp 现已开源
+
+infinishell-launch-description = 你和我们的社区现在可以使用智能体优先的工作流参与构建 Warp。
+
+infinishell-launch-contribute-title = 参与贡献
+
+infinishell-launch-contribute-description = Warp 客户端代码现已开源。你可以先使用 `/feedback` 技能创建 Issue，并阅读这里的贡献指南。
+
+infinishell-launch-contribute-link-text = 这里
+
+infinishell-launch-oad-title = 开放自动化开发
+
+infinishell-launch-oad-description = Warp 仓库由智能体优先的本地工作流管理，并由 Warp Agent 提供支持。
+
+infinishell-launch-auto-model-title = 介绍「auto（开放权重）」
+
+infinishell-launch-auto-model-description = 我们新增了一个 auto 模型，可为任务选择最佳开放权重模型，例如 Kimi 或 MiniMax。
+
+terminal-input-queue-follow-up-hint = 为运行中的智能体排队追加一条消息
+
+terminal-input-queue-follow-up-backspace-hint = 为运行中的智能体排队追加一条消息，或按 Backspace 退出
+
+terminal-input-child-queue-follow-up = 为 { $agent } 智能体排队追加一条消息
+
+terminal-input-child-steer = 引导 { $agent } 智能体
+
+terminal-input-child-follow-up = 追问 { $agent } 智能体
+
+terminal-input-handoff-cloud = 转交到云端
+
+terminal-banner-use-emacs-bindings = 是，使用 Emacs 风格键绑定
+
+terminal-banner-keep-ide-bindings = 否，保留 IDE 键绑定
+
+terminal-agent-permission-run = Warp Agent 需要你的权限才能运行 `{ $command }`
+
+terminal-agent-permission-read = Warp Agent 需要你的权限才能读取文件
+
+terminal-agent-permission-search = Warp Agent 需要你的权限才能搜索代码库
+
+terminal-agent-permission-edit = Warp Agent 需要你的权限才能编辑文件
+
+terminal-agent-permission-running-shell = Warp Agent 需要你的权限才能与运行中的 Shell 命令交互
+
+terminal-agent-confirmation = Warp Agent 需要你的确认才能继续
+
+terminal-block-started-at = 开始时间：{ $date }
+
+terminal-block-completed-at = 完成时间：{ $date }
+
+terminal-recording-started = PTY 录制已开始：{ $path }
+
+terminal-recording-stopped = PTY 录制已停止：{ $path }
+
+settings-about-update-check-failed = 检查更新失败，请重试。
+
+autoupdate-a11y-available = 有可用更新。
+
+autoupdate-a11y-install-help = 使用命令面板安装更新并重新启动 Warp。
+
+autoupdate-a11y-no-updates = 暂无可用更新。
+
+settings-ai-usage-resets = { $date } 重置
+
+settings-ai-grok-code-placeholder = 粘贴登录代码
+
+settings-ai-grok-start-failed = 无法启动 Grok 登录：{ $error }
+
+settings-ai-grok-opening-browser = 正在打开浏览器以连接你的 SuperGrok 订阅…
+
+settings-ai-grok-copy-url = 复制 URL
+
+settings-ai-grok-connected = SuperGrok 订阅已连接
+
+settings-ai-grok-connect-failed = 无法连接 SuperGrok：{ $error }
+
+settings-ai-router-description-placeholder = 描述何时使用此模型…
+
+settings-ai-drive-context-label = 将 Warp Drive 用作智能体上下文
+
+settings-ai-drive-context-description = Warp Agent 可以使用你的 Warp Drive 内容，根据个人及团队的工作流和环境定制回复，包括工作流、笔记本和环境变量。
+
+settings-ai-cli-input-section = 输入方式
+
+settings-ai-cli-input-section-description = 右上角的 Codex、Claude 和 Grok 按钮会打开 Warp 输入框。按 Ctrl+G 可切换原生输入并随时切回，草稿会保留。
+
+settings-ai-cli-input-mode-description = 适用于在终端中键入智能体命令启动的会话。通过右上角按钮启动时，始终打开 Warp 输入框。
+
+settings-ai-cli-input-mode-infinishell = Warp 输入框
+
+settings-ai-cli-input-mode-native = 原生终端
+
+settings-ai-auto-dismiss-rich-input-description = 自动避让原生交互关闭或不可用时生效。自动避让生效时，由智能体状态决定何时切换。
+
+settings-ai-cli-appearance-section = 启动入口与外观
+
+settings-ai-cli-toolbar-description = 仅控制 CLI 会话底部工具栏的显示。隐藏工具栏不会关闭 Warp 输入框，也不影响 Ctrl+G 切换。
+
+settings-ai-cli-toolbar-layout-description = 自定义会话工具栏中的快捷按钮。输入框内始终保留原生输入切换，也可使用 Ctrl+G 切换。
+
+settings-ai-cli-install-section = 安装与更新
+
+settings-features-working-dir-advanced = 高级
+
+settings-features-working-dir-new-window = 新窗口
+
+settings-features-working-dir-new-tab = 新标签页
+
+settings-features-working-dir-split-pane = 拆分窗格
+
+settings-env-modal-cloud-unavailable = 此版本不支持创建云端环境。
+
+settings-appearance-command-input-waterfall = 从顶部开始输入
+
+settings-appearance-command-input-pinned-top = 将输入框固定到顶部
+
+settings-appearance-command-input-pinned-bottom = 将输入框固定到底部
+
+settings-appearance-command-toggle-input-mode = 切换输入模式（Warp/经典）
+
+settings-appearance-command-tab-bar-always = 始终显示标签栏
+
+settings-appearance-command-tab-bar-windowed = 全屏时隐藏标签栏
+
+settings-appearance-command-tab-bar-hover = 仅悬停时显示标签栏
+
+settings-appearance-tools-panel-drive-description = 在工具面板中显示 Warp Drive 标签页。
+
+# Panes
+
+settings-agent-providers-placeholder-display-name = 未配置自定义提供商 — 请到设置 → AI 添加
+
+settings-agent-providers-placeholder-base-model-name = 未配置
+
+settings-agent-providers-responses-state-label = Responses 状态
+
+settings-agent-providers-responses-state-local = 本地 / ZDR
+
+settings-agent-providers-responses-state-provider-chain = 提供商响应链
+
+settings-agent-providers-responses-state-cloud-conversation = 云会话
+
+settings-agent-providers-responses-transport-label = 传输
+
+settings-agent-providers-responses-compaction-label = 自动上下文压缩
+
+settings-agent-providers-responses-reasoning-label = GPT-5.6 推理
+
+settings-agent-providers-responses-reasoning-pro = Pro 模式
+
+settings-agent-providers-responses-reasoning-all-turns = 跨轮推理上下文
+
+settings-agent-providers-responses-capabilities-label = 智能体能力
+
+settings-agent-providers-responses-background = 后台运行与断点恢复
+
+settings-agent-providers-responses-background-requires-cloud = 后台运行（需要云状态 + HTTP）
+
+settings-agent-providers-responses-ptc = 程序化工具调用
+
+settings-agent-providers-responses-multi-agent = 多代理 Beta（3）
+
+settings-agent-providers-responses-privacy-hint = 本地 / ZDR 不在提供商处保存会话；云状态、后台任务和第三方工具会改变数据保留边界。
+
+settings-agent-providers-model-auto-value = 自动：{ $value }
+
+settings-agent-providers-model-modalities = 输入模态
+
+settings-agent-providers-model-modality-image = 图像
+
+settings-agent-providers-model-modality-pdf = PDF
+
+settings-agent-providers-model-modality-audio = 音频
+
+settings-agent-providers-model-capabilities = 模型能力
+
+settings-agent-providers-model-capability-reasoning = 推理
+
+settings-agent-providers-model-capability-tool-calling = 工具调用
+
+settings-agent-providers-model-state-on = 开启
+
+settings-agent-providers-model-state-off = 关闭
+
+settings-agent-providers-model-state-auto = 自动（{ $value }）
+
+settings-agent-providers-model-state-label = { $label }：{ $state }
+
+settings-agent-providers-models-dev-mapping = 高级 models.dev 映射
+
+settings-agent-providers-models-dev-provider-placeholder = 供应商 ID（自动）
+
+settings-agent-providers-models-dev-model-placeholder = 目录模型 ID（自动沿用 API 模型 ID）
+
+settings-agent-providers-models-dev-mapping-hint = 两项留空即自动匹配。仅当自定义网关需要继承 models.dev 中某个指定条目的元数据时填写。
+
+settings-agent-providers-models-dev-match-explicit = 显式映射
+
+settings-agent-providers-models-dev-match-provider = 供应商与模型匹配
+
+settings-agent-providers-models-dev-match-unique = 全目录唯一模型 ID
+
+settings-agent-providers-models-dev-snapshot-current = 当前快照
+
+settings-agent-providers-models-dev-snapshot-stale = 已缓存快照（建议刷新）
+
+settings-agent-providers-models-dev-snapshot-unmatched = 最新目录未匹配，已保留旧快照
+
+settings-agent-providers-models-dev-match-status = models.dev：{ $provider } / { $model } · { $confidence } · { $freshness }
+
+settings-agent-providers-models-dev-match-none = models.dev：没有无歧义的目录匹配，当前使用保守默认值。
+
+settings-agent-providers-models-dev-overrides-hint = 覆盖值优先。旧配置导入的值也可能被视为覆盖；如需使用目录值，可点击“重置手动覆盖”。
+
+settings-agent-providers-reset-model-overrides = 重置手动覆盖（{ $count } 项）
+
+settings-agent-providers-remove-model = 移除模型
+
+settings-agent-providers-extra-headers = 附加请求头
+
+settings-agent-providers-add-header = + 添加请求头
+
+settings-agent-providers-fetch-hint = 仅移除失踪的 API 发现模型；保留手动添加及旧配置模型。
+
+settings-agent-providers-api-empty-retained = API 未返回模型，已保留现有列表；请确认端点后重试。
+
+settings-agent-providers-clear-models = 清空模型
+
+settings-agent-providers-models-dev-loading = 正在从 models.dev 加载模型元数据……
+
+settings-agent-providers-models-dev-updated = 已刷新 { $count } 个模型的目录元数据，并保留 { $overrides } 项手动覆盖。
+
+settings-agent-providers-models-dev-partial = 已刷新 { $matched } 个目录匹配并保留 { $overrides } 项覆盖；另有 { $retained } 个旧快照未在最新目录中匹配。
+
+settings-agent-providers-models-dev-up-to-date = 模型元数据已是最新。
+
+settings-agent-providers-models-dev-no-match = models.dev 中未找到已配置的模型。
+
+settings-agent-providers-models-dev-no-match-retained = 未找到无歧义的目录匹配；已保留 { $count } 个既有元数据快照。
+
+settings-agent-providers-models-dev-load-failed = 无法加载 models.dev，请检查网络后重试。
+
+settings-agent-providers-model-id-reset = 已更改 { $count } 个模型 ID；重新匹配前已重置旧模型元数据、映射和未改动的手动覆盖。
+
+settings-agent-providers-add-custom-endpoint = + 添加自定义端点
+
+settings-agent-providers-add-custom-endpoint-title = 添加自定义端点
+
+settings-agent-providers-edit-custom-endpoint-title = 编辑自定义端点
+
+settings-agent-providers-custom-endpoint-description = 请在下方填写端点信息。你可以添加多个模型，并为模型选择器中的模型设置别名。
+
+settings-agent-providers-custom-endpoint-api-schema = API 架构
+
+settings-agent-providers-custom-endpoint-name = 端点名称
+
+settings-agent-providers-custom-endpoint-name-placeholder = 例如：我的外部模型
+
+settings-agent-providers-custom-endpoint-url = 端点 URL
+
+settings-agent-providers-custom-endpoint-url-placeholder = 请包含 https://
+
+settings-agent-providers-custom-endpoint-api-key = API 密钥
+
+settings-agent-providers-custom-endpoint-api-key-placeholder = 例如：sk-...
+
+settings-agent-providers-custom-endpoint-model-name = 模型名称
+
+settings-agent-providers-custom-endpoint-model-name-placeholder = 例如：GLM-5-FP8
+
+settings-agent-providers-custom-endpoint-model-alias = 模型别名（可选）
+
+settings-agent-providers-custom-endpoint-model-alias-placeholder = 例如：GLM-5
+
+settings-agent-providers-custom-endpoint-add-action = 添加端点
+
+settings-agent-providers-remove-endpoint-action = 移除端点
+
+settings-agent-providers-remove-endpoint-title = 移除端点？
+
+settings-agent-providers-remove-endpoint-description = 确定要移除此端点吗？移除后，智能体会话将无法再使用其中的模型。
+
+settings-agent-providers-change-default-title = 更改默认模型？
+
+settings-agent-providers-change-default-not-now = 暂不更改
+
+settings-agent-providers-change-default-action = 更改默认模型
+
+settings-agent-providers-change-default-provider-description = 你添加了自己的 { $provider } API 密钥，但当前默认模型是 { $model }，没有 Warp 点数便无法使用。要更改默认模型吗？
+
+settings-agent-providers-change-default-endpoint-description = 你添加了自定义端点“{ $endpoint }”，但当前默认模型是 { $model }，没有 Warp 点数便无法使用。要更改默认模型吗？
+
+settings-agent-providers-default-model-updated = 已更新默认模型
+
+settings-agent-providers-endpoint-added = 已添加端点
+
+settings-agent-providers-endpoint-saved = 已保存端点
+
+settings-agent-providers-endpoint-removed = 已移除端点
+
+settings-ai-context-window-label = 上下文窗口（词元）
+
+# ---- AI 子页 ----
+
+keybinding-desc-workspace-left-panel-projects = 左侧面板：项目
+
+keybinding-desc-workspace-connect-ssh-in-active-terminal = SSH：在当前终端连接
+
+keybinding-desc-workspace-cleanup-storage = 清理本机和远端存储空间
+
+keybinding-desc-workspace-open-infinishell-launch-modal = [调试] 打开 Warp 启动弹窗
+
+keybinding-desc-workspace-reset-infinishell-launch-modal-state = [调试] 重置 Warp 启动弹窗状态
+
+menu-ai-block-fork = 分叉
+
+menu-tab-copy-title = 复制标签页标题
+
+menu-tab-copy-pane-title = 复制窗格标题
+
+menu-tab-copy-branch = 复制分支
+
+menu-tab-copy-working-directory = 复制工作目录
+
+menu-tab-copy-pull-request-link = 复制拉取请求链接
+
+menu-tab-new-group-with-tab = 用此标签页新建组
+
+menu-tab-move-to-group = 移动到组
+
+menu-tab-remove-from-group = 从组中移除
+
+menu-tab-group-create-from-tabs = 用所选标签页新建组
+
+menu-tab-group-move-up = 向上移动组
+
+menu-tab-group-move-left = 向左移动组
+
+menu-tab-group-move-down = 向下移动组
+
+menu-tab-group-move-right = 向右移动组
+
+menu-tab-group-close-all = 关闭组内所有标签页
+
+menu-tab-group-close-above = 关闭上方标签页
+
+menu-tab-group-close-left = 关闭左侧标签页
+
+menu-tab-group-close-below = 关闭下方标签页
+
+menu-tab-group-close-right = 关闭右侧标签页
+
+menu-tab-group-pin = 固定组
+
+menu-tab-group-unpin = 取消固定组
+
+menu-tab-group-ungroup = 取消标签页分组
+
+menu-tab-group-new-tab = 在组中新建标签页
+
+menu-tab-pin = 固定标签页
+
+menu-tab-unpin = 取消固定标签页
+
+menu-tab-untitled-group = 未命名组
+
+# --- pane header 溢出菜单（terminal/view/pane_impl.rs） ---
+
+slash-cmd-cloud-agent-desc = 开始新的云端智能体对话
+
+slash-cmd-reset-statusline-desc = 恢复状态栏的默认项目和顺序
+
+slash-cmd-statusline-desc = 配置状态栏
+
+slash-cmd-auto-approve-desc = 切换自动批准
+
+slash-cmd-mcp-desc = 查看和管理 MCP 服务器
+
+slash-cmd-view-logs-desc = 将日志打包为 ZIP 压缩文件
+
+slash-cmd-voice-desc = 开始语音输入（Ctrl-S）
+
+slash-cmd-natural-language-detection-desc = 切换自然语言检测
+
+slash-cmd-api-keys-desc = 查看和管理 API 密钥
+
+slash-cmd-connect-grok-desc = 连接你的 Grok（X Premium / SuperGrok）账户
+
+slash-cmd-upgrade-desc = 在浏览器中打开 Warp 升级页面
+
+slash-cmd-theme-desc = 设置配色主题
+
+slash-cmd-theme-hint = <auto|light|dark>
+
+slash-cmd-exit-desc = 退出 Warp
+
+slash-cmd-status-desc = 显示本地会话状态
+
+slash-cmd-rename-conversation-desc = 重命名当前对话
+
+slash-cmd-rename-conversation-hint = <新标题>
+
+slash-cmd-set-tab-color-desc = 设置当前标签页的颜色
+
+slash-cmd-handoff-desc = 将此对话移交给云端智能体
+
+slash-cmd-handoff-hint = <可选：后续提示词>
+
+slash-cmd-index-desc = 索引此代码库
+
+slash-cmd-feedback-desc = 发送反馈
+
+slash-cmd-clear-desc = 清空会话记录并开始新对话（/agent 的别名）
+
+slash-cmd-host-desc = 切换云端智能体的执行主机
+
+slash-cmd-harness-desc = 切换云端智能体运行框架
+
+slash-cmd-environment-desc = 切换云端智能体环境
+
+slash-cmd-orchestrate-desc = 将任务拆分为子任务，并由多个智能体并行执行
+
+slash-cmd-continue-locally-desc = 在本地继续此云端对话
+
+slash-cmd-continue-locally-hint = <可选：在本地对话中发送的提示词>
+
+slash-cmd-usage-desc = 打开计费与用量设置
+
+slash-cmd-cost-desc = 切换额度用量明细
+
+slash-cmd-vim-mode-desc = 切换 Vim 模式
+
+slash-cmd-copy-debugging-id-desc = 复制此对话的调试信息
+
+# --- ANCHOR-SUB-PROMPT-TIPS ---
+# 提示词编辑弹窗（app/src/prompt/editor_modal.rs）
+
+workspace-left-panel-projects = 项目
+
+project-manager-new-project = 新建项目
+
+project-manager-default-name = 新项目
+
+project-manager-empty = 还没有项目
+
+project-manager-no-hosts = 暂无关联主机
+
+project-manager-start-conversation = 发起智能体对话
+
+project-manager-menu-edit = 编辑项目
+
+project-view-name-label = 名称
+
+project-view-git-url-label = Git 地址
+
+project-view-git-repositories-label = Git 仓库
+
+project-view-add-repository = 添加仓库
+
+project-view-remove-repository = 移除
+
+project-view-no-repositories = 尚未配置 Git 仓库
+
+project-view-repository-servers = 映射服务器
+
+project-view-repository-no-linked-servers = 请先在下方关联至少一台项目服务器
+
+project-view-root-path-label = 本地目录
+
+project-view-root-path-placeholder = /home/user/projects/app
+
+project-view-choose-folder = 选择文件夹
+
+project-view-git-url-placeholder = https://github.com/example/repo.git
+
+project-view-rules-label = 项目规则
+
+project-view-notes-label = 备注
+
+project-view-rules-placeholder = 项目级规则与配置习惯，将注入智能体上下文
+
+project-view-notes-placeholder = 自由备注
+
+project-view-linked-servers = 关联服务器
+
+project-view-no-servers = 还没有 SSH 服务器——请先在 SSH 管理器中添加
+
+project-view-save = 保存
+
+project-view-delete = 删除项目
+
+project-view-delete-confirm-title = 删除该项目？
+
+project-view-delete-confirm-description = 项目将从项目列表中移除，关联的 SSH 服务器不受影响。
+
+project-view-delete-confirm-button = 删除
+
+project-view-status-saved = 已保存
+
+project-view-error-name-required = 项目名称不能为空
+
+project-view-error-duplicate-git-url = Git 地址不能重复
+
+project-view-missing = 该项目已不存在。
+
+workspace-left-panel-ssh-manager-menu-connect-split-pane = 在当前标签页分屏连接
+
+workspace-left-panel-ssh-manager-memory = 记忆
+
+workspace-left-panel-ssh-manager-memory-updated = 更新于 { $updated_at }
+
+workspace-left-panel-ssh-manager-memory-empty = 尚未记录这台机器的记忆。
+
+workspace-left-panel-ssh-manager-memory-clear = 清空记忆
+
+workspace-left-panel-ssh-manager-memory-clear-confirm-title = 清空机器记忆？
+
+workspace-left-panel-ssh-manager-memory-clear-confirm-description = 这将永久删除为这台机器保存的 AI 记忆。
+
+workspace-left-panel-ssh-manager-memory-clear-confirm-button = 清空记忆
+
+workspace-left-panel-ssh-manager-routes-header = 已保存路径
+
+ai-footer-auto-approve-agent-actions-for-conversation = 为此对话自动批准所有智能体操作
+
+ai-footer-approval-mode-tooltip = 此对话的授权模式
+
+ai-footer-approval-mode-ask-label = 询问
+
+ai-footer-approval-mode-auto-label = 自动批准
+
+ai-footer-approval-mode-full-access-label = 完全访问
+
+ai-footer-approval-mode-ask-title = 操作前询问
+
+ai-footer-approval-mode-ask-description = 使用你配置的授权设置。
+
+ai-footer-approval-mode-auto-description = 自动批准安全规则允许的操作。
+
+ai-footer-approval-mode-full-access-description = 跳过本地授权；组织策略和沙箱策略仍然生效。
+
+ai-toolbar-approval-mode = 授权模式
+
+ai-batch-command-title = 批量执行命令
+
+ai-batch-command-canary-badge = 金丝雀：首台失败即中止
+
+ai-batch-command-run = 运行
+
+ai-batch-command-hosts-label = 主机（{ $count }）
+
+ai-batch-command-hosts-more = 还有 { $count } 台主机
+
+ai-batch-command-unknown-host = （未知主机）
+
+ai-batch-command-timeout = 单机超时：{ $seconds } 秒
+
+ai-batch-command-args-pending = 正在等待命令参数…
+
+ai-batch-command-streaming = 正在准备批量命令…
+
+ai-batch-command-running = 正在 { $count } 台主机上执行命令…
+
+ai-batch-command-finished = 批量命令已完成
+
+ai-batch-command-finished-counts = 批量命令已完成（{ $ok }/{ $total } 台成功）
+
+ai-batch-command-failed = 批量命令执行失败
+
+ai-batch-command-failed-counts = 批量命令执行失败（{ $ok }/{ $total } 台成功）
+
+ai-batch-command-error = 批量命令执行失败：{ $error }
+
+settings-search-empty-title = 没有与搜索匹配的设置。
+
+settings-search-empty-description = 请尝试其他关键词或检查是否有拼写错误。
+
+settings-billing-monthly-spending-limit = 每月支出上限
+
+settings-billing-load-more = 加载更多
+
+settings-billing-buy-more = 购买更多
+
+settings-billing-plan = 套餐
+
+settings-billing-manage-billing = 管理账单
+
+settings-billing-open-admin-panel = 打开管理面板
+
+settings-billing-compare-plans = 比较套餐
+
+settings-billing-balance = 余额
+
+settings-billing-base-credits = 基础点数
+
+settings-billing-personal-credits = 个人点数
+
+settings-billing-team-credits = 团队点数
+
+settings-billing-workspace-credits = 工作区点数
+
+settings-billing-cloud-agent-trial = 云端智能体试用
+
+settings-billing-credit-remaining-one = 剩余 1 点
+
+settings-billing-credit-remaining-many = 剩余 { $credits } 点
+
+settings-billing-update-workspace-failed = 更新工作区设置失败
+
+settings-billing-purchase-success = 已成功购买附加点数
+
+settings-billing-addon-description = 附加点数以预付包形式购买，可结转到下一个账单周期，并在一年后过期。购买量越大，每点价格越低。基础套餐点数用完后，将开始消耗附加点数。
+
+settings-billing-addon-team-description = 购买的附加点数会计入你的个人余额。
+
+settings-billing-auto-reload-enabled = 已启用自动重载
+
+settings-billing-addon-restricted-admin = 因账单问题受限。请更新付款方式后再购买附加点数。
+
+settings-billing-addon-restricted-member = 因账单问题受限。请联系团队管理员更新付款方式。
+
+settings-billing-auto-reload-failed-admin = 最近一次重载失败，自动重载已停用。请更新付款方式后重试。
+
+settings-billing-auto-reload-failed-member = 最近一次重载失败，自动重载已停用。请联系团队管理员更新付款方式。
+
+settings-billing-upgrade-build = 升级到 Build
+
+settings-billing-credit-price = { $credits } 点 / { $price }
+
+settings-billing-credit-count-one = 1 点
+
+settings-billing-credit-count-many = { $credits } 点
+
+settings-billing-selected-credit-amount = 所选点数
+
+settings-billing-auto-reload-tooltip = 任一团队成员的余额降至 100 点时，自动购买 { $amount }。
+
+settings-billing-auto-reload-limit-admin = 下一次重载将超过你的每月支出上限，自动重载已暂停。请提高上限后继续使用。
+
+settings-billing-auto-reload-limit-member = 下一次重载将超过团队的每月支出上限，自动重载已暂停。请联系团队管理员提高上限。
+
+settings-billing-purchase-limit-admin = 此次购买将超过你的每月支出上限。请提高上限后继续。
+
+settings-billing-purchase-limit-member = 此次购买将超过团队的每月支出上限。请联系团队管理员提高上限。
+
+settings-billing-admin-auto-reload = 管理员已启用附加点数自动重载。当你的个人余额不足时，Warp 会以 { $price } 自动购买 { $credits } 点并计入余额。
+
+settings-billing-admin-auto-reload-generic = 管理员已启用附加点数自动重载。当你的个人余额不足时，Warp 会自动购买附加点数并计入余额。
+
+settings-billing-upgrade-purchase-suffix = 以购买附加点数。
+
+settings-billing-contact-account-executive = 如需更多附加点数，请联系你的客户经理。
+
+settings-billing-contact-team-admin = 请联系团队管理员启用附加点数。
+
+settings-billing-buy-credits = 购买点数
+
+settings-billing-monthly-limit-tooltip = 设置附加点数的每月支出上限
+
+settings-billing-monthly-limit = 每月支出上限
+
+settings-billing-purchased-this-month = 本月已购买
+
+settings-billing-buying = 购买中…
+
+settings-billing-one-time-purchase = 单次购买
+
+settings-billing-auto-reload = 自动重载
+
+settings-billing-last-30-days = 最近 30 天
+
+settings-billing-no-usage-history = 暂无用量记录
+
+settings-billing-no-usage-history-description = 启动一个智能体任务后，可在此查看用量记录。
+
+settings-billing-auto-reload-pricing-unavailable = 价格选项加载完成前无法启用自动重载。
+
+settings-billing-auto-reload-toast-enabled = 已启用自动重载。余额不足时将补充 { $credits } 点。
+
+settings-billing-auto-reload-toast-disabled = 已停用自动重载。
+
+settings-billing-expires = { $date } 到期
+
+settings-billing-resets = { $date } 重置
+
+settings-billing-remaining-with-limit = / 共 { $limit } 点
+
+settings-billing-remaining = 剩余
+
+settings-billing-usage = 用量
+
+settings-billing-cost-base = 基础额度
+
+settings-billing-cost-addons = 附加点数
+
+settings-billing-cost-payg = 按量付费
+
+settings-billing-cost-cloud-only = 仅限云端
+
+settings-billing-cost-combined = 合计
+
+settings-billing-cost-other = 其他
+
+settings-billing-bucket-ai = AI
+
+settings-billing-bucket-compute = 计算
+
+settings-billing-bucket-platform = 平台
+
+settings-billing-bucket-suggested-code-diffs = 建议的代码差异
+
+settings-billing-bucket-voice = 语音
+
+settings-billing-bucket-total = 总计
+
+settings-billing-total-usage = 总用量
+
+settings-billing-source-all = 全部
+
+settings-billing-source-local = 本地
+
+settings-billing-source-cloud = 云端
+
+settings-billing-your-usage = 你的用量
+
+settings-billing-other-members = 其他成员
+
+settings-billing-automated-agent-description = 这是你团队中的自动化智能体。
+
+settings-billing-former-member = 已离开成员
+
+settings-billing-members = 成员
+
+settings-billing-team = 团队
+
+settings-billing-overall-usage = 总体用量
+
+settings-billing-local-agent-usage = 本地智能体用量
+
+settings-billing-cloud-agent-usage = 云端智能体用量
+
+settings-billing-credits-parenthetical = （{ $credits } 点）
+
+settings-billing-limit-label = 上限：{ $limit }
+
+settings-billing-cta-open-admin = 打开管理面板
+
+settings-billing-cta-manage-workspace-suffix = 以管理工作区设置和支出上限。
+
+settings-billing-cta-upgrade-build = 升级到 Build
+
+settings-billing-cta-team-usage-suffix = 以查看团队级点数用量。
+
+settings-billing-cta-upgrade-business = 升级到 Business
+
+settings-billing-cta-user-attribution-suffix = 以查看每位用户的点数归属。
+
+settings-billing-cta-upgrade-enterprise = 升级到 Enterprise
+
+settings-billing-cta-fine-grained-suffix = 以查看细粒度点数归属并设置每位用户的支出上限。
+
+settings-billing-cta-spend-limits-suffix = 以设置每位用户的支出上限。
+
+settings-billing-combined-tooltip = 其他团队成员在附加点数、按量付费和仅限云端点数中的用量。
+
+workspace-close-session-title = 关闭会话？
+
+workspace-no-tabs-match-search = 没有与搜索匹配的标签页。
+
+workspace-orchestration-intro-title = 随时随地编排任意智能体
+
+workspace-orchestration-intro-description = 我们大幅改进了 Warp 的智能体编排平台。
+
+workspace-orchestration-intro-cloud-title = 在云端运行任意智能体框架
+
+workspace-orchestration-intro-cloud-description = 使用 Warp Agent 在云端启动 Claude Code 或 Codex 智能体，并跟踪或引导其工作。
+
+workspace-orchestration-intro-multi-agent-title = 多智能体编排
+
+workspace-orchestration-intro-multi-agent-description = Warp Agent 可以编排一组子智能体，让你并行处理多个任务。
+
+workspace-orchestration-intro-memory-title = 智能体记忆
+
+workspace-orchestration-intro-memory-description = 智能体可以存取长期记忆，并随时间推移不断改进。
+
+workspace-orchestration-intro-research-preview = 研究预览
+
+workspace-auto-handoff-badge = 运行连接已断开
+
+workspace-auto-handoff-title = 启用自动转交？
+
+workspace-auto-handoff-description = 允许 Warp 在电脑进入睡眠时，自动将运行中的本地智能体转移到云端。
+
+workspace-auto-handoff-enable = 启用
+
+workspace-agent-cli-intro-title = 隆重推出 Warp TUI：可在任意终端中使用的编程智能体
+
+workspace-agent-cli-intro-anywhere-title = 新功能：随处使用 Warp TUI
+
+workspace-agent-cli-intro-anywhere-description = 通过独立 TUI，你可以在任意终端中使用 Warp 的编程智能体。
+
+workspace-agent-cli-intro-multiplexer-title = 独特之处：内置终端多路复用器
+
+workspace-agent-cli-intro-multiplexer-description = 每个 Warp TUI 会话都会创建自己的 PTY，可用于 REPL、SSH、切换目录等场景。
+
+settings-import-select-profile = 选择要导入的设置配置：
+
+settings-import-looking-for-settings = 正在查找可导入的设置…
+
+settings-import-new-session-note = 部分设置将在打开新会话后生效。
+
+workspace-home-title = 欢迎使用 Warp
+
+workspace-home-content = 欢迎使用 Warp。{"\u000A\u000A"}你可以在此本地工作区中：{"\u000A"}* 创建、查看和编辑 Warp Drive 对象{"\u000A"}* 管理本地设置{"\u000A"}* 使用本地智能体会话、笔记本和工作流
+
+env-vars-title-placeholder = 添加标题
+
+env-vars-description-placeholder = 添加描述
+
+env-vars-variable-placeholder = 变量
+
+env-vars-value-placeholder = 值
+
+env-vars-variable-description-placeholder = 描述
+
+env-vars-title-label = 标题
+
+env-vars-description-label = 描述
+
+env-vars-add-secret-or-command-tooltip = 添加密钥或命令。Warp 从不存储外部密钥。
+
+env-vars-enterprise-secret-conflict = 此环境变量与企业的密钥脱敏设置冲突，无法创建。请联系团队管理员了解详情。
+
+env-vars-user-secret-conflict = 此环境变量与你的密钥脱敏设置冲突，无法创建。请将密钥保存为 Shell 配置或 .env 文件中的环境变量，或者前往“设置 → 隐私”更新密钥脱敏设置。
+
+env-vars-invoke-error = 调用环境变量时出错。
+
+env-vars-unsaved-changes = 你有尚未保存的更改。
+
+env-vars-keep-editing = 继续编辑
+
+env-vars-discard-changes = 放弃更改
+
+env-vars-command-placeholder = 命令
+
+env-vars-secret-command = 密钥命令
+
+env-vars-run = 运行
+
+env-vars-run-command-confirmation = 是否允许运行此命令并读取其输出？
+
+workflow-command-placeholder = echo "Hello {"{{"}your_name{"}}"}" # 使用花括号插入参数{"\u000A"}# 输入单行命令或完整的 Shell 脚本
+
+workflow-error-saving-aliases = 保存别名时出错
+
+workflow-error-contains-secrets = 此工作流包含密钥，无法保存。
+
+workflow-error-create = 无法创建工作流
+
+workflow-prompt-copied = 提示词已复制。
+
+workflow-command-copied = 命令已复制。
+
+workflow-alias-help = 别名可用简短字符串运行工作流。每个别名都能使用不同的参数值和环境变量，且别名仅供你个人使用。
+
+workflow-aliases = 别名
+
+workflow-run-in-infinishell = 在 Warp 中运行
+
+workflow-no-longer-accessible = 你已无法访问此工作流
+
+workflow-moved-to-trash = 工作流已移至废纸篓
+
+workflow-edit-prompt = 编辑提示词
+
+workflow-edit-workflow = 编辑工作流
+
+workflow-command-edited = 命令已编辑。
+
+workflow-cycle-parameters = 切换参数
+
+workflow-save-as-workflow = 另存为工作流
+
+workflow-view-context = 查看上下文
+
+workflow-add-alias = 添加别名
+
+notebook-block-text = 文本
+
+notebook-block-command = 命令
+
+notebook-block-bulleted-list = 项目符号列表
+
+notebook-block-numbered-list = 编号列表
+
+notebook-block-code = 代码
+
+notebook-block-todo-list = 待办事项列表
+
+notebook-mermaid-raw = 源代码
+
+notebook-mermaid-rendered = 渲染结果
+
+notebook-open-full-screen = 全屏打开
+
+notebook-run-in-terminal = 在终端中运行
+
+notebook-a11y-pasting = 正在粘贴：{ $text }
+
+notebook-a11y-shift-tab = Shift+Tab
+
+notebook-a11y-edit-link = 编辑链接
+
+notebook-a11y-open-link = 打开链接：{ $link }
+
+notebook-a11y-secondary-click-link = 右键点击 { $link }
+
+notebook-a11y-delete-line-left = 删除左侧行内容
+
+notebook-a11y-delete-line-right = 删除右侧行内容
+
+notebook-a11y-delete-word-left = 删除左侧单词
+
+notebook-a11y-delete-word-right = 删除右侧单词
+
+notebook-a11y-cut-line-left = 剪切左侧行内容
+
+notebook-a11y-cut-line-right = 剪切右侧行内容
+
+notebook-a11y-cut-word-left = 剪切左侧单词
+
+notebook-a11y-cut-word-right = 剪切右侧单词
+
+notebook-a11y-show-character-palette = 显示字符面板
+
+notebook-a11y-show-find-bar = 显示查找栏
+
+notebook-a11y-open-block-insertion-menu = 打开内容块插入菜单
+
+notebook-a11y-open-embedded-object-search = 打开嵌入对象搜索菜单
+
+notebook-a11y-insert-block = 插入{ $block }块
+
+notebook-a11y-deselect-command = 取消选择命令
+
+notebook-a11y-deselect-command-help = 从选择命令切换为选择文本
+
+notebook-a11y-change-code-block-language = 将代码块语言更改为 { $language }
+
+notebook-a11y-copy-code-block = 复制代码块
+
+notebook-a11y-toggle-task-list = 切换任务列表状态
+
+notebook-a11y-convert-to-block = 转换为{ $block }块
+
+notebook-a11y-remove-link = 移除链接
+
+object-edit-access-title = 此笔记本当前正在被编辑
+
+object-edit-access-description = 如果你接管编辑权限，当前编辑者将被切换到查看模式。
+
+object-edit-access-confirm = 仍要编辑
+
+object-sync-failed = 保存失败
+
+object-edited-time = 编辑于{ $time }
+
+object-edited-by-time = { $name } 编辑于{ $time }
+
+object-last-edited-by = 最后由 { $name } 编辑
+
+object-days-until-permanent-deletion = 距永久删除还有 { $count } 天
+
+object-space-personal = 个人
+
+object-space-team = 团队
+
+object-space-shared-with-me = 与我共享
+
+time-approx-years-ago = { $count } 年前
+
+time-approx-months-ago = { $count } 个月前
+
+time-approx-weeks-ago = { $count } 周前
+
+time-approx-days-ago = { $count } 天前
+
+time-approx-hours-ago = { $count } 小时前
+
+time-approx-minutes-ago = { $count } 分钟前
+
+time-approx-minutes-ago-long = { $count } 分钟前
+
+time-approx-just-now = 刚刚
+
+time-approx-just-now-sentence = 刚刚
+
+time-elapsed-seconds = { $count } 秒
+
+settings-import-alacritty-theme-name = 导入的 Alacritty 主题
+
+settings-import-iterm-theme-name = 导入的 iTerm 主题
+
+settings-import-iterm-light-theme-name = 导入的 iTerm 主题（浅色）
+
+settings-import-iterm-dark-theme-name = 导入的 iTerm 主题（深色）
+
+settings-import-iterm-theme-name-with-suffix = 导入的 iTerm 主题{ $suffix }
+
+settings-import-profile-name = 配置：{ $name }
+
+workflow-category-all = 全部
+
+workflow-category-my-workflows = 我的工作流
+
+workflow-category-repository-workflows = 仓库工作流
+
+workflow-a11y-showing-category = 正在显示“{ $category }”分类中的工作流
+
+workflow-a11y-showing-all = 正在显示全部工作流
+
+workflow-a11y-showing-mine = 正在显示我的工作流
+
+workflow-a11y-showing-project = 正在显示仓库工作流
+
+workflow-a11y-selected = 已选择 { $name }：{ $content }
+
+workflow-a11y-menu-title = 工作流
+
+workflow-a11y-menu-help = 搜索工作流，或使用向上和向下方向键导航。按 Enter 确认，按 Esc 关闭。
+
+workflow-name-with-description = { $name }：{ $description }
+
+notebook-a11y-selected-workflow = 已选择工作流：{ $command }
+
+notebook-a11y-style-on = 启用{ $style }
+
+notebook-a11y-style-off = 关闭{ $style }
+
+notebook-a11y-enable-regex-search = 启用正则表达式搜索
+
+notebook-a11y-disable-regex-search = 关闭正则表达式搜索
+
+notebook-a11y-enable-case-sensitive-search = 启用区分大小写搜索
+
+notebook-a11y-disable-case-sensitive-search = 关闭区分大小写搜索
+
+notebook-a11y-focus-next-match = 聚焦下一个匹配项
+
+notebook-a11y-focus-previous-match = 聚焦上一个匹配项
+
+notebook-a11y-close-find-bar = 关闭查找栏
+
+notebook-a11y-notebook-title = 笔记本：{ $title }
+
+notebook-a11y-image-title = 图像：{ $title }
+
+notebook-editor-is-editing = { $editor } 正在编辑
+
+notebook-modifier-click = [{ $modifier }+点击]
+
+command-search-placeholder = 搜索历史记录、工作流等内容
+
+external-secrets-search-placeholder = 搜索密钥
+
+notebook-reference-search-placeholder = 搜索引用
+
+command-search-ai-translate = 使用 Warp AI 转换为 Shell 命令
+
+command-search-ai-ask = 向 Warp AI 询问命令建议
+
+command-search-ai-accessibility-label = Warp AI：{ $action }
+
+welcome-palette-add-repository = 添加仓库
+
+welcome-palette-add-repository-with-shortcut = 添加仓库 { $shortcut }
+
+welcome-palette-terminal-session = 终端会话
+
+welcome-palette-terminal-session-with-shortcut = 终端会话 { $shortcut }
+
+ai-context-category-files-and-folders = 文件和文件夹
+
+ai-context-category-commands = 命令
+
+ai-context-category-blocks = 命令块
+
+ai-context-category-workflows = 工作流
+
+ai-context-category-notebooks = 笔记本
+
+ai-context-category-plans = 计划
+
+ai-context-category-diffs = 差异
+
+ai-context-category-docs = 文档
+
+ai-context-category-past-tasks = 过往任务
+
+ai-context-category-rules = 规则
+
+ai-context-category-servers-and-integrations = 服务器与集成
+
+ai-context-category-terminal = 终端
+
+ai-context-category-web = Web
+
+ai-context-category-recent-diff = 最近的差异
+
+ai-context-category-recent-block = 最近的命令块
+
+ai-context-category-code = 代码
+
+ai-context-category-diff-sets = 差异集
+
+ai-context-category-conversations = 对话
+
+ai-context-category-skills = 技能
+
+# =============================================================================
+# SECTION: 旧版 Drive、云对象提示与工作流对话框
+# Files: app/src/drive/**, app/src/cloud_object/toast_message.rs
+# =============================================================================
+
+drive-sharing-access-can-view = 可查看
+
+drive-sharing-access-can-edit = 可编辑
+
+drive-sharing-access-full = 完全访问权限
+
+drive-sort-last-updated = 最近更新
+
+drive-sort-last-trashed = 最近移入废纸篓
+
+drive-sort-a-to-z = A 到 Z
+
+drive-sort-z-to-a = Z 到 A
+
+drive-sort-type = 类型
+
+drive-item-unknown-user = 未知用户
+
+drive-item-unknown-team = 未知团队
+
+drive-item-from-owner = 来自 { $owner }
+
+drive-export-location-error = 无法选择导出位置：{ $error }
+
+drive-export-open-in-finder = 在“访达”中打开
+
+drive-export-open-in-folder = 在文件夹中打开
+
+drive-export-failed-named = 无法导出 { $name }
+
+drive-export-failed = 导出失败
+
+drive-export-completed-named = 已导出 { $name }
+
+drive-export-completed-object = 已导出对象
+
+workflow-enum-dynamic-placeholder = # 输入一个生成选项的 Shell 命令，各选项之间用换行符分隔。{"\u000A"}{"\u000A"}git branch -a
+
+cloud-object-type-plan = 计划
+
+cloud-object-type-rule = 规则
+
+cloud-object-type-ai-execution-profile = AI 执行配置
+
+cloud-object-type-preference = 偏好设置
+
+cloud-object-type-workflow-enum = 工作流枚举
+
+cloud-object-toast-saved-to = { $object }已保存到{ $container }
+
+cloud-object-toast-updated = { $object }已更新
+
+cloud-object-toast-moved-to = { $object }已移动到{ $container }
+
+cloud-object-toast-trashed = { $object }已移到废纸篓
+
+cloud-object-toast-restored = { $object }已恢复
+
+cloud-object-toast-left = 已退出{ $object }
+
+cloud-object-toast-create-failed = 无法创建{ $object }
+
+cloud-object-toast-update-failed = 无法更新{ $object }
+
+cloud-object-toast-move-failed = 无法移动{ $object }
+
+cloud-object-toast-trash-failed = 无法将{ $object }移到废纸篓
+
+cloud-object-toast-restore-failed = 无法恢复{ $object }
+
+cloud-object-toast-delete-failed = 无法删除{ $object }
+
+cloud-object-toast-leave-failed = 无法退出{ $object }
+
+cloud-object-toast-workflow-conflict = 无法保存此工作流，因为你编辑期间内容已发生更改。
+
+cloud-object-toast-env-vars-conflict = 无法保存环境变量，因为你编辑期间内容已发生更改。
+
+cloud-object-toast-rule-conflict = 无法保存规则，因为你编辑期间内容已发生更改。
+
+cloud-object-toast-start-editing-failed = 无法开始编辑{ $object }
+
+cloud-object-toast-deleted-forever = 已永久删除 { $count } 个对象
+
+cloud-object-toast-trash-emptied = 废纸篓已清空：已永久删除 { $count } 个对象
+
+cloud-object-toast-empty-trash-failed = 无法清空废纸篓
+
+cloud-object-toast-trash-already-empty = 废纸篓中没有可清空的对象
+
+drive-import-file-picker-error = 无法选择要导入的文件：{ $error }
+
+drive-import-parse-file-error = 无法解析文件：{ $error }
+
+cloud-object-action-runs-last-day = 过去一天运行了 { $count } 次
+
+cloud-object-action-runs-last-week = 过去一周运行了 { $count } 次
+
+cloud-object-action-runs-last-month = 过去一个月运行了 { $count } 次
+
+cloud-object-action-runs-last-year = 过去一年运行了 { $count } 次
+
+# =============================================================================
+# SECTION: 资源中心、URI 通知、文件选择器与图片附件
+# Files: app/src/resource_center/**, app/src/uri/mod.rs, app/src/editor/view/mod.rs
+# =============================================================================
+
+common-unknown-error = 发生未知错误。
+
+resource-center-footer-docs = 文档
+
+resource-center-footer-slack = 加入我们的 Slack 社区
+
+resource-center-footer-feedback = 反馈
+
+resource-center-essentials-title = Warp 基础指南
+
+resource-center-invite-friend = 邀请朋友使用 Warp
+
+resource-center-mark-all-read = 全部标为已读
+
+resource-center-keybinding-new-window = 打开新窗口
+
+resource-center-keybinding-hide-app = 隐藏 Warp
+
+resource-center-keybinding-hide-others = 隐藏其他应用
+
+resource-center-keybinding-quit-app = 退出 Warp
+
+resource-center-keybinding-minimize = 最小化
+
+resource-center-keybindings-toggle-panel = 切换此面板
+
+resource-center-keybindings-settings-description = 在“设置”>“键盘快捷键”中配置自定义快捷键。
+
+resource-center-keybindings-open-settings = 打开设置
+
+resource-center-changelog-fetch-error = 无法获取最新更新日志。
+
+resource-center-read-all-changelogs = 阅读全部更新日志
+
+resource-center-changelog-new-features = 新功能
+
+resource-center-changelog-improvements = 改进
+
+resource-center-changelog-bug-fixes = 错误修复
+
+uri-new-tab-created-title = 已新建标签页
+
+uri-new-tab-created-description = 打开 Warp 即可查看新标签页。
+
+file-picker-select-files-error = 无法选择文件：{ $error }
+
+file-picker-select-file-error = 无法选择文件：{ $error }
+
+file-picker-select-folder-error = 无法选择文件夹：{ $error }
+
+file-picker-select-image-error = 无法选择图片：{ $error }
+
+editor-images-model-unsupported-tooltip = 此模型不支持添加图片
+
+editor-images-disabled-query-limit = 已停用图片附件——每次提问最多添加 { $limit } 张
+
+editor-images-disabled-conversation-limit = 已停用图片附件——每个对话最多添加 { $limit } 张
+
+editor-images-attach = 添加图片
+
+editor-images-selected-model-unsupported = 所选模型不支持将图片用作上下文。
+
+editor-images-not-attached-query-limit = 有 { $count } 张图片未添加——每次提问最多添加 { $limit } 张。
+
+editor-images-not-attached-conversation-limit = 有 { $count } 张图片未添加——每个对话最多添加 { $limit } 张。
+
+editor-image-unsupported-type = 无法添加该图片。支持的格式：PNG、JPG、GIF 和 WEBP。
+
+editor-images-unsupported-type = 有 { $count } 张图片未添加。支持的格式：PNG、JPG、GIF 和 WEBP。
+
+editor-image-read-failed = 无法添加该图片，因为无法读取文件。
+
+editor-images-read-failed = 有 { $count } 张图片未添加，因为无法读取文件。
+
+editor-image-too-large = 无法添加该图片，因为文件过大。
+
+editor-images-too-large = 有 { $count } 张图片未添加，因为文件过大。
+
+editor-image-processing-failed = 无法添加该图片，因为处理失败。
+
+editor-images-processing-failed = 有 { $count } 张图片未添加，因为处理失败。
+
+editor-images-removed-model-unsupported = 已移除添加的图片，因为所选模型不支持图片。
+
+editor-images-removed-conversation-limit = 已移除 { $count } 张图片——每个对话最多添加 { $limit } 张。
+
+theme-creator-modal-title = 根据图片创建新主题
+
+theme-creator-process-image-failed-with-error = 无法处理所选图片：{ $error }。请换一张图片后重试。
+
+theme-deletion-modal-title = 删除此主题？
+
+theme-deletion-modal-description = 此操作将永久删除该主题。
+
+theme-deletion-confirm = 删除主题
+
+# =============================================================================
+# SECTION: localization-final-pass
+# 最终 GUI/TUI 残留审计中发现的用户可见文案。
+# =============================================================================
+
+external-secrets-cli-not-installed = 未安装 { $manager } CLI
+
+external-secrets-view-installation-docs = 查看 { $manager } CLI 安装文档
+
+external-secrets-integrate-one-password = 将 1Password 应用与其 CLI 集成
+
+external-secrets-fetch-failed = { $manager } 未返回任何密钥，可能尚未配置或认证。
+
+external-secrets-platform-unsupported = 不支持当前平台。
+
+terminal-execute-this-plan = 执行此计划
+
+terminal-queued-initial-cloud-locked = 无法修改第一条云端模式提示。
+
+terminal-queued-wait-environment = 环境设置完成前无法发送提示。
+
+terminal-queued-wait-full-terminal-agent = 完整终端操作智能体初始化完成前无法发送提示。
+
+terminal-queued-send-full-terminal-agent = 发送给完整终端操作智能体
+
+terminal-queued-read-only = 只读查看者无法发送提示。
+
+terminal-queued-until-command-finishes = （已排队，命令完成后发送）
+
+terminal-queued-count = 已排队 { $count } 条
+
+terminal-cloud-agent-start-failed = 云端智能体启动失败
+
+terminal-continue-cloud = 继续
+
+terminal-continue-cloud-tooltip = 继续此云端对话
+
+terminal-viewing-snapshot = 你正在查看快照
+
+terminal-agent-task = 智能体任务
+
+terminal-snapshot-description = 此共享对话展示了你打开时的状态。如果智能体仍在运行，请刷新以查看最新进度。
+
+terminal-metadata-directory = 目录：{ $directory }
+
+terminal-metadata-skill = 技能：{ $skill }
+
+terminal-context-none-available = 当前上下文中没有可用对象。
+
+terminal-context-ssh-unsupported = 没有远程服务器的 SSH 会话不支持上下文。
+
+terminal-context-subshell-unsupported = 子 Shell 不支持上下文。
+
+terminal-context-filesystem-required = 需要文件系统。
+
+terminal-context-disabled-terminal-mode = 终端模式下已停用上下文。请在设置中重新启用。
+
+terminal-attach-context = 添加上下文
+
+terminal-input-mode-edit-access = 请求编辑权限以更改输入模式。
+
+terminal-input-mode-agent-monitoring = 智能体监控命令时，输入模式已锁定。
+
+terminal-input-mode-terminal = 终端
+
+terminal-input-mode-agent = 智能体模式
+
+terminal-input-mode-shortcuts = { $keybinding } 或 { $prefix }
+
+settings-scripting-title = 脚本
+
+settings-scripting-install-success = Warp Control CLI 已安装成功。现在可以在命令行中运行“{ $command }”。
+
+settings-scripting-install-failed = 安装 Warp Control 命令失败：{ $error }
+
+settings-scripting-command-label = Warp Control CLI 命令
+
+settings-scripting-command-description = 安装 warpctrl 命令，以便从终端用脚本控制 Warp。
+
+settings-scripting-cli-label = warpctrl CLI
+
+settings-scripting-cli-description = warpctrl 可以用脚本控制 Warp 界面，请谨慎使用。
+
+settings-ai-incorrect-detection = 遇到错误识别？
+
+settings-ai-natural-language-detection-description = 自然语言检测会识别终端输入中的自然语言文本，并在 AI 提问时自动切换到智能体模式。
+
+settings-ai-incorrect-input-detection = 遇到错误的输入识别？
+
+settings-ai-report-detection = 告诉我们
+
+ai-summarization-cancel-title = 取消摘要？
+
+ai-summarization-cancel-description = 摘要已在进行中。如果现在取消，该请求仍可能产生费用，已有进度会全部丢失，而且重新开始会花费更长时间。确定要取消吗？
+
+ai-rule-suggested-title = 建议的规则
+
+ai-rule-offline-edit-disabled = 离线时无法编辑。
+
+keybinding-desc-code-review-toggle-file-navigation = 切换代码审查中的文件导航
+
+keybinding-desc-code-review-send-comments = 将代码审查评论发送给智能体
+
+ai-error-apology = 抱歉，我无法完成该请求。
+
+ai-error-credit-limit = 你已达到额度上限。额度将于 { $date } 重置。
+
+ai-error-server-overloaded = Warp 当前负载过高，请稍后重试。
+
+ai-error-internal = Warp 内部错误。
+
+ai-error-invalid-api-key-title = 提供的 API 密钥无效
+
+ai-error-invalid-api-key-detail = 使用 { $model } 时无法通过 { $provider } 认证。请再次检查 API 密钥是否正确。
+
+ai-error-aws-credentials = { $model } 的 AWS 凭据已过期或缺失。请刷新 AWS 凭据。
+
+ai-error-gemini-credentials = Gemini Enterprise 凭据已过期或无效。Warp 无法通过 Google Cloud 认证。请刷新 Gemini Enterprise 凭据，然后重试该请求。
+
+ai-error-usage-notice = 此响应不会计入用量。
+
+ai-error-subscribe = 订阅
+
+ai-orchestration-parent-run-required = 远程子智能体需要可用的父运行 ID。
+
+ai-orchestration-skill-resolution-failed = 无法解析子智能体技能：{ $references }
+
+ai-orchestration-cloud-environment-failed = 启动环境失败
+
+ai-orchestration-github-auth-required = 需要 GitHub 认证
+
+ai-orchestration-github-auth-continue = 请通过 GitHub 认证以继续。
+
+ai-orchestration-github-auth-rerun = 请通过 GitHub 认证，然后重新运行智能体编排请求。
+
+ai-orchestration-authenticate-github = 通过 GitHub 认证
+
+workspace-free-ai-notice-title = Warp 不再为免费方案提供模型推理。
+
+workspace-free-ai-notice-body = 如需继续使用 Warp 的 AI 功能，请升级到付费方案、使用自己的 API 密钥或端点，或通过 Grok 订阅登录。
+
+workspace-free-ai-notice-bonus = 如果你仍有未使用的奖励额度，AI 功能可继续使用至额度耗尽。
+
+workspace-free-ai-suggestions-title = 如何使用 Warp 的 AI 功能
+
+workspace-free-ai-suggestions-body = 如需使用 Warp 的 AI 功能，请订阅付费方案，添加 API 密钥（OpenAI、Anthropic 或 Google），添加自定义推理端点（OpenRouter 或 LiteLLM），或通过 SuperGrok 订阅登录。
+
+workspace-free-ai-byok = 使用自己的 AI
+
+workspace-free-ai-view-pricing = 查看价格
+
+feature-intro-new = 新功能
+
+feature-intro-custom-router-title = 为 Warp Agent 构建自定义模型路由器。
+
+feature-intro-custom-router-description = 自定义路由器可以按任务复杂度路由，也可以按一组自然语言规则路由。
+
+feature-intro-get-started = 开始使用
+
+auth-secret-delete-title = 删除密钥
+
+auth-secret-delete-description = 确定要删除 { $name } 吗？此操作无法撤销。任何引用该密钥的智能体或环境都将失去对它的访问权限。
+
+ai-gemini-refresh-credentials = 刷新凭据
+
+ai-gemini-refreshing = 正在刷新…
+
+ai-gemini-credentials-refreshed-button = 凭据已刷新
+
+ai-gemini-try-again = 重试
+
+ai-gemini-refreshed-title = Gemini Enterprise 凭据已刷新
+
+ai-gemini-refreshing-title = 正在刷新 Gemini Enterprise 凭据…
+
+ai-gemini-invalid-title = Gemini Enterprise 凭据已过期或无效
+
+ai-gemini-refreshed-detail = 凭据已就绪。请重试该请求以继续。
+
+ai-gemini-refreshing-detail = Warp 正在刷新 Google Cloud 凭据。
+
+ai-gemini-invalid-detail = Warp 无法通过 Google Cloud 认证。请刷新 Gemini Enterprise 凭据，然后重试该请求。
+
+ai-orchestration-select-api-key = 请为此执行器选择 API 密钥以继续。
+
+ai-orchestration-opencode-cloud-unsupported = 云端暂不支持 OpenCode。请切换到本地，或选择其他执行器。
+
+ai-orchestration-parent-conversation = 父对话
+
+ai-orchestration-back-to-parent = 返回父对话
+
+ai-code-review-address-comments = 处理这些评论
+
+ai-suggest-conversation-started = 已启动新对话
+
+ai-suggest-conversation-continuing = 继续当前对话
+
+ai-suggest-conversation-cancelled = 已取消新对话建议
+
+ai-mcp-required-variables = 所有必填的 MCP 变量都必须有值。
+
+ai-orchestration-agent-location = 智能体位置
+
+ai-orchestration-location-local = 本地
+
+ai-orchestration-location-cloud = 云端
+
+ai-orchestration-agent-harness = 智能体执行器
+
+ai-orchestration-api-key = API 密钥
+
+ai-orchestration-new-api-key = 新建 API 密钥…
+
+ai-orchestration-host = 主机
+
+ai-orchestration-environment = 环境
+
+ai-orchestration-runner = 运行器
+
+ai-orchestration-base-model = 基础模型
+
+ai-orchestration-default-model = 默认模型
+
+ai-orchestration-skip-api-key = 跳过（高级）
+
+ai-orchestration-custom-host = 自定义主机…
+
+ai-orchestration-secrets-load-failed = 无法加载密钥
+
+ai-orchestration-disabled-by-admin = 已被管理员停用
+
+ai-orchestration-no-harnesses = 没有可用的执行器
+
+ai-orchestration-no-models = 没有可用的模型
+
+ai-orchestration-empty-environment = 空环境
+
+ai-orchestration-use-default = 使用默认值
+
+ai-orchestration-install-claude = 请安装 Claude Code 以使用此本地执行器。
+
+ai-orchestration-install-codex = 请安装 Codex 以使用此本地执行器。
+
+ai-orchestration-local-codex-disabled = 本地 Codex 子智能体暂时停用。
+
+ai-orchestration-badge-default = 默认
+
+ai-orchestration-badge-connected = 已连接
+
+ai-orchestration-badge-disconnected = 未连接
+
+run-agents-title = 可以为此任务启动其他智能体吗？
+
+cli-agent-child-message-permission = 本地 CLI 子任务可向此会话报告进度。消息会在下一次正常请求中读取。
+
+run-agents-accept-without-orchestration = 接受但不启用编排
+
+run-agents-cancelled = 已取消启动智能体
+
+run-agents-configuring = 正在配置智能体…
+
+run-agents-summary = 启动 { $count } 个智能体来处理此任务。
+
+run-agents-child-agents-notice = 这些智能体可能会启动各自的子智能体
+
+run-agents-section-label = 智能体（{ $count }）
+
+run-agents-spawned = 已启动 { $count } 个智能体
+
+run-agents-failed = { $count } 个智能体启动失败
+
+run-agents-partially-spawned = 已启动 { $total } 个智能体中的 { $launched } 个
+
+run-agents-disabled = 智能体编排当前已停用。请在计划卡片上重新启用后再启动智能体。
+
+run-agents-disabled-with-reason = 智能体编排当前已停用。请在计划卡片上重新启用后再启动智能体。（{ $reason }）
+
+run-agents-start-failed = 启动智能体编排失败
+
+run-agents-start-failed-with-error = 启动智能体编排失败：{ $error }
+
+run-agents-spawning = 正在启动 { $count } 个智能体…
+
+custom-router-editor-title = 路由器编辑器
+
+custom-router-new = 新建路由器
+
+custom-router-name-placeholder-personal = { $name } 的自定义路由器
+
+custom-router-name-placeholder-generic = 我的自定义路由器
+
+custom-router-type-complexity = 复杂度
+
+custom-router-type-rules = 规则
+
+custom-router-add-rule = + 添加规则
+
+custom-router-name-required = 路由器名称为必填项。
+
+custom-router-model-required = { $field } 模型为必填项。
+
+custom-router-field-default = 默认
+
+custom-router-field-easy = 简单
+
+custom-router-field-medium = 中等
+
+custom-router-field-hard = 困难
+
+custom-router-default-model-required = 默认模型为必填项。
+
+custom-router-rule-required = 至少需要一条同时包含描述和模型的规则。
+
+custom-router-validation-error = 验证失败：{ $error }
+
+custom-router-serialization-error = 序列化失败：{ $error }
+
+custom-router-write-error = 写入失败：{ $error }
+
+custom-router-models = 模型
+
+custom-router-default-required = 默认（必填）
+
+custom-router-easy-required = 简单（必填）
+
+custom-router-medium-required = 中等（必填）
+
+custom-router-hard-required = 困难（必填）
+
+custom-router-default-model = 默认模型
+
+custom-router-rules-description = 规则是用来描述何时使用特定模型的自定义提示。Warp 会智能判断任务并匹配这些规则。
+
+custom-router-rules-order = 规则按从上到下的顺序匹配，越靠上的规则优先级越高。
+
+custom-router-name = 路由器名称
+
+custom-router-complexity-based = 按复杂度
+
+custom-router-complexity-description = 根据 Warp 对任务难度的判断选择模型。
+
+custom-router-rule-based = 按规则
+
+custom-router-rule-description = 根据自定义提示选择模型。
+
+custom-router-type = 路由器类型
+
+custom-router-rule = 规则
+
+custom-router-model = 模型
+
+# 最终跨界面残余审计
+
+common-enable = 启用
+
+common-dont-show-again = 不再显示
+
+common-cancelled = 已取消
+
+terminal-message-rewind = 回退
+
+terminal-restore-original-directory-missing = 找不到原对话目录；
+
+terminal-restore-directory-changed = 已切换目录以继续对话；
+
+terminal-restore-change-repositories = { " " }切换仓库
+
+terminal-history-title = 历史记录
+
+terminal-fork-conversation = 派生对话
+
+terminal-current-directory = 当前目录
+
+terminal-model-base = 基础
+
+terminal-model-full-terminal-use = 完整终端使用
+
+terminal-banner-shell-exited-prematurely = Shell 进程意外退出！
+
+terminal-banner-shell-exited-debug-description = 上方显示了 Warp 初始化脚本的输出，可用于协助调试。
+
+terminal-banner-shell-exited = Shell 进程已退出
+
+terminal-banner-enable-alias-expansion = 启用别名展开
+
+terminal-banner-alias-expansion-title = Warp 可以自动展开别名。
+
+terminal-banner-enable-vim-keybindings = 启用 Warp 的 Vim 键绑定？
+
+terminal-banner-aws-cli-required-description = 使用组织的 AWS Bedrock 进行身份验证需要 AWS CLI。请安装后继续。
+
+terminal-banner-aws-cli-not-installed = 未安装 AWS CLI
+
+terminal-banner-log-into-aws = 登录 AWS
+
+terminal-banner-aws-bedrock-enabled-description = 此本地工作区已启用 AWS Bedrock 支持。
+
+terminal-banner-use-aws-bedrock = 使用 AWS Bedrock？
+
+terminal-ssh-extension-start-failed = 无法启动 SSH 扩展
+
+terminal-bookmark-block-tooltip = 为此命令块添加书签，以便快速返回
+
+terminal-env-subshell-local-only = 环境变量子 Shell 仅可用于本地会话。
+
+terminal-bundled-skills-cannot-edit = 无法编辑内置技能。
+
+terminal-skill-editing-unsupported = 此构建版本不支持编辑技能。
+
+terminal-custom-model-cloud-unsupported = 自定义模型无法在云端运行。交接前请切换到 Warp 模型。
+
+terminal-conversation-navigation-failed = 无法跳转到该对话。
+
+terminal-export-file-overwritten = { $path } 已存在，将被覆盖。
+
+terminal-conversation-exported-to = 对话已导出到 { $path }
+
+terminal-command-already-running = 无法运行 `{ $command }`，因为已有命令正在运行。
+
+terminal-no-agent-harnesses = 没有可用的智能体运行框架。请联系团队管理员。
+
+terminal-new-conversation-monitoring-command = 智能体正在监控命令时，无法开始新对话。
+
+terminal-open-file-local-only = /open-file 命令仅可用于本地会话。
+
+terminal-conversation-exported-clipboard = 对话已导出到剪贴板。
+
+coding-project-create = 新建项目
+
+coding-project-create-tooltip = 新建并初始化一个全新项目
+
+coding-project-open-repository = 打开仓库
+
+coding-project-open-repository-tooltip = 打开已有的本地文件夹或仓库
+
+coding-project-clone-repository = 克隆仓库
+
+coding-project-clone-repository-tooltip = 从 GitHub 或其他来源克隆仓库
+
+notifications-title = 通知
+
+notifications-empty = 暂无通知
+
+notifications-open-conversation = 打开对话
+
+settings-billing-title = 计费与用量
+
+settings-ai-mcp-empty-description = 你还没有添加任何 MCP 服务器。添加后，你可以控制 Warp Agent 与这些服务器交互时的自主程度。{ " " }
+
+settings-ai-mcp-empty-or = { " " }或{ " " }
+
+settings-ai-mcp-empty-learn-more = 了解 MCP 服务器。
+
+settings-ai-mcp-description = 添加 MCP 服务器可扩展 Warp Agent 的能力。MCP 服务器通过标准接口向智能体提供数据源或工具，作用类似插件。{ " " }
+
+settings-ai-file-based-mcp-description = 自动检测并启动全局范围内第三方 AI 智能体配置文件中的 MCP 服务器，例如主目录中的配置文件。仓库内检测到的服务器绝不会自动启动，必须在 MCP 设置页中逐个启用。{ " " }
+
+settings-ai-voice-description-prefix = 语音输入让你直接对着终端说话来控制 Warp（由{ " " }
+
+settings-ai-voice-description-suffix = { " " }提供支持）。
+
+settings-ai-speech-language = 语音语言
+
+settings-ai-speech-language-description = 转写语音输入时使用的语言。
+
+settings-ai-cli-toolbar-description-prefix = 运行如{ " " }
+
+settings-ai-cli-toolbar-description-separator = 、
+
+settings-ai-cli-toolbar-description-last-separator = { " " }或{ " " }
+
+settings-ai-cli-toolbar-description-suffix = 等编程智能体时，显示包含快捷操作的工具栏。
+
+settings-ai-orchestration-message-display = 编排消息显示方式
+
+settings-ai-orchestration-message-display-description = 控制编排消息是否保持展开。
+
+code-gutter-add-diff-context = 将此差异块添加为上下文
+
+code-gutter-save-to-attach-context = 保存更改后才能将其添加为上下文。
+
+code-gutter-revert-diff-hunk = 还原此差异块
+
+code-gutter-save-to-revert = 保存更改后才能还原。
+
+code-gutter-add-line-comment = 在此行添加评论
+
+code-gutter-save-to-add-comment = 保存更改后才能添加评论。
+
+code-gutter-show-saved-comment = 显示已保存的评论
+
+code-review-push-tooltip = 将提交推送到远端
+
+code-review-create-pr-tooltip = 创建拉取请求
+
+code-review-refreshing-pr-info = 正在刷新拉取请求信息
+
+code-review-view-pr-github = 在 GitHub 上查看拉取请求
+
+code-review-publish-tooltip = 将分支发布到远端
+
+code-review-enter-commit-message = 输入提交消息
+
+code-review-diff-removed = 已移除差异
+
+code-review-cannot-attach-terminal-running = 终端正在运行时无法附加上下文。
+
+code-review-cannot-attach-input-unavailable = 输入不可用时无法附加差异。
+
+code-cannot-save-remote-session-disconnected = 远程会话已断开，无法保存。
+
+notebook-content-contains-secrets = 此笔记本的内容包含敏感信息，无法保存。
+
+notebook-title-contains-secrets = 此笔记本的标题包含敏感信息，无法保存。
+
+ambient-agent-starting-environment = 正在启动环境…
+
+ambient-agent-working = 智能体正在处理任务
+
+ambient-agent-failed = 智能体运行失败
+
+ambient-agent-authentication-required = 需要身份验证
+
+ambient-agent-setting-up-environment = 正在设置环境
+
+ambient-agent-execution-host = 执行主机
+
+model-spec-context = 上下文
+
+model-spec-output = 输出
+
+model-spec-cost = 成本
+
+model-spec-intelligence = 智能水平
+
+model-spec-speed = 速度
+
+model-spec-inference-via-api-key = 通过 API 密钥推理
+
+toolbar-editor-title = 编辑工具栏
+
+toolbar-editor-available-items = 可用项目
+
+toolbar-item-tabs-panel = 标签页面板
+
+toolbar-item-tools-panel = 工具面板
+
+toolbar-item-agent-management = 智能体管理
+
+toolbar-item-code-review = 代码评审
+
+toolbar-item-notifications = 通知
+
+mcp-path-required = 启动 MCP 服务器需要 PATH。请打开新的终端会话以自动填充 PATH。
+
+mcp-authentication-success = 已成功验证 { $server } MCP 服务器。
+
+mcp-credentials-rejected = MCP 服务器拒绝了配置的凭据（HTTP 401）。请检查令牌、有效期及权限。服务器未请求 OAuth 登录。
+
+mcp-header-unresolved-secrets = MCP 请求头“{ $header }”包含未解析的密钥：{ $secrets }。请配置这些密钥后重试。未发送任何请求。
+
+mcp-oauth-unavailable = MCP 服务器需要认证。请启用 MCP OAuth 或配置有效的静态凭据请求头。
+
+mcp-headless-oauth-required = 此 MCP 服务器需要交互式 OAuth，无法在无界面模式下完成。若服务器支持，请配置静态凭据请求头；也可先在同一台设备的 Warp 中完成认证，再重试。
+
+mcp-startup-missing-secrets = 缺少 MCP 密钥：{ $secrets }。请配置这些密钥后再启动此服务器。
+
+mcp-unsupported-resource-contents = 不支持的资源内容
+
+mcp-unsupported-content-block = 不支持的内容块
+
+ai-code-diff-save-file-failed = 无法保存 { $path }
+
+ai-voice-enabled-toast = 语音输入已启用。你也可以按住 `{ $key }` 键来启动语音输入。可在“设置 > AI > 语音”中配置。
+
+workspace-crash-recovery-xwayland-description = 检测到应用启动时发生崩溃，因此已将窗口系统设置调整为 Xwayland。使用分数缩放时，这可能导致文字模糊。
+
+workspace-fix-with-agent = 使用 Warp Agent 修复
+
+workspace-log-bundle-create-failed = 无法创建日志包：{ $error }
+
+workspace-warp-control-installed = 已全局安装 Warp Control CLI。现在可以在 Warp 外部的任意终端中运行 `{ $command }`。
+
+workspace-warp-control-install-failed = 无法安装 Warp Control 命令
+
+workspace-warp-control-removed = 已移除全局 Warp Control CLI 安装；它仍可在 Warp 内使用。
+
+workspace-warp-control-uninstall-failed = 无法卸载 Warp Control 命令
+
+workspace-workflow-unavailable = 此工作流已不可用。
+
+workspace-check-latest-version = 请检出最新版本后重试。
+
+workspace-ai-warm-welcome-description = 让 Warp AI 解释错误、建议命令或编写脚本。
+
+conversation-rename-empty-conversation = 无法重命名空对话。
+
+conversation-rename-not-synced = 对话尚未同步到云端。请再发送一条消息，然后重新尝试重命名。
+
+conversation-rename-in-progress = 此对话已有重命名操作正在进行。
+
+conversation-rename-not-found = 未找到对话。
+
+conversation-rename-not-ready = 对话仍在同步。请稍后再尝试重命名。
+
+conversation-rename-empty-title = 请输入对话标题。
+
+conversation-rename-too-long = 对话标题不得超过 { $max } 个字符。
+
+cli-agent-plugin-update-not-effective = 插件更新未生效。
+
+cli-agent-platform-plugin-install-not-effective = 平台插件安装未生效。
+
+cli-agent-platform-plugin-update-not-effective = 平台插件更新未生效。
+
+cli-agent-plugin-codex-warp-installed = 插件文件已安装。请在 Codex 中通过 /hooks 检查通知 Hooks，然后重启 Codex。
+
+cli-agent-plugin-codex-warp-updated = 插件文件已更新。请在 Codex 中通过 /hooks 检查通知 Hooks，然后重启 Codex。
+
+cli-agent-plugin-codex-warp-install-title = 为 Codex 安装 Warp 插件
+
+cli-agent-plugin-codex-run-commands-restart = 运行以下命令，在 Codex 中通过 /hooks 检查通知 Hooks，然后重启 Codex。
+
+cli-agent-plugin-codex-persistent-source-step = 在导出的 Warp 插件包目录中，安装或更新 Codex 通知插件。
+
+cli-agent-plugin-add-marketplace-step = 添加 Warp 插件市场仓库
+
+cli-agent-plugin-codex-activate-note = 请在 Codex 中通过 /hooks 检查通知 Hooks，然后重启 Codex 以应用你的选择。
+
+cli-agent-plugin-codex-warp-update-title = 更新 Codex 的 Warp 插件
+
+cli-agent-plugin-upgrade-marketplace-step = 更新插件市场
+
+cli-agent-plugin-reinstall-warp-plugin-step = 重新安装 Warp 插件
+
+cli-agent-plugin-codex-activate-update-note = 更新后的 Hook 定义可能需要在 Codex 中通过 /hooks 重新检查。完成检查后，请重启 Codex。
+
+cli-agent-plugin-codex-marketplace-recovery-note = 安装失败时，请先查看错误再重试；问题解决前，请保留恢复文件。
+
+cli-agent-plugin-claude-installed = Warp 插件已安装。请运行 /reload-plugins 以启用。
+
+cli-agent-plugin-claude-updated = Warp 插件已更新。请运行 /reload-plugins 以启用。
+
+cli-agent-plugin-gemini-installed = Warp 插件已安装。请重启 Gemini CLI 以启用。
+
+cli-agent-plugin-gemini-updated = Warp 插件已更新。请重启 Gemini CLI 以启用。
+
+cli-agent-plugin-auto-install-unsupported = 此智能体不支持自动安装。
+
+cli-agent-plugin-auto-update-unsupported = 此智能体不支持自动更新。
+
+cli-agent-plugin-installed-restart-session = Warp 插件已安装。请重启会话以启用。
+
+cli-agent-plugin-updated-restart-session = Warp 插件已更新。请重启会话以启用。
+
+cli-agent-plugin-manager-unavailable = 没有可用的插件管理器。
+
+model-disabled-by-admin = 此模型已被团队管理员停用。
+
+model-upgrade-for-requests = 请升级套餐以发送更多请求。
+
+model-provider-outage = 此模型因提供商故障而暂时不可用。
+
+model-upgrade-to-access = 请升级套餐以使用此模型。
+
+model-unavailable = 此模型不可用。
+
+cli-agent-generic-name = CLI 智能体
+
+settings-key-side-left = { $key }（左）
+
+settings-key-side-right = { $key }（右）
+
+default-session-terminal = 终端
+
+default-session-agent = 智能体
+
+default-session-ambient-agent = 环境智能体
+
+default-session-tab-config = 标签页配置
+
+default-session-local-docker-sandbox = 本地 Docker 沙箱
+
+thinking-display-show-collapse-label = 显示后折叠
+
+thinking-display-always-show-label = 始终显示
+
+thinking-display-never-show-label = 从不显示
+
+orchestration-display-show-collapse-label = 显示后折叠
+
+orchestration-display-always-show-label = 始终显示
+
+orchestration-display-always-collapse-label = 始终折叠
+
+orchestration-display-show-collapse-command = 将子智能体消息设置为显示后折叠
+
+orchestration-display-always-show-command = 将子智能体消息设置为始终显示
+
+orchestration-display-always-collapse-command = 将子智能体消息设置为始终折叠
+
+prompt-submission-interrupt-label = 中断响应
+
+prompt-submission-queue-label = 等待响应完成后发送
+
+prompt-submission-interrupt-command = 将默认提示词提交方式设为中断响应
+
+prompt-submission-queue-command = 将默认提示词提交方式设为等待响应完成后发送
+
+lrc-submission-send-immediately-label = 立即发送
+
+lrc-submission-queue-label = 等待命令完成后发送
+
+lrc-submission-send-immediately-command = 将长时间运行命令期间的提示词设为立即发送
+
+lrc-submission-queue-command = 将长时间运行命令期间的提示词设为等待命令完成后发送
+
+reasoning-effort-auto = 自动
+
+reasoning-effort-off = 关闭
+
+reasoning-effort-minimal = 最低
+
+reasoning-effort-low = 低
+
+reasoning-effort-medium = 中
+
+reasoning-effort-high = 高
+
+reasoning-effort-xhigh = 极高
+
+reasoning-effort-max = 最大
+
+agent-task-cancelled-by-user = 用户已取消
+
+agent-task-waiting-confirmation = 智能体正在等待确认此操作：{ $action }
+
+ai-read-file-not-found = 未找到文件或无法读取
+
+ai-read-files-failed = 无法读取文件：{ $files }
+
+ai-no-output-received = 未收到输出。
+
+# =============================================================================
+# SECTION: 最终用户可见残留审计
+# =============================================================================
+
+common-show-more = 展开
+
+common-show-less = 收起
+
+common-allow = 允许
+
+common-new-feature = 新功能
+
+common-view-details = 查看详情
+
+common-tasks = 任务
+
+tooltip-secret-not-included = 此内容未包含在 AI 对话中。
+
+tooltip-secret-will-not-be-included = 此内容不会包含在任何 AI 对话或共享命令块中。
+
+tooltip-secret-matched-organization-pattern = 内容匹配了组织的机密信息脱敏正则表达式列表。
+
+tooltip-secret-matched-user-pattern = 内容匹配了你的机密信息脱敏正则表达式列表。
+
+tooltip-secret-matched-pattern = 内容匹配了机密信息脱敏正则表达式列表。
+
+editor-search-files-and-directories = 搜索文件和目录
+
+editor-cycle-suggestions = 切换建议
+
+notifications-agent-completed-title = { $agent } 已完成
+
+notifications-from-agent = 来自 { $agent } 的通知
+
+notifications-task-completed = 任务已完成。
+
+notifications-agent-failed-title = { $agent } 失败
+
+notifications-agent-error = 智能体遇到错误。
+
+notifications-agent-needs-attention-title = { $agent } 需要处理
+
+notifications-waiting-for-input = 正在等待输入。
+
+notifications-agent-cancelled-title = { $agent } 已取消
+
+notifications-cancelled-by-user = 已由用户取消。
+
+notifications-task-cancelled = 任务已取消。
+
+notifications-something-went-wrong = 出了点问题。
+
+tui-mcp-no-longer-available = 此 MCP 服务器已无法启用。
+
+tui-mcp-synced-template-unavailable = 同步的 MCP 模板已不可用。
+
+tui-mcp-gallery-template-unavailable = MCP 库中的模板已不可用。
+
+tui-mcp-already-installed = 此 MCP 服务器已安装。
+
+tui-mcp-install-failed = 无法安装此 MCP 服务器。
+
+tui-mcp-select-allowed-value = 请为此 MCP 变量选择一个允许的值。
+
+tui-mcp-variable-once = 每个 MCP 变量只能提供一次。
+
+tui-mcp-start-failed = 启动失败
+
+coding-project-build-placeholder = 你想构建什么？
+
+coding-project-suggestion-minesweeper = 使用 React 构建一个扫雷游戏
+
+coding-project-suggestion-node-quotes = 编写一个从 JSON 文件随机返回引语的 Node.js 服务器
+
+coding-project-suggestion-csv-json = 编写一个将 CSV 转换为 JSON 的命令行工具
+
+coding-project-suggestion-resume = 创建一个个人简历网页起始模板
+
+coding-project-suggestion-game-of-life = 制作一个康威生命游戏模拟器
+
+code-close-saved = 关闭已保存的文件
+
+code-reveal-in-finder = 在 Finder 中显示
+
+code-reveal-in-explorer = 在文件资源管理器中显示
+
+code-reveal-in-file-manager = 在文件管理器中显示
+
+code-comment-imported-from-github = 从 GitHub 导入的评论
+
+code-saved-changes-not-reflected = 此文件有已保存但尚未在这里体现的更改。
+
+code-remote-host-disconnected = 远程主机已断开连接。你将无法查看更新或保存更改。
+
+context-node-install-nvm-title = 安装 nvm 以切换 Node.js 版本
+
+context-node-install-nvm-description = 此菜单可用于切换 Node.js 版本，但需要先安装 nvm。
+
+context-node-no-versions = 未安装 Node.js 版本
+
+context-node-try-installing-versions = 尝试使用 nvm 安装版本
+
+code-review-error-loading-diffs = 加载差异时出错
+
+code-review-cannot-detect-diffs = 无法检测此文件夹中的差异
+
+code-review-no-changes-description = 你或智能体做出更改后，可以在这里跟踪。
+
+code-review-repo-initialized-with-file = 仓库已使用 { $file } 文件初始化。
+
+code-review-binary-no-diff = 二进制文件 — 无可用差异
+
+code-review-file-renamed-without-changes = 文件已重命名，内容未更改
+
+code-review-new-empty-file = 新建的空文件
+
+code-review-file-content-unavailable = 无法加载文件内容
+
+code-review-no-file-selected = 未选择文件
+
+code-review-no-files-to-discard = 没有可放弃更改的文件
+
+code-review-outdated-count = { $count } 条已过时
+
+code-review-outdated = 已过时
+
+code-review-from-github = 来自 GitHub
+
+code-review-branch = 分支
+
+code-review-default-branch = 默认分支
+
+code-review-changes = 更改
+
+code-review-included-commits = 包含的提交
+
+code-review-include-unstaged = 包含未暂存的更改
+
+tab-config-auto-create-worktree = 打开新标签页时自动创建 worktree
+
+tab-config-auto-generate-worktree-branch = 自动生成 worktree 分支名称
+
+ai-block-queued = 已排队
+
+ai-block-refine = 调整
+
+ai-block-take-over = 接管
+
+ai-block-take-control = 取得控制权
+ai-block-show-responses = 显示回复
+ai-block-hide-responses = 隐藏回复
+ai-block-show-agent-responses = 显示智能体回复
+ai-block-hide-agent-responses = 隐藏智能体回复
+ai-block-auto-queue-enabled = 自动排队已开启：下一条提示将进入队列
+ai-block-auto-queue-next-prompt = 智能体回复时自动排队下一条提示
+
+ai-debug-information = 调试信息：{ $info }
+
+ai-debug-output = 调试输出
+
+ai-question-skip-all = 全部跳过
+
+ai-command-profile-always-asks-permission = 当前配置要求每次执行命令前都询问权限。
+
+ai-usage-other-context-description = 包括其他请求上下文，以及为帮助智能体更好回答而添加的临时指令。
+
+ai-full-terminal-agent-default-model = 现已使用完整终端智能体的默认模型。
+
+ai-aws-running-login-command = 正在运行 `{ $command }`…
+
+ai-aws-credentials-expired-title = AWS 凭据已过期或缺失
+
+ai-aws-authentication-failed-description = 使用 { $model } 时无法通过 AWS Bedrock 身份验证。请运行 `{ $command }` 刷新凭据。
+
+ai-aws-always-run-automatically = 始终自动运行
+
+ambient-agent-environment-start-failed = 启动环境失败
+
+ambient-agent-github-auth-required = 需要 GitHub 身份验证
+
+ambient-agent-github-auth-description = 请通过 GitHub 身份验证以继续
+
+ambient-agent-run-cancelled = 智能体运行已取消
+
+ambient-agent-no-environment-started = 未启动环境
+
+terminal-secrets-skip-advanced = 跳过（高级）
+
+terminal-secrets-skip-advanced-description = 仅当密钥已在环境中设置时使用（例如作为 Kubernetes Secret 注入）
+
+terminal-secrets-none-found-helper = 未找到机密信息。保存后将直接使用此值，也可选择密钥来添加机密信息。
+
+hoa-switch-horizontal-tabs = 切回水平标签页
+
+hoa-vertical-tabs-callout-title = 隆重推出垂直标签页 — 全新默认布局
+
+hoa-vertical-tabs-callout-description = 垂直标签页按标签页分组显示所有打开的智能体和终端窗格。你可以自定义所显示的信息，以适应自己的工作流。
+
+hoa-agent-inbox-callout-title = 认识全新的智能体收件箱
+
+hoa-agent-inbox-callout-description = Warp 会将所有 CLI 编程智能体的通知汇集到统一的通知中心，跨智能体和运行框架集中呈现。{ " " }
+
+hoa-create-first-tab-config = 创建你的第一个标签页配置
+
+hoa-create-first-tab-config-description = 为标签页设置可复用的起点。选择仓库和会话类型，还可关联 worktree。以后可随时用此设置打开标签页。
+
+terminal-clipboard-access-blocked = 终端程序尝试访问剪贴板。出于安全考虑，此操作默认已停用。
+
+terminal-notification-discovery-long-command = Warp 可在长时间运行的命令结束时通知你。
+
+terminal-notification-discovery-agent = Warp 可在智能体完成回复时通知你。
+
+terminal-notification-discovery-attention = Warp 可在命令或智能体需要处理时通知你。
+
+terminal-notification-discovery-password = Warp 可在需要输入密码时通知你。
+
+terminal-notification-command-finished-after = { " " }在 { $duration } 秒后完成
+
+terminal-notification-command-failed-after = { " " }在 { $duration } 秒后失败
+
+terminal-notification-agent-finished-suffix = { " " }已完成
+
+terminal-notification-agent-failed-suffix = { " " }失败
+
+terminal-notification-blocked-suffix = { " " }已阻塞
+
+terminal-notification-waiting-password-suffix = { " " }正在等待密码
+
+terminal-notification-latest-output-prefix = 最新输出：
+
+terminal-notification-error-prefix = 错误：
+
+terminal-warpify-a11y-with-keybinding = 按 { $keybinding } 对此{ $subject }启用 Warpify，以使用更多 Warp 功能。
+
+terminal-warpify-a11y = 对此{ $subject }启用 Warpify，以使用更多 Warp 功能。
+
+terminal-warpify-recognized = 已识别{ $subject }。
+
+terminal-notification-enable-command-palette = 你可以从命令面板启用通知。
+
+terminal-notification-permission-error = Warp 尝试发送上一命令块的通知，但没有权限。
+
+terminal-notification-send-error = Warp 尝试发送上一命令块的通知，但出现了问题。
+
+terminal-notification-send-error-short = 发送通知时出错
+
+terminal-notification-check-system-settings = 请确认已在“系统设置”中允许 Warp 发送通知。
+
+terminal-correction-suggested-command = 建议的修正命令：{ $command }
+
+terminal-correction-a11y-help = 按右方向键插入，或继续编辑以忽略。
+
+terminal-command-waiting-password = 命令正在等待密码
+
+terminal-cloud-task-continue-failed = 无法继续此云端任务。
+
+terminal-clipboard-write-blocked = 终端程序尝试写入剪贴板。为防范恶意软件，此操作默认已停用。
+
+terminal-clipboard-read-blocked = 终端程序尝试读取剪贴板。为防范恶意软件，此操作默认已停用。
+
+terminal-clipboard-allow-writes = 允许写入剪贴板
+
+terminal-clipboard-allow-read-write = 允许读取和写入剪贴板
+
+terminal-lock-scrolling-at-block-bottom = 将滚动位置锁定在命令块底部
+
+terminal-jump-to-block-bottom = 跳到此命令块底部
+
+terminal-block-a11y-failed-status = 失败，状态码 { $code }
+
+terminal-block-a11y-background = 正在后台运行
+
+terminal-block-a11y-succeeded = 已成功
+
+terminal-block-a11y-in-progress = 正在进行
+
+terminal-block-a11y-summary = 命令块 { $index }：{ $command }，{ $status }。
+
+terminal-block-a11y-help = 按 Command-C 朗读并复制命令及输出；按 Command-Option-Shift-C 仅朗读并复制输出。按 Command-B 为命令块添加书签；使用 Option-上方向键和 Option-下方向键在书签间移动。
+
+terminal-subshell-title = 子 Shell
+
+terminal-subshell-subject = 子 Shell
+
+terminal-explain-following = 请解释以下内容：
+    { $selection }
+
+terminal-what-happened-here = 这里发生了什么？
+
+terminal-command-for-query = 用什么命令可以：{ $query }
+
+time-precise-over-one-week = 超过 1 周
+
+time-precise-days = { $value } 天
+
+time-precise-hours = { $value } 小时
+
+time-precise-minutes = { $value } 分钟
+
+time-precise-seconds = { $value } 秒
+
+time-precise-milliseconds = { $value } 毫秒
+
+terminal-history-exit-code = 退出码 { $code }
+
+terminal-history-finished-in = 在 { $duration } 内完成
+
+terminal-history-last-ran = 上次运行于{ $time }
+
+terminal-history-ran = 运行于{ $time }
+
+code-requested-edit = 请求的编辑
+
+code-review-file-count = { $count } 个文件
+
+# 最后一批设置、上下文与终端界面文案
+
+settings-voice-input-hold-key = 语音输入（按住 { $key } 键）
+
+settings-language-simplified-chinese = 简体中文
+
+settings-ctrl-tab-previous-next = 激活上一个/下一个标签页
+
+settings-ctrl-tab-recent-session = 循环切换最近使用的会话
+
+settings-ctrl-tab-recent-tab = 循环切换最近使用的标签页
+
+settings-hotkey-dedicated-window = 专用快捷键窗口
+
+settings-hotkey-toggle-all-windows = 显示/隐藏所有窗口
+
+settings-cursor-bar = 竖线
+
+settings-cursor-block = 方块
+
+settings-cursor-underline = 下划线
+
+settings-line-numbers-absolute = 绝对行号
+
+settings-line-numbers-relative = 相对行号
+
+settings-clipboard-write-only = 仅写入
+
+settings-clipboard-read-write = 读取和写入
+
+settings-secrets-asterisks = 星号
+
+settings-secrets-strikethrough = 删除线
+
+settings-secrets-always-show = 始终显示机密信息
+
+notifications-filter-all-tabs = 所有标签页
+
+notifications-filter-unread = 未读
+
+notifications-filter-errors = 错误
+
+tab-config-built-in-agent = 内置智能体
+
+code-review-commit-your-changes = 提交你的更改
+
+code-review-publish-branch = 发布分支
+
+code-review-push-changes = 推送更改
+
+code-review-create-pull-request = 创建拉取请求
+
+context-search-directories = 搜索目录…
+
+context-search-branches = 搜索分支…
+
+context-search-environments = 搜索环境…
+
+code-find-a11y-description = 用于在编辑器中搜索文本的查找栏。
+
+code-find-a11y-match-description = 查找栏中有 { $count } 个匹配项。当前位于第 { $current } 个，共 { $count } 个。
+
+code-find-a11y-replace-help = 当前焦点位于替换字段。输入替换文本，按 Enter 替换当前匹配项，按 Tab 返回查找字段。使用上下方向键浏览匹配项，按 Escape 关闭。
+
+code-find-a11y-find-help = 当前焦点位于查找字段。输入文本进行搜索。使用 Enter、Shift-Enter 或上下方向键浏览匹配项。按 Escape 关闭查找栏。
+
+terminal-section-commands = 命令
+
+terminal-section-skills = 技能
+
+terminal-section-prompts = 提示词
+
+terminal-section-workflows = 工作流
+
+terminal-menu-commands = /命令
+
+terminal-menu-model = /模型
+
+terminal-menu-conversations = /对话
+
+terminal-menu-profiles = /配置
+
+terminal-menu-prompts = /提示词
+
+terminal-menu-skills = /技能
+
+terminal-menu-fork = /分叉
+
+terminal-menu-rewind = /回退
+
+terminal-menu-history = 历史记录
+
+terminal-menu-repositories = /仓库
+
+terminal-menu-plans = /计划
+
+terminal-file-uploading = 正在上传…
+
+terminal-file-uploaded = 已上传
+
+terminal-file-upload-failed = 上传失败
+
+terminal-open-file-banner-markdown-description = 你知道 Warp 可以直接显示 Markdown 文件吗？
+
+terminal-open-file-banner-language-description = 你知道 Warp 可以直接编辑 { $language } 文件吗？
+
+terminal-open-file-banner-code-description = 你知道 Warp 可以直接编辑代码吗？
+
+terminal-open-file-banner-view = 在 Warp 中查看
+
+terminal-open-file-banner-edit = 在 Warp 中编辑
+
+terminal-prompt-suggestion-explain = 向我解释一下这个内容。
+
+terminal-prompt-suggestion-fix = 帮我修复这个问题。
+
+terminal-prompt-suggestion-install = 帮我安装一个二进制程序或依赖项。你需要我提供哪些信息？
+
+terminal-prompt-suggestion-code = 帮我编写一些代码。你需要我提供哪些信息？
+
+terminal-prompt-suggestion-deploy = 帮我部署项目。你需要我提供哪些信息？
+
+terminal-prompt-suggestion-other = 其他问题？
+
+custom-router-complexity-routing = 按复杂度路由
+
+custom-router-prompt-routing = 按提示词路由
+
+model-inference-user-api-key = 你的 API 密钥
+
+model-inference-team-api-key = 团队 API 密钥
+
+context-requires-local-session = 需要本地会话
+
+context-requires-github-cli = 需要 GitHub CLI
+
+context-requires-command = 需要 `{ $command }` 命令
+
+context-git-tracking-rebased = 正在跟踪 { $upstream } • 分支已变基
+
+context-git-tracking-counts = 正在跟踪 { $upstream } • 领先 { $ahead }，落后 { $behind }
+
+context-git-tracking-counts-unavailable = 正在跟踪 { $upstream }；无法获取领先/落后数量
+
+context-git-rebased-no-upstream = 分支已变基；无法获取上游名称
+
+context-git-counts-no-upstream = 领先 { $ahead }，落后 { $behind }；无法获取上游名称
+
+context-git-no-upstream = 未配置上游分支
+
+terminal-shell-system-default = 系统默认 Shell
+
+terminal-shell-wsl = 适用于 Linux 的 Windows 子系统
+
+terminal-shell-custom-path = 自定义：{ $path }
+
+terminal-shell-docker-sandbox = Docker 沙盒
+
+terminal-shell-custom-command = 自定义（{ $command }）
+
+voltron-ai-command-search = AI 命令搜索
+
+voltron-history-search = 历史记录搜索
+
+tui-mcp-source-cli-local = 本地 CLI
+
+tui-mcp-source-another-device = 从其他设备同步
+
+tui-mcp-source-shared-by = 由 { $creator } 共享
+
+tui-mcp-source-shared-template = 共享模板
+
+tui-mcp-source-shared-by-warp = 由 Warp 共享
+
+tui-mcp-source-provider-global = { $provider } 全局配置
+
+tui-mcp-source-project = 项目
+
+tui-mcp-source-provider-project = { $provider } 项目配置（{ $project }）
+
+tui-mcp-source-file-config = 基于文件的配置
+
+settings-tui-statusline-auto-approve = 自动批准指示器
+
+settings-tui-statusline-vim-mode = Vim 模式指示器
+
+settings-tui-statusline-model = 模型
+
+settings-tui-statusline-working-directory = 工作目录
+
+settings-tui-statusline-git-branch = Git 分支
+
+settings-tui-statusline-git-branch-status = Git 分支状态
+
+settings-tui-statusline-git-diff-status = Git 差异状态
+
+settings-tui-statusline-github-pull-request = GitHub 拉取请求
+
+settings-tui-statusline-credit-usage = 点数用量
+
+settings-tui-statusline-context-window-usage = 上下文窗口用量
+
+settings-tui-statusline-date = 日期
+
+settings-tui-statusline-time-12-hour = 时间（12 小时制）
+
+settings-tui-statusline-time-24-hour = 时间（24 小时制）
+
+settings-tui-statusline-agent-todo-list = 智能体待办事项
+
+settings-tui-statusline-voice-input = 语音输入
+
+model-spec-inference-via-bedrock = 通过 Bedrock 推理
+
+model-spec-inference-via-gemini-enterprise = 通过 Gemini Enterprise Agent Platform 推理
+
+model-spec-inference-may-use-hosted = 可能会通过你托管的提供方进行推理
+
+settings-responses-state-local-zdr = 本地 / ZDR
+
+settings-responses-state-provider-chain = 提供方响应链
+
+settings-responses-state-cloud-conversation = 云端对话
+
+workspace-home-directory-unavailable = 无法确定主目录
+
+code-new-file-suffix = { " " }（新文件）
+
+notebook-other-user = 其他用户
+
+ai-aws-default-profile-capitalized = 默认 AWS 配置文件
+
+ai-aws-default-profile = 默认 AWS 配置文件
+
+ai-aws-named-profile-capitalized = AWS 配置文件 `{ $profile }`
+
+ai-aws-named-profile = AWS 配置文件 `{ $profile }`
+
+ai-aws-credentials-not-found = 未找到 { $profile } 的 AWS 凭证。请使用 AWS CLI 登录或更新 AWS 凭证配置，然后刷新。
+
+ai-aws-credentials-timeout = 加载 AWS 凭证超时。请刷新后重试。
+
+ai-aws-credentials-invalid = { $profile } 在本地 AWS 配置中无效或不完整。请更新 AWS 配置文件设置和凭证，然后刷新。
+
+ai-aws-credentials-provider-error = 无法从已配置的提供方加载 AWS 凭证。请刷新 AWS 登录状态后重试。
+
+ai-aws-credentials-unexpected-error = 加载 AWS 凭证时发生意外错误。请刷新 AWS 登录状态后重试。
+
+ai-aws-credentials-load-error = 无法加载 AWS 凭证。请刷新 AWS 登录状态后重试。
+
+ai-aws-not-configured = 未配置 AWS 凭证
+
+ai-aws-load-failed-with-message = 无法加载 AWS 凭证：{ $message }
+
+ambient-agent-source-scheduled = 定时任务
+
+ambient-agent-source-local = Warp（本地智能体）
+
+ai-mcp-other-agents = 其他智能体
+
+custom-router-routes-by-complexity = 按任务复杂度路由
+
+custom-router-routes-by-prompt = 按提示词内容路由
+
+ai-fallback-primary-failed-named = 主模型（{ $primary }）失败。正在使用后备模型重试。
+
+ai-fallback-primary-failed = 主模型失败。正在使用后备模型重试。
+
+ai-fallback-warping-with-model = 正在使用 { $model } 处理。
+
+ai-fallback-warping-with-another-model = 正在使用其他模型处理。
+
+terminal-remote-host = 远程主机
+
+ai-orchestration-participant-orchestrator = 编排智能体
+
+ai-orchestration-participant-unknown = 未知智能体
+
+ai-orchestration-participant-agent = 智能体
+
+code-find-replaced-match-a11y = 已成功替换匹配项。当前选中第 { $current } 个，共 { $count } 个。
+
+code-find-replaced-match-help = 继续按 Enter 替换更多匹配项，或使用上下方向键浏览。
+
+code-find-replaced-last-match-a11y = 已成功替换最后一个匹配项。
+
+ai-document-untitled-filename = 未命名.md
+
+settings-mcp-debug-template-sync-id = 模板同步 ID：{ $id }
+
+settings-mcp-debug-gallery-id = 模板库 ID：{ $id }
+
+settings-mcp-debug-gallery-id-none = 模板库 ID：无
+
+settings-mcp-debug-template-not-found = 找不到模板对象
+
+context-branch-worktree-path-unavailable = 该分支已在另一个工作树中检出，但 Warp 找不到其路径。
+
+tab-config-new-worktree-branch-name = 新工作树的分支名称
+
+auth-secret-placeholder-bearer-token = 持有者令牌
+
+auth-secret-placeholder-secret-access-key = 秘密访问密钥
+
+auth-secret-placeholder-session-token = 会话令牌（仅限临时凭证）
+
+auth-secret-openai-api-key = OpenAI API 密钥
+
+auth-secret-anthropic-api-key = Anthropic API 密钥
+
+auth-secret-bedrock-api-key = Bedrock API 密钥
+
+auth-secret-bedrock-access-key = Bedrock 访问密钥
+
+editor-a11y-selected = 已选择
+
+editor-a11y-unselected = 未选择
+
+editor-a11y-selection-state = ，{ $state }
+
+find-result-a11y = 第 { $current } 个结果，共 { $count } 个。
+
+find-result-help-a11y = 使用 Enter 和 Shift-Enter 在匹配项之间移动。按 Escape 退出。
+
+ai-status-waiting-for-instructions = 智能体正在等待指示…
+
+ai-status-warping = 正在处理…
+
+ai-status-adjusting-tasks = 正在调整任务…
+
+ai-status-generating-fix = 正在生成修复…
+
+ai-status-creating-diff = 正在创建差异…
+
+ai-status-preparing-question = 正在准备问题…
+
+ai-status-generating-plan = 正在生成计划…
+
+ai-status-updating-plan = 正在更新计划…
+
+ai-status-summarizing-conversation = 正在总结对话…
+
+ai-status-summarizing-command-output = 正在总结命令输出…
+
+ai-status-reading-files = 正在读取文件…
+ai-status-searching-codebase = 正在搜索代码库…
+
+ai-status-grepping = 正在搜索内容…
+
+ai-status-finding-files = 正在查找文件…
+
+ai-status-executing-command = 正在执行命令…
+
+ai-status-writing-command-input = 正在写入命令输入…
+
+ai-status-waiting-for-command-exit = 正在等待命令退出…
+
+ai-status-searching-web = 正在搜索网页…
+
+ai-status-searching-web-for-query = 正在搜索网页：“{ $query }”
+
+ai-status-calling-mcp-tool-on-server = 正在调用 { $server } 上的 MCP 工具“{ $name }”…
+
+ai-status-calling-mcp-tool = 正在调用 MCP 工具“{ $name }”…
+
+ai-status-reading-mcp-resource = 正在读取 MCP 资源“{ $name }”…
+
+ai-status-next-check-suffix = { " " }· { $duration }后再次检查
+
+ai-permission-write-running-command = 可以向这个正在运行的命令写入以下内容吗？
+
+ai-permission-read-files = 要授予以下文件的访问权限吗？
+
+ai-permission-search-directory = 可以搜索此目录中的文件吗？
+
+ai-permission-agent-asks-user-control = 智能体请求你接管控制权。
+
+ai-requested-command-run = 运行
+
+ai-requested-command-done = 完成
+
+ai-requested-command-generating = 正在生成命令…
+
+ai-requested-command-permission = 可以运行此命令并读取输出吗？
+
+ai-requested-mcp-permission = 可以调用此 MCP 工具吗？
+
+ai-requested-command-monitoring = 智能体正在监控命令…
+
+ai-requested-command-needs-input = 智能体需要你的输入才能继续
+
+ai-requested-command-user-control = 用户正在控制。
+
+ai-requested-command-agent-paused = 智能体已暂停。用户正在控制。
+
+ai-requested-command-user-in-control = 用户正在控制
+
+ai-requested-command-agent-error = 智能体遇到问题。请接管控制权。
+
+ai-requested-command-viewing-detail = 正在查看命令详情
+
+ai-requested-mcp-viewing-detail = 正在查看 MCP 工具调用详情
+
+ai-requested-mcp-permission-on-server = 可以调用服务器 { $server } 上的 MCP 工具 { $tool } 吗？
+
+ai-requested-mcp-permission-named = 可以调用 MCP 工具 { $tool } 吗？
+
+ai-requested-mcp-viewing-on-server = 正在查看 { $server } 上的 MCP 工具 { $tool }
+
+ai-requested-mcp-viewing-named = 正在查看 MCP 工具 { $tool }
+
+ai-context-selected-text = 所选文本
+
+ai-context-block-count = { $count } 个区块
+
+common-find = 查找
+
+common-replace = 替换
+
+common-out-of-credits = 点数不足
+
+tab-config-fetching-branches = 正在获取分支…
+
+rules-editor-title = 规则编辑器
+
+ai-byop-history-corrupted = 无法继续此对话：对话历史中较早的工具结果缺失或已损坏，因此 Warp 无法安全地向你的提供方发送请求。请开始新对话，或从较早的位置创建分叉后继续。
+
+model-custom-endpoint = 自定义端点
+
+ai-assistant-ask = 询问 Warp AI
+
+ai-assistant-restart = 重新开始
+
+ai-assistant-generating-answer = 正在生成回答…
+
+ai-assistant-accuracy-notice = AI 回答可能不准确。
+
+find-regex-tooltip = 正则表达式搜索
+
+find-case-sensitive-tooltip = 区分大小写搜索
+
+find-selected-block-tooltip = 在所选区块中查找
+
+find-preserve-case-tooltip = 保留大小写
+
+find-invert-filter-tooltip = 反转筛选条件
+
+find-context-lines-tooltip = 显示匹配项周围的上下文行
+
+terminal-dynamic-enum-command-pending = 命令待执行…
+
+terminal-dynamic-enum-command-failed = 命令失败
+
+terminal-dynamic-enum-no-results = 命令未返回任何结果
+
+terminal-dynamic-enum-generate-message = 运行以下命令以生成选项：
+
+terminal-dynamic-enum-run-command = 运行命令
+
+terminal-local-skills-remote-error = 本地技能无法在远程计算机上运行。请在本地分叉此对话，然后运行该技能。
+
+ai-error-skill-not-available = 当前会话无法使用此技能。请选择可用技能列表中的技能。
+
+ai-error-skill-name-ambiguous = 多个技能使用此名称。请使用可用技能列表中的完整 skill_path。
+
+terminal-model-edit-access-tooltip = 请求编辑权限以更改模型
+
+ambient-agent-inherit-key-from-environment = 从环境继承密钥
+
+ambient-agent-choose-key-type = 选择类型
+
+terminal-ssh-extension-connect-failed = 无法连接 Warp SSH 扩展
+
+terminal-ssh-extension-connect-failed-description = 文件浏览、代码评审等高级功能暂时不可用，但终端会话的其他功能仍可正常使用。
+
+terminal-ssh-tmux-deprecated = 基于 tmux 的 SSH 集成已弃用
+
+terminal-ssh-tmux-deprecated-description = Warp 现在通过更可靠的 SSH 扩展连接远程会话，基于 tmux 的选项已被移除。
+
+ai-prompt-alert-no-connection = 无互联网连接
+
+ai-prompt-alert-at-limit = 已达上限 —
+
+ai-prompt-alert-configure-local-provider = 配置本地 AI 提供方
+
+ai-prompt-alert-use-own-api-keys = 使用你自己的 API 密钥
+
+onboarding-prompt-setup-description = 接下来设置你的提示符。你可以使用 Warp 的可自定义提示符，也可以选择 PS1 以保留现有提示符配置。
+
+onboarding-prompt-custom-prompt-support = Warp 支持多种自定义提示符，包括 Oh My Zsh、Starship 和 Powerlevel10k。{" "}
+
+onboarding-prompt-shell-prompt-title = Shell 提示符（PS1）
+
+onboarding-prompt-no-existing-prompt = 没有现有提示符。
+
+onboarding-prompt-look-incorrect = 显示不正确？{" "}
+
+onboarding-prompt-let-us-know = 请告诉我们。
+
+onboarding-prompt-infinishell-prompt-title = Warp 提示符
+
+onboarding-prompt-customizable-description = 可在“外观”设置中自定义。
+
+ai-code-diff-accept-and-continue = 接受并让智能体继续
+
+ai-code-diff-iterate-with-agent = 与智能体继续迭代
+
+ai-code-diff-open-config = 打开配置
+
+ai-code-diff-manage-banner-settings = 管理建议代码提示条设置
+
+ai-code-diff-new-file-name = { $file }（新文件）
+
+ai-code-diff-deleted-file-name = { $file }（已删除）
+
+code-review-outdated-comments-omitted = 将省略 { $count } 条已过时的评论。
+
+code-review-outdated-comment-count = { $count } 条已过时评论
+
+code-review-comment-count = { $count } 条评论
+
+tab-config-add-new-repository = + 添加新仓库…
+
+theme-scope-all-windows = 所有窗口
+
+theme-scope-this-window = 当前窗口
+
+ai-orchestration-use-orchestration = 使用编排
+
+ai-orchestration-use-description = 将工作拆分为多个由智能体协同处理的任务流。
+
+ai-orchestration-base-model-helper = 所有智能体都会使用的主模型。
+
+common-prompt = 提示词
+
+ai-assistant-question-placeholder = { " " }输入问题…
+
+ai-assistant-follow-up-placeholder = { " " }输入回复，或选择上方的一项…
+
+ai-assistant-explain-selection-prefix = 请解释以下内容：
+
+ai-assistant-next-step-question = 接下来该怎么做？
+
+ai-assistant-fix-question = 该如何修复？
+
+ai-assistant-command-output-prefix = 我运行了命令：`
+
+ai-assistant-command-output-suffix = `，得到以下输出：
+
+ai-assistant-transcript-heading = ## Warp AI 对话记录（{ $time }）
+
+ai-assistant-transcript-prompt = 提示词：{ $prompt }
+
+ai-assistant-transcript-answer = Warp AI：{ $answer }
+
+ai-assistant-character-limit-exceeded = 已超出字符数限制。
+
+ai-assistant-prepared-prompt-git = 如何撤销最近的 Git 提交？
+
+ai-assistant-prepared-prompt-files = 如何查找所有包含特定文本的文件？
+
+ai-assistant-prepared-prompt-script = 编写一个连接 AWS EC2 实例的脚本。
+
+ai-assistant-zero-state-help = 选择区块或文本，然后按 Shift+Ctrl+Space 询问 Warp AI。
+
+ai-assistant-copy-code-tooltip = 复制代码到剪贴板 [Cmd+C]
+
+ai-assistant-insert-code-tooltip = 将代码插入终端输入框 [Cmd+Enter]
+
+ai-assistant-save-workflow-tooltip = 另存为工作流 [Cmd+S]
+
+ai-assistant-copy-answer-tooltip = 复制回答到剪贴板
+
+ai-assistant-prepared-prompt-next = 接下来该怎么做？
+
+ai-assistant-prepared-prompt-examples = 显示示例。
+
+ai-assistant-prepared-prompt-fix = 该如何修复？
+
+ai-assistant-missing-context-notice = 对话较长时，Warp AI 可能会忘记较早的回答。
+
+ai-assistant-credits-used = 已使用点数：{ $used } / { $limit }。
+
+ai-assistant-time-until-refresh = 距离刷新还有 { $duration }。
+
+ai-assistant-cloud-disabled = Warp 中已停用 Warp AI 助手的云端请求。请改用智能体模式，并配置 BYOP 模型。
+
+ai-assistant-duration-days = { $count } 天
+
+ai-assistant-duration-hours = { $count } 小时
+
+ai-assistant-duration-minutes = { $count } 分钟
+
+tab-config-invalid-worktree-branch-name = 名称只能包含字母、数字、连字符和下划线。
+
+settings-workspace-override-tooltip = 此选项由组织设置强制指定，无法自定义。
+
+ambient-agent-usage-limit-reached = 已达到智能体使用上限，请稍后重试。
+
+ambient-agent-server-overloaded = Warp 暂时负载过高，请稍后重试。
+
+ai-error-request-failed = 请求失败：{ $error }
+
+ai-error-quota-limit-reached = 已达到配额上限。
+
+ai-error-context-window-exceeded = 已超出上下文窗口：{ $message }
+
+ai-error-context-too-large = 请求上下文过大。请压缩会话或减少附加内容后重试。
+
+ai-error-compaction-save-failed = 未能保存待发送的请求。请检查磁盘空间和写入权限，然后重试。
+
+ai-error-compaction-invalid = 模型未返回完整的会话摘要，原始历史已保留。请重新压缩会话或切换模型。
+
+ai-error-invalid-api-key = { $provider } 的 API 密钥无效
+
+ai-error-bedrock-credentials-invalid = { $model } 的 AWS Bedrock 凭证已过期或无效。
+
+ai-error-gemini-enterprise-credentials-invalid = Gemini Enterprise 凭证已过期或无效。
+
+ai-error-transient-network = Warp 在接收智能体回复时断开连接。这通常只是暂时问题。
+
+    调试信息：{ $debug }
+
+ai-error-agent-exited-shell = 智能体运行命令 `{ $command }` 时 Shell 退出，因此无法继续运行。请确保不要让智能体运行会退出 Shell 的命令或加载此类脚本。
+
+terminal-ssh-error-detect-platform = 无法检测远程平台
+
+terminal-ssh-error-preinstall-check = 无法运行安装前检查
+
+terminal-ssh-error-check-extension = 无法验证 SSH 扩展
+
+terminal-ssh-error-install-extension = 无法安装 SSH 扩展
+
+terminal-ssh-error-launch-extension = 无法启动 SSH 扩展
+
+terminal-ssh-error-timeout = 操作超时。请检查网络连接。
+
+terminal-ssh-error-unsupported-os = 不支持的操作系统：{ $os }
+
+terminal-ssh-error-unsupported-architecture = 不支持的架构：{ $arch }
+
+terminal-ssh-error-script-failed = 脚本退出，退出码为 { $code }：{ $stderr }
+
+terminal-ssh-error-with-detail = { $body }。{ $detail }
+
+terminal-ssh-error-body-only = { $body }。
+
+terminal-ssh-enhanced-opt-in-enable-error = Warp 无法为此主机启用增强型 SSH：{ $error }
+
+terminal-ssh-enhanced-opt-in-required = 由于已启用 { $options }，Warp 增强型 SSH 需要为每台主机单独配置 OpenSSH。
+
+terminal-ssh-enhanced-opt-in-security-impact = 这将为此主机禁用自动更新主机密钥和击键时序混淆。
+
+terminal-ssh-enhanced-opt-in-prompt = 按 Enter 或输入 yes 更新 ~/.ssh/config 并继续；输入 no 则使用原生 OpenSSH [Y/n]：
+
+terminal-ssh-enhanced-opt-in-native-fallback = 正在使用原生 OpenSSH；本次会话无法使用 Warp SSH 扩展功能。
+
+terminal-ssh-enhanced-opt-in-enabled = 已为 { $host } 启用增强型 SSH；正在继续本次连接。
+
+terminal-ssh-enhanced-opt-in-invalid-choice = 请按 Enter，或输入 yes 或 no。
+
+code-review-creating-pull-request-loading = 正在创建拉取请求…
+
+code-review-publishing-loading = 正在发布…
+
+code-review-pushing-loading = 正在推送…
+
+terminal-default-shell-unsupported = Warp 目前不支持你的默认 Shell，将回退到 zsh。{"  "}
+
+editor-go-to-line = 跳转到行
+
+code-add-selection-as-context = 添加为上下文
+
+tab-config-worktree-name-placeholder = my-feature-branch
+
+tab-config-new-worktree-title = 新建工作树
+
+tab-config-autogenerate-worktree-branch-name = 自动生成工作树分支名称
+
+tab-config-select-directory = 选择目录
+
+tab-config-select-repository-for-worktree = 选择 Git 仓库以启用工作树支持
+
+sftp-file-manager-title = 文件管理
+
+sftp-rename-placeholder = 输入新名称
+
+sftp-folder-name-placeholder = 文件夹名称
+
+sftp-search-placeholder = 搜索文件…
+
+sftp-status-connecting = 正在连接…
+
+sftp-status-disconnected = 已断开连接
+
+sftp-status-loading = 正在加载…
+
+sftp-folder-empty = 此文件夹为空
+
+sftp-drop-files-to-upload = 拖放文件以上传
+
+sftp-menu-rename = 重命名
+
+sftp-menu-delete = 删除
+
+sftp-delete-description-one = 确定要删除“{ $name }”吗？此操作不可撤销。
+
+sftp-delete-description-many = 确定要删除 { $count } 个项目吗？此操作不可撤销。
+
+sftp-delete-title = 确认删除
+
+sftp-rename-title = 重命名
+
+sftp-rename-current-name = 当前名称：{ $name }
+
+sftp-create-folder-title = 新建文件夹
+
+sftp-file-details-title = 文件详情
+
+sftp-detail-type = 类型
+
+sftp-detail-size = 大小
+
+sftp-detail-modified = 修改时间
+
+sftp-detail-permissions = 权限
+
+sftp-detail-path = 路径
+
+sftp-move-description = 将“{ $source }”移动到 { $target }
+
+sftp-move-title = 移动文件
+
+sftp-move-button = 移动
+
+sftp-overwrite-upload-description = 远程文件 { $name } 已存在，是否覆盖？
+
+sftp-overwrite-download-description = 目标文件 { $name } 已存在，是否覆盖？
+
+sftp-overwrite-title = 确认覆盖
+
+sftp-overwrite-button = 覆盖
+
+sftp-close-transfers-title = 关闭传输面板
+
+sftp-close-transfers-description = 有正在进行的传输任务，关闭将中断所有传输并清空记录。确定要关闭吗？
+
+sftp-transfer-pending = 等待中
+
+sftp-transfer-in-progress = 传输中
+
+sftp-transfer-completed = 已完成
+
+sftp-transfer-failed = 失败
+
+sftp-transfer-cancelled = 已取消
+
+sftp-error-connection = 连接错误：{ $message }
+
+sftp-error-operation = 操作错误：{ $message }
+
+sftp-error-local-io = 本地 I/O 错误：{ $message }
+
+sftp-error-no-credentials = 未找到凭据：{ $message }
+
+sftp-error-transfer-cancelled = 传输已取消
+
+sftp-error-create-channel = 创建 SFTP 通道失败：{ $error }
+
+sftp-error-server-config-not-found = 未找到服务器配置
+
+sftp-error-read-server-config = 读取服务器配置失败：{ $error }
+
+sftp-error-list-directory = 列出目录失败：{ $error }
+
+sftp-error-invalid-file-name = 文件名包含非法字符
+
+sftp-error-name-path-separator = 名称不合法：不能包含路径分隔符
+
+sftp-backend-list-directory = 列出目录失败 { $path }：{ $error }
+
+sftp-backend-read-directory-entry = 读取目录条目失败：{ $error }
+
+sftp-backend-read-metadata = 读取元数据失败：{ $error }
+
+sftp-backend-delete-file = 删除文件失败 { $path }：{ $error }
+
+sftp-backend-delete-directory = 递归删除目录失败 { $path }：{ $error }
+
+sftp-backend-create-directory = 创建目录失败 { $path }：{ $error }
+
+sftp-backend-rename = 重命名失败 { $source } → { $target }：{ $error }
+
+sftp-backend-resolve-path = 解析路径失败 { $path }：{ $error }
+
+sftp-backend-stat = 获取文件信息失败 { $path }：{ $error }
+
+sftp-backend-create-local-directory = 创建本地目录失败：{ $error }
+
+sftp-backend-upload-file = 上传文件失败：{ $error }
+
+sftp-backend-open-remote-file = 打开远程文件失败：{ $error }
+
+sftp-backend-create-local-file = 创建本地文件失败：{ $error }
+
+sftp-backend-read = 读取失败：{ $error }
+
+sftp-backend-write = 写入失败：{ $error }
+
+sftp-backend-flush = 刷新失败：{ $error }
+
+sftp-ops-resolve-auth = 解析认证失败：{ $error }
+
+sftp-ops-target-name = 请为传输目标指定文件名：{ $path }
+
+sftp-ops-stage-reserve = 无法为本次传输创建暂存目录 { $path }。如果目录已存在，请检查是否有正在进行或中断的传输。{ $error }
+
+sftp-ops-stage-retained = 请在重试前检查暂存目录 { $path }。如果其中留有文件，partial 是传输的数据，original 是目标原件。{ $error }
+
+sftp-ops-stage-restore = 新文件写入失败（{ $install }），原件也未能恢复（{ $restore }）。请检查原件路径 { $path }。
+
+sftp-ops-read-password = 读取密码失败：{ $error }
+
+sftp-ops-password-not-stored = 服务器 { $host } 未存储密码
+
+sftp-ops-key-path-missing = 已选择密钥认证，但未指定密钥路径
+
+agent-local-child-wasm-unsupported = WASM 构建不支持本地子智能体。
+
+terminal-loading-prompt = 正在加载提示符…
+
+terminal-project-skill-badge = 项目技能
+
+terminal-rewind-no-code-to-restore = 没有可恢复的代码
+
+terminal-sharing-inactivity-title = 你还在吗？
+
+terminal-sharing-inactivity-countdown = 由于长时间未操作，共享将在 { $time } 后结束。
+
+ambient-agent-api-key-name-placeholder = 例如：我的 API 密钥
+
+ambient-agent-api-key-save-failed = 无法保存 API 密钥：{ $error }
+
+ambient-agent-api-key-saved = API 密钥“{ $name }”已保存。
+
+ambient-agent-enter-credentials = 请在下方输入凭证。
+
+ambient-agent-select-api-key-type-description = 选择一种 API 密钥类型，以便通过 Warp 智能体在云端使用 { $harness }。
+
+ambient-agent-credentials-encrypted = 你的凭证已进行端到端加密。{" "}
+
+ambient-agent-authentication-learn-more = 详细了解 Warp 中 { $harness } 的身份验证。
+
+ambient-agent-share-with-team = 与团队共享
+
+ambient-agent-optional-field = { $field }（可选）
+
+command-search-title = 命令搜索
+
+command-search-looking-for = 我想查找…
+
+command-search-example-queries = 查询示例
+
+ai-long-context-pricing-warning = 上下文超过 272,000 个令牌时，OpenAI 会自动采用长上下文定价。{" "}
+
+ai-web-fetch-no-urls = 未获取任何 URL
+
+ai-web-search-no-urls = 未找到任何 URL
+
+ai-toggle-selection-hint = 切换选择状态
+
+ai-github-authentication-missing = 缺少 GitHub 身份验证。
+
+ai-authenticate-github = 使用 GitHub 进行身份验证
+
+ai-cloud-agent-run-cancelled = 云端智能体运行已取消
+
+ai-search-target-conversation = 对话
+
+ai-search-target-agent-run = 智能体运行
+
+ai-search-status-searched = 已搜索
+
+ai-search-status-searching = 正在搜索
+
+ai-search-target-this-conversation = 当前对话
+
+ai-search-query-suffix = ：{ $query }
+
+ai-code-diff-apply-failed = 无法将更改应用到文件。
+
+ai-code-diff-edited-in-another-tab = 此建议正在另一个标签页中编辑。
+
+ai-references-title = 参考资料
+
+ai-suggestions-title = 建议：
+
+common-beta = 测试版
+
+common-beta-uppercase = 测试版
+
+terminal-file-upload-to = 到{" " }
+
+common-or-spaced = { " " }或{" " }
+
+common-custom = 自定义
+
+input-suggestion-last-ran = 上次运行时间：{ $time }
+
+input-suggestion-a11y = 建议：{ $text }。
+
+input-suggestion-selected-a11y = 已选择：{ $text }
+input-suggestions-closed-a11y = 已关闭建议。
+
+editor-pasting-a11y = 正在粘贴：{ $content }
+
+session-last-run-command-a11y = 上次运行的命令：{ $command }
+
+session-last-ai-interaction-a11y = 上次 AI 交互：{ $prompt }
+
+session-running-command-a11y = 当前正在运行：{ $command }
+
+session-running-ai-interaction-a11y = 当前正在运行 AI 交互：{ $prompt }
+
+code-review-unsaved-changes-tooltip = 此文件有未保存的更改。按 { $shortcut } 保存
+
+tab-config-remove-title = 移除“{ $name }”？
+
+tab-config-remove-description = 此标签页配置将被永久删除，且无法撤销。
+
+tab-config-enter-parameter = 输入{ $name }
+
+tab-config-default-value = 默认值：{ $value }
+
+search-directory-a11y = 目录：{ $path }
+
+search-file-a11y = 文件：{ $path }
+
+search-directory-help = 按 Enter 进入此目录
+
+search-file-help = 按 Enter 打开此文件
+
+search-create-file-label = 创建名为 { $name } 的文件…
+
+search-create-file-a11y = 创建文件：{ $name }
+
+search-create-file-help = 按 Enter 在当前目录中创建 { $name }
+
+context-chip-create-branch = 新建分支“{ $name }”
+
+search-selected-a11y = 已选择：{ $item }
+
+search-selected-tab-a11y = 已选择标签页：{ $title }。
+
+search-section-a11y = 分区：{ $title }
+
+search-notebook-a11y = 笔记本：{ $name }
+
+search-notebook-with-description-a11y = 笔记本：{ $name } — { $description }
+
+search-workflow-a11y = 工作流：{ $name }
+
+search-workflow-with-description-a11y = 工作流：{ $name } — { $description }
+
+search-secret-a11y = 密钥：{ $name }
+
+search-loading-suggestions-a11y = 正在加载{ $filter }建议
+
+search-skill-a11y = 技能：{ $name }
+
+search-command-a11y = 命令：{ $command }
+
+search-rule-a11y = 规则：{ $rule }
+
+search-conversation-a11y = 对话：{ $title }
+
+search-ai-query-a11y = AI 查询：{ $query }
+
+search-ai-prompt-a11y = AI 提示词：{ $prompt }
+
+search-history-item-a11y = 历史记录项：{ $item }
+
+search-project-a11y = 项目：{ $name }
+
+search-query-a11y = 查询：{ $query }
+
+search-prompt-a11y = 提示词：{ $name }
+
+search-plan-a11y = 计划：{ $title }
+
+search-profile-a11y = 配置：{ $name }
+
+search-indexed-repository-a11y = 已索引仓库：{ $name }
+
+terminal-rewind-no-code-a11y = 回退到：{ $query }（无代码更改）
+
+common-show-count-more = 再显示 { $count } 项
+
+ai-mcp-server-default-name = MCP 服务器 { $id }
+
+terminal-open-path-in-infinishell = 在 Warp 中打开 { $path }
+
+ambient-agent-running-harness = 正在运行 { $name }…
+
+ambient-agent-api-key-deleted = API 密钥“{ $name }”已删除。
+
+ambient-agent-api-key-delete-failed = 无法删除 API 密钥“{ $name }”：{ $error }
+
+ambient-agent-delete-api-key-a11y = 删除 API 密钥 { $name }
+
+terminal-file-not-found = 找不到文件：{ $path }
+
+ai-create-environment-failed = 无法创建环境：{ $error }
+
+common-error-with-detail = 错误：{ $error }
+
+ai-load-conversation-failed = 无法加载 ID 为 { $id } 的对话
+
+ai-plan-not-found = 在 Warp Drive 中找不到计划文档 { $id }。
+
+ai-web-search-searching = 正在网页中搜索“{ $query }”…
+
+ai-web-search-searched = 已在网页中搜索“{ $query }”
+
+ai-web-search-failed = 无法在网页中搜索“{ $query }”
+
+ai-web-fetch-fetching = 正在获取 { $count } 个网页…
+
+ai-web-fetch-fetched = 已获取 { $count } 个网页
+
+ai-web-fetch-fetched-partial = 已获取 { $successful }/{ $total } 个网页
+
+ai-add-rule = 添加规则：{ $rule }
+
+ai-suggested-prompt-a11y = 建议的提示词：
+    { $prompt }
+
+ai-mcp-tool-title = MCP 工具：{ $name }
+
+ai-mcp-tool-title-with-input = MCP 工具：{ $name }（{ $input }）
+
+ai-mcp-tool-timeout-before-dispatch = MCP 连接等待 { $seconds } 秒后超时，工具尚未派发。
+
+ai-mcp-tool-timeout-after-dispatch = MCP 工具调用等待 { $seconds } 秒后超时。工具可能已经执行，但结果未知，请勿自动重试。
+
+ai-mcp-tool-outcome-unknown = MCP 工具调用失败，未取得确认结果。工具可能已经执行，但结果未知，请勿自动重试。
+
+ai-navigate-to-open-comments = 导航到 { $path } 以打开这些评论
+
+ai-thought-for-duration = 思考了 { $duration }
+
+ai-stopped-task = 已停止任务：“{ $name }”
+
+ai-comment-addressed = 已处理评论：“{ $content }”
+
+ai-completed-task = 已完成 { $title }
+
+ai-grep-one-pattern = 在 { $path } 中搜索 `{ $query }`
+
+ai-grep-multiple-patterns = 在 { $path } 中搜索以下模式：
+    { $patterns }
+
+ai-invalid-api-key-update-settings = { $provider } 的 API 密钥无效。请在设置中更新 API 密钥。
+
+terminal-selected-blocks-a11y = 已选择 { $count } 个区块。
+
+terminal-copied-blocks-a11y = 已复制 { $count } 个区块。
+    { $content }
+
+terminal-open-block-filter-a11y = 打开第 { $index } 个区块的筛选编辑器
+
+common-copy-item = 复制{ $item }
+
+workspace-new-worktree-with-branch = 新建工作树：{ $repo }，{ $branch }
+
+workspace-new-worktree = 新建工作树：{ $repo }
+
+workspace-worktree = 工作树：{ $repo }
+
+search-ssh-server-a11y = SSH 服务器：{ $name } { $host }
+
+ai-delete-conversation-title = 删除“{ $title }”？
+
+terminal-workflow-command-inserted-a11y = 已插入工作流命令 { $command }。
+
+terminal-selected-workflow-argument-a11y = 已选择工作流参数 { $name }
+
+terminal-executed-command-a11y = 已执行：{ $command }
+
+search-model-a11y = 模型：{ $name }
+
+ai-export-file-already-exists = 文件 { $path } 已存在
+
+ai-export-requested-command = 请求执行的命令
+
+ai-export-command-request-cancelled = 命令请求已取消
+
+ai-export-command-result-unavailable = 命令结果不可用
+
+agent-stop-task = 停止任务
+
+agent-stop-task-and-command = 停止任务并中断正在运行的命令
+
+ai-error-conversation-update-failed = 更新任务失败。请重试或新建任务。
+
+notebook-command-from = 来自 { $source } 的命令
+
+ai-custom-model-description = 自定义 · { $name }
+
+ai-usage-models-category = 模型（{ $category }）
+
+ambient-agent-create-hidden-pane-failed = 无法为本地子智能体创建隐藏窗格。
+
+ambient-agent-create-local-child-failed = 无法创建本地子任务：{ $error }
+
+ambient-agent-local-harness-missing = 缺少本地子智能体运行环境类型。
+
+ambient-agent-local-harness-unsupported = 不支持本地子智能体运行环境“{ $name }”。
+
+ssh-manager-imported-from = 导入自 { $path }
+
+tab-config-auto-worktree-required-tooltip = 请先选择自动创建工作树，再启用此选项。
+
+ai-export-permission-denied = 没有写入 { $path } 的权限。请检查文件权限。
+
+ai-export-directory-not-found = 找不到目录：{ $path }
+
+ai-export-failed = 无法导出到 { $path }：{ $error }
+
+code-save-file-failed = 无法保存文件：{ $error }
+
+code-delete-file-failed = 无法删除文件：{ $error }
+
+settings-mcp-parse-markdown-failed = 无法解析 Markdown：{ $error }
+
+# 设置界面残留本地化审计
+
+common-off = 关闭
+
+settings-section-agents = 智能体
+
+toolbar-editor-left-side = 左侧
+
+toolbar-editor-right-side = 右侧
+
+settings-ai-usage-duration-monthly = 每月
+
+settings-ai-usage-limit-description = 这是你账户 AI 额度的{ $duration }上限。
+
+settings-ai-default-prompt-submission-mode = 默认提示词提交方式
+
+settings-ai-default-prompt-submission-description = 智能体仍在响应时提交新提示词的处理方式。你可以在每个对话中使用自动排队开关覆盖此设置。
+
+settings-ai-default-long-running-submission-mode = 长时间运行命令期间的默认提交方式
+
+settings-ai-default-long-running-submission-description = 智能体正在操作其发起的长时间运行命令时，提交提示词的处理方式。排队的提示词会在命令完成后发送给智能体。
+settings-ai-prompt-mode-interrupt = 中断响应
+settings-ai-prompt-mode-steer = 在下一轮引导
+settings-ai-prompt-mode-queue = 等待响应完成后排队
+settings-ai-prompt-mode-interrupt-command = 设置默认提示词提交方式：中断响应
+settings-ai-prompt-mode-steer-command = 设置默认提示词提交方式：在下一轮引导
+settings-ai-prompt-mode-queue-command = 设置默认提示词提交方式：等待响应完成后排队
+settings-ai-long-running-mode-send-immediately = 立即发送
+settings-ai-long-running-mode-queue = 等待命令完成后排队
+settings-ai-long-running-mode-send-immediately-command = 设置长时间运行命令提交方式：立即发送
+settings-ai-long-running-mode-queue-command = 设置长时间运行命令提交方式：等待命令完成后排队
+
+settings-ai-gemini-enterprise-toggle = 使用 Gemini Enterprise 凭证
+
+settings-ai-gemini-enterprise-description = Warp 会通过工作区的 Gemini Enterprise Google Cloud 项目路由符合条件的请求。
+
+settings-ai-gemini-enterprise-description-managed = Warp 会通过工作区的 Gemini Enterprise Google Cloud 项目路由符合条件的请求。此设置由你的组织管理。
+
+settings-ai-custom-routers-description = 根据任务复杂度或自定义规则，自动将任务路由到指定模型。自定义路由器会显示在模型选择菜单中。
+
+custom-router-summary-default = 默认：
+
+custom-router-summary-easy = 简单：
+
+custom-router-summary-medium = 中等：
+
+custom-router-summary-hard = 困难：
+
+custom-router-summary-rule-count = { $count } 条规则
+
+settings-command-show-agent-tips = 显示智能体提示
+
+settings-command-hide-agent-tips = 隐藏智能体提示
+
+settings-command-show-use-agent-footer = 显示“使用智能体”页脚
+
+settings-command-hide-use-agent-footer = 隐藏“使用智能体”页脚
+
+settings-command-allow-full-access-denylist-bypass = 允许“完全访问”绕过命令拒绝列表
+
+settings-command-require-full-access-denylist-approval = 要求审批“完全访问”中的拒绝列表命令
+
+settings-command-allow-auto-approve-denylist-bypass = 允许自动审批绕过命令拒绝列表
+
+settings-command-require-auto-approve-denylist-approval = 要求审批自动审批模式中的拒绝列表命令
+
+settings-command-show-code-review-tab-button = 在标签栏显示代码评审按钮
+
+settings-command-hide-code-review-tab-button = 在标签栏隐藏代码评审按钮
+
+toggle-suffix-git-operations = 提交与拉取请求生成
+
+toggle-suffix-agent-command-history = 在历史记录中包含智能体执行的命令
+
+toggle-suffix-conversation-history = 工具面板中的会话历史
+
+toggle-suffix-model-picker = 提示词中的模型选择器
+
+toggle-suffix-coding-agent-toolbar = 编码智能体工具栏
+
+toggle-suffix-warp-credit-fallback = Warp 额度回退
+
+toggle-suffix-auto-toggle-rich-input = 自动避让 CLI 原生交互
+
+toggle-suffix-auto-open-rich-input = 通过终端命令启动时使用 Warp 输入框
+
+toggle-suffix-auto-dismiss-rich-input = 发送后切换到 CLI 原生输入
+
+toggle-suffix-window-custom-size = 以自定义尺寸打开新窗口
+
+toggle-suffix-window-blur-texture = 亚克力窗口模糊纹理
+
+toggle-suffix-tools-panel-consistency = 在标签页间保持工具面板可见性一致
+
+toggle-suffix-agent-font-match-terminal = 智能体字体匹配终端字体
+
+toggle-suffix-notebook-font-match-terminal = 笔记本字号匹配终端字号
+
+toggle-suffix-vertical-tabs-restored = 恢复窗口时显示垂直标签页面板
+
+toggle-suffix-latest-prompt-tab-title = 使用最近的用户提示词作为标签页对话标题
+
+toggle-suffix-preserve-active-tab-color = 新标签页保留当前标签页颜色
+
+toggle-suffix-alt-screen-custom-padding = 备用屏幕中的自定义内边距
+
+toggle-suffix-auto-open-code-review = 自动打开代码评审面板
+
+toggle-suffix-code-review-button = 代码评审按钮
+
+toggle-suffix-code-review-diff-stats = 代码评审按钮上的差异统计
+
+toggle-suffix-project-explorer = 项目浏览器
+
+toggle-suffix-global-file-search = 全局文件搜索
+
+toggle-suffix-show-hidden-project-files = 项目浏览器中的隐藏文件
+
+toggle-suffix-autosuggestion-ignore = 自动建议忽略按钮
+
+toggle-suffix-ssh-control-master = 在 Warp SSH 包装器中复用现有 SSH ControlMaster
+
+toggle-suffix-agent-task-notifications = 智能体任务完成通知
+
+toggle-suffix-help-block = 新会话中的帮助命令块
+
+toggle-suffix-global-workflows-command-search = 命令搜索中的全局工作流
+
+settings-code-show-hidden-files-description = 在项目浏览器中显示点文件和隐藏文件（以 . 开头）。
+
+settings-code-auto-save-description = 输入时以及编辑器失去焦点时，自动保存 Warp 文本编辑器中的更改。
+
+settings-appearance-font-default-option = { $font }（默认）
+
+settings-appearance-font-weight-normal = 常规
+
+settings-appearance-font-weight-bold = 粗体
+
+settings-appearance-show-in-dock = 在程序坞中显示 Warp
+
+settings-appearance-tab-hide-title-bar-search-label = 在垂直标签页布局中隐藏搜索框
+
+settings-appearance-tab-hide-title-bar-search-description = 使用垂直标签页布局时，隐藏标题栏中的搜索框。仍可通过命令面板和键盘快捷键使用搜索。
+
+settings-appearance-icon-aurora = 极光
+
+settings-appearance-icon-default = 默认
+
+settings-appearance-icon-classic-1 = 经典 1
+
+settings-appearance-icon-classic-2 = 经典 2
+
+settings-appearance-icon-classic-3 = 经典 3
+
+settings-appearance-icon-comets = 彗星
+
+settings-appearance-icon-glass-sky = 玻璃天空
+
+settings-appearance-icon-glitch = 故障艺术
+
+settings-appearance-icon-cow = 奶牛
+
+settings-appearance-icon-glow = 光晕
+
+settings-appearance-icon-holographic = 全息
+
+settings-appearance-icon-mono = 单色
+
+settings-appearance-icon-neon = 霓虹
+
+settings-appearance-icon-original = 原版
+
+settings-appearance-icon-starburst = 星芒
+
+settings-appearance-icon-sticker = 贴纸
+
+settings-appearance-icon-infinishell-1 = Warp 1
+
+settings-features-main-screen = 主屏幕
+
+settings-features-numbered-screen = 屏幕 { $number }
+
+settings-features-code-editor-line-numbers = 代码编辑器行号：
+
+settings-features-preserve-input-focus = 选择命令块时保留输入焦点
+
+settings-features-osc52-clipboard-access = 剪贴板访问（OSC 52）
+
+settings-features-osc52-clipboard-access-description = 控制终端中运行的程序是否可以读取或写入系统剪贴板。
+
+settings-features-asynchronous-find = 异步查找
+
+settings-features-asynchronous-find-description = 使用改进的查找实现，使界面在大型输出中搜索匹配项时保持响应。
+
+settings-warp-drive-local-description = Warp Drive 是终端中的本地工作区，可在此设备上保存工作流、笔记本、提示词和环境变量。
+
+settings-exec-profile-run-agents = 运行智能体：
+
+settings-network-error-invalid-proxy-url = 代理 URL 无效
+
+settings-network-error-timeout = { $seconds } 秒后超时
+
+# CLI 任务状态与启动
+
+cli-agent-status-unknown = 状态未知。请在终端中确认任务结果。
+
+cli-agent-status-disconnected = 连接已中断。任务结果尚未确认。
+
+cli-agent-waiting-for-answer = 等待你的答复
+
+cli-agent-grok-history-continue = 继续 Grok 会话
+
+cli-agent-grok-history-help = 重新关联本终端仍活跃的 Grok 进程，或在旧进程退出后继续已保存的会话。不会再次发送旧消息。
+
+cli-agent-grok-history-unavailable = 暂时无法继续此 Grok 会话。请在相同工作目录、命令行为空的空闲本地终端操作，或从拥有活跃进程的原终端重新关联。
+
+cli-agent-grok-managed-unavailable = Grok Build 托管任务需要已验证的 CLI 1.0.30 版本。仍可使用终端会话。
+
+ambient-agent-local-harness-terminal-unavailable = 无法打开本地任务终端。原生提示必须可见，因此未启动任务。
+
+cli-agent-plugin-refresh-marketplace-step = 刷新插件市场并保留已安装插件：
+
+cli-agent-plugin-disabled = 此插件已禁用。请手动启用以恢复通知。
+
+cli-agent-plugin-enable-step = 启用已安装插件：
+
+cli-agent-plugin-enable-codex-config-step = 在 Codex 的 config.toml 中启用此插件：
+
+cli-agent-grok-image-paste-unavailable = 此 Grok 会话无法粘贴图片。请使用受支持的 Grok 版本，将图片粘贴或拖入 Warp 输入框后提交。
+
+cli-agent-image-too-large = { $filename } 过大，无法发送给智能体（上限 { $limit_mb } MB）。
+
+cli-agent-task-already-bound = 此终端已关联一个本地任务。
+
+cli-agent-input-still-sending = 上一条输入仍在发送。新草稿已保留，请在发送结束后重试。
+
+cli-agent-task-already-running = 此任务已有活动连接，请打开该任务，无需再启动进程。
+
+cli-agent-task-manager-title = 本地 CLI 任务
+
+cli-agent-task-result-subject = 本地任务结果
+
+cli-agent-task-waiting-native-approval = 等待 CLI 中的审批
+
+cli-agent-task-disconnected = 任务连接已中断，请手动继续或重连
+
+cli-agent-task-runtime-failed = 本地 CLI 任务失败，请打开任务查看已保存的结果。
+
+cli-agent-message-sending = 正在发送任务消息…
+
+cli-agent-message-acknowledged = 任务消息已接收
+
+cli-agent-message-unconfirmed = 任务消息接收尚未确认
+
+cli-agent-message-failed = 任务消息发送失败
+
+cli-agent-message-cancelled = 任务消息已取消
+
+cli-agent-message-status-subject = { $status }：{ $subject }
+
+cli-agent-task-invalid-launch = 保存的任务或项目目录与此次启动请求不匹配。
+
+cli-agent-managed-version-unavailable = 此 CLI 版本的托管任务未启用或尚未通过验证，请使用终端会话。
+
+cli-agent-claude-queue-unverified = Claude 运行中追加指令尚未通过验证，请保留草稿，在当前回合结束后发送。
+
+cli-agent-message-invalid-recipients = 请选择 1 至 16 个不重复的本地接收任务。
+
+cli-agent-message-local-only = 此会话无法使用本地任务消息。
+
+cli-agent-standalone-harness-unavailable = 此智能体命令无法启动 { $cli }。请在终端中运行，或使用本地 CLI 任务管理器。
+
+cli-agent-message-recipient-unavailable = 接收任务没有活动的托管连接，请先继续或重连该任务。
+
+cli-agent-message-delivery-failed = 任务消息未被接收，请先检查已保存的消息状态再重试。
+
+cli-agent-local-tool-concurrency-limit = 同时运行的本地工具请求过多。
+
+cli-agent-grok-managed-unverified = Grok 不支持这项操作或策略。子任务需要与父任务匹配的固定只读或文件工具策略。PNG 图片需要已验证的 Grok Build 1.0.41、grok-4.7 和“继承”策略。图片可与所选技能组合，技能必须匹配当前会话的技能目录。
+
+cli-agent-grok-managed-login-required = 请先登录 Grok 或在 Grok 中配置 API 密钥，再检查托管连接。
+
+cli-agent-grok-output-unverified = Grok 已结束本轮，但无法核验输出是否完整。已保留收到的输出。
+
+cli-agent-task-save-failed = 无法保存本地任务，任务结果尚未确认。
+
+ambient-agent-local-harness-persistence-failed = 无法保存本地任务，任务未启动。{ $error }
+
+ambient-agent-local-harness-working-directory-unavailable = 无法确定本地任务的工作目录。
+
+ambient-agent-local-harness-shell-required = 启动本地任务前需要检测到终端 Shell。
+
+cli-agent-plugin-grok-install-title = 设置 Grok 通知
+
+cli-agent-plugin-grok-install-subtitle = 随附插件需要此终端可用的 Grok 1.0.30 或 1.0.41 和 Node.js 18 或更新版本。
+
+cli-agent-plugin-grok-cli-version-step = 检查 Grok 版本
+
+cli-agent-plugin-grok-node-version-step = 检查 Node.js 版本
+
+cli-agent-plugin-grok-enable-step = 启用已安装的 Warp 插件
+
+cli-agent-plugin-grok-restart-note = 安装所需运行时后，请重试通知设置。在 Grok 中运行 /plugins，然后在 Plugins 页按 r 加载已安装或启用的插件。
+
+cli-agent-plugin-grok-installed = Warp 插件已安装。在 Grok 中运行 /plugins，然后在 Plugins 页按 r 重新加载。
+
+cli-agent-plugin-grok-updated = Warp 插件已更新。在 Grok 中运行 /plugins，然后在 Plugins 页按 r 重新加载。
+
+cli-agent-plugin-grok-operation-failed = Grok 插件命令失败或超时。
+
+cli-agent-plugin-grok-incompatible = 此 Grok 或 Node.js 版本未通过插件兼容性检查。
+
+cli-agent-plugin-grok-invalid-state = Grok 插件注册不明确或来自自定义来源，请先修复再更新。
+
+cli-agent-plugin-grok-update-restored = Grok 插件更新失败，已恢复先前版本。
+
+cli-agent-plugin-grok-restore-failed = Grok 插件更新失败，无法确认自动恢复结果，请查看安装日志。
+
+# 本地 CLI 任务管理
+
+cli-task-manager-title = 本地 CLI 任务
+
+cli-task-manager-new = 新建任务
+
+cli-task-manager-start = 启动任务
+
+cli-task-manager-send = 发送指令
+
+cli-task-manager-queue-next-turn = 排队追加指令
+
+cli-task-manager-claude-queued = Claude 有一条指令尚未开始。它可能在工具调用之间并入当前执行，也可能开始后续回合。确认收到不表示完成。取消当前回合会中断当前执行；仍在等待的指令可能随后执行。
+
+cli-agent-claude-queue-full = Claude 已有一条指令等待开始。请保留草稿，等该输入开始后再发送。
+
+cli-agent-grok-queue-full = Grok 输入队列已满。请保留草稿，等排队中的指令开始后再发送。
+
+cli-agent-claude-queue-uncertain = 无法确认排队的 Claude 指令是否执行。继续前请检查原生会话；应用不会自动重发这条输入。
+
+cli-task-manager-resume = 继续历史会话
+
+cli-task-manager-cancel = 取消当前回合
+
+cli-task-manager-disconnect = 断开 CLI
+
+cli-task-manager-discard-draft = 清除未确认草稿
+
+cli-task-manager-directory = 项目目录
+
+cli-task-manager-directory-placeholder = 本地项目的绝对路径
+
+cli-task-manager-prompt = 任务指令
+
+cli-task-manager-prompt-placeholder = 描述任务内容，按 Enter 插入换行。
+
+cli-task-manager-empty-prompt = 启动或发送前，请输入任务指令。
+
+cli-task-manager-invalid-directory = 请输入已存在本地目录的绝对路径。
+
+cli-task-manager-input-pending = 正在等待 CLI 确认接收这条指令，草稿已保留。
+
+cli-task-manager-input-waiting-ready = 正在等待 CLI 会话初始化，随后发送指令。
+
+cli-task-manager-input-uncertain = 指令是否送达尚不确定。请先检查 CLI 历史，再清除草稿并编写新指令；清除草稿不会取消已经送达的输入。
+
+cli-task-manager-task-row = { $cli } · { $state } · { $task }
+
+cli-task-manager-task-details = 任务：{ $task }
+    状态：{ $state }
+    原生会话：{ $session }
+
+cli-task-manager-not-installed = 未安装
+
+cli-task-manager-version-unknown = 无法确定版本
+
+cli-task-manager-scanning = 正在检查安装…
+
+cli-task-manager-installation = { $cli }：{ $version }
+    { $path }
+
+cli-task-manager-local-only = 这些任务在本机运行。关闭面板后，已连接的任务仍会继续运行。SSH 和 tmux 终端会话单独管理。
+
+cli-task-manager-grok-unavailable = Grok Build 1.0.30 支持文本任务、审批、取消、历史继续和任务消息。固定只读或文件工具策略要求逐次审批，子任务使用相同工具，任务权限不得扩大。这两种策略禁用钩子、技能和终端命令；系统管理员策略仍然适用，文件访问不受沙箱隔离。“继承”策略每轮可使用一个显式选择的技能，其完整路径必须唯一匹配当前会话的技能目录。应用不会自动授予项目信任。托管模式不支持图片。
+
+cli-task-manager-grok-p0-verification = Grok Build 1.0.34 仅开放已验证的 P0 路径：新建文本任务、精确原生读取请求的逐次允许或拒绝、真实输出后的取消，以及原生会话继续。追加输入、关闭会话、文件写入、本地任务工具、技能、子任务和托管图片仍不可用。终端命令、钩子以及 CLI 或管理员策略不在该 P0 保证范围内；这不是文件系统沙箱。
+
+cli-task-manager-grok-current-verification = Grok Build 1.0.41 支持文本任务、审批、追加指令、取消和历史继续。在“继承”策略与 grok-4.7 下，可以选择多个项目或用户级技能，并在会话空闲时新增技能。Grok 展开首个技能，通过原生工具加载其余技能；新增技能确认后才发送。固定只读或文件工具策略要求逐次审批，支持本地任务工具及权限不扩大的子任务。这些只读或文件工具策略禁用钩子、技能和终端命令；系统管理员策略仍然适用，文件访问不受沙箱隔离。在“继承”策略与 grok-4.7 下，PNG 图片可与已注册技能组合。
+
+cli-task-manager-grok-root-tools-unavailable = 当前 Grok 版本与权限策略组合不支持本地任务工具和子任务。
+
+cli-task-manager-grok-spawn-unavailable = 选择固定只读或文件工具策略后，才能允许 Grok 子任务。
+
+cli-task-manager-claude-verification = 托管任务支持 Claude Code 2.1.273、2.1.278 和 2.1.280。
+
+cli-task-manager-empty = 尚未保存本地 CLI 任务。
+
+cli-task-manager-permission = 新任务权限
+
+cli-task-manager-permission-inherit = 继承 CLI 设置
+
+cli-task-manager-permission-readonly = Codex 只读
+
+cli-task-manager-permission-workspace = Codex 项目写入
+
+cli-task-manager-permission-inherit-help = 继承权限可能包含 CLI 配置中已允许的访问。应用不会更改这些设置，也不会添加绕过审批的启动参数。
+
+cli-task-manager-permission-claude-files = Claude 文件审批任务
+
+cli-task-manager-permission-claude-files-help = 将 Claude 限制为读取项目文件，以及经你审批后编辑文件。固定策略保留受支持的拒绝规则，禁用终端命令和自动钩子，并要求 API 认证。遇到不支持的权限设置时，任务不会启动。
+
+cli-task-manager-permission-claude-files-v2 = Claude 文件创建审批（V2）
+
+cli-task-manager-permission-claude-files-v2-help = Claude Code 2.1.280 可读取项目文件，并请求审批后编辑或创建文件。每次写入均需你审批。终端命令、技能和钩子仍被禁用。创建与覆盖文件不能指向配置路径或符号链接。旧文件任务的权限不会自动增加此能力。
+
+cli-task-manager-permission-claude-files-skills = 此文件任务策略不运行技能。请移除已选技能后再启动。
+
+cli-task-manager-session-pending = 等待原生会话确认
+
+cli-task-manager-approval = 请求审批：{ $method }
+
+cli-task-manager-allow-once = 仅允许本次
+
+cli-task-manager-deny-once = 仅拒绝本次
+
+cli-task-manager-output = 进度与结果
+
+cli-task-manager-error = CLI 任务详情：{ $error }
+
+cli-task-manager-resume-unavailable = 没有可继续的已确认原生会话，不会自动启动新任务。
+
+cli-task-manager-unknown-cli = 未知 CLI
+
+cli-task-manager-state-queued = 已排队
+
+cli-task-manager-state-running = 运行中
+
+cli-task-manager-state-waiting = 等待审批
+
+cli-task-manager-state-unconfirmed = 结果待确认
+
+cli-agent-task-outcome-unconfirmed = CLI 尚未确认任务结果。请查看现有终端。
+
+cli-task-manager-state-completed = 已完成
+
+cli-task-manager-state-failed = 失败
+
+cli-task-manager-state-cancelled = 已取消
+
+cli-task-manager-state-disconnected = 连接中断
+
+cli-task-manager-state-unknown = 未知
+
+cli-task-manager-copy-result = 复制完整结果
+
+cli-task-manager-output-truncated = 预览已截短，完整结果已保留，可点击复制。
+
+cli-task-manager-message-read-failed = 无法读取已保存的任务消息。
+
+cli-task-manager-copy-input = 复制消息
+
+cli-task-manager-restore-input = 恢复未确认草稿
+
+cli-task-manager-input-not-recoverable = 这条记录无法恢复为未确认的文本草稿，仍可复制已保存的内容。
+
+cli-task-manager-draft-in-use = 已有其他草稿或未确认指令。请先保留或清除当前内容，再恢复另一条记录。
+
+cli-task-manager-saved-inputs = 已保存的任务消息
+
+cli-task-manager-saved-inputs-help = 这里显示历次运行收到和发出的消息。仅未确认的用户输入可以恢复为草稿，已存消息不会自动重发。
+
+cli-task-manager-message-details = 消息：{ $message } · 第 { $generation } 次运行 · { $state }
+
+cli-task-manager-input-truncated = 输入预览已截短，点击“复制输入”可获取完整的已存内容。
+
+cli-task-manager-message-queued = 已排队
+
+cli-task-manager-message-sent = 已尝试发送
+
+cli-task-manager-message-acknowledged = 已记录确认状态
+
+cli-task-manager-message-failed = 发送失败
+
+cli-task-manager-message-cancelled = 已取消
+
+cli-task-manager-message-unknown = 状态未知
+
+cli-task-manager-message-image-attachment = 图片附件
+
+cli-task-manager-message-skill = 技能：{ $skill }
+
+cli-agent-task-skill-unavailable = 技能 { $skill } 缺失、未启用、重复或内容无效。
+
+cli-agent-task-skill-local-required = 技能 { $skill } 必须可作为本地文件访问。
+
+cli-task-manager-tools-title = 本地任务工具
+
+cli-task-manager-tools-spawn = 允许派发子任务
+
+cli-task-manager-tools-messages = 允许父子任务消息
+
+cli-task-manager-tools-help = 默认关闭。启用后可查看相关任务，并使用所选能力。子任务继承这些权限，CLI 原生审批仍独立生效。继续任务时使用已保存的权限。
+
+cli-task-manager-effective-permissions = CLI 实际生效权限
+
+cli-agent-plugin-patch-incompatible = 当前 CLI 版本或平台不支持已验证的通知修补。
+
+cli-agent-plugin-patch-modified = 插件版本、来源或文件改动未经验证，已停止自动替换。
+
+cli-agent-plugin-patch-failed = 无法应用或验证通知修补，请查看安装日志后重试。
+
+cli-agent-plugin-patch-manual-note = 仅执行原生安装不会应用 Warp 通知修补。SSH 或容器需要传输随附修补，并在目标主机运行校验脚本；暂不支持 Windows 自动修补。
+
+cli-agent-plugin-codex-windows-dependencies = Windows 通知安装需要系统 Windows PowerShell 5.1 和 cmd，以及 PATH 中的 Git Bash usr/bin 和支持 --binary 的 jq。不支持自定义 cmd AutoRun 或 BASH_ENV/ENV 启动脚本。
+
+cli-agent-plugin-codex-patch-manual-note = 仅执行原生安装不会应用 Warp 通知修补。Windows 自动安装仅支持已验证的 x64 原生 Codex 0.147.0 可执行文件，并会在安装前检查通知依赖。SSH 或容器需要传输随附修补，并在目标主机运行校验脚本。
+
+cli-agent-message-unconfirmed-id = 消息 { $message_id } 的接收尚未确认。请查询原记录，勿自动重投。{ $error }
+
+cli-agent-task-skill-plugin-failed = 无法准备隔离技能插件：{ $error }
+
+cli-agent-task-skill-one-per-turn = 当前 Grok 版本或权限策略每轮仅接受一个技能。
+
+cli-agent-task-parent-changed = 父任务已进入另一轮。请从当前轮重新派发此子任务。
+
+cli-agent-input-images-unverified = 尚未验证 { $cli } 的托管图片输入。草稿已保留。
+
+cli-agent-claude-image-formats = Claude Code 2.1.280 支持 PNG、JPEG、静态 GIF 和 WebP 图片，也支持纯图片输入。图片可与已注册的所选技能组合，每次 Skill 调用遵循当前会话的权限策略。
+
+cli-agent-claude-image-format-unsupported = Claude Code 托管任务支持 PNG、JPEG、静态 GIF 和 WebP 图片。
+
+cli-agent-claude-animated-gif-unverified = Claude Code 托管任务目前仅支持静态 GIF 图片。草稿已保留。
+
+cli-agent-claude-rich-images-version = 这些图片格式、纯图片输入及图片与技能组合需要已验证的 Claude Code 2.1.280。
+
+cli-agent-grok-image-format-unverified = Grok 托管任务目前仅支持已验证 Grok Build 1.0.41 与 grok-4.7 的 PNG 图片。草稿已保留。
+
+cli-agent-claude-image-skill-unverified = 此版本尚未验证图片与技能混用，请分轮提交。
+
+cli-agent-input-text-too-large = 文本输入大小须不超过 1 MiB。
+
+cli-agent-runtime-data-too-large = CLI 数据超过大小上限。
+
+cli-agent-claude-image-replay-invalid = CLI 返回的图片输入与当前轮不匹配。
+
+cli-task-manager-images-unverified-hint = 尚未验证 { $cli } 的托管图片输入。
+
+cli-agent-input-attachment-invalid = 图片已损坏或与声明格式不一致。
+
+cli-task-manager-review-empty = 当前没有可导入的有效评审意见。草稿未变更。
+
+cli-task-manager-review-remote = 此任务在本机运行。请导入本地仓库的评审意见。
+
+cli-agent-input-attachment-save-failed = 无法保存本地附件：{ $error }
+
+cli-agent-task-skills-require-managed = 技能传递需要托管 Codex、Claude 或 Grok 任务。
+
+cli-agent-input-images-processing = 请等待图片处理完成。草稿已保留。
+
+cli-agent-input-file-attachment-unavailable = 此 CLI 输入暂不支持发送文件附件卡片。请改为插入文件路径；草稿和附件已保留。
+
+cli-agent-input-non-image-drop-unavailable = 此 Grok 输入只接受拖入图片文件。未发送任何路径，草稿未改动。
+
+cli-agent-input-file-unreadable =
+    文件不可用，草稿和附件已保留。
+    { $filename }
+
+cli-agent-input-remote-file-unavailable = 暂时无法将本地文件附件发送给此远程 CLI。草稿和附件已保留。
+
+cli-agent-input-local-file-references = 附加的本地文件（以 JSON 数组编码的绝对路径）：{ $paths }。请使用原生文件工具读取，并遵守权限检查；这些引用不包含文件内容。
+
+cli-agent-input-multiline-paste-unavailable = 此 CLI 尚未启用安全的多行粘贴。文本已保留；请先在 CLI 中启用括号粘贴后再重试。
+
+cli-agent-input-delivery-failed = 输入未能完整送达。草稿已保留；重试前请检查 CLI 中的输入。
+
+cli-agent-input-image-delivery-failed = 图片未能全部送达。草稿和附件已保留；重试前请检查 CLI。
+
+cli-agent-input-remote-image-unavailable = 当前 CLI 会话的远程图片输入尚不可用。草稿和附件已保留。
+
+cli-agent-input-remote-image-queued = 图片已加入 Codex 后续输入队列，空闲时可能立即开始新回合。
+
+cli-agent-input-remote-image-queue-hint = 将这条输入排队到 Codex 新回合，不修改当前回合或批准工具。
+
+cli-agent-input-target-changed = 等待操作完成期间，CLI 输入会话已变更。未插入文本。
+
+cli-task-manager-attach-files = 附加图片或插入文件
+
+cli-task-manager-import-review = 导入当前评审
+
+cli-task-manager-skills = 选择本地技能
+
+cli-task-manager-no-skills = 未找到适用于此项目的本地技能。
+
+cli-task-manager-skills-index-failed = 无法加载此项目的本地技能。请检查目录后再次刷新。
+
+cli-task-manager-preparing-input = 正在准备输入… CLI 确认接收前将保留草稿。
+
+cli-task-manager-attachments = 附件与技能
+
+cli-agent-task-exit-unconfirmed = 尚未确认上次 CLI 进程已停止。任务记录已保留，请等待清理完成后再继续；缺少退出回执的旧记录暂时无法安全恢复。
+
+cli-task-manager-skills-session-fixed = 此会话只能使用启动时注册的技能。若要选择其他技能，请新建任务。
+
+cli-task-manager-message-route = 主题：{ $subject } · 从 { $sender }（第 { $sender_generation } 次运行）发往 { $recipient }（第 { $recipient_generation } 次运行）
+
+cli-task-manager-message-no-receipt = 尚无接收确认。排队或发出不代表已送达。
+
+cli-task-manager-message-native-receipt = 接收依据：CLI 原生协议已确认收到。此确认不表示任务已完成。
+
+cli-task-manager-message-history-receipt = 接收依据：已保存到应用对话历史，供下一次正常请求使用。此记录不表示 CLI 已立即收到或执行。
+
+cli-task-manager-message-unverified-receipt = 记录中的确认状态缺少可识别的接收依据。不能据此认定 CLI 已收到，也不会自动重发。
+
+cli-agent-plugin-codex-hooks-title = 检查 Codex 通知 Hooks
+
+cli-agent-plugin-codex-hooks-subtitle = 插件文件已安装。通知运行前，需要在 Codex 中授权当前 Hook 定义。
+
+cli-agent-plugin-codex-hooks-review-step = 在 Codex 内打开 /hooks，检查 warp@codex-warp 通知 Hooks，并决定要启用和信任哪些 Hook。
+
+cli-agent-plugin-codex-hooks-activation-note = 检查 Hooks 后重启 Codex。Warp 只有收到当前通知后才会确认已生效；更新后可能需要重新检查。
+
+ai-footer-authorize-notifications = 授权通知
+
+ai-footer-authorize-notifications-tooltip = 插件已安装，但原生 hook 仍需授权或无法核实。打开 CLI 授权步骤；Warp 不会自动授予信任。
+
+ai-footer-verify-notifications = 核对通知
+
+ai-footer-verify-notifications-tooltip = 本机授权配置匹配，但当前 CLI 会话尚未发出可信通知。请重启或核对 CLI 配置。
+
+cli-agent-task-permission-ceiling-unavailable = 无法确认子任务会保持在父任务的权限范围内。
+
+cli-agent-claude-file-policy-unverified = 无法验证 Claude 文件任务策略。请先检查 CLI 权限设置，再新建或继续任务。
+
+cli-task-manager-show-permission-details = 显示权限详情
+
+cli-task-manager-hide-permission-details = 收起权限详情
+
+cli-agent-task-permission-ceiling-mismatch = 子 CLI 的权限与父任务不一致，尚未发送任务输入。
+
+cli-task-manager-copy-history-result = 复制完整历史结果
+
+cli-task-manager-history-read-failed = 无法读取已保存的历史结果。
+
+cli-task-manager-history-generation = 第 { $generation } 次运行 · { $state }
+
+cli-task-manager-history-selection-expired = 任务或历史结果快照已变化，请重新选择要查看的结果。
+
+cli-task-manager-history-no-result = 此次运行尚无已保存的最终结果。
+
+cli-task-manager-history-title = 历史结果
+
+cli-task-manager-history-loading = 正在读取历史结果…
+
+cli-task-manager-history-empty = 暂无历史运行记录。
+
+cli-task-manager-history-read-only = 当前查看第 { $generation } 次运行的历史结果。发送、取消和继续操作仍针对当前运行（第 { $active_generation } 次）。
+
+cli-task-manager-history-details = 保存状态：{ $state } · 原生会话：{ $session }
+
+cli-task-manager-grok-queued = Grok 的追加指令等待后续回合，只有 Grok 接收后才确认收到。启用本地任务工具时，取消本轮会关闭连接，等待中的指令不会发送，需明确继续任务。未启用时，等待中的指令可能在取消后开始。
+
+cli-task-manager-permission-grok-read = Grok：固定只读工具与逐次审批
+
+cli-task-manager-permission-grok-files = Grok：固定文件工具与逐次审批
+
+cli-task-manager-permission-grok-p0 = Grok：已验证的 P0 原生读取
+
+cli-task-manager-permission-grok-read-help = 使用应用专属的 Grok 配置，固定只读工具，每次调用均需审批。钩子、技能和终端命令均已禁用。这不是文件系统沙箱，系统管理员策略仍然适用。
+
+cli-task-manager-permission-grok-files-help = 使用应用专属的 Grok 配置，固定读取、写入和编辑工具，每次调用均需审批。钩子、技能和终端命令均已禁用。这不是文件系统沙箱，系统管理员策略仍然适用。
+
+cli-task-manager-permission-grok-p0-help = 仅向用户显示精确原生读取请求，并逐次允许或拒绝；未验证的原生工具审批请求会被拒绝。Grok 仍会继承其 CLI 配置。终端命令、钩子和管理员策略不在已验证的 P0 边界内。这不是文件系统沙箱。
+
+cli-agent-grok-fixed-command-unavailable = 固定 Grok 策略不支持斜杠命令。使用继承配置的新任务运行原生命令。
+
+cli-agent-grok-skill-policy-required = Grok 技能需要继承策略或已选技能策略；其他固定工具策略不加载技能。
+
+cli-agent-grok-skill-unavailable = 所选 Grok 技能已变更，或当前会话中无法唯一匹配其原始路径。请刷新技能并重新选择。
+
+cli-agent-input-waiting-for-native-response = CLI 正在等待回应，已停止提交。请先在原生终端处理提示，草稿和附件已保留。
+
+cli-agent-grok-input-manual-copy-required = 未发送，草稿已保留。切换到原生输入后可在 Grok 中键入。
+
+cli-agent-grok-pasted-to-draft = 已粘贴到 Warp 输入框，尚未发送给 Grok。
+
+cli-agent-input-copy-unsent-text = 复制未发送文本
+
+terminal-input-grok-draft-delivery-hint = 受支持的 Grok 会话可从此提交；否则请在 Grok 中直接键入
+
+# 三方 CLI 自动升级与官方渠道选择
+
+settings-cli-updates-resume-incompatible = 已保存的会话尚不能使用这个较旧的 CLI 版本继续。
+
+settings-cli-updates-auto = 自动更新 { $agent }
+
+settings-cli-updates-description = Warp 内没有终端会话或托管任务使用此 CLI 时执行更新。CLI 更新不会自动启用尚未验证的托管功能。
+
+settings-cli-updates-channel = 发布渠道
+
+settings-cli-updates-channel-follow = 跟随当前安装
+
+settings-cli-updates-channel-latest = Latest（最新正式版）
+
+settings-cli-updates-channel-stable = Stable（稳定版）
+
+settings-cli-updates-channel-alpha = Alpha（预览版）
+
+settings-cli-updates-channel-codex = Latest 为正式版，Alpha 包含预览功能。选择跟随安装时保留当前渠道。
+
+settings-cli-updates-channel-claude = Latest 为官方默认渠道，Stable 延迟接收更新。更新时会同步所选渠道到 Claude 设置；跟随安装时保留其渠道。
+
+settings-cli-updates-channel-grok = Stable 为正式版，Alpha 为预览版。更新时会同步所选渠道到 Grok 设置；跟随安装时保留其渠道。
+
+settings-cli-updates-effective-channel = 已识别的目标渠道：{ $channel }
+
+settings-cli-updates-not-checked = 尚未检查更新。
+
+settings-cli-updates-version-unknown = 未知
+
+settings-cli-updates-versions = 已安装：{ $installed } · 目标版本：{ $latest } · 安装来源：{ $source }
+
+settings-cli-updates-check = 检查更新
+
+settings-cli-updates-update = 空闲时更新
+
+settings-cli-updates-install-guide = 安装指南
+
+settings-cli-updates-source-native = 官方安装器
+
+settings-cli-updates-source-unknown = 未识别
+
+settings-cli-updates-checking = 正在检查所选发布渠道…
+
+settings-cli-updates-current = 当前安装已符合所选渠道。
+
+settings-cli-updates-available = 所选渠道有待应用的更新。
+
+settings-cli-updates-waiting = 正在等待此 CLI 的会话和任务关闭。
+
+settings-cli-updates-updating = 正在更新此 CLI…
+
+settings-cli-updates-verifying = 正在验证安装、渠道和插件文件…
+
+settings-cli-updates-notification-integrity =
+    { $state ->
+        [verified] 通知插件文件已验证，仍需在新的 CLI 会话中验证通知。
+        [not-required] 此 CLI 无需通知插件。
+        [missing] 缺少通知插件，请在 CLI 会话中配置。
+        [disabled] 通知插件已禁用，请显式启用以恢复通知。
+        [needs-update] 通知插件需要更新，请在 CLI 会话中管理。
+        [integrity-mismatch] 通知插件文件与已验证版本不符，请在 CLI 会话中修复插件。
+       *[unverified] 通知插件文件的完整性尚未验证。
+    }
+
+settings-cli-updates-platform-integrity =
+    { $state ->
+        [verified] 编排插件文件已验证，托管 CLI 兼容性另行检查。
+        [not-required] 此 CLI 无需编排插件。
+        [missing] 缺少编排插件，请在 CLI 会话中配置。
+        [disabled] 编排插件已禁用，请显式启用以使用相关功能。
+        [needs-update] 编排插件需要更新，请在 CLI 会话中管理。
+        [integrity-mismatch] 编排插件文件与已验证版本不符，请在 CLI 会话中修复插件。
+       *[unverified] 编排插件文件的完整性尚未验证。
+    }
+
+settings-cli-updates-failed = 更新未完成。
+
+settings-cli-updates-manual = 暂无法自动更新此 CLI。
+
+settings-cli-updates-not-installed = 尚未安装此 CLI。请打开安装指南进行安装。
+
+settings-cli-updates-unsupported-source = Warp 暂无法安全更新此安装。请使用原安装工具更新此 CLI。
+
+settings-cli-updates-unsupported-platform = 当前平台上的此安装暂不支持自动更新。
+
+settings-cli-updates-isolation-unavailable = 此安装的自动更新需要 Linux 隔离支持（Landlock ABI 3 或更高版本），当前系统不具备此能力。
+
+settings-cli-updates-source-changed = 检查期间安装发生了变化。请重新检查后更新。
+
+settings-cli-updates-network = 无法连接发行服务。请检查网络后重试。
+
+settings-cli-updates-invalid-release = 无法验证发行信息，未启动更新。
+
+settings-cli-updates-probe-failed = 无法确认 CLI 版本。请检查安装和更新状态后重试。
+
+settings-cli-updates-permission = 当前权限无法更新此安装。请使用原安装工具。
+
+settings-cli-updates-command-failed = 安装器报告失败。请检查安装后重试。
+
+settings-cli-updates-timeout = 更新超时。请检查安装后重试。
+
+settings-cli-updates-version-mismatch = 已安装版本与所选目标不符。请重新检查后重试。
+
+settings-cli-updates-channel-mismatch = 此安装来源无法自动切换到所选渠道。请使用官方安装器切换渠道。
+
+settings-cli-updates-recovery = 上次更新需要恢复。请检查更新以确认安装状态后重试。
+
+settings-cli-updates-persistence = 无法保存更新记录。请检查本地存储后重试。
+
+settings-cli-updates-launch-blocked = { $agent } 的更新尚未结束。请在设置中检查更新状态后再启动。
+
+ai-command-launch-failed = 命令未启动：{ $reason }
+
+cli-agent-claude-skill-path-conflict = 同名技能已从其他路径注册。如需替换，请新建任务。
+
+cli-agent-claude-skill-limit = 每个 Claude 任务最多可注册 32 个本地技能。
+
+cli-agent-claude-skill-duplicate = 同一技能被重复选择。请移除重复项后重试。
+
+cli-agent-claude-skill-reload-failed = Claude 未确认所有所选技能，草稿已保留。请重新连接此任务后再发送。
+
+cli-agent-claude-skill-reload-pending = Claude 正在注册所选技能。请等待注册结束后再发送。
+
+cli-agent-claude-skill-reload-idle = 请等待当前 Claude 回合结束后再新增技能。草稿已保留。
+
+cli-agent-claude-skill-version-required = 会话中新增技能或选择多个技能需要 Claude Code 2.1.280，并使用继承权限模式。
+
+cli-agent-claude-skills-reload-help = 可以选择多个技能。新增技能会在会话空闲时注册，并在 Claude 确认注册后发送。
+
+cli-agent-grok-skill-refresh-idle = 请等待当前 Grok 回合结束后再添加新技能。
+
+cli-agent-grok-skill-selection-invalid = 最多选择 32 个不同的 Grok 技能；已注册的技能名称必须保留原来源。
+
+cli-task-manager-permission-claude-files-v3 = Claude 文件与搜索
+
+cli-task-manager-permission-claude-skills-v1 = Claude 文件与受审技能
+
+cli-task-manager-permission-claude-skills-v1-help = Claude 2.1.280：文件写入、搜索和每次已注册 Skill 调用分别审批。技能在创建时固定，子任务只能使用子集。禁止钩子、终端命令、技能自行授权和隐式文件引用。这不是操作系统沙箱。
+
+cli-agent-claude-fixed-skills-unavailable = 此技能未在固定权限任务创建时注册。
+
+cli-task-manager-permission-claude-files-v3-help = Claude Code 2.1.280 可读取、编辑和创建项目文件，查找文件名，以及搜索指定单个文件的内容。每次搜索和写入均需审批。终端命令、钩子和技能均禁用。子任务保持此策略，旧任务不会自动增加权限。这不是操作系统沙箱。
+
+cli-task-manager-permission-grok-files-v2 = Grok 文件与搜索
+
+cli-task-manager-permission-grok-skills-v1 = Grok 文件与受审技能
+
+cli-task-manager-permission-grok-skills-v1-help = Grok 1.0.41 每次工具调用均需审批。技能使用固定来源副本并通过原生技能工具调用；子任务只能使用父任务技能的子集。请使用卡片选择技能。此策略禁用斜杠技能命令、终端命令和钩子。这不是操作系统沙箱。
+
+cli-agent-grok-fixed-skills-unavailable = 此 Grok 任务仅接受创建时选定的技能。请使用技能卡片，并保持技能来源不变。此策略禁用斜杠技能命令。
+
+cli-task-manager-permission-grok-files-v2-help = Grok Build 1.0.41 可读取、编辑和创建项目文件，列举目录，以及搜索指定单个文件的内容。每次工具调用均需审批。终端命令、钩子和技能均禁用。子任务保持此策略，旧任务不会自动增加权限。这不是操作系统沙箱。
+
+workspace-new-grok-rich-input = Grok 与 Warp 输入框（grok-4.7）
+
+workspace-start-remote-grok-rich-input = 在当前窗格使用 Grok 与 Warp 输入框
+
+workspace-start-remote-codex-rich-input = 在当前窗格使用 Codex 与 Warp 输入框
+
+workspace-start-remote-codex-rich-input-help = 启动 Codex 0.156.1，为当前 SSH/tmux 窗格绑定独立 app server。需要 Bash 或 Zsh 及远程图片支持。
+
+cli-agent-codex-remote-launch-unavailable = 远程 Codex 会话未能启动。需要 Codex 0.156.1、Bash 或 Zsh，以及支持远程图片的有效 SSH 连接。
+
+cli-agent-codex-owned-launch-claimed = 此 Codex 启动已被认领或状态尚未确认，请先检查当前远程终端，再启动其他会话。
+
+workspace-start-remote-grok-rich-input-help = 在当前 SSH/tmux 终端中，以 grok-4.7 启动支持 Warp 会话通知的 Grok 1.0.41 构建版本。需要 Bash 或 Zsh 及远程图片支持。此操作不会更新远端 CLI 安装包。
+
+cli-agent-grok-remote-launch-unavailable = 远程 Grok 会话未能启动。需要支持 Warp 会话通知的 Grok 1.0.41 构建版本、Bash 或 Zsh，以及支持远程图片的有效 SSH 连接。
+
+cli-agent-grok-owned-launch-unavailable = Grok 的 Warp 输入框需要已验证的本地 Grok 1.0.41 和支持的 shell，当前无法启动此会话。
+
+cli-agent-grok-owned-input-unavailable = Grok 输入尚未就绪或会话身份已变化，已保留草稿。
+
+cli-agent-grok-native-images-unavailable = 此 Grok 连接不支持图片输入，已保留草稿与图片。
+
+cli-agent-grok-native-already-received = Grok 已接收过这次输入，草稿已保留。点击此提示可再次发送，开启新一轮。
+
+cli-agent-grok-owned-result-unverified = Grok 已结束本轮，但任务结果未能核验保存。请查看原生会话。
+
+cli-agent-grok-owned-input-claimed = 此输入已提交或投递尚未确认，请检查原生 Grok 会话后再发送新草稿。
+
+cli-agent-grok-owned-input-not-dispatched = 此输入在发送前已取消。草稿和附件已保留，可以再次提交。
+
+cli-agent-grok-owned-image-budget = 本次 Grok 图片输入总量超出原生连接上限，请减少图片数量或缩小图片。草稿已保留。
+
+cli-agent-input-remote-claude-image-consumed = 远程 Claude 会话已读取附件原图；请查看模型回复确认图片理解结果。
+
+cli-task-manager-permission-claude-commands-v1 = Claude 受审项目命令
+
+cli-task-manager-permission-grok-commands-v1 = Grok 受审项目命令
+
+cli-task-manager-permission-claude-commands-skills-v1 = Claude 命令 + 技能 V1
+
+cli-task-manager-permission-grok-commands-skills-v1 = Grok 命令 + 技能 V1
+
+cli-task-manager-permission-reviewed-commands-skills-help = 项目文件工具、创建时固定的技能和经审批的项目命令。每次技能调用和命令都需审批。命令以当前系统账号运行，可访问该账号的文件与网络；这不是操作系统沙箱。同一 CLI 会话可逐条执行命令，每条最长 120 秒，下一条须等待进程清理完成。可能需要原生工具权限和应用单独确认。技能不能扩大命令集合；原生终端命令工具、钩子和原生子代理保持关闭。
+
+cli-task-manager-permission-reviewed-commands-help = 项目文件工具，以及逐次审批的 cargo check/test/fmt --check、python -m pytest 和创建时固定的 npm 脚本。命令以当前系统账号运行，可访问该账号的文件与网络；这不是操作系统沙箱。同一 CLI 会话可逐条执行命令，每条最长 120 秒。每条命令都需新的审批，并等待上一条的进程清理完成。可能需要原生工具权限和应用单独确认；原生终端命令工具保持关闭。
+
+cli-task-manager-reviewed-command-approval = 请核对下方的精确程序、参数、工作目录和超时。单次允许仅授权使用当前系统账号执行一次。下一条命令须等待进程清理完成，并重新审批。
+
+cli-agent-reviewed-command-timeout = 已批准的命令超时，正在停止该命令的进程。
+
+cli-agent-reviewed-command-resume = 上一条命令仍在清理，尚不能执行下一条；不会重发上一条命令。
+
+cli-agent-reviewed-command-background = CLI 在仅允许前台执行的策略下报告了后台任务，正在停止本次进程代次。
+
+cli-agent-input-remote-image-unconfirmed = 图片投递尚未确认，CLI 可能已收到这条输入。草稿和附件已保留；请先查看 CLI，再决定如何继续。应用不会自动重发。
+
+cli-agent-input-remote-claude-image-hint = 将输入发送到远程 Claude 会话，由其读取原图。如需 Read 审批，请在终端确认；仅有文本入队不代表图片已送达。
+
+workspace-start-tmux-claude = 在 tmux 新窗格启动 Claude
+
+workspace-start-tmux-codex = 在 tmux 新窗格启动 Codex
+
+workspace-start-tmux-grok = 在 tmux 新窗格启动 Grok
+
+workspace-start-tmux-agent-help = 在当前 tmux 会话的新窗格中启动已验证的远端 CLI。需要有效的 SSH 连接和远程图片支持。
+
+workspace-restore-tmux-agent = 恢复 tmux 的 Warp 输入框
+
+workspace-restore-tmux-agent-help = 重新连接所选 tmux 窗格中此前启动的 CLI。此操作只查询已有启动。
+
+cli-agent-tmux-owned-unavailable = 无法验证远端 tmux 窗格或 CLI。请检查连接和所需 CLI 版本。
+
+cli-agent-tmux-owned-unknown = tmux 启动状态尚未确认。请使用“恢复 tmux 的 Warp 输入框”查询已有启动，不会另建窗格。
+
+cli-agent-tmux-owned-exited = 此 tmux CLI 会话已结束。如需继续，请启动新的 tmux 窗格。
+
+cli-agent-tmux-restored-text-unconfirmed = 当前会话状态尚未确认。请在原生终端输入文字；图片仍可发送到原生图片队列。
+
+# Plan 保存提示与云同步错误：操作指导在应用层按界面语言渲染。
+
+cloud-sync-error-encrypt = 无法加密同步数据：{ $error }
+
+cloud-sync-error-decrypt = 无法解密同步数据：{ $error }
+
+cloud-sync-gist-error-missing-login = 服务响应未包含账号信息，无法验证令牌。请检查令牌以及网络或代理设置后重试。
+
+cloud-sync-error-read-secret = 无法读取 { $node }（{ $kind }）的凭据：{ $error }。凭据存储可能被锁定，或当前环境没有可用的后端。请解锁凭据存储，或启用 secret-service / Credential Manager 后重试上传。若该服务器不需要密码同步，可在 SSH 管理器中清除相应字段。
+
+cloud-sync-error-read-previous-secret = 无法读取 { $node }（{ $kind }）的旧凭据：{ $error }。已回滚 { $count } 项凭据变更。请确认凭据存储可用后重试下载。
+
+cloud-sync-error-write-secret = 无法写入 { $node }（{ $kind }）的凭据：{ $error }。请检查凭据存储权限后重试下载。
+
+cloud-sync-error-write-database = 无法保存下载的配置：{ $error }。已回滚 { $count } 项凭据变更。
+
+terminal-rewind-failed = 未能完成回退。已保留会话，你可以再次点击“回退”重试。
+
+terminal-rewind-in-progress = 正在回退，已保留草稿和排队提示。请等待回退结束后再发送。
+
+ai-long-response-scroll = 较长回复（可滚动阅读）
+
+ai-long-response-expand = 较长回复（点击展开）
+
+ai-error-repeated-response = 回复持续重复，已停止生成并保留收到的内容。请重新发送消息重试。
+
+sftp-host-key-unknown = SFTP 已在认证前停止。请向管理员核对主机指纹 { $host }，将已确认的密钥登记到 OpenSSH 的 known_hosts 文件后重新连接。
+
+sftp-host-key-rejected = 主机密钥已变更或撤销，SFTP 已在认证前停止。请联系管理员核实 { $host }。
+
+sftp-host-trust-unavailable = SFTP 无法验证主机身份。请检查 OpenSSH 是否已安装、known_hosts 文件是否可读。使用跳板机、独立撤销列表等不支持的配置时，请使用 OpenSSH 的 SFTP 客户端。
+settings-ai-shared-block-title-generation-label = 共享命令块标题生成
+settings-ai-shared-block-title-generation-description = 让 AI 根据命令和输出为共享命令块生成标题。
+settings-ai-remote-session-disallowed = 当前窗格包含远程会话内容，组织策略不允许使用 AI。
+settings-ai-create-account-prompt = 要使用 AI 功能，请创建账号。
+
+
+# Additional keybinding labels
+keybinding-desc-workspace-dump-debug-info = 导出调试信息
+keybinding-desc-workspace-open-build-plan-migration-modal = [调试] 打开构建计划迁移窗口
+keybinding-desc-workspace-reset-build-plan-migration-modal-state = [调试] 重置构建计划迁移窗口状态
+keybinding-desc-workspace-open-openwarp-launch-modal = [调试] 打开 OpenWarp 启动窗口
+keybinding-desc-workspace-reset-openwarp-launch-modal-state = [调试] 重置 OpenWarp 启动窗口状态
+keybinding-desc-workspace-open-orchestration-launch-modal = [调试] 打开编排启动窗口
+keybinding-desc-workspace-reset-orchestration-launch-modal-state = [调试] 重置编排启动窗口状态
+keybinding-desc-workspace-open-agent-cli-launch-modal = [调试] 打开 Warp Agent CLI 启动窗口
+keybinding-desc-workspace-reset-agent-cli-launch-modal-state = [调试] 重置 Warp Agent CLI 启动窗口状态
+keybinding-desc-workspace-open-feature-intro-modal = [调试] 打开功能介绍窗口
+keybinding-desc-workspace-reset-feature-intro-modal-state = [调试] 重置功能介绍窗口状态
+keybinding-desc-workspace-open-auto-handoff-sleep-modal = [调试] 打开自动交接休眠窗口
+keybinding-desc-workspace-reset-auto-handoff-sleep-modal-state = [调试] 重置自动交接休眠窗口状态
+keybinding-desc-workspace-open-chatgpt-plan-modal = [调试] 打开 ChatGPT 方案窗口
+keybinding-desc-workspace-reset-chatgpt-plan-modal-state = [调试] 重置 ChatGPT 方案窗口状态
+keybinding-desc-workspace-trigger-auto-handoff-to-cloud = [调试] 触发自动交接到云端
+keybinding-desc-workspace-open-free-ai-removal-modal = [调试] 打开免费 AI 移除窗口
+keybinding-desc-workspace-reset-free-ai-removal-modal-state = [调试] 重置免费 AI 移除窗口状态
+keybinding-desc-workspace-toggle-hidden-files = 切换项目浏览器中的隐藏文件
+keybinding-desc-workspace-rename-active-pane = 重命名当前窗格
+keybinding-desc-workspace-cycle-active-tab-color = 切换当前标签页颜色
+keybinding-desc-workspace-new-tab-group = 新建标签页组
+keybinding-desc-workspace-new-tab-group-from-selection = 从当前或选中的标签页创建标签页组
+keybinding-desc-workspace-remove-tabs-from-group = 从标签页组移除当前或选中的标签页
+keybinding-desc-workspace-pin-active-tab = 固定当前标签页
+keybinding-desc-workspace-unpin-active-tab = 取消固定当前标签页
+keybinding-desc-workspace-pin-active-tab-group = 固定当前标签页组
+keybinding-desc-workspace-unpin-active-tab-group = 取消固定当前标签页组
+keybinding-desc-workspace-install-warpctrl = 全局安装 Warp Control CLI，以便在 Warp 外使用
+keybinding-desc-workspace-uninstall-warpctrl = 撤销全局 Warp Control CLI 安装（warpctrl 仍可在 Warp 内使用）
+keybinding-desc-workspace-toggle-agent-management-view = 切换智能体管理视图
+keybinding-desc-workspace-show-settings-account = 打开设置：账户
+keybinding-desc-workspace-show-settings-teams = 打开设置：团队
+keybinding-desc-workspace-show-settings-teams-menu = 打开团队设置
+keybinding-desc-workspace-show-settings-privacy = 打开设置：隐私
+keybinding-desc-workspace-show-settings-billing = 打开设置：账单与用量
+keybinding-desc-workspace-import-to-team-drive = 导入到团队云盘
+keybinding-desc-workspace-copy-current-path = 复制当前路径
+keybinding-desc-workspace-copy-current-path-menu = 复制当前路径
+keybinding-desc-terminal-attach-file = 将文件附加到智能体对话
+keybinding-desc-terminal-write-codebase-index = 写入当前代码库索引快照
+keybinding-desc-terminal-toggle-conversation-details-panel = 切换对话详情面板
+keybinding-desc-terminal-cycle-next-orchestration-session = 切换到下一个编排会话
+keybinding-desc-terminal-cycle-previous-orchestration-session = 切换到上一个编排会话
+keybinding-desc-terminal-set-input-mode-agent = 将输入模式设为智能体模式
+keybinding-desc-terminal-set-input-mode-terminal = 将输入模式设为终端模式
+keybinding-desc-terminal-toggle-hide-cli-responses = 切换隐藏 CLI 响应
+keybinding-desc-terminal-jump-to-latest-agent-message = 跳转到最新智能体消息
+keybinding-desc-workspace-create-team-notebook = 新建团队笔记本
+keybinding-desc-workspace-create-team-notebook-menu = 新建团队笔记本
+keybinding-desc-workspace-create-team-workflow = 新建团队工作流
+keybinding-desc-workspace-create-team-workflow-menu = 新建团队工作流
+keybinding-desc-workspace-create-team-folder = 新建团队文件夹
+keybinding-desc-workspace-create-team-folder-menu = 新建团队文件夹
+keybinding-desc-workspace-create-team-env-vars = 新建团队环境变量
+keybinding-desc-workspace-create-team-env-vars-menu = 新建团队环境变量
+keybinding-desc-workspace-create-team-ai-prompt = 新建团队提示词
+keybinding-desc-workspace-create-team-ai-prompt-menu = 新建团队提示词
+
+
+settings-ai-nld-in-terminal = 在终端输入中自动识别智能体提示词
+settings-ai-hide-agent-tips = 隐藏智能体提示
+settings-ai-show-agent-changelog = 在新对话视图中显示 Warp Agent 更新日志
+settings-ai-hide-agent-changelog = 在新对话视图中隐藏 Warp Agent 更新日志
+settings-ai-autodetection-incorrect-prefix = 遇到错误的识别结果？
+settings-ai-autodetection-incorrect-input =  输入识别不正确？
+settings-ai-agent-attribution-label = 启用智能体署名
+settings-ai-agent-attribution-description = Warp Agent 可以在它创建的提交信息和拉取请求中添加署名
+
+
+settings-ai-connect-grok = 继续使用 Grok
+settings-ai-connect-chatgpt = 继续使用 ChatGPT
+settings-ai-cancelling = 正在取消…
+settings-ai-disconnect = 断开连接
+settings-ai-provider-api-key = { $provider } API 密钥
+settings-ai-use-your = 使用你的
+settings-ai-grok-plan = Premium 或 SuperGrok 方案
+settings-ai-grok-description = 连接 SuperGrok 方案，通过你的 xAI 账户在 Warp Agent 中使用 Grok 模型。
+settings-ai-chatgpt-plan = OpenAI ChatGPT 方案
+settings-ai-chatgpt-description = 连接 ChatGPT 方案，通过你的 OpenAI 账户在 Warp Agent 中使用 OpenAI 模型。
+settings-ai-connected-on = 连接时间：{ $date}。
+settings-ai-connected = 已连接。
+settings-ai-connected-account-on = { $account } 连接时间：{ $date}。
+settings-ai-reconnect-plan-suffix =  重新连接后才能使用你的方案发送请求。
+settings-ai-warp-credit-fallback-description = 启用后，智能体请求出错时可能会路由到 Warp 提供的模型。Warp 会优先使用你的 API 密钥，而不是 Warp 点数。
+settings-ai-managed-custom-inference-description = 你的组织管理自定义推理。个人 API 密钥和自定义端点目前已禁用。
+settings-ai-custom-endpoints-label = 自定义端点
+
+settings-appearance-input-mode-toggle = 切换输入模式（Warp/经典）
+
+
+settings-privacy-tab-personal = 个人
+settings-privacy-tab-enterprise = 企业
+settings-privacy-enterprise-locked = 企业密钥脱敏无法修改。
+settings-privacy-no-enterprise-regexes = 你的组织尚未配置企业正则表达式。
+settings-privacy-visual-redaction-title = 密钥可视脱敏模式
+settings-privacy-visual-redaction-description = 选择命令块列表中密钥的显示方式，同时保留搜索能力。此设置只影响命令块列表中的显示。
+settings-privacy-zero-data-retention = 你的管理员已为团队启用零数据保留。不会收集用户生成的内容。
+settings-privacy-managed-by-organization = 此设置由你的组织管理。
+settings-privacy-crash-reporting-title = 发送崩溃报告
+settings-privacy-crash-reporting-description = 崩溃报告有助于调试和提升稳定性。
+settings-privacy-cloud-conversation-title = 在云端存储 AI 对话
+settings-privacy-network-log-title = 网络日志控制台
+settings-privacy-network-log-action = 查看网络日志
+settings-privacy-network-log-description = 我们提供了原生控制台，用于查看 Warp 与外部服务器之间的所有通信，帮助你确认工作始终安全。
+
+toggle-suffix-cloud-ai-conversation-storage = 云端 AI 对话存储
+
+
+settings-mcp-list-description-with-team = 添加 MCP 服务器来扩展 Warp Agent 的能力。MCP 服务器通过标准化接口向智能体提供数据源或工具，作用类似插件。你可以添加自定义服务器，使用预设快速开始，也可以在这里找到团队共享的服务器。
+settings-mcp-edit-permissions-banner = 只有团队管理员和 MCP 服务器创建者可以编辑 MCP 服务器。
+
+audit-auto-86169b950404 = 关闭环境变量集合
+
+audit-auto-7473e4c061a2 = 关闭工作流
+
+audit-auto-eb95e3aaf69f = 外部目录搜索
+
+audit-auto-04b55ddbd419 = 外部文件搜索
+
+audit-auto-ee40ede42aa1 = （Vim）向下滚动半页
+
+audit-auto-887bd8424ced = （Vim）向上滚动半页
+
+audit-auto-36515c5724d8 = 分享窗格
+
+audit-auto-e8b6be5dd79b = alt-cmdorctrl-[
+
+audit-auto-97b234b2d139 = alt-cmdorctrl-]
+
+audit-auto-cede7e719223 = 设置同步
+
+audit-auto-e82890dcb964 = 用量显示单位
+
+audit-auto-756f6ffc3b6e = 对 staging 请求使用 IAP
+
+audit-auto-e1a85d7c3194 = { " " }+ 添加新仓库
+
+audit-auto-b218e871073d = { " " }并打开
+
+audit-auto-f3bf5d172ea3 = { " " }以获得更多额度。
+
+audit-auto-2e6afbd42b4b = { " " }git:(
+
+audit-auto-6409bf48a3b1 = { " " }以了解详情。
+
+audit-auto-be8e0c9eed2e = { " " }~/myproject
+
+audit-auto-1e8cae8e5122 = { " " }· 立即检查
+
+audit-auto-9d6b5dcd453f = (myenv)
+
+audit-auto-6c2ad8af2ff5 = 1 项更新
+
+audit-auto-aef60ee54c05 = AWS 访问密钥 ID：
+
+audit-auto-c5566ef67b31 = AWS 区域：
+
+audit-auto-473186e45fd7 = 所有模型
+
+audit-auto-e41e4c6deeb8 = 已有账户？
+
+audit-auto-03c51fa799a4 = 始终允许编码任务访问文件
+
+audit-auto-217d3cbf861b = 始终允许此仓库访问文件
+
+audit-auto-84b3ad3bc17f = 让 Warp AI 解释错误、建议命令或编写脚本。
+
+audit-auto-28622e03712d = 使用 GitHub 授权
+
+audit-auto-17c85774d716 = 自动生成工作树分支名称
+
+audit-auto-655673fb1f9f = 自动生成工作树分支名称
+
+audit-auto-22f9df923c4c = 二进制文件，没有可用的差异
+
+audit-auto-11b0c0d37a68 = 继续即表示你同意 Warp 的
+
+audit-auto-60449d3b39eb = 无法检测此文件夹的差异
+
+audit-auto-939da1c5d2e9 = 检出
+
+audit-auto-9d5698373788 = 选择环境设置方式
+
+audit-auto-fe279a06acf1 = 选择智能体
+
+audit-auto-e68c5440d0a1 = Cloud Agent 运行已取消
+
+audit-auto-b69f25abdc2c = 云端智能体需要运行环境才能完成任务。请在下方创建第一个环境。之后可以编辑环境，也可以在需要时创建更多环境。
+
+audit-auto-6933ff12d298 = 正在索引代码符号……
+
+audit-auto-10ca99337414 = 在 GitHub 上配置访问权限
+
+audit-auto-17cf5f17ee75 = 创建智能体
+
+audit-auto-a9e454443d63 = 创建集成
+
+audit-auto-683b76f8f172 = 可在外观设置中自定义。
+
+audit-auto-316b9ec15aff = 现在不想登录？
+
+audit-auto-aaee5e52ac86 = 启用自动交接？
+
+audit-auto-ebcca7c7c9ea = 输入自定义 Docker 镜像名称：
+
+audit-auto-3efb2f51e292 = 环境详情
+
+audit-auto-d9f5cd9c34df = 环境设置命令
+
+audit-auto-71611b4a3010 = 已设置 FamilyId
+
+audit-auto-356a963f073e = 在浏览器中完成购买
+
+audit-auto-1e79558adfd6 = 首先设置环境以创建集成。
+
+audit-auto-6b9f90591925 = 获取 Warping
+
+audit-auto-37d7bfc696b0 = 开始使用 Oz 云端智能体
+
+audit-auto-5b8027fa0e81 = 知道了
+
+audit-auto-07dc313eec53 = 我在寻找……
+
+audit-auto-c3d3d3e44a55 = 如果你想退出分析和 AI 功能，
+
+audit-auto-973406e52453 = 如果浏览器没有启动，
+
+audit-auto-239536f8b38c = 包含未暂存更改
+
+audit-auto-e2a7b3faa58a = 包含其他请求上下文和为帮助智能体更好回答而添加的临时指令。
+
+audit-auto-1fd384585aeb = 初始查询
+
+audit-auto-6280604f7965 = 已初始化/索引的文件夹
+
+audit-auto-50cd10e7d0df = 介绍 Warp Agent CLI：一个能做其他智能体做不到事情的编码智能体
+
+audit-auto-31f5f3316835 = 无效的正则表达式
+
+audit-auto-9c9fc4c5a3a4 = 不支持 ItemsRow
+
+audit-auto-70e528e19a6a = 在此处启动智能体任务以查看用量历史。
+
+audit-auto-783d73ce27c8 = LSP 服务器
+
+audit-auto-2f004afb369b = 正在加载智能体……
+
+audit-auto-8a92e13c64f1 = 正在加载提示词……
+
+audit-auto-e498f432787f = 正在加载结果……
+
+audit-auto-c676e79de575 = 看起来你的额度用完了。
+
+audit-auto-72e1a91773be = 管理 ChatGPT 用量
+
+audit-auto-f29de2093a8a = 管理隐私设置
+
+audit-auto-88993bda37b8 = 管理建议代码横幅设置
+
+audit-auto-a8b940adf67f = 管理用量
+
+audit-auto-2ff10fa6acfa = 手动设置：使用 Oz CLI 创建 Slack 或 Linear 集成
+
+audit-auto-57c56d0d06a6 = 没找到仓库？
+
+audit-auto-d46ac9db1e98 = 已达到每月限额
+
+audit-auto-b69791235d0e = 每月超额支出限额
+
+audit-auto-83d994cf9739 = 每月支出限额
+
+audit-auto-9c9f03a83941 = 名称（可选）
+
+audit-auto-8ae8a9cc73db = 没有可用智能体。请先创建一个。
+
+audit-auto-412513d027d8 = 未启动云端环境
+
+audit-auto-b616dad51f5c = 没有可恢复的代码
+
+audit-auto-3902a7e928f1 = 没有可用的详细明细
+
+audit-auto-39f3208361c0 = 尚未初始化文件夹。
+
+audit-auto-cd0af6cfca75 = 无匹配项
+
+audit-auto-e3d92ad624b5 = 未找到匹配项。
+
+audit-auto-3f3b3364a1b7 = 未安装 Node 版本
+
+audit-auto-0fad3751da9c = 未找到仓库
+
+audit-auto-18993495cb51 = 没有结果符合筛选条件
+
+audit-auto-9ad98403c1a1 = 未找到密钥。保存后可直接使用此值，或点击密钥添加。
+
+audit-auto-2448f664ef7d = 无建议
+
+audit-auto-af7c10e6ec92 = Wayland 不支持。
+
+audit-auto-de7c16e74b4e = 请注意，在接近所选限额时产生的 AI 额度可能会超出几美元。
+
+audit-auto-282858135a2f = OpenAI 基础 URL（可选，按 Enter 跳过）：
+
+audit-auto-64ab5150cd0f = 或提供你已有的 Docker 镜像。
+
+audit-auto-9bc45b2ca815 = 项目 Skill
+
+audit-auto-79d7732548e9 = 快速开始：访问 oz.warp.dev 使用基于 UI 的设置体验。
+
+audit-auto-890e62ede5cb = 隐藏密钥（API 密钥、密码、IP 地址、个人身份信息等）
+
+audit-auto-6c75e52b06ed = 正则表达式
+
+audit-auto-bb76f0a39caa = 镜像仓库主机（例如 ghcr.io）：
+
+audit-auto-b2cc3ed3229c = 镜像仓库用户名：
+
+audit-auto-4f35de3dc9b0 = 远程主机已断开。你将无法查看更新或保存更改。
+
+audit-auto-00ff4d1f476a = 因账单问题受限。请联系团队管理员解决。
+
+audit-auto-e0a2afbc738b = 运行连接丢失
+
+audit-auto-ffc41e02b867 = 选择 Git 仓库以启用工作树支持
+
+audit-auto-ed307c162f7a = 为标签页设置可复用的起点。选择仓库和会话类型，也可以附加工作树。以后可以随时使用此设置打开标签页。
+
+audit-auto-1bfd1c931315 = 设置 > AI
+
+audit-auto-d7a38719576f = 分享会话二维码
+
+audit-auto-73858a91992d = 显示提示词
+
+audit-auto-862f1ed6da80 = 在浏览器中登录
+
+audit-auto-71390c6b42ef = 通过集成（Linear、Slack、Jira）、事件（GitHub、内置计划）或 Oz SDK/CLI，直接在 Warp 中启动 Oz 云端智能体。
+
+audit-auto-19bff1241236 = 启动新的 Oz 云端智能体
+
+audit-auto-62d3877c4e86 = 此菜单帮助你切换 Node.js 版本，但需要安装 nvm。
+
+audit-auto-4e48c01bb438 = 要使用 Warp 云盘，请创建账户。
+
+audit-auto-4d07cab6c239 = 超额总计
+
+audit-auto-b477b1d6f6f9 = 输入 owner/repo 并按 Enter 添加，或从下拉菜单选择。
+
+audit-auto-2c466fe38dfd = 无法为此会话链接创建二维码。
+
+audit-auto-2b1cb5541ddf = 查看账户用量
+
+audit-auto-1c85ddf06151 = 查看所有云端运行
+
+audit-auto-7b8ec3616b2d = 查看和管理 ChatGPT 用量
+
+audit-auto-7950a056c569 = 在 Oz 中查看
+
+audit-auto-596cf394c40b = 在 Oz Web 应用中查看此运行
+
+audit-auto-2a7f34db213a = 访问 Oz
+
+audit-auto-9bce71c0d4e6 = Warp 会将来自任意 CLI 编码智能体的通知汇聚到统一通知中心，适用于所有编码智能体和运行框架。
+
+audit-auto-1f342f331048 = 达到此美元限额后，Warp 将阻止使用高级模型。每月重置。
+
+audit-auto-20897ae91d6e = Warp 的云端智能体编排平台 Oz 已有重大改进。
+
+audit-auto-6e1dbefcc623 = Wayland 下不会恢复窗口位置。
+
+audit-auto-bf4ce3c1ee35 = 你可以尝试使用不同关键词或检查拼写。
+
+audit-auto-acb001834e82 = 你正在使用 ChatGPT 方案
+
+audit-auto-866de19e68c4 = 你的凭据已端到端加密。
+
+audit-auto-0cc221303ace = 仅对已登录用户可用。
+
+audit-auto-e1beb0078475 = dir  { " " }
+
+audit-auto-2d84b7885193 = executable  { " " }
+
+audit-auto-3b1eb0d41dfd = 你可以调整你的{ " " }
+
+audit-auto-5fbc077686c1 = 你选择的软件包
+
+audit-auto-02ff2e28854f = 在浏览器中登录
+以继续
+
+audit-auto-43f1f39e88e9 = 斜杠命令：{ $arg0 }
+
+audit-auto-e38d7fca2fe3 = （{ $arg0 }）
+
+audit-auto-4d786ccff356 =  { $arg0 }
+
+audit-auto-fa50726e4dbd =  { $arg0 }
+
+audit-auto-d128afe8587f = { "$" }{ $arg0 }
+
+audit-auto-bd229eb4a767 = { "$" }{ $arg0 }
+
+audit-auto-f5fd976bfa51 = （{ $arg0 } 个额度）
+
+audit-auto-55285f77f7c9 = + { $arg0 } 项更多
+
+audit-auto-af7f4a81903c = +{ $arg0 }
+
+audit-auto-012f2e8c4367 = +{ $arg0 }
+
+audit-auto-09b056bdaa13 = -{ $arg0 }
+
+audit-auto-ee5a0a634738 = -{ $arg0 }
+
+audit-auto-3cfe7831f25c = /{ $arg0 }
+
+audit-auto-ca4daeabf74e = 智能体（{ $arg0 }）
+
+audit-auto-59cc6cf12121 = 确定要将团队所有权转让给 { $arg0 } 吗？你将不再是所有者，也无法执行任何管理操作。
+
+audit-auto-2e7962929b9c = 评论已处理：“{ $content }”
+
+audit-auto-6da5c298505f = 转换为 { $arg0 }
+
+audit-auto-850d117e5171 = 无法读取 { $arg0 }
+
+audit-auto-67791fb79ec0 = 创建名为 { $arg0 } 的文件……
+
+audit-auto-116e3c11fc9d = 由 { $arg0 } 创建 · { $arg1 }
+
+audit-auto-e02fc82a1cd3 = 已使用额度：{ $num_requests_used } / { $request_limit }。
+
+audit-auto-998baff9805f = 当前后端：{ $arg0 }
+
+audit-auto-05e0f67df97c = 调试信息：{ $debug_info }
+
+audit-auto-e9d61b620a05 = 默认值：{ $default_value }
+
+audit-auto-e6704ac47a1b = 错误：{ $e }
+
+audit-auto-5171e2be3276 = 完成于 { $arg0 }
+
+audit-auto-9e524f66cce6 = 插入 { $arg0 } 块
+
+audit-auto-a4df92841708 = 上次运行于 { $arg0 }
+
+audit-auto-e7dd1a4af2c5 = 限额：{ $arg0 }
+
+audit-auto-7c656d5bd141 = 实时会话于 { $arg0 } 在 { $arg1 } 启动
+
+audit-auto-644282abb82c = 正在加载 { $arg0 }……
+
+audit-auto-992baa0c627f = 名称：{ $environment_name }
+
+audit-auto-6f602e779287 = 运行于 { $arg0 }
+
+audit-auto-cb8bd30b9134 = 仓库已使用 { $file_name } 文件初始化。
+
+audit-auto-5d8d7cea75be = 重置时间：{ $formatted_next_refresh_time }
+
+audit-auto-600cf06783fc = 正在运行“{ $arg0 }”……
+
+audit-auto-296eb5d73140 = 更新 { $name }
+
+audit-auto-d0ff57be823e = 你的组织为 { $provider_name } 提供了 API 密钥。在此输入的密钥会优先用于 { $provider_name } 请求。
+audit-auto-editor-env = $EDITOR

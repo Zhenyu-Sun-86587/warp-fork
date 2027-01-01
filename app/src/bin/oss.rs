@@ -38,6 +38,11 @@ embed_plist::embed_info_plist_bytes!(r#"
     <dict>
     <key>CFBundleDevelopmentRegion</key>
     <string>English</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+      <string>en</string>
+      <string>zh-CN</string>
+    </array>
     <key>CFBundleDisplayName</key>
     <string>WarpOss</string>
     <key>CFBundleExecutable</key>
@@ -55,8 +60,6 @@ embed_plist::embed_info_plist_bytes!(r#"
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.developer-tools</string>
     <key>NSHighResolutionCapable</key>
-    <true/>
-    <key>UIDesignRequiresCompatibility</key>
     <true/>
     <key>CFBundleURLTypes</key>
     <array><dict><key>CFBundleURLName</key><string>Custom App</string><key>CFBundleURLSchemes</key><array><string>warposs</string></array></dict></array>

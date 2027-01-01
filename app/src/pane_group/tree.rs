@@ -1,23 +1,26 @@
 use std::collections::HashSet;
 use std::{fmt, iter, mem};
 
+use pathfinder_color::ColorU;
 use pathfinder_geometry::rect::RectF;
 use pathfinder_geometry::vector::Vector2F;
 use warp_core::ui::theme::WarpTheme;
 use warp_errors::report_error;
 use warp_features::FeatureFlag;
 use warpui::elements::{
-    ChildAnchor, ConstrainedBox, Container, DispatchEventResult, Element, Empty, EventHandler,
-    Flex, Hoverable, MouseStateHandle, OffsetPositioning, ParentAnchor, ParentElement,
-    ParentOffsetBounds, PositionedElementAnchor, PositionedElementOffsetBounds, Rect, SavePosition,
-    Shrinkable, Stack,
+    Align, ChildAnchor, ConstrainedBox, Container, CornerRadius, DispatchEventResult, Element,
+    Empty, EventHandler, Flex, Hoverable, MouseStateHandle, OffsetPositioning, ParentAnchor,
+    ParentElement, ParentOffsetBounds, PositionedElementAnchor, PositionedElementOffsetBounds,
+    Radius, Rect, SavePosition, Shrinkable, Stack,
 };
 use warpui::platform::Cursor;
-use warpui::{AppContext, EntityId, ViewContext};
+use warpui::{AppContext, EntityId, SingletonEntity, ViewContext};
 
 use super::{ActivationReason, PaneGroup, PaneId};
 use crate::app_state;
 use crate::pane_group::{DraggedBorder, PaneGroupAction, get_minimum_pane_size};
+use crate::window_settings::WindowSettings;
+use crate::workspace::util;
 
 #[cfg(test)]
 #[path = "tree_tests.rs"]
@@ -1059,6 +1062,8 @@ impl PaneBranch {
         hidden_panes: &Vec<HiddenPane>,
         app: &AppContext,
     ) -> Box<dyn Element> {
+        let liquid_glass_enabled =
+            util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app));
         let mut parent = match self.axis {
             SplitDirection::Horizontal => Flex::row(),
             SplitDirection::Vertical => Flex::column(),
@@ -1106,7 +1111,11 @@ impl PaneBranch {
                 // the divider should still take precedence over the divider's clickbox.
                 let position_id = format!("divider_placeholder_{}", divider.id);
                 divider_positions.push((divider, position_id.clone()));
-                parent.add_child(create_divider_placeholder(self.axis, &position_id));
+                parent.add_child(create_divider_placeholder(
+                    self.axis,
+                    &position_id,
+                    liquid_glass_enabled,
+                ));
             }
         }
         let mut stack = Stack::new().with_constrain_absolute_children();
@@ -1115,7 +1124,9 @@ impl PaneBranch {
         // Add actual dividers as positioned children anchored to their placeholders
         // (the reason we have to do it this way is explained in the large comment above)
         for (divider, position_id) in divider_positions {
-            let divider_element = if FeatureFlag::MinimalistUI.is_enabled() {
+            let divider_element = if liquid_glass_enabled {
+                create_liquid_glass_divider(self.axis, divider, theme)
+            } else if FeatureFlag::MinimalistUI.is_enabled() {
                 create_minimalist_divider(self.axis, divider, theme)
             } else {
                 create_divider(self.axis, divider, theme)
@@ -1386,8 +1397,16 @@ impl FindPaneByDirection for PaneBranch {
 
 /// Create an invisible placeholder element that occupies the same space as the divider
 /// and saves its position so the actual divider can be anchored to it.
-fn create_divider_placeholder(direction: SplitDirection, position_id: &str) -> Box<dyn Element> {
-    let divider_thickness = get_divider_thickness() - 1.0;
+fn create_divider_placeholder(
+    direction: SplitDirection,
+    position_id: &str,
+    liquid_glass_enabled: bool,
+) -> Box<dyn Element> {
+    let divider_thickness = if liquid_glass_enabled {
+        util::MACOS_LIQUID_GLASS_FLOATING_CARD_INSET
+    } else {
+        get_divider_thickness() - 1.0
+    };
 
     let placeholder = match direction {
         SplitDirection::Horizontal => ConstrainedBox::new(Empty::new().finish())
@@ -1399,6 +1418,65 @@ fn create_divider_placeholder(direction: SplitDirection, position_id: &str) -> B
     };
 
     SavePosition::new(placeholder, position_id).finish()
+}
+
+/// Transparent Liquid Glass split gutter between floating pane cards (Rex-style gap) with a subtle
+/// frosted handle shown on hover for drag-resizing.
+fn create_liquid_glass_divider(
+    direction: SplitDirection,
+    item: &Divider,
+    theme: &WarpTheme,
+) -> Box<dyn Element> {
+    let gap = util::MACOS_LIQUID_GLASS_FLOATING_CARD_INSET;
+    let cursor_shape = match direction {
+        SplitDirection::Horizontal => Cursor::ResizeLeftRight,
+        SplitDirection::Vertical => Cursor::ResizeUpDown,
+    };
+    let hover_pill_color = if util::is_dark_theme(theme) {
+        ColorU::new(255, 255, 255, 64)
+    } else {
+        ColorU::new(0, 0, 0, 56)
+    };
+
+    let border_id = item.id;
+    let mouse_state = item.mouse_state.clone();
+    Hoverable::new(item.mouse_state.clone(), move |hover_state| {
+        let content: Box<dyn Element> = if hover_state.is_hovered() {
+            let pill = Container::new(Empty::new().finish())
+                .with_background_color(hover_pill_color)
+                .with_corner_radius(CornerRadius::with_all(Radius::Percentage(50.)))
+                .finish();
+            let sized_pill = match direction {
+                SplitDirection::Horizontal => ConstrainedBox::new(pill)
+                    .with_width(2.0)
+                    .with_height(36.0)
+                    .finish(),
+                SplitDirection::Vertical => ConstrainedBox::new(pill)
+                    .with_width(36.0)
+                    .with_height(2.0)
+                    .finish(),
+            };
+            Align::new(sized_pill).finish()
+        } else {
+            Empty::new().finish()
+        };
+
+        match direction {
+            SplitDirection::Horizontal => ConstrainedBox::new(content).with_width(gap).finish(),
+            SplitDirection::Vertical => ConstrainedBox::new(content).with_height(gap).finish(),
+        }
+    })
+    .on_mouse_down(move |ctx, _, position| {
+        ctx.dispatch_typed_action(divider_mouse_down_action(
+            &mouse_state,
+            border_id,
+            direction,
+            position,
+        ));
+    })
+    .with_cursor(cursor_shape)
+    .with_propagate_drag()
+    .finish()
 }
 
 fn divider_mouse_down_action(

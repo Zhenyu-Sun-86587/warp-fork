@@ -768,7 +768,7 @@ impl AuthSecretFtuxView {
         };
 
         let privacy_text = Text::new_inline(
-            "Your credentials are encrypted end-to-end. ".to_string(),
+            crate::t!("audit-auto-866de19e68c4").to_string(),
             font_family,
             TYPE_DESCRIPTION_FONT_SIZE,
         )
@@ -891,7 +891,7 @@ impl AuthSecretFtuxView {
         let theme = appearance.theme();
         let label_color = internal_colors::text_sub(theme, theme.surface_1());
         let label = Text::new_inline(
-            "Share with team".to_string(),
+            crate::t_static!("ambient-agent-share-with-team").to_string(),
             appearance.ui_font_family(),
             TYPE_DESCRIPTION_FONT_SIZE,
         )

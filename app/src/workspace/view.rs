@@ -585,10 +585,6 @@ const TAB_BAR_ICON_PADDING: f32 = 4.;
 
 const TAB_BAR_PILL_WIDTH: f32 = 100.;
 const PILL_FONT_SIZE: f32 = 12.;
-// We use the word "Warp" in the Update Ready button to make it obvious that the terminal is Warp.
-// This can lead to free advertising when users screen-share Warp when an update is available.
-const UPDATE_READY_TEXT: &str = "Update Warp";
-
 const TAB_BAR_OVERFLOW_MENU_WIDTH: f32 = 300.;
 
 #[cfg(not(target_family = "wasm"))]
@@ -636,10 +632,6 @@ const WELCOME_TIPS_POSITION_ID: &str = "welcome_tips_pill";
 const ELLIPSE_SVG_PATH: &str = "bundled/svg/ellipse.svg";
 
 const AI_ASSISTANT_BUTTON_ID: &str = "workspace_view:ai_assistant_button";
-
-const VERSION_DEPRECATION_BANNER_TEXT: &str = "Your app is out of date and some features may not work as expected. Please update immediately.";
-
-const VERSION_DEPRECATION_WITHOUT_PERMISSIONS_BANNER_TEXT: &str = "Some Warp features may not work as expected without updating immediately, but Warp is unable to perform the update.";
 
 const ASK_AI_ASSISTANT_KEYBINDING_NAME: &str = "workspace:toggle_ai_assistant";
 const TOGGLE_RESOURCE_CENTER_KEYBINDING_NAME: &str = "workspace:toggle_resource_center";
@@ -1397,7 +1389,7 @@ impl Workspace {
                 },
                 ctx,
             );
-            editor.set_placeholder_text("Search repos", ctx);
+            editor.set_placeholder_text(crate::t!("workspace-search-repos-placeholder"), ctx);
             editor
         });
         ctx.subscribe_to_view(&editor, |me, editor_view, event, ctx| match event {
@@ -1433,7 +1425,7 @@ impl Workspace {
             EditorView::single_line(options, ctx)
         });
         editor.update(ctx, |editor, ctx| {
-            editor.set_placeholder_text("Search tabs...", ctx);
+            editor.set_placeholder_text(crate::t!("workspace-search-tabs-placeholder"), ctx);
         });
         ctx.subscribe_to_view(&editor, |me, editor_view, event, ctx| match event {
             EditorEvent::Edited(_) => {
@@ -2770,7 +2762,7 @@ impl Workspace {
                         let toast = DismissibleToast::error(message)
                             .with_object_id(object_id.clone())
                             .with_link(
-                                ToastLink::new("Open file".to_string()).with_onclick_action(
+                                ToastLink::new(crate::t!("common-open-file")).with_onclick_action(
                                     WorkspaceAction::OpenTabConfigErrorFile {
                                         path,
                                         toast_object_id: object_id,
@@ -2804,7 +2796,7 @@ impl Workspace {
                         let toast = DismissibleToast::error(message)
                             .with_object_id(object_id.clone())
                             .with_link(
-                                ToastLink::new("Open file".to_string()).with_onclick_action(
+                                ToastLink::new(crate::t!("common-open-file")).with_onclick_action(
                                     WorkspaceAction::OpenTabConfigErrorFile {
                                         path,
                                         toast_object_id: object_id,
@@ -2866,7 +2858,7 @@ impl Workspace {
                 ctx.open_file_path_in_explorer(&path);
                 DismissibleToast::success(format!("Wrote heap profile to {}", path.display()))
                     .with_link(
-                        ToastLink::new("Show in file explorer".to_string())
+                        ToastLink::new(crate::t!("common-show-in-file-explorer"))
                             .with_onclick_action(WorkspaceAction::OpenInExplorer { path }),
                     )
             }
@@ -5963,7 +5955,7 @@ impl Workspace {
                     .unwrap_or_else(|| {
                         let title = configuration.title().trim();
                         if title.is_empty() {
-                            "Untitled pane".to_string()
+                            crate::t!("workspace-untitled-pane")
                         } else {
                             title.to_string()
                         }
@@ -6340,7 +6332,7 @@ impl Workspace {
         if joinable_team_count > 0 {
             items.push(MenuItem::Separator);
             items.push(
-                MenuItemFields::new("Browse teams")
+                MenuItemFields::new(crate::t!("workspace-menu-browse-teams"))
                     .with_icon(icons::Icon::Search)
                     .with_right_side_label(
                         format!("{joinable_team_count} available"),
@@ -6383,7 +6375,7 @@ impl Workspace {
         let (label, dot_color, action) = match mode {
             TeamNavigationMode::Hidden => return None,
             TeamNavigationMode::BrowseTeams => (
-                "Browse teams".to_string(),
+                crate::t!("workspace-menu-browse-teams"),
                 None,
                 WorkspaceAction::BrowseTeams,
             ),
@@ -6975,7 +6967,7 @@ impl Workspace {
 
         // 1. Agent (if AI enabled)
         if is_any_ai_enabled {
-            let mut agent_item = MenuItemFields::new("Agent")
+            let mut agent_item = MenuItemFields::new(crate::t!("workspace-new-session-agent"))
                 .with_on_select_action(WorkspaceAction::AddAgentTab)
                 .with_icon(icons::Icon::LayoutAlt01);
             if effective_default == DefaultSessionMode::Agent {
@@ -6991,11 +6983,12 @@ impl Workspace {
             #[cfg(target_os = "windows")]
             {
                 let is_terminal_default = effective_default == DefaultSessionMode::Terminal;
-                let mut terminal_item = MenuItemFields::new("Terminal")
-                    .with_on_select_action(WorkspaceAction::AddTerminalTab {
-                        hide_homepage: false,
-                    })
-                    .with_icon(icons::Icon::LayoutAlt01);
+                let mut terminal_item =
+                    MenuItemFields::new(crate::t!("workspace-new-session-terminal"))
+                        .with_on_select_action(WorkspaceAction::AddTerminalTab {
+                            hide_homepage: false,
+                        })
+                        .with_icon(icons::Icon::LayoutAlt01);
                 if is_terminal_default {
                     terminal_item = terminal_item.with_key_shortcut_label(shortcut_label.clone());
                 }
@@ -7028,11 +7021,12 @@ impl Workspace {
             // On other platforms, Terminal is a regular item.
             #[cfg(not(target_os = "windows"))]
             {
-                let mut terminal_item = MenuItemFields::new("Terminal")
-                    .with_on_select_action(WorkspaceAction::AddTerminalTab {
-                        hide_homepage: false,
-                    })
-                    .with_icon(icons::Icon::LayoutAlt01);
+                let mut terminal_item =
+                    MenuItemFields::new(crate::t!("workspace-new-session-terminal"))
+                        .with_on_select_action(WorkspaceAction::AddTerminalTab {
+                            hide_homepage: false,
+                        })
+                        .with_icon(icons::Icon::LayoutAlt01);
                 if effective_default == DefaultSessionMode::Terminal {
                     terminal_item = terminal_item.with_key_shortcut_label(shortcut_label.clone());
                 }
@@ -7045,9 +7039,10 @@ impl Workspace {
             && FeatureFlag::AgentView.is_enabled()
             && FeatureFlag::CloudMode.is_enabled()
         {
-            let mut cloud_item = MenuItemFields::new("Cloud Agent")
-                .with_on_select_action(WorkspaceAction::AddAmbientAgentTab)
-                .with_icon(icons::Icon::LayoutAlt01);
+            let mut cloud_item =
+                MenuItemFields::new(crate::t!("workspace-new-session-cloud-agent"))
+                    .with_on_select_action(WorkspaceAction::AddAmbientAgentTab)
+                    .with_icon(icons::Icon::LayoutAlt01);
             if effective_default == DefaultSessionMode::CloudAgent {
                 cloud_item = cloud_item.with_key_shortcut_label(shortcut_label.clone());
             }
@@ -7056,9 +7051,10 @@ impl Workspace {
 
         // 3b. Local Docker Sandbox
         if FeatureFlag::LocalDockerSandbox.is_enabled() {
-            let mut docker_item = MenuItemFields::new("Local Docker Sandbox")
-                .with_on_select_action(WorkspaceAction::AddDockerSandboxTab)
-                .with_icon(icons::Icon::Docker);
+            let mut docker_item =
+                MenuItemFields::new(crate::t!("workspace-new-session-local-docker-sandbox"))
+                    .with_on_select_action(WorkspaceAction::AddDockerSandboxTab)
+                    .with_icon(icons::Icon::Docker);
             if effective_default == DefaultSessionMode::DockerSandbox {
                 docker_item = docker_item.with_key_shortcut_label(shortcut_label.clone());
             }
@@ -7116,14 +7112,14 @@ impl Workspace {
         if FeatureFlag::TabConfigs.is_enabled() {
             menu_items.push(MenuItem::Separator);
             menu_items.push(
-                MenuItemFields::new_submenu("New worktree config")
+                MenuItemFields::new_submenu(crate::t!("workspace-new-worktree-config"))
                     .with_icon(icons::Icon::Dataflow02)
                     .into_item(),
             );
 
             // 6. New tab config — V0: opens the TOML template.
             menu_items.push(
-                MenuItemFields::new("New tab config")
+                MenuItemFields::new(crate::t!("workspace-new-tab-config"))
                     .with_on_select_action(WorkspaceAction::SelectNewSessionMenuItem(
                         NewSessionMenuItem::CreateNewTabConfig,
                     ))
@@ -7137,7 +7133,7 @@ impl Workspace {
         if FeatureFlag::GroupedTabs.is_enabled() {
             menu_items.push(MenuItem::Separator);
             menu_items.push(
-                MenuItemFields::new("New tab group")
+                MenuItemFields::new(crate::t!("workspace-new-tab-group"))
                     .with_on_select_action(WorkspaceAction::SelectNewSessionMenuItem(
                         NewSessionMenuItem::CreateNewTabGroup,
                     ))
@@ -7148,7 +7144,7 @@ impl Workspace {
 
         menu_items.push(MenuItem::Separator);
         menu_items.push(
-            MenuItemFields::new("Reopen closed session")
+            MenuItemFields::new(crate::t!("workspace-reopen-closed-session"))
                 .with_on_select_action(WorkspaceAction::ReopenClosedSession)
                 .with_key_shortcut_label(reopen_closed_session_shortcut_label)
                 .with_disabled(UndoCloseStack::handle(ctx).as_ref(ctx).is_empty())
@@ -7562,7 +7558,7 @@ impl Workspace {
         let seed_text = group
             .name
             .clone()
-            .unwrap_or_else(|| "New Group".to_string());
+            .unwrap_or_else(|| crate::t!("workspace-new-group"));
 
         self.current_workspace_state
             .set_tab_group_being_renamed(group_id);
@@ -8195,13 +8191,13 @@ impl Workspace {
         let pane_name_target = match target {
             VerticalTabsPaneContextMenuTarget::ClickedPane(locator) => PaneNameMenuTarget {
                 locator,
-                rename_label: "Rename pane",
-                reset_label: "Reset pane name",
+                rename_label: crate::t_static!("workspace-rename-pane"),
+                reset_label: crate::t_static!("workspace-reset-pane-name"),
             },
             VerticalTabsPaneContextMenuTarget::ActivePane(locator) => PaneNameMenuTarget {
                 locator,
-                rename_label: "Rename active pane",
-                reset_label: "Reset active pane name",
+                rename_label: crate::t_static!("workspace-rename-active-pane"),
+                reset_label: crate::t_static!("workspace-reset-active-pane-name"),
             },
         };
         let can_move_left = self.can_move_tab(tab_index, TabMovement::Left);
@@ -8258,7 +8254,7 @@ impl Workspace {
                         .into_item(),
                 ),
                 AutoupdateStage::UnableToUpdateToNewVersion { .. } => menu_items.push(
-                    MenuItemFields::new("Update Warp manually")
+                    MenuItemFields::new(crate::t!("workspace-update-warp-manually"))
                         .with_on_select_action(WorkspaceAction::DownloadNewVersion)
                         .into_item(),
                 ),
@@ -8868,7 +8864,7 @@ impl Workspace {
         self.add_tab_with_pane_layout(
             panes_layout,
             Arc::new(HashMap::new()),
-            Some("Settings".to_owned()),
+            Some(crate::t!("common-settings")),
             ctx,
         );
     }
@@ -9374,12 +9370,17 @@ impl Workspace {
     fn install_oz(&mut self, ctx: &mut ViewContext<Self>) {
         ctx.spawn(async { cli_install::install_oz() }, |view, result, ctx| {
             let command_name = ChannelState::channel().cli_command_name();
-            let message = format!("Installed the Oz CLI globally. You can now run '{command_name}' from any terminal outside of Warp.");
+            let message = crate::t!("workspace-cli-agent-installed", command = command_name);
             let toast = DismissibleToast::success(message).with_link(
-                ToastLink::new("Learn more".to_string())
+                ToastLink::new(crate::t!("common-learn-more"))
                     .with_href("https://docs.warp.dev/reference/cli".to_string()),
             );
-            view.handle_cli_command_result(result, toast, "Failed to install Oz command", ctx);
+            view.handle_cli_command_result(
+                result,
+                toast,
+                &crate::t!("workspace-cli-agent-install-failed"),
+                ctx,
+            );
         });
     }
 
@@ -9389,14 +9390,11 @@ impl Workspace {
         ctx.spawn(
             async { cli_install::uninstall_oz() },
             |view, result, ctx| {
-                let toast = DismissibleToast::success(
-                    "Removed the global Oz CLI installation — it still works inside Warp."
-                        .to_string(),
-                );
+                let toast = DismissibleToast::success(crate::t!("workspace-cli-agent-removed"));
                 view.handle_cli_command_result(
                     result,
                     toast,
-                    "Failed to uninstall Oz command",
+                    &crate::t!("workspace-cli-agent-uninstall-failed"),
                     ctx,
                 );
             },
@@ -9410,12 +9408,12 @@ impl Workspace {
             async { cli_install::install_warpctrl() },
             |view, result, ctx| {
                 let command_name = ChannelState::channel().warpctrl_command_name();
-                let message = format!("Installed the Warp Control CLI globally. You can now run '{command_name}' from any terminal outside of Warp.");
+                let message = crate::t!("workspace-warp-control-installed", command = command_name);
                 let toast = DismissibleToast::success(message);
                 view.handle_cli_command_result(
                     result,
                     toast,
-                    "Failed to install Warp Control command",
+                    &crate::t!("workspace-warp-control-install-failed"),
                     ctx,
                 );
             },
@@ -9428,14 +9426,11 @@ impl Workspace {
         ctx.spawn(
             async { cli_install::uninstall_warpctrl() },
             |view, result, ctx| {
-                let toast = DismissibleToast::success(
-                    "Removed the global Warp Control CLI installation — it still works inside Warp."
-                        .to_string(),
-                );
+                let toast = DismissibleToast::success(crate::t!("workspace-warp-control-removed"));
                 view.handle_cli_command_result(
                     result,
                     toast,
-                    "Failed to uninstall Warp Control command",
+                    &crate::t!("workspace-warp-control-uninstall-failed"),
                     ctx,
                 );
             },
@@ -10025,7 +10020,7 @@ impl Workspace {
                     ) =>
                 {
                     items.push(
-                        MenuItemFields::new("Update and relaunch Warp")
+                        MenuItemFields::new(crate::t!("workspace-update-and-relaunch-warp"))
                             .with_on_select_action(WorkspaceAction::ApplyUpdate)
                             .with_override_text_color(appearance.theme().ansi_fg_red())
                             .into_item(),
@@ -10037,9 +10032,12 @@ impl Workspace {
                     ) =>
                 {
                     items.push(
-                        MenuItemFields::new(format!("Updating to ({})", new_version.version))
-                            .with_disabled(true)
-                            .into_item(),
+                        MenuItemFields::new(crate::t!(
+                            "workspace-updating-to-version",
+                            version = new_version.version
+                        ))
+                        .with_disabled(true)
+                        .into_item(),
                     )
                 }
                 AutoupdateStage::UnableToUpdateToNewVersion { new_version }
@@ -10048,7 +10046,7 @@ impl Workspace {
                     ) =>
                 {
                     items.push(
-                        MenuItemFields::new("Update Warp manually")
+                        MenuItemFields::new(crate::t!("workspace-update-warp-manually"))
                             .with_on_select_action(WorkspaceAction::DownloadNewVersion)
                             .with_override_text_color(appearance.theme().ansi_fg_red())
                             .into_item(),
@@ -10059,33 +10057,33 @@ impl Workspace {
         }
 
         items.extend([
-            MenuItemFields::new("What's new")
+            MenuItemFields::new(crate::t!("workspace-menu-whats-new"))
                 .with_on_select_action(WorkspaceAction::ViewLatestChangelog)
                 .into_item(),
-            MenuItemFields::new("Settings")
+            MenuItemFields::new(crate::t!("workspace-menu-settings"))
                 .with_on_select_action(WorkspaceAction::ShowSettings)
                 .into_item(),
-            MenuItemFields::new("Keyboard shortcuts")
+            MenuItemFields::new(crate::t!("workspace-menu-keyboard-shortcuts"))
                 .with_on_select_action(WorkspaceAction::ToggleKeybindingsPage)
                 .into_item(),
             MenuItem::Separator,
-            MenuItemFields::new("Documentation")
+            MenuItemFields::new(crate::t!("workspace-menu-documentation"))
                 .with_on_select_action(WorkspaceAction::ViewUserDocs)
                 .into_item(),
-            MenuItemFields::new("Feedback")
+            MenuItemFields::new(crate::t!("workspace-menu-feedback"))
                 .with_on_select_action(WorkspaceAction::SendFeedback)
                 .into_item(),
         ]);
 
         #[cfg(not(target_family = "wasm"))]
         items.push(
-            MenuItemFields::new("View Warp logs")
+            MenuItemFields::new(crate::t!("workspace-menu-view-warp-logs"))
                 .with_on_select_action(WorkspaceAction::ViewLogs)
                 .into_item(),
         );
 
         items.extend([
-            MenuItemFields::new("Join our Slack community")
+            MenuItemFields::new(crate::t!("workspace-menu-slack"))
                 .with_on_select_action(WorkspaceAction::JoinSlack)
                 .into_item(),
             MenuItem::Separator,
@@ -10093,7 +10091,7 @@ impl Workspace {
 
         if self.auth_state.is_anonymous_or_logged_out() {
             items.push(
-                MenuItemFields::new("Sign up")
+                MenuItemFields::new(crate::t!("common-sign-up"))
                     .with_on_select_action(WorkspaceAction::SignupAnonymousUser)
                     .into_item(),
             );
@@ -10107,7 +10105,7 @@ impl Workspace {
 
         if is_on_paid_plan {
             items.push(
-                MenuItemFields::new("Billing and usage")
+                MenuItemFields::new(crate::t!("settings-section-billing-and-usage"))
                     .with_on_select_action(WorkspaceAction::ShowSettingsPage(
                         SettingsSection::BillingAndUsage,
                     ))
@@ -10115,7 +10113,7 @@ impl Workspace {
             );
         } else {
             items.push(
-                MenuItemFields::new("Upgrade")
+                MenuItemFields::new(crate::t!("common-upgrade"))
                     .with_on_select_action(WorkspaceAction::ShowUpgrade)
                     .into_item(),
             );
@@ -10123,7 +10121,7 @@ impl Workspace {
 
         if !self.auth_state.is_anonymous_or_logged_out() {
             items.push(
-                MenuItemFields::new("Log out")
+                MenuItemFields::new(crate::t!("common-log-out"))
                     .with_on_select_action(WorkspaceAction::LogOut)
                     .into_item(),
             );
@@ -10265,9 +10263,9 @@ impl Workspace {
             let mut items = vec![];
             if can_move_up {
                 let label = if is_vertical {
-                    "Move group up"
+                    crate::t!("workspace-group-move-up")
                 } else {
-                    "Move group left"
+                    crate::t!("workspace-group-move-left")
                 };
                 items.push(
                     MenuItemFields::new(label)
@@ -10277,9 +10275,9 @@ impl Workspace {
             }
             if can_move_down {
                 let label = if is_vertical {
-                    "Move group down"
+                    crate::t!("workspace-group-move-down")
                 } else {
-                    "Move group right"
+                    crate::t!("workspace-group-move-right")
                 };
                 items.push(
                     MenuItemFields::new(label)
@@ -10292,22 +10290,22 @@ impl Workspace {
 
         let close_section = {
             let mut items = vec![
-                MenuItemFields::new("Close all tabs in group")
+                MenuItemFields::new(crate::t!("workspace-group-close-all-tabs"))
                     .with_on_select_action(WorkspaceAction::CloseTabGroup(group_id))
                     .into_item(),
             ];
             if has_tabs_outside {
                 items.push(
-                    MenuItemFields::new("Close other tabs")
+                    MenuItemFields::new(crate::t!("workspace-group-close-other-tabs"))
                         .with_on_select_action(WorkspaceAction::CloseTabsOutsideGroup(group_id))
                         .into_item(),
                 );
             }
             if has_tabs_above {
                 let label = if is_vertical {
-                    "Close tabs above"
+                    crate::t!("workspace-group-close-tabs-above")
                 } else {
-                    "Close tabs to the left"
+                    crate::t!("workspace-group-close-tabs-left")
                 };
                 items.push(
                     MenuItemFields::new(label)
@@ -10317,9 +10315,9 @@ impl Workspace {
             }
             if has_tabs_below {
                 let label = if is_vertical {
-                    "Close tabs below"
+                    crate::t!("workspace-group-close-tabs-below")
                 } else {
-                    "Close tabs to the right"
+                    crate::t!("workspace-group-close-tabs-right")
                 };
                 items.push(
                     MenuItemFields::new(label)
@@ -10332,9 +10330,15 @@ impl Workspace {
 
         let pin_section = if FeatureFlag::PinnedTabs.is_enabled() {
             let (label, action) = if self.tab_groups.get(&group_id).is_some_and(|g| g.pinned) {
-                ("Unpin group", WorkspaceAction::UnpinTabGroup(group_id))
+                (
+                    crate::t!("workspace-group-unpin"),
+                    WorkspaceAction::UnpinTabGroup(group_id),
+                )
             } else {
-                ("Pin group", WorkspaceAction::PinTabGroup(group_id))
+                (
+                    crate::t!("workspace-group-pin"),
+                    WorkspaceAction::PinTabGroup(group_id),
+                )
             };
             vec![
                 MenuItemFields::new(label)
@@ -10363,16 +10367,16 @@ impl Workspace {
         for section_items in [
             pin_section,
             vec![
-                MenuItemFields::new("Ungroup tabs")
+                MenuItemFields::new(crate::t!("menu-tab-group-ungroup"))
                     .with_on_select_action(WorkspaceAction::UngroupTabs(group_id))
                     .into_item(),
-                MenuItemFields::new("New tab in group")
+                MenuItemFields::new(crate::t!("menu-tab-group-new-tab"))
                     .with_on_select_action(WorkspaceAction::NewTabInGroup(group_id))
                     .into_item(),
             ],
             move_section,
             vec![
-                MenuItemFields::new("Rename")
+                MenuItemFields::new(crate::t!("common-rename"))
                     .with_on_select_action(WorkspaceAction::RenameTabGroup(group_id))
                     .into_item(),
             ],
@@ -10641,7 +10645,7 @@ impl Workspace {
                 .with_height(NEW_SESSION_SIDECAR_SEARCH_BOX_HEIGHT)
                 .finish()
             }),
-            Some("Search repos".to_string()),
+            Some(crate::t!("workspace-search-repos-placeholder")),
         )
         .with_no_interaction_on_hover()
         .no_highlight_on_hover()
@@ -10720,9 +10724,13 @@ impl Workspace {
                                 .with_main_axis_size(MainAxisSize::Max)
                                 .with_cross_axis_alignment(CrossAxisAlignment::Center)
                                 .with_child(
-                                    Text::new_inline(" + Add new repo", font_family, font_size)
-                                        .with_color(text_color.into())
-                                        .finish(),
+                                    Text::new_inline(
+                                        crate::t!("audit-auto-e1a85d7c3194"),
+                                        font_family,
+                                        font_size,
+                                    )
+                                    .with_color(text_color.into())
+                                    .finish(),
                                 )
                                 .finish(),
                         )
@@ -11507,9 +11515,9 @@ impl Workspace {
 
                 self.toast_stack.update(ctx, |view, ctx| {
                     let new_toast =
-                        DismissibleToast::error("Looks like you're out of AI credits.".into())
+                        DismissibleToast::error(crate::t!("workspace-toast-out-of-ai-credits"))
                             .with_link(
-                                ToastLink::new("Upgrade for more credits.".into())
+                                ToastLink::new(crate::t!("workspace-toast-upgrade-more-credits"))
                                     .with_href(upgrade_link),
                             );
                     view.add_ephemeral_toast(new_toast, ctx);
@@ -13302,7 +13310,7 @@ impl Workspace {
         self.add_tab_with_pane_layout(
             Default::default(),
             Arc::new(HashMap::new()),
-            Some("Install Update".to_owned()),
+            Some(crate::t!("workspace-update-now")),
             ctx,
         );
 
@@ -15323,13 +15331,13 @@ impl Workspace {
                                 .find(|binding| binding.name == "workspace:view_changelog")
                                 .and_then(|binding| trigger_to_keystroke(binding.trigger));
 
-                            let mut link = ToastLink::new("View changelog".to_owned())
+                            let mut link = ToastLink::new(crate::t!("workspace-view-changelog"))
                                 .with_onclick_action(WorkspaceAction::ViewLatestChangelog);
                             if let Some(keystroke) = keystroke {
                                 link = link.with_keystroke(keystroke);
                             }
 
-                            let toast = DismissibleToast::default(String::from("Warp updated!"))
+                            let toast = DismissibleToast::default(crate::t!("workspace-updated"))
                                 .with_link(link);
 
                             stack.add_ephemeral_toast(toast, ctx);
@@ -18498,6 +18506,24 @@ impl Workspace {
                     window.set_background_backdrop(backdrop);
                 }
             }
+            WindowSettingsChangedEvent::BackgroundBlurRadius { .. } => {
+                let blur = *WindowSettings::as_ref(ctx).background_blur_radius;
+                if let Some(window) = ctx.windows().platform_window(ctx.window_id()) {
+                    window.set_background_blur_radius(blur);
+                }
+                ctx.notify();
+            }
+            WindowSettingsChangedEvent::MacOSLiquidGlassEnabled { .. }
+            | WindowSettingsChangedEvent::MacOSLiquidGlassStyleSetting { .. } => {
+                let config = util::macos_liquid_glass_window_config(
+                    WindowSettings::as_ref(ctx),
+                    Appearance::as_ref(ctx).theme(),
+                );
+                if let Some(window) = ctx.windows().platform_window(ctx.window_id()) {
+                    window.set_liquid_glass(config);
+                }
+                ctx.notify();
+            }
             WindowSettingsChangedEvent::LeftPanelVisibilityAcrossTabs { .. } => {
                 if self.left_panel_visibility_across_tabs_enabled(ctx) {
                     self.left_panel_open = self
@@ -20138,10 +20164,7 @@ impl Workspace {
 
         let body = appearance
             .ui_builder()
-            .wrappable_text(
-                "Ask Warp AI to explain errors, suggest commands or write scripts.".to_owned(),
-                true,
-            )
+            .wrappable_text(crate::t!("audit-auto-84b3ad3bc17f").to_owned(), true)
             .with_style(UiComponentStyles {
                 font_size: Some(12.),
                 font_color: Some(sub_text_color),
@@ -20478,7 +20501,7 @@ impl Workspace {
         let title = group
             .name
             .clone()
-            .unwrap_or_else(|| "New Group".to_string());
+            .unwrap_or_else(|| crate::t!("workspace-new-group"));
         let show_header_pin = FeatureFlag::PinnedTabs.is_enabled() && group.pinned;
         let normal_right_pad = if is_collapsed { 8. } else { 9. };
 
@@ -20770,7 +20793,7 @@ impl Workspace {
                         icons::Icon::Grid,
                         &self.mouse_states.agent_management_view_button,
                         WorkspaceAction::ToggleAgentManagementView,
-                        "Agent management panel".to_string(),
+                        crate::t!("workspace-agent-management-panel-tooltip"),
                         keybinding_name_to_display_string(
                             "workspace:toggle_agent_management_view",
                             ctx,
@@ -20800,7 +20823,7 @@ impl Workspace {
             if vertical_tabs_active {
                 (
                     self.vertical_tabs_panel_open,
-                    "Tabs panel",
+                    crate::t_static!("workspace-tabs-panel-tooltip"),
                     WorkspaceAction::ToggleVerticalTabsPanel,
                     "workspace:toggle_vertical_tabs_panel",
                     "workspace:toggle_vertical_tabs_panel",
@@ -20813,13 +20836,21 @@ impl Workspace {
                         .copied()
                         .unwrap_or(ToolPanelView::WarpDrive)
                     {
-                        ToolPanelView::ProjectExplorer => "Project explorer",
-                        ToolPanelView::GlobalSearch { .. } => "Global search",
-                        ToolPanelView::WarpDrive => "Warp Drive",
-                        ToolPanelView::ConversationListView => "Agent conversations",
+                        ToolPanelView::ProjectExplorer => {
+                            crate::t_static!("workspace-left-panel-project-explorer")
+                        }
+                        ToolPanelView::GlobalSearch { .. } => {
+                            crate::t_static!("workspace-left-panel-global-search")
+                        }
+                        ToolPanelView::WarpDrive => {
+                            crate::t_static!("workspace-left-panel-warp-drive")
+                        }
+                        ToolPanelView::ConversationListView => {
+                            crate::t_static!("workspace-left-panel-agent-conversations")
+                        }
                     }
                 } else {
-                    "Tools panel"
+                    crate::t_static!("workspace-tools-panel-tooltip")
                 };
                 (
                     self.active_tab_pane_group().as_ref(ctx).left_panel_open,
@@ -20867,13 +20898,19 @@ impl Workspace {
                 .copied()
                 .unwrap_or(ToolPanelView::WarpDrive)
             {
-                ToolPanelView::ProjectExplorer => "Project explorer",
-                ToolPanelView::GlobalSearch { .. } => "Global search",
-                ToolPanelView::WarpDrive => "Warp Drive",
-                ToolPanelView::ConversationListView => "Agent conversations",
+                ToolPanelView::ProjectExplorer => {
+                    crate::t_static!("workspace-left-panel-project-explorer")
+                }
+                ToolPanelView::GlobalSearch { .. } => {
+                    crate::t_static!("workspace-left-panel-global-search")
+                }
+                ToolPanelView::WarpDrive => crate::t_static!("workspace-left-panel-warp-drive"),
+                ToolPanelView::ConversationListView => {
+                    crate::t_static!("workspace-left-panel-agent-conversations")
+                }
             }
         } else {
-            "Tools panel"
+            crate::t_static!("workspace-tools-panel-tooltip")
         };
 
         SavePosition::new(
@@ -21030,7 +21067,7 @@ impl Workspace {
             button
                 .with_tooltip(self.render_tab_bar_icon_button_tooltip(
                     appearance,
-                    "Code review panel".to_string(),
+                    crate::t!("workspace-code-review-panel-tooltip"),
                     keybinding_name_to_display_string("workspace:toggle_right_panel", ctx),
                 ))
                 .build()
@@ -21101,13 +21138,17 @@ impl Workspace {
         Shrinkable::new(1.0, inner).finish()
     }
 
-    fn render_title_bar_search_bar(&self, appearance: &Appearance) -> Box<dyn Element> {
+    fn render_title_bar_search_bar(
+        &self,
+        appearance: &Appearance,
+        liquid_glass_enabled: bool,
+    ) -> Box<dyn Element> {
         let theme = appearance.theme();
         let text_color = theme.sub_text_color(theme.background());
 
         Hoverable::new(
             self.mouse_states.title_bar_search_bar.clone(),
-            |mouse_state| {
+            move |mouse_state| {
                 let row = Flex::row()
                     .with_cross_axis_alignment(CrossAxisAlignment::Center)
                     .with_spacing(10.)
@@ -21123,7 +21164,7 @@ impl Workspace {
                         Shrinkable::new(
                             1.,
                             Text::new_inline(
-                                "Search sessions, agents, files...",
+                                crate::t!("workspace-title-bar-search-placeholder"),
                                 appearance.ui_font_family(),
                                 14.,
                             )
@@ -21135,22 +21176,27 @@ impl Workspace {
                     )
                     .finish();
 
-                ConstrainedBox::new(
-                    Container::new(row)
-                        .with_background(if mouse_state.is_hovered() {
-                            internal_colors::fg_overlay_2(theme)
-                        } else {
-                            internal_colors::fg_overlay_1(theme)
-                        })
-                        .with_corner_radius(CornerRadius::with_all(Radius::Pixels(4.)))
-                        .with_padding_left(16.)
-                        .with_padding_right(16.)
-                        .with_padding_top(4.)
-                        .with_padding_bottom(4.)
-                        .finish(),
-                )
-                .with_width(TITLE_BAR_SEARCH_BAR_MAX_WIDTH)
-                .finish()
+                let radius = if liquid_glass_enabled { 8. } else { 4. };
+                let mut pill = Container::new(row)
+                    .with_background(if mouse_state.is_hovered() {
+                        internal_colors::fg_overlay_2(theme)
+                    } else {
+                        internal_colors::fg_overlay_1(theme)
+                    })
+                    .with_corner_radius(CornerRadius::with_all(Radius::Pixels(radius)))
+                    .with_padding_left(16.)
+                    .with_padding_right(16.)
+                    .with_padding_top(4.)
+                    .with_padding_bottom(4.);
+                if liquid_glass_enabled {
+                    pill = pill.with_foreground_specular_rim(
+                        util::macos_liquid_glass_pill_specular_rim(theme),
+                    );
+                }
+
+                ConstrainedBox::new(pill.finish())
+                    .with_width(TITLE_BAR_SEARCH_BAR_MAX_WIDTH)
+                    .finish()
             },
         )
         .with_cursor(Cursor::PointingHand)
@@ -21314,7 +21360,13 @@ impl Workspace {
                     1.,
                     Clipped::new(
                         Container::new(
-                            Align::new(self.render_title_bar_search_bar(appearance)).finish(),
+                            Align::new(self.render_title_bar_search_bar(
+                                appearance,
+                                util::macos_liquid_glass_enabled_for_settings(
+                                    WindowSettings::as_ref(ctx),
+                                ),
+                            ))
+                            .finish(),
                         )
                         .with_padding_left(TITLE_BAR_SEARCH_BAR_SLOT_PADDING)
                         .with_padding_right(TITLE_BAR_SEARCH_BAR_SLOT_PADDING)
@@ -21564,7 +21616,7 @@ impl Workspace {
                 WorkspaceAction::ToggleNotificationMailbox {
                     select_first: false,
                 },
-                "Notifications".to_string(),
+                crate::t!("workspace-notifications-tooltip"),
                 keybinding_name_to_display_string(TOGGLE_NOTIFICATION_MAILBOX_BINDING_NAME, ctx),
                 is_inbox_active,
                 false,
@@ -21745,10 +21797,9 @@ impl Workspace {
         .with_height(TAB_BAR_HEIGHT)
         .finish();
 
-        let tab_bar_border =
-            Border::bottom(TAB_BAR_BORDER_HEIGHT).with_border_fill(appearance.theme().outline());
-
-        let tab_bar_element = Container::new(
+        let liquid_glass_enabled =
+            util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(ctx));
+        let mut tab_bar_element = Container::new(
             EventHandler::new(Clipped::new(self.render_tab_bar_hoverable(bar_contents)).finish())
                 .on_back_mouse_down(move |ctx, _app, _position| {
                     ctx.dispatch_typed_action(WorkspaceAction::ActivatePrevTab);
@@ -21759,9 +21810,17 @@ impl Workspace {
                     DispatchEventResult::StopPropagation
                 })
                 .finish(),
-        )
-        .with_border(tab_bar_border)
-        .finish();
+        );
+
+        if liquid_glass_enabled {
+            tab_bar_element =
+                tab_bar_element.with_background(util::macos_liquid_glass_toolbar_fill());
+        } else {
+            let tab_bar_border = Border::bottom(TAB_BAR_BORDER_HEIGHT)
+                .with_border_fill(appearance.theme().outline());
+            tab_bar_element = tab_bar_element.with_border(tab_bar_border);
+        }
+        let tab_bar_element = tab_bar_element.finish();
 
         let dimming_color = appearance.theme().background().into();
         SavePosition::new(
@@ -21813,10 +21872,10 @@ impl Workspace {
         const BUTTON_WIDTH: f32 = 24. + SIDE_MENU_WIDTH;
         const BUTTON_LEFT_MARGIN: f32 = 4.;
 
-        let new_tab_tool_tip_label_text = "New Tab".to_string();
+        let new_tab_tool_tip_label_text = crate::t!("workspace-new-tab-tooltip");
         let new_tab_tool_tip_sublabel_text =
             keybinding_name_to_display_string(NEW_TAB_BINDING_NAME, ctx);
-        let tab_configs_tool_tip_label_text = "Tab configs".to_string();
+        let tab_configs_tool_tip_label_text = crate::t!("workspace-tab-configs-tooltip");
         let tab_configs_tool_tip_sublabel_text =
             keybinding_name_to_display_string(TOGGLE_TAB_CONFIGS_MENU_BINDING_NAME, ctx);
         let appearance = Appearance::as_ref(ctx);
@@ -22055,7 +22114,7 @@ impl Workspace {
                 icons::Icon::Lightbulb,
                 &self.mouse_states.resource_center_icon,
                 WorkspaceAction::ToggleResourceCenter,
-                "Warp Essentials".to_string(),
+                crate::t!("resource-center-essentials-title"),
                 self.cached_keybindings[TOGGLE_RESOURCE_CENTER_KEYBINDING_NAME].clone(),
                 false,
                 false,
@@ -22097,7 +22156,7 @@ impl Workspace {
                 icons::Icon::Gear,
                 &self.mouse_states.settings_icon,
                 WorkspaceAction::ShowSettings,
-                "Settings".to_string(),
+                crate::t!("common-settings"),
                 self.cached_keybindings[SHOW_SETTINGS_KEYBINDING_NAME].clone(),
                 false,
                 false,
@@ -22110,7 +22169,7 @@ impl Workspace {
     fn render_offline_button(&self, appearance: &Appearance) -> Box<dyn Element> {
         let ui_builder = appearance.ui_builder().clone();
 
-        let tool_tip_label_text = "Some features may be unavailable offline".to_string();
+        let tool_tip_label_text = crate::t!("workspace-offline-tooltip");
         let icon = ConstrainedBox::new(
             Container::new(
                 icons::Icon::CloudOffline
@@ -22274,7 +22333,7 @@ impl Workspace {
                     Flex::row()
                         .with_child(
                             Text::new_inline(
-                                UPDATE_READY_TEXT,
+                                crate::t_static!("workspace-update-warp"),
                                 appearance.ui_font_family(),
                                 PILL_FONT_SIZE,
                             )
@@ -22417,11 +22476,59 @@ impl Workspace {
             })
             .finish();
 
-        Shrinkable::new(
-            THEME_CHOOSER_RATIO,
-            SavePosition::new(clickable_element, TAB_CONTENT_POSITION_ID).finish(),
-        )
-        .finish()
+        let saved_content = SavePosition::new(clickable_element, TAB_CONTENT_POSITION_ID).finish();
+        let window_settings = WindowSettings::as_ref(app);
+        let is_agent_management_open = FeatureFlag::AgentManagementView.is_enabled()
+            && self.current_workspace_state.is_agent_management_view_open;
+        let content_element = if util::macos_liquid_glass_enabled_for_settings(window_settings) {
+            let theme = appearance.theme();
+            let is_fullscreen = util::is_window_fullscreen(self.window_id, app);
+            let inset = if is_fullscreen {
+                0.0
+            } else {
+                util::MACOS_LIQUID_GLASS_FLOATING_CARD_INSET
+            };
+            let has_left_sidebar = vertical_tabs_active
+                && (self.vertical_tabs_panel_open
+                    || self.current_workspace_state.is_theme_chooser_open
+                    || pane_group.left_panel_open);
+            let top_margin = if is_fullscreen { 0.0 } else { 2.0 };
+            let left_margin = if is_fullscreen {
+                0.0
+            } else if has_left_sidebar {
+                4.0
+            } else {
+                inset
+            };
+
+            let mut wrapper = Container::new(saved_content)
+                .with_margin_top(top_margin)
+                .with_margin_right(inset)
+                .with_margin_bottom(inset)
+                .with_margin_left(left_margin);
+            // Individual terminal/editor split panes paint their own floating concentric cards in
+            // `PaneView::render` so split panes show a real Liquid Glass gap between them. Only
+            // apply the card surface at this wrapper level for full-tab AgentManagementView.
+            if is_agent_management_open {
+                let corner_radius =
+                    util::macos_liquid_glass_card_corner_radius(self.window_id, app);
+                wrapper = wrapper
+                    .with_background(util::macos_liquid_glass_card_fill(theme, window_settings))
+                    .with_corner_radius(corner_radius);
+                if !is_fullscreen {
+                    wrapper = wrapper
+                        .with_uniform_padding(1.0)
+                        .with_foreground_specular_rim(util::macos_liquid_glass_card_specular_rim(
+                            theme,
+                        ));
+                }
+            }
+            wrapper.finish()
+        } else {
+            saved_content
+        };
+
+        Shrinkable::new(THEME_CHOOSER_RATIO, content_element).finish()
     }
 
     fn render_theme_chooser(&self) -> Box<dyn Element> {
@@ -22468,7 +22575,7 @@ impl Workspace {
             AISettings::as_ref(app)
                 .is_any_ai_enabled(app)
                 .then(|| WorkspaceBannerButtonDetails {
-                    text: "Fix with Warp Agent".to_owned(),
+                    text: crate::t!("workspace-fix-with-agent"),
                     action: WorkspaceAction::FixSettingsWithOz {
                         error_description: error.to_string(),
                     },
@@ -22483,7 +22590,7 @@ impl Workspace {
             description,
             secondary_button,
             button: Some(WorkspaceBannerButtonDetails {
-                text: "Open file".to_owned(),
+                text: crate::t!("common-open-file"),
                 action: WorkspaceAction::OpenSettingsFile,
                 variant: BannerButtonVariant::Outlined,
                 icon: None,
@@ -22509,11 +22616,11 @@ impl Workspace {
         Some(WorkspaceBannerFields {
             banner_type: WorkspaceBanner::SsoRequired,
             severity: BannerSeverity::Error,
-            heading: Some("Your organization requires SSO.".into()),
-            description: "Sign in with SSO to continue.".into(),
+            heading: Some(crate::t!("workspace-sso-required-heading").into()),
+            description: crate::t!("workspace-sso-required-description").into(),
             secondary_button: None,
             button: Some(WorkspaceBannerButtonDetails {
-                text: "Sign in with SSO".into(),
+                text: crate::t!("workspace-sso-required-button").into(),
                 action: WorkspaceAction::Reauth,
                 variant: BannerButtonVariant::Outlined,
                 icon: None,
@@ -22530,11 +22637,11 @@ impl Workspace {
         Some(WorkspaceBannerFields {
             banner_type: WorkspaceBanner::Reauth,
             severity: BannerSeverity::Warning,
-            heading: Some("Your login has expired.".into()),
-            description: "Please sign in again to restore access to cloud-based features.".into(),
+            heading: Some(crate::t!("workspace-reauth-required-heading").into()),
+            description: crate::t!("workspace-reauth-required-description").into(),
             secondary_button: None,
             button: Some(WorkspaceBannerButtonDetails {
-                text: "Sign in".into(),
+                text: crate::t!("auth-sign-in").into(),
                 action: WorkspaceAction::Reauth,
                 variant: BannerButtonVariant::Outlined,
                 icon: None,
@@ -22551,10 +22658,9 @@ impl Workspace {
                 {
                     let description =
                         if is_incoming_version_past_current(new_version.soft_cutoff.as_deref()) {
-                            VERSION_DEPRECATION_WITHOUT_PERMISSIONS_BANNER_TEXT.to_owned()
+                            crate::t!("workspace-version-deprecation-without-permissions-banner")
                         } else {
-                            "A new version is available but Warp is unable to perform the update."
-                                .to_owned()
+                            crate::t!("workspace-new-version-unable-to-update-banner")
                         };
 
                     Some(WorkspaceBannerFields {
@@ -22564,7 +22670,7 @@ impl Workspace {
                         description,
                         secondary_button: None,
                         button: Some(WorkspaceBannerButtonDetails {
-                            text: "Update Warp manually".to_string(),
+                            text: crate::t!("workspace-update-warp-manually"),
                             action: WorkspaceAction::DownloadNewVersion,
                             variant: BannerButtonVariant::Outlined,
                             icon: None,
@@ -22577,9 +22683,9 @@ impl Workspace {
                 {
                     let description =
                         if is_incoming_version_past_current(new_version.soft_cutoff.as_deref()) {
-                            VERSION_DEPRECATION_WITHOUT_PERMISSIONS_BANNER_TEXT.to_owned()
+                            crate::t!("workspace-version-deprecation-without-permissions-banner")
                         } else {
-                            "Warp was unable to launch the new installed version.".to_owned()
+                            crate::t!("workspace-unable-to-launch-new-installed-version")
                         };
 
                     Some(WorkspaceBannerFields {
@@ -22589,7 +22695,7 @@ impl Workspace {
                         description,
                         secondary_button: None,
                         button: Some(WorkspaceBannerButtonDetails {
-                            text: "Update Warp manually".to_string(),
+                            text: crate::t!("workspace-update-warp-manually"),
                             action: WorkspaceAction::DownloadNewVersion,
                             variant: BannerButtonVariant::Outlined,
                             icon: None,
@@ -22604,10 +22710,10 @@ impl Workspace {
                             banner_type: WorkspaceBanner::VersionDeprecated,
                             severity: BannerSeverity::Error,
                             heading: None,
-                            description: VERSION_DEPRECATION_BANNER_TEXT.to_string(),
+                            description: crate::t!("workspace-version-deprecation-banner"),
                             secondary_button: None,
                             button: Some(WorkspaceBannerButtonDetails {
-                                text: "Update now".to_string(),
+                                text: crate::t!("workspace-update-now"),
                                 action: WorkspaceAction::ApplyUpdate,
                                 variant: BannerButtonVariant::Outlined,
                                 icon: None,
@@ -22621,11 +22727,12 @@ impl Workspace {
                                     banner_type: WorkspaceBanner::VersionDeprecated,
                                     severity: BannerSeverity::Warning,
                                     heading: None,
-                                    description: "Your app is out of date and needs to update."
-                                        .to_string(),
+                                    description: crate::t!(
+                                        "workspace-app-out-of-date-needs-update"
+                                    ),
                                     secondary_button: None,
                                     button: Some(WorkspaceBannerButtonDetails {
-                                        text: "Restart app and update now".to_string(),
+                                        text: crate::t!("workspace-restart-app-and-update-now"),
                                         action: WorkspaceAction::ApplyUpdate,
                                         variant: BannerButtonVariant::Outlined,
                                         icon: None,
@@ -22928,7 +23035,22 @@ impl Workspace {
         }
         col.add_child(Shrinkable::new(1.0, contents).finish());
 
-        self.wrap_in_panel_surface(appearance, side, col.finish(), *PANEL_CORNER_RADIUS)
+        let liquid_glass_enabled =
+            util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app));
+        let corner_radius = if liquid_glass_enabled {
+            util::macos_liquid_glass_card_corner_radius(self.window_id, app)
+        } else {
+            *PANEL_CORNER_RADIUS
+        };
+
+        self.wrap_in_panel_surface(
+            appearance,
+            side,
+            col.finish(),
+            corner_radius,
+            liquid_glass_enabled,
+            util::is_window_fullscreen(self.window_id, app),
+        )
     }
 
     fn wrap_in_panel_surface(
@@ -22937,20 +23059,50 @@ impl Workspace {
         side: &PanelPosition,
         contents: Box<dyn Element>,
         corner_radius: CornerRadius,
+        liquid_glass_enabled: bool,
+        is_fullscreen: bool,
     ) -> Box<dyn Element> {
+        let theme = appearance.theme();
+        let background = if liquid_glass_enabled {
+            util::macos_liquid_glass_panel_fill(theme)
+        } else {
+            theme.surface_1().with_opacity(90)
+        };
         let mut container = Container::new(contents)
-            .with_background(appearance.theme().surface_1().with_opacity(90))
+            .with_background(background)
             .with_corner_radius(corner_radius);
 
-        match side {
-            PanelPosition::Left => container = container.with_margin_right(2.0),
-            PanelPosition::Right => container = container.with_margin_left(2.0),
-        };
+        if liquid_glass_enabled && !is_fullscreen {
+            let inset = util::MACOS_LIQUID_GLASS_FLOATING_CARD_INSET;
+            container = container
+                .with_margin_top(inset)
+                .with_margin_bottom(inset)
+                .with_uniform_padding(1.0)
+                .with_foreground_specular_rim(util::macos_liquid_glass_card_specular_rim(theme));
+            match side {
+                PanelPosition::Left => {
+                    container = container.with_margin_left(inset).with_margin_right(2.0);
+                }
+                PanelPosition::Right => {
+                    container = container.with_margin_left(2.0).with_margin_right(inset);
+                }
+            }
+        } else {
+            match side {
+                PanelPosition::Left => container = container.with_margin_right(2.0),
+                PanelPosition::Right => container = container.with_margin_left(2.0),
+            };
+        }
 
         container.finish()
     }
 
     fn render_panel_separator(app: &AppContext) -> Box<dyn Element> {
+        if util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app)) {
+            return ConstrainedBox::new(Empty::new().finish())
+                .with_width(0.0)
+                .finish();
+        }
         let appearance = Appearance::as_ref(app);
         ConstrainedBox::new(
             Rect::new()
@@ -28062,8 +28214,10 @@ impl View for Workspace {
         let mut stack = Stack::new();
         let theme = appearance.theme();
         let window_settings = WindowSettings::as_ref(app);
-        let background_opacity = if util::macos_liquid_glass_enabled_for_settings(window_settings) {
-            util::macos_liquid_glass_background_opacity(
+        let liquid_glass_enabled = util::macos_liquid_glass_enabled_for_settings(window_settings);
+        let background_opacity = if liquid_glass_enabled {
+            util::macos_liquid_glass_content_opacity(
+                theme,
                 *window_settings.background_opacity,
                 window_settings.background_opacity.is_value_explicitly_set(),
             )
@@ -28090,14 +28244,35 @@ impl View for Workspace {
                     )
                     .finish(),
                 );
+                if liquid_glass_enabled {
+                    stack.add_child(
+                        Container::new(Empty::new().finish())
+                            .with_background(util::macos_liquid_glass_dimming_fill(theme))
+                            .with_corner_radius(window_corner_radius)
+                            .finish(),
+                    );
+                }
                 stack.add_child(workspace.finish());
             }
             _ => {
-                stack.add_child(
-                    workspace
-                        .with_background(theme.surface_2().with_opacity(background_opacity))
-                        .finish(),
-                );
+                if liquid_glass_enabled {
+                    let is_fullscreen = util::is_window_fullscreen(self.window_id, app);
+                    let mut shell = workspace.with_background(
+                        util::macos_liquid_glass_chrome_fill(theme, window_settings),
+                    );
+                    if !is_fullscreen {
+                        shell = shell.with_foreground_specular_rim(
+                            util::macos_liquid_glass_window_specular_rim(theme),
+                        );
+                    }
+                    stack.add_child(shell.finish());
+                } else {
+                    stack.add_child(
+                        workspace
+                            .with_background(theme.surface_2().with_opacity(background_opacity))
+                            .finish(),
+                    );
+                }
             }
         }
 

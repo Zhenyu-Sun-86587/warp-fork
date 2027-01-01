@@ -118,7 +118,7 @@ impl CloudSetupGuideView {
         );
 
         let visit_oz_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Visit Oz", SecondaryTheme)
+            ActionButton::new(crate::t!("audit-auto-2a7f34db213a"), SecondaryTheme)
                 .on_click(|ctx| ctx.dispatch_typed_action(CloudSetupGuideAction::VisitOz))
         });
 
@@ -146,7 +146,7 @@ impl CloudSetupGuideView {
         let mut header_container = Flex::column().with_spacing(8.);
 
         let title = Text::new(
-            "Getting started with Oz cloud agents",
+            crate::t!("audit-auto-37d7bfc696b0"),
             appearance.ui_font_family(),
             title_font_size,
         )
@@ -156,7 +156,7 @@ impl CloudSetupGuideView {
         header_container.add_child(title);
 
         let subtitle = Text::new(
-            "Start Oz cloud agents directly in Warp from an integration (Linear, Slack, Jira), with an event (GitHub, built-in schedule), or programmatically with the Oz SDK or CLI.",
+            crate::t!("audit-auto-71390c6b42ef"),
             appearance.ui_font_family(),
             subtitle_font_size,
         )
@@ -168,7 +168,7 @@ impl CloudSetupGuideView {
         let docs_line = Flex::row()
             .with_child(
                 Text::new_inline(
-                    "Check out the ",
+                    crate::t!("audit-auto-939da1c5d2e9"),
                     appearance.ui_font_family(),
                     subtitle_font_size,
                 )
@@ -197,7 +197,7 @@ impl CloudSetupGuideView {
             )
             .with_child(
                 Text::new_inline(
-                    " to learn more.",
+                    crate::t!("audit-auto-6409bf48a3b1"),
                     appearance.ui_font_family(),
                     subtitle_font_size,
                 )
@@ -215,7 +215,7 @@ impl CloudSetupGuideView {
         let font_size = 16.;
 
         let text = Text::new_inline(
-            "Quick start: Visit oz.warp.dev for a UI-based setup experience.",
+            crate::t!("audit-auto-79d7732548e9"),
             appearance.ui_font_family(),
             font_size,
         )
@@ -249,7 +249,7 @@ impl CloudSetupGuideView {
         let font_size = 16.;
 
         Text::new(
-            "Manual setup: Create a Slack or Linear integration with the Oz CLI",
+            crate::t!("audit-auto-2ff10fa6acfa"),
             appearance.ui_font_family(),
             font_size,
         )
@@ -436,7 +436,7 @@ impl CloudSetupGuideView {
             .with_child(Self::render_step_number(1, appearance))
             .with_child(
                 Text::new(
-                    "Create an environment",
+                    crate::t_static!("terminal-create-environment"),
                     appearance.ui_font_family(),
                     step_title_font_size,
                 )
@@ -448,7 +448,7 @@ impl CloudSetupGuideView {
 
         let description = Container::new(
             Text::new(
-                "First, set up an environment to create an integration.",
+                crate::t!("audit-auto-1e79558adfd6"),
                 appearance.ui_font_family(),
                 step_desc_font_size,
             )
@@ -479,7 +479,7 @@ impl CloudSetupGuideView {
 
         let or_text = Container::new(
             Text::new(
-                "Or, supply your own existing docker image.",
+                crate::t!("audit-auto-64ab5150cd0f"),
                 appearance.ui_font_family(),
                 step_desc_font_size,
             )
@@ -521,7 +521,7 @@ impl CloudSetupGuideView {
             .with_child(Self::render_step_number(2, appearance))
             .with_child(
                 Text::new(
-                    "Create an integration",
+                    crate::t!("audit-auto-a9e454443d63"),
                     appearance.ui_font_family(),
                     step_title_font_size,
                 )

@@ -263,6 +263,12 @@ reqwest = { version = "0.13", features = [
 reqwest-eventsource = { package = "aha-reqwest-eventsource", version = "0.1" }
 resvg = "0.47.0"
 rust-embed = { version = "8.7.0", features = ["include-exclude"] }
+# Fluent-based application localization with embedded locale resources.
+i18n-embed = { version = "0.15", features = ["fluent-system", "desktop-requester"] }
+i18n-embed-fl = "0.9"
+fluent = "0.16"
+unic-langid = { version = "0.9", features = ["macros"] }
+sys-locale = "0.3"
 rustc-hash = "2.1.1"
 # The provider and post-quantum preference are named explicitly, not left to
 # rustls's default features, so Warp's TLS connections always lead with the

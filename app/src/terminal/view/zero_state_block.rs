@@ -160,7 +160,7 @@ impl View for TerminalViewZeroStateBlock {
             )
             .with_child(
                 Text::new(
-                    "New terminal session",
+                    crate::t_static!("terminal-zero-state-title"),
                     appearance.ui_font_family(),
                     title_font_size,
                 )
@@ -293,7 +293,7 @@ impl View for TerminalViewZeroStateBlock {
                 theme.disabled_text_color(theme.background())
             };
             Text::new(
-                "Don't show again",
+                crate::t_static!("terminal-zero-state-dismiss"),
                 appearance.ui_font_family(),
                 appearance.monospace_font_size() - 4.,
             )

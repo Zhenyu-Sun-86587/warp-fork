@@ -879,7 +879,7 @@ impl View for OrchestrationConfigBlockView {
             };
             let disabled_text_color = internal_colors::text_disabled(theme, theme.background());
             let details_text = Text::new(
-                "View details".to_string(),
+                crate::t_static!("common-view-details").to_string(),
                 appearance.ui_font_family(),
                 appearance.monospace_font_size() + 1.,
             )

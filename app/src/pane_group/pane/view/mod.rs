@@ -17,7 +17,7 @@ use warpui::keymap::EditableBinding;
 use warpui::presenter::ChildView;
 use warpui::{
     AppContext, Element, Entity, EntityId, ModelHandle, SingletonEntity, TypedActionView, View,
-    ViewContext, ViewHandle,
+    ViewContext, ViewHandle, WindowId,
 };
 
 use super::{
@@ -29,6 +29,8 @@ use crate::pane_group::{Direction, SplitPaneState, TabBarHoverIndex};
 use crate::server::telemetry::SharingDialogSource;
 use crate::settings::{PaneSettings, PaneSettingsChangedEvent};
 use crate::util::bindings::CustomAction;
+use crate::window_settings::WindowSettings;
+use crate::workspace::util;
 
 const HAS_SHARED_OBJECT_CONTEXT_KEY: &str = "PaneView_HasSharedObject";
 
@@ -46,7 +48,7 @@ pub fn init(app: &mut AppContext) {
 
     app.register_editable_bindings([EditableBinding::new(
         "pane:share_pane_contents",
-        "Share pane",
+        crate::t_static!("audit-auto-36515c5724d8"),
         PaneAction::ShareContents,
     )
     .with_custom_action(CustomAction::SharePaneContents)
@@ -83,6 +85,7 @@ impl<P: BackingView> Entity for PaneView<P> {
 
 pub struct PaneView<P: BackingView> {
     pane_id: PaneId,
+    window_id: WindowId,
     /// Navigation stack of backing views.
     pane_stack: ModelHandle<PaneStack<P>>,
     pane_configuration: ModelHandle<PaneConfiguration>,
@@ -129,6 +132,7 @@ impl<P: BackingView> PaneView<P> {
 
         Self {
             pane_id,
+            window_id: ctx.window_id(),
             pane_stack,
             pane_configuration,
             header,
@@ -416,8 +420,32 @@ impl<P: BackingView> View for PaneView<P> {
         // Add the underlying pane view.
         column.add_child(Shrinkable::new(1., ChildView::new(&active_child).finish()).finish());
 
+        let window_settings = WindowSettings::as_ref(app);
+        let liquid_glass_enabled = util::macos_liquid_glass_enabled_for_settings(window_settings);
         let mut container = Container::new(column.finish());
-        if pane_configuration.show_accent_border {
+        if liquid_glass_enabled {
+            let theme = appearance.theme();
+            let is_fullscreen = util::is_window_fullscreen(self.window_id, app);
+            let corner_radius = util::macos_liquid_glass_card_corner_radius(self.window_id, app);
+            let is_focused_in_split =
+                split_pane_state.is_in_split_pane() && split_pane_state.is_focused();
+            container = container
+                .with_background(util::macos_liquid_glass_card_fill(theme, window_settings))
+                .with_corner_radius(corner_radius);
+            if pane_configuration.show_accent_border {
+                let border = Border::all(2.).with_border_fill(theme.accent());
+                container = container.with_border(border);
+            } else if !is_fullscreen {
+                // Draw the SDF glass specular rim in a foreground layer with 1px inner padding so
+                // internal block hover fills and input footers stay strictly inside the card rim.
+                container = container
+                    .with_uniform_padding(1.0)
+                    .with_foreground_specular_rim(util::macos_liquid_glass_pane_specular_rim(
+                        theme,
+                        is_focused_in_split,
+                    ));
+            }
+        } else if pane_configuration.show_accent_border {
             let border = Border::all(2.).with_border_fill(appearance.theme().accent());
             container = container.with_border(border);
         }
@@ -468,6 +496,15 @@ impl<P: BackingView> View for PaneView<P> {
         let mut ids = vec![self.header.id()];
         ids.extend(self.pane_stack.as_ref(app).views().map(|view| view.id()));
         ids
+    }
+
+    fn on_window_transferred(
+        &mut self,
+        _old_window_id: WindowId,
+        new_window_id: WindowId,
+        _ctx: &mut ViewContext<Self>,
+    ) {
+        self.window_id = new_window_id;
     }
 }
 

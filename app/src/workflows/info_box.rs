@@ -439,7 +439,7 @@ impl WorkflowsMoreInfoView {
             .with_child(
                 Container::new(
                     Text::new_inline(
-                        "Command edited.",
+                        crate::t_static!("workflow-command-edited"),
                         appearance.ui_font_family(),
                         appearance.monospace_font_size(),
                     )
@@ -504,7 +504,7 @@ impl WorkflowsMoreInfoView {
                     1.,
                     Container::new(
                         Text::new_inline(
-                            "to cycle parameters",
+                            crate::t_static!("workflow-cycle-parameters"),
                             appearance.ui_font_family(),
                             appearance.monospace_font_size(),
                         )

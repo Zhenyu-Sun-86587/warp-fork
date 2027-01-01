@@ -13,7 +13,9 @@ use super::font_handle::FontHandle;
 use super::{FontFamily, LoadedSystemFonts, TextLayoutSystem, ValidateFontSupportsEn};
 use crate::fonts::FontId;
 
-const EN_US_LOCALE: &str = "en-US";
+fn current_fallback_locale() -> String {
+    crate::current_ui_locale()
+}
 
 /// Windows symbol fonts that are used to render window control icons. We specifically do not do any
 /// validation of these fonts (i.e. to check if the font contains english characters).
@@ -163,8 +165,8 @@ impl TextLayoutSystem {
             anyhow::anyhow!("Unable to load typeface from font_kit Handle: {err:?}")
         })?;
 
-        let fallback_result =
-            loaded_font.get_fallbacks(character.to_string().as_str(), EN_US_LOCALE);
+        let locale = current_fallback_locale();
+        let fallback_result = loaded_font.get_fallbacks(character.to_string().as_str(), &locale);
 
         // Convert each font-kit fallback `Font` into a UI framework `FontHandle` and load it into
         // fontdb. We deliberately avoid `font_kit::Font::handle()` here: its default impl reads

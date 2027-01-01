@@ -228,7 +228,7 @@ impl UsagePopoverView {
         let theme = appearance.theme();
         let background = theme.surface_2();
         let title = Text::new(
-            "Conversation".to_string(),
+            crate::t_static!("workspace-conversation-list-fallback-title").to_string(),
             appearance.ui_font_family(),
             appearance.ui_font_size() + 4.,
         )
@@ -254,10 +254,14 @@ impl UsagePopoverView {
         let font_family = appearance.ui_font_family();
         let font_size = appearance.ui_font_size();
         let link = Hoverable::new(self.view_account_usage_mouse_state.clone(), move |_state| {
-            Text::new("View account usage".to_string(), font_family, font_size)
-                .with_color(link_color)
-                .with_selectable(false)
-                .finish()
+            Text::new(
+                crate::t!("audit-auto-2b1cb5541ddf").to_string(),
+                font_family,
+                font_size,
+            )
+            .with_color(link_color)
+            .with_selectable(false)
+            .finish()
         })
         .with_cursor(Cursor::PointingHand)
         .on_click(|ctx, _, _| {
@@ -494,7 +498,7 @@ impl UsagePopoverView {
             space_between_row()
                 .with_child(
                     Text::new(
-                        "All models".to_string(),
+                        crate::t!("audit-auto-473186e45fd7").to_string(),
                         appearance.ui_font_family(),
                         font_size,
                     )
@@ -585,7 +589,7 @@ impl UsagePopoverView {
         if let Some(badge) = badge {
             label_row.add_child(
                 Text::new(
-                    format!(" ({badge})"),
+                    crate::tf!("audit-auto-e38d7fca2fe3", badge),
                     appearance.ui_font_family(),
                     font_size,
                 )
@@ -657,7 +661,7 @@ impl UsagePopoverView {
                     appearance,
                 ),
                 None => Text::new(
-                    "No detailed breakdown available".to_string(),
+                    crate::t!("audit-auto-3902a7e928f1").to_string(),
                     appearance.ui_font_family(),
                     font_size,
                 )
@@ -1786,7 +1790,7 @@ fn render_diffs_row(
     space_between_row()
         .with_child(
             Text::new(
-                "Diffs applied".to_string(),
+                crate::t_static!("ai-usage-diffs-applied").to_string(),
                 appearance.ui_font_family(),
                 font_size,
             )
@@ -1798,7 +1802,7 @@ fn render_diffs_row(
                 .with_cross_axis_alignment(CrossAxisAlignment::Center)
                 .with_child(
                     Text::new(
-                        format!("+{lines_added}"),
+                        crate::tf!("audit-auto-af7f4a81903c", lines_added),
                         appearance.ui_font_family(),
                         font_size,
                     )
@@ -1808,7 +1812,7 @@ fn render_diffs_row(
                 .with_child(
                     Container::new(
                         Text::new(
-                            format!("-{lines_removed}"),
+                            crate::tf!("audit-auto-09b056bdaa13", lines_removed),
                             appearance.ui_font_family(),
                             font_size,
                         )

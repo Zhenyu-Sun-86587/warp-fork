@@ -76,18 +76,6 @@ use crate::workspaces::workspace::{
 };
 
 const HEADER_FONT_SIZE: f32 = 16.;
-const OVERAGE_USAGE_LINK_TEXT: &str = "View details on overage usage";
-const OVERAGE_TOGGLE_ADMIN_HEADER: &str = "Enable premium model usage overages";
-const OVERAGE_TOGGLE_USER_HEADER_ENABLED: &str = "Premium model usage overages are enabled";
-const OVERAGE_TOGGLE_USER_HEADER_DISABLED: &str = "Premium model usage overages are not enabled";
-const OVERAGE_TOGGLE_DESCRIPTION: &str = "Continue using premium models beyond your plan's limits. Usage is charged in $20 increments up to your spending limit, with any remaining balance charged on your scheduled billing date.";
-const OVERAGE_TOGGLE_USER_DESCRIPTION: &str =
-    "Ask a team admin to enable overages for more AI usage.";
-
-const SORT_MENU_ITEM_DISPLAY_NAME_A_Z_LABEL: &str = "A to Z";
-const SORT_MENU_ITEM_DISPLAY_NAME_Z_A_LABEL: &str = "Z to A";
-const SORT_MENU_ITEM_REQUEST_USAGE_ASCENDING_LABEL: &str = "Usage ascending";
-const SORT_MENU_ITEM_REQUEST_USAGE_DESCENDING_LABEL: &str = "Usage descending";
 
 const AUTO_RELOAD_EXCEED_LIMIT_WARNING_STRING: &str = "Auto reload is disabled, as the next reload would exceed your monthly spend limit. Increase your limit to use auto reload.";
 const AUTO_RELOAD_DELINQUENT_WARNING_STRING: &str =
@@ -95,9 +83,6 @@ const AUTO_RELOAD_DELINQUENT_WARNING_STRING: &str =
 const AUTO_RELOAD_USAGE_DELINQUENT_WARNING_STRING: &str =
     "Restricted due to billing issue. Update your payment method to purchase usage.";
 const RESTRICTED_BILLING_USAGE_WARNING_STRING: &str = "Auto reload is disabled due to recent failed reload. Please update your payment method and try again.";
-
-const OVERVIEW_TAB_TEXT: &str = "Overview";
-const USAGE_HISTORY_TAB_TEXT: &str = "Usage History";
 
 const ENTERPRISE_USAGE_CALLOUT_HEADER: &str = "Usage reporting is currently limited";
 const ENTERPRISE_USAGE_CALLOUT_BODY_ADMIN_PREFIX: &str = "Enterprise credit usage isn't fully available in this view yet. For the most accurate spend tracking, ";
@@ -113,7 +98,7 @@ const ADDITIONAL_ADDON_USAGE_DESCRIPTION_FOR_TEAM: &str =
 
 // Cloud agent trial widget constants.
 const AMBIENT_AGENT_TRIAL_TITLE: &str = "Cloud agent trial";
-/// The threshold below which we only show the "Buy more" button (not "New agent").
+/// The threshold below which we only show the crate::t!("settings-billing-buy-more") button (not "New agent").
 use crate::ai::request_usage_model::AMBIENT_AGENT_TRIAL_CREDIT_THRESHOLD;
 
 pub fn create_discount_badge(discount: u32, appearance: &Appearance) -> Box<dyn Element> {
@@ -192,17 +177,17 @@ pub enum BillingUsageTab {
 }
 impl BillingUsageTab {
     pub fn get_tab_from_label(label: &str) -> Self {
-        match label {
-            OVERVIEW_TAB_TEXT => BillingUsageTab::Overview,
-            USAGE_HISTORY_TAB_TEXT => BillingUsageTab::UsageHistory,
-            _ => BillingUsageTab::Overview,
+        if label == crate::t!("billing-tab-usage-history") {
+            BillingUsageTab::UsageHistory
+        } else {
+            BillingUsageTab::Overview
         }
     }
 
-    pub fn label(&self) -> &str {
+    pub fn label(&self) -> String {
         match self {
-            BillingUsageTab::Overview => OVERVIEW_TAB_TEXT,
-            BillingUsageTab::UsageHistory => USAGE_HISTORY_TAB_TEXT,
+            BillingUsageTab::Overview => crate::t!("billing-tab-overview"),
+            BillingUsageTab::UsageHistory => crate::t!("billing-tab-usage-history"),
         }
     }
 }
@@ -419,7 +404,7 @@ impl BillingAndUsagePageView {
         });
 
         let load_more_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Load more", SecondaryTheme).on_click(|ctx| {
+            ActionButton::new(crate::t!("billing-load-more"), SecondaryTheme).on_click(|ctx| {
                 ctx.dispatch_typed_action(BillingAndUsagePageAction::RenderMoreUsageEntries);
             })
         });
@@ -523,11 +508,8 @@ impl BillingAndUsagePageView {
                 ctx.notify();
             }
             UserWorkspacesEvent::UpdateWorkspaceSettingsRejected(_err) => {
-                self.show_toast(
-                    "Failed to update workspace settings",
-                    ToastFlavor::Error,
-                    ctx,
-                );
+                let message = crate::t!("settings-billing-update-workspace-failed");
+                self.show_toast(&message, ToastFlavor::Error, ctx);
                 self.usage_based_pricing_toggle_override = None;
                 self.usage_based_pricing_toggle_loading = false;
             }
@@ -537,10 +519,10 @@ impl BillingAndUsagePageView {
             UserWorkspacesEvent::PurchaseAddonCreditsSuccess => {
                 self.purchase_addon_credits_loading = false;
                 let message = match usage_display_unit(ctx) {
-                    UsageDisplayUnit::Credits => "Successfully purchased add-on credits",
-                    UsageDisplayUnit::Dollars => "Successfully purchased usage",
+                    UsageDisplayUnit::Credits => crate::t!("settings-billing-purchase-success"),
+                    UsageDisplayUnit::Dollars => "Successfully purchased usage".to_owned(),
                 };
-                self.show_toast(message, ToastFlavor::Success, ctx);
+                self.show_toast(&message, ToastFlavor::Success, ctx);
                 AIRequestUsageModel::handle(ctx).update(ctx, |ai_request_usage_model, ctx| {
                     ai_request_usage_model.refresh_request_usage_async(ctx)
                 });
@@ -848,7 +830,7 @@ impl Entity for BillingAndUsagePageView {
 
 impl View for BillingAndUsagePageView {
     fn ui_name() -> &'static str {
-        "Billing and usage"
+        crate::t_static!("settings-billing-title")
     }
 
     fn render(&self, app: &AppContext) -> Box<dyn Element> {
@@ -942,22 +924,22 @@ impl TypedActionView for BillingAndUsagePageView {
                 // Build four menu items with checkmark for selected state
                 let sort_options = [
                     (
-                        SORT_MENU_ITEM_DISPLAY_NAME_A_Z_LABEL,
+                        crate::t!("billing-sort-a-to-z"),
                         SortKey::DisplayName,
                         SortOrder::Asc,
                     ),
                     (
-                        SORT_MENU_ITEM_DISPLAY_NAME_Z_A_LABEL,
+                        crate::t!("billing-sort-z-to-a"),
                         SortKey::DisplayName,
                         SortOrder::Desc,
                     ),
                     (
-                        SORT_MENU_ITEM_REQUEST_USAGE_ASCENDING_LABEL,
+                        crate::t!("billing-sort-usage-ascending"),
                         SortKey::Requests,
                         SortOrder::Asc,
                     ),
                     (
-                        SORT_MENU_ITEM_REQUEST_USAGE_DESCENDING_LABEL,
+                        crate::t!("billing-sort-usage-descending"),
                         SortKey::Requests,
                         SortOrder::Desc,
                     ),
@@ -971,12 +953,11 @@ impl TypedActionView for BillingAndUsagePageView {
                             (Some(k), o) if k == *key && o == *order
                         );
 
-                        let mut menu_item = MenuItemFields::new(*label).with_on_select_action(
-                            BillingAndUsagePageAction::ChangeUsageSort {
+                        let mut menu_item = MenuItemFields::new(label.clone())
+                            .with_on_select_action(BillingAndUsagePageAction::ChangeUsageSort {
                                 key: *key,
                                 order: *order,
-                            },
-                        );
+                            });
 
                         menu_item = if is_selected {
                             menu_item.with_icon(Icon::Check)
@@ -1338,7 +1319,9 @@ impl BillingAndUsagePageView {
                     ButtonVariant::Secondary,
                     self.ambient_trial_new_agent_button.clone(),
                 )
-                .with_text_label("New agent".to_string())
+                .with_text_label(
+                    crate::t_static!("terminal-pane-new-cloud-agent-title").to_string(),
+                )
                 .with_style(UiComponentStyles {
                     font_color: Some(bg),
                     background: Some(fg.into()),
@@ -1364,7 +1347,7 @@ impl BillingAndUsagePageView {
             );
         }
 
-        // Only show "Buy more" button for users not on a paid plan.
+        // Only show crate::t!("settings-billing-buy-more") button for users not on a paid plan.
         let is_on_paid_plan = UserWorkspaces::as_ref(app)
             .current_workspace_billing_metadata()
             .is_some_and(BillingMetadata::is_user_on_paid_plan);
@@ -1375,7 +1358,7 @@ impl BillingAndUsagePageView {
                     ButtonVariant::Secondary,
                     self.ambient_trial_buy_more_button.clone(),
                 )
-                .with_text_label("Buy more".to_string())
+                .with_text_label(crate::t!("billing-buy-more"))
                 .with_style(UiComponentStyles {
                     background: Some(bg.into()),
                     font_size: Some(14.),
@@ -1461,16 +1444,19 @@ impl BillingAndUsagePageView {
         let enabled_and_not_delinquent = enabled && !is_delinquent;
 
         let (header_text, description_text) = if has_admin_permissions {
-            (OVERAGE_TOGGLE_ADMIN_HEADER, OVERAGE_TOGGLE_DESCRIPTION)
+            (
+                crate::t!("billing-overage-admin-header"),
+                crate::t!("billing-overage-description"),
+            )
         } else if enabled {
             (
-                OVERAGE_TOGGLE_USER_HEADER_ENABLED,
-                OVERAGE_TOGGLE_DESCRIPTION,
+                crate::t!("billing-overage-user-enabled"),
+                crate::t!("billing-overage-description"),
             )
         } else {
             (
-                OVERAGE_TOGGLE_USER_HEADER_DISABLED,
-                OVERAGE_TOGGLE_USER_DESCRIPTION,
+                crate::t!("billing-overage-user-disabled"),
+                crate::t!("billing-overage-user-description"),
             )
         };
 
@@ -1582,7 +1568,7 @@ impl BillingAndUsagePageView {
         );
 
         let label = Text::new_inline(
-            "Monthly overage spending limit",
+            crate::t!("audit-auto-b69791235d0e"),
             appearance.ui_font_family(),
             12.,
         )
@@ -1651,7 +1637,7 @@ impl BillingAndUsagePageView {
                 appearance
                     .ui_builder()
                     .link(
-                        OVERAGE_USAGE_LINK_TEXT.to_string(),
+                        crate::t!("billing-overage-details").to_string(),
                         None,
                         Some(Box::new(move |ctx| {
                             ctx.dispatch_typed_action(
@@ -2039,7 +2025,10 @@ impl BillingAndUsagePageView {
         let monthly_spend_row = Flex::row()
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_children([
-                ui_builder.span("Monthly spend limit").build().finish(),
+                ui_builder
+                    .span(crate::t!("audit-auto-83d994cf9739"))
+                    .build()
+                    .finish(),
                 Shrinkable::new(1., Align::new(info_icon).left().finish()).finish(),
                 icon_button(
                     appearance,
@@ -2068,10 +2057,13 @@ impl BillingAndUsagePageView {
                 let cost_cents = bonus_grants.cents_spent;
                 let cost_dollars = cost_cents as f64 / 100.0;
 
-                let label =
-                    Text::new_inline("Purchased this month", appearance.ui_font_family(), 12.)
-                        .with_color(appearance.theme().active_ui_text_color().into())
-                        .finish();
+                let label = Text::new_inline(
+                    crate::t!("settings-billing-purchased-this-month"),
+                    appearance.ui_font_family(),
+                    12.,
+                )
+                .with_color(appearance.theme().active_ui_text_color().into())
+                .finish();
 
                 let mut right_side =
                     Flex::row().with_cross_axis_alignment(CrossAxisAlignment::Center);
@@ -2097,7 +2089,7 @@ impl BillingAndUsagePageView {
                 }
                 right_side.add_child(
                     Text::new_inline(
-                        format!("${cost_dollars:.2}"),
+                        crate::tf!("audit-auto-d128afe8587f", format!("{cost_dollars:.2}")),
                         appearance.ui_font_family(),
                         12.,
                     )
@@ -2139,7 +2131,7 @@ impl BillingAndUsagePageView {
         let auto_reload_amount = selected_option
             .map(|option| PackAmount::of(option, unit).label())
             .filter(|_| auto_reload_enabled)
-            .unwrap_or_else(|| "your selected package".to_string());
+            .unwrap_or_else(|| crate::t!("audit-auto-5fbc077686c1").to_string());
         let auto_reload_description = match unit {
             UsageDisplayUnit::Credits => format!(
                 "When enabled, auto reload will automatically purchase {auto_reload_amount} when \
@@ -2176,7 +2168,7 @@ impl BillingAndUsagePageView {
         };
 
         let auto_reload_switch = Container::new(render_body_item::<BillingAndUsagePageAction>(
-            "Auto reload".into(),
+            crate::t!("billing-auto-reload"),
             None,
             Default::default(),
             Default::default(),
@@ -2219,7 +2211,7 @@ impl BillingAndUsagePageView {
                 let price_dollars = option.price_usd_cents_with_premium(premium_bps) as f64 / 100.0;
                 let rendered_price = Container::new(
                     Text::new_inline(
-                        format!("${price_dollars:.2}"),
+                        crate::tf!("audit-auto-bd229eb4a767", format!("{price_dollars:.2}")),
                         appearance.ui_font_family(),
                         16.,
                     )
@@ -2346,7 +2338,10 @@ impl BillingAndUsagePageView {
                 .finish();
 
             let mut card_content_lower_children = vec![
-                ui_builder.span("One-time purchase").build().finish(),
+                ui_builder
+                    .span(crate::t!("settings-billing-one-time-purchase"))
+                    .build()
+                    .finish(),
                 buy_row.finish(),
             ];
 
@@ -2452,9 +2447,13 @@ impl BillingAndUsagePageView {
 
         let mut left_side_component =
             Flex::row().with_cross_axis_alignment(CrossAxisAlignment::Center);
-        let label = Text::new_inline("Total overages", appearance.ui_font_family(), 12.)
-            .with_color(appearance.theme().active_ui_text_color().into())
-            .finish();
+        let label = Text::new_inline(
+            crate::t!("audit-auto-4d07cab6c239"),
+            appearance.ui_font_family(),
+            12.,
+        )
+        .with_color(appearance.theme().active_ui_text_color().into())
+        .finish();
 
         left_side_component.add_child(Container::new(label).with_margin_right(8.).finish());
 
@@ -2637,9 +2636,9 @@ impl BillingAndUsagePageView {
             .finish()
         } else {
             let (header, unit) = if shows_dollars(divisor, usage_cents) {
-                ("Usage", "usage")
+                (crate::t!("settings-billing-usage"), "usage")
             } else {
-                ("Credits", "credits")
+                (crate::t!("settings-ai-credits-label"), "credits")
             };
             let description =
                 format!("This is the {refresh_duration} limit of AI {unit} for your account.");
@@ -2732,7 +2731,7 @@ impl BillingAndUsagePageView {
 
         let tab_selector = tab_selector::render_tab_selector(
             tabs,
-            self.selected_tab.label(),
+            &self.selected_tab.label(),
             // On click, set clicked tab as selected
             |label, ctx| {
                 ctx.dispatch_typed_action(BillingAndUsagePageAction::SelectTab(
@@ -2783,12 +2782,16 @@ impl BillingAndUsagePageView {
             .with_main_axis_alignment(MainAxisAlignment::Center)
             .with_child(
                 Container::new(
-                    Text::new_inline("Last 30 days".to_string(), appearance.ui_font_family(), 14.)
-                        .with_color(internal_colors::text_sub(
-                            appearance.theme(),
-                            appearance.theme().surface_1(),
-                        ))
-                        .finish(),
+                    Text::new_inline(
+                        crate::t!("settings-billing-last-30-days").to_string(),
+                        appearance.ui_font_family(),
+                        14.,
+                    )
+                    .with_color(internal_colors::text_sub(
+                        appearance.theme(),
+                        appearance.theme().surface_1(),
+                    ))
+                    .finish(),
                 )
                 .with_vertical_margin(12.)
                 .finish(),
@@ -2896,19 +2899,23 @@ impl BillingAndUsagePageView {
                 )
                 .with_child(
                     Container::new(
-                        Text::new("No usage history", appearance.ui_font_family(), 14.)
-                            .with_color(internal_colors::text_sub(
-                                appearance.theme(),
-                                appearance.theme().surface_1(),
-                            ))
-                            .finish(),
+                        Text::new(
+                            crate::t!("billing-no-usage-history"),
+                            appearance.ui_font_family(),
+                            14.,
+                        )
+                        .with_color(internal_colors::text_sub(
+                            appearance.theme(),
+                            appearance.theme().surface_1(),
+                        ))
+                        .finish(),
                     )
                     .with_margin_bottom(4.)
                     .finish(),
                 )
                 .with_child(
                     Text::new(
-                        "Kick off an agent task to view usage history here.",
+                        crate::t!("audit-auto-70e528e19a6a"),
                         appearance.ui_font_family(),
                         14.,
                     )
@@ -3056,10 +3063,14 @@ impl BillingAndUsagePageView {
                 .with_main_axis_alignment(MainAxisAlignment::SpaceBetween)
                 .with_cross_axis_alignment(CrossAxisAlignment::Center)
                 .with_child(
-                    Text::new_inline("Balance", appearance.ui_font_family(), HEADER_FONT_SIZE)
-                        .with_style(Properties::default().weight(Weight::Bold))
-                        .with_color(appearance.theme().active_ui_text_color().into())
-                        .finish(),
+                    Text::new_inline(
+                        crate::t!("settings-billing-balance"),
+                        appearance.ui_font_family(),
+                        HEADER_FONT_SIZE,
+                    )
+                    .with_style(Properties::default().weight(Weight::Bold))
+                    .with_color(appearance.theme().active_ui_text_color().into())
+                    .finish(),
                 )
                 .with_child(
                     icon_button(
@@ -3096,7 +3107,10 @@ impl BillingAndUsagePageView {
             .with_child(
                 appearance
                     .ui_builder()
-                    .paragraph(format!("Resets {formatted_next_refresh_time}"))
+                    .paragraph(crate::t!(
+                        "audit-auto-5d8d7cea75be",
+                        formatted_next_refresh_time = formatted_next_refresh_time
+                    ))
                     .with_style(UiComponentStyles {
                         font_color: Some(internal_colors::text_sub(
                             appearance.theme(),
@@ -3236,7 +3250,7 @@ impl BillingAndUsagePageView {
             if workspace_is_delinquent_due_to_payment_issue {
                 usage.add_child(
                     Text::new(
-                        "Restricted due to billing issue. Contact your team admin to resolve it.",
+                        crate::t!("audit-auto-00ff4d1f476a"),
                         appearance.ui_font_family(),
                         12.,
                     )
@@ -3255,7 +3269,7 @@ impl BillingAndUsagePageView {
                 .with_child(
                     build_sub_header(
                         appearance,
-                        "Usage",
+                        crate::t!("settings-billing-usage"),
                         Some(
                             appearance
                                 .theme()
@@ -3441,7 +3455,7 @@ impl BillingAndUsagePageView {
                 if has_admin_permissions {
                     vec![
                         FormattedTextFragment::hyperlink_action(
-                            "Manage billing",
+                            crate::t!("settings-billing-manage-billing"),
                             BillingAndUsagePageAction::GenerateStripeBillingPortalLink {
                                 team_uid: team.uid,
                             },
@@ -3489,7 +3503,7 @@ impl BillingAndUsagePageView {
                         let upgrade_text = match billing_metadata.customer_type {
                             CustomerType::Prosumer => "Upgrade to Turbo plan",
                             CustomerType::Turbo => "Upgrade to Lightspeed plan",
-                            _ => "Upgrade",
+                            _ => crate::t_static!("common-upgrade"),
                         };
                         vec![
                             FormattedTextFragment::hyperlink(upgrade_text, upgrade_url),
@@ -3522,7 +3536,7 @@ impl BillingAndUsagePageView {
             {
                 vec![
                     FormattedTextFragment::hyperlink(
-                        "Upgrade to Enterprise",
+                        crate::t!("settings-billing-cta-upgrade-enterprise"),
                         "mailto:sales@warp.dev",
                     ),
                     FormattedTextFragment::plain_text(" for custom limits and dedicated support."),
@@ -3713,7 +3727,7 @@ impl BillingAndUsagePageView {
                 self.anonymous_user_sign_up_button.clone(),
             )
             .with_style(button_styles)
-            .with_text_label("Sign up".to_owned())
+            .with_text_label(crate::t_static!("common-sign-up").to_owned())
             .build()
             .on_click(move |ctx, _, _| {
                 ctx.dispatch_typed_action(BillingAndUsagePageAction::SignupAnonymousUser);
@@ -3734,7 +3748,7 @@ impl BillingAndUsagePageView {
                     .with_text_and_icon_label(
                         TextAndIcon::new(
                             TextAndIconAlignment::IconFirst,
-                            "Compare plans",
+                            crate::t!("settings-billing-compare-plans"),
                             Icon::CoinsStacked.to_warpui_icon(appearance.theme().accent()),
                             MainAxisSize::Min,
                             MainAxisAlignment::Center,
@@ -3773,10 +3787,14 @@ impl BillingAndUsagePageView {
     }
 
     fn render_plan_header_text(&self, appearance: &Appearance) -> Box<dyn Element> {
-        Text::new_inline("Plan", appearance.ui_font_family(), HEADER_FONT_SIZE)
-            .with_style(Properties::default().weight(Weight::Bold))
-            .with_color(appearance.theme().active_ui_text_color().into())
-            .finish()
+        Text::new_inline(
+            crate::t!("settings-billing-plan"),
+            appearance.ui_font_family(),
+            HEADER_FONT_SIZE,
+        )
+        .with_style(Properties::default().weight(Weight::Bold))
+        .with_color(appearance.theme().active_ui_text_color().into())
+        .finish()
     }
 
     fn render_team_admin_actions(
@@ -3796,7 +3814,7 @@ impl BillingAndUsagePageView {
                 .with_text_and_icon_label(
                     TextAndIcon::new(
                         TextAndIconAlignment::IconFirst,
-                        "Manage billing",
+                        crate::t!("settings-billing-manage-billing"),
                         Icon::CoinsStacked.to_warpui_icon(appearance.theme().accent()),
                         MainAxisSize::Min,
                         MainAxisAlignment::Center,
@@ -3854,7 +3872,7 @@ impl BillingAndUsagePageView {
                 .with_text_and_icon_label(
                     TextAndIcon::new(
                         TextAndIconAlignment::IconFirst,
-                        "Open admin panel",
+                        crate::t!("settings-billing-open-admin-panel"),
                         Icon::Users.to_warpui_icon(appearance.theme().accent()),
                         MainAxisSize::Min,
                         MainAxisAlignment::Center,
@@ -3887,7 +3905,7 @@ impl BillingAndUsagePageView {
                 .with_text_and_icon_label(
                     TextAndIcon::new(
                         TextAndIconAlignment::IconFirst,
-                        "Compare plans",
+                        crate::t!("settings-billing-compare-plans"),
                         Icon::CoinsStacked.to_warpui_icon(appearance.theme().accent()),
                         MainAxisSize::Min,
                         MainAxisAlignment::Center,

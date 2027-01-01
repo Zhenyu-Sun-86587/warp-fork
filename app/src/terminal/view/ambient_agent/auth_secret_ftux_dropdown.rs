@@ -528,8 +528,7 @@ impl AuthSecretFtuxDropdown {
         let theme = appearance.theme();
         let color = internal_colors::text_sub(theme, theme.surface_1());
         Text::new_inline(
-            "No secrets found. Save to use this value directly or click the key to add a secret."
-                .to_string(),
+            crate::t!("audit-auto-9ad98403c1a1").to_string(),
             appearance.ui_font_family(),
             HELPER_FONT_SIZE,
         )

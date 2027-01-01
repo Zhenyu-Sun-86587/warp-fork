@@ -644,7 +644,7 @@ fn render_reference_entry(
             } else {
                 // Show loading indicator when line_content is None
                 Text::new_inline(
-                    "Loading...",
+                    crate::t_static!("settings-referrals-loading"),
                     appearance.monospace_font_family(),
                     appearance.monospace_font_size(),
                 )

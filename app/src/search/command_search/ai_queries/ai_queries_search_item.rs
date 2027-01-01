@@ -151,8 +151,8 @@ impl SearchItem for AIQuerySearchResultItem {
         details_column.add_child(
             Container::new(
                 ui_builder
-                    .paragraph(format!(
-                        "Ran {}",
+                    .paragraph(crate::tf!(
+                        "audit-auto-6f602e779287",
                         format_approx_duration_from_now(self.start_time)
                     ))
                     .build()

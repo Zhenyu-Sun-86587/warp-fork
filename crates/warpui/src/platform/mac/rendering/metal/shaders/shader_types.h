@@ -49,4 +49,50 @@ typedef struct {
   int is_emoji;
 } PerGlyphUniforms;
 
+typedef struct {
+  vector_float2 origin;
+  vector_float2 size;
+  float corner_radius_top_left;
+  float corner_radius_top_right;
+  float corner_radius_bottom_left;
+  float corner_radius_bottom_right;
+  vector_float4 tint_color;
+  float refraction_width;
+  float refraction_strength;
+  float specular_intensity;
+  float is_dark;
+  vector_float2 roi_origin;
+  vector_float2 backdrop_inv_size;
+  vector_float2 backdrop_uv_min;
+  vector_float2 backdrop_uv_max;
+  vector_float2 blur_uv_scale;
+  vector_float2 blur_uv_min;
+  vector_float2 blur_uv_max;
+  vector_float2 _padding;
+} PerGlassRectUniforms;
+
+typedef struct {
+  vector_float2 origin;
+  vector_float2 size;
+  float corner_radius_top_left;
+  float corner_radius_top_right;
+  float corner_radius_bottom_left;
+  float corner_radius_bottom_right;
+  vector_float4 highlight_color;
+  vector_float4 outer_hairline_color;
+  float rim_width;
+  float intensity;
+  float corner_boost;
+  float hairline_width;
+} PerSpecularRimUniforms;
+
+typedef struct {
+  vector_float2 texel_size;
+  vector_float2 uv_scale;
+  vector_float2 uv_min;
+  vector_float2 uv_max;
+  float offset;
+  float _padding;
+} BlurUniforms;
+
 #endif // shader_types_h

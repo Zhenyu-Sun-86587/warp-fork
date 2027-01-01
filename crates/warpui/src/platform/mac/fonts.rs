@@ -449,11 +449,12 @@ impl FontDB {
 
                 // Make sure we've loaded fallback fonts for the selected font.
                 if !self.fallback_fonts.contains_key(&font_id) {
+                    let locale = crate::current_ui_locale();
                     self.fallback_fonts.insert(
                         font_id,
                         Arc::new(self.cascade_list_for_languages(
                             &self.font(font_id).native_font(),
-                            &["en"],
+                            &[locale.as_str(), "en"],
                         )),
                     );
                 }

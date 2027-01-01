@@ -137,8 +137,8 @@ impl BlockType {
         match self {
             BlockType::Text => "Text",
             BlockType::Header(size) => size.label(),
-            BlockType::RunnableCommand => "Command",
-            BlockType::UnorderedList => "Bulleted list",
+            BlockType::RunnableCommand => crate::t_static!("settings-keybindings-command-column"),
+            BlockType::UnorderedList => crate::t_static!("notebook-block-bulleted-list"),
             BlockType::OrderedList => "Numbered list",
             BlockType::Code => "Code",
             BlockType::TaskList => "To-do list",

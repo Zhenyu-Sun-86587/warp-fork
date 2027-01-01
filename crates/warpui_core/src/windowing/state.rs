@@ -99,6 +99,10 @@ impl WindowManager {
         self.platform.set_window_alpha(window_id, alpha)
     }
 
+    pub fn set_all_windows_liquid_glass(&self, config: platform::WindowLiquidGlassConfig) {
+        self.platform.set_all_windows_liquid_glass(config)
+    }
+
     pub fn cancel_synthetic_drag(&self, window_id: WindowId) {
         self.platform.cancel_synthetic_drag(window_id)
     }
@@ -201,19 +205,33 @@ impl WindowManager {
         CornerRadius::with_all(Radius::Pixels(radius))
     }
 
+    /// Returns the outer corner radius of the given window in logical points (0 when fullscreen).
+    pub fn window_corner_radius_px(&self, window_id: WindowId) -> f32 {
+        let Some(window) = self.platform_window(window_id) else {
+            return if self.is_tiling_window_manager() || cfg!(windows) {
+                0.
+            } else {
+                8.
+            };
+        };
+        if window.is_fullscreen() {
+            return 0.;
+        }
+        if let Some(native_radius) = window.native_window_corner_radius() {
+            return native_radius;
+        }
+        if self.is_tiling_window_manager() || cfg!(windows) {
+            0.
+        } else {
+            8.
+        }
+    }
+
     /// Like [`Self::window_corner_radius`], but square when the given window is fullscreen: a
     /// fullscreen window occupies the entire screen, and rounding its corners leaves transparent
     /// notches at the screen corners that square content behind can poke through.
     pub fn window_corner_radius_for_window(&self, window_id: WindowId) -> CornerRadius {
-        let is_fullscreen = self
-            .platform_window(window_id)
-            .map(|window| window.fullscreen_state() == FullscreenState::Fullscreen)
-            .unwrap_or(false);
-        if is_fullscreen {
-            CornerRadius::with_all(Radius::Pixels(0.))
-        } else {
-            self.window_corner_radius()
-        }
+        CornerRadius::with_all(Radius::Pixels(self.window_corner_radius_px(window_id)))
     }
 
     pub(crate) fn open_window(

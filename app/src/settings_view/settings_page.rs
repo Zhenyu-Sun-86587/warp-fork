@@ -409,7 +409,7 @@ pub fn render_cta_line<A: Action + Clone>(
     FormattedTextElement::new(
         FormattedText::new([FormattedTextLine::Line(vec![
             FormattedTextFragment::hyperlink_action(link_text, action),
-            FormattedTextFragment::plain_text(format!(" {trailing_copy}")),
+            FormattedTextFragment::plain_text(crate::tf!("audit-auto-fa50726e4dbd", trailing_copy)),
         ])]),
         font_size,
         appearance.ui_font_family(),
@@ -2205,5 +2205,5 @@ pub(super) fn build_reset_button(
             font_size: Some(appearance.ui_font_size() * 0.8),
             ..Default::default()
         })
-        .with_text_label("Reset to default".to_owned())
+        .with_text_label(crate::t_static!("settings-appearance-font-reset-default").to_owned())
 }

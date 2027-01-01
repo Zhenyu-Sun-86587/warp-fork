@@ -67,20 +67,14 @@ impl ZeroStatePromptSuggestionType {
     /// Constant for the number of zero-state prompt suggestion types.
     pub const COUNT: usize = 5;
 
-    pub fn query(&self) -> &'static str {
+    pub fn query(&self) -> String {
         match self {
-            Self::Explain => "Explain this to me.",
-            Self::Fix => "Help me fix this.",
-            Self::Install => {
-                "Help me install a binary/dependency. What information do I need to provide to you to do this?"
-            }
-            Self::Code => {
-                "Help me write some code. What information do I need to provide to you to do this?"
-            }
-            Self::Deploy => {
-                "Help me deploy my project. What information do I need to provide to you to do this?"
-            }
-            Self::SomethingElse => "Something else?",
+            Self::Explain => crate::t!("terminal-prompt-suggestion-explain"),
+            Self::Fix => crate::t!("terminal-prompt-suggestion-fix"),
+            Self::Install => crate::t!("terminal-prompt-suggestion-install"),
+            Self::Code => crate::t!("terminal-prompt-suggestion-code"),
+            Self::Deploy => crate::t!("terminal-prompt-suggestion-deploy"),
+            Self::SomethingElse => crate::t!("terminal-prompt-suggestion-other"),
         }
     }
 

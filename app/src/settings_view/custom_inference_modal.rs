@@ -131,7 +131,10 @@ impl CustomEndpointModal {
                 ..Default::default()
             };
             let mut editor = EditorView::single_line(options, ctx);
-            editor.set_placeholder_text("e.g., Zach's external models", ctx);
+            editor.set_placeholder_text(
+                crate::t_static!("settings-custom-endpoint-name-placeholder"),
+                ctx,
+            );
             if let Some(ep) = endpoint {
                 editor.set_buffer_text(&ep.name, ctx);
             }
@@ -151,7 +154,10 @@ impl CustomEndpointModal {
                 ..Default::default()
             };
             let mut editor = EditorView::single_line(options, ctx);
-            editor.set_placeholder_text("Please include 'https://'", ctx);
+            editor.set_placeholder_text(
+                crate::t_static!("settings-custom-endpoint-url-placeholder"),
+                ctx,
+            );
             if let Some(ep) = endpoint {
                 editor.set_buffer_text(&ep.url, ctx);
             }
@@ -172,7 +178,10 @@ impl CustomEndpointModal {
                 ..Default::default()
             };
             let mut editor = EditorView::single_line(options, ctx);
-            editor.set_placeholder_text("e.g., sk-...", ctx);
+            editor.set_placeholder_text(
+                crate::t_static!("settings-custom-endpoint-api-key-placeholder"),
+                ctx,
+            );
             if let Some(ep) = endpoint {
                 editor.set_buffer_text(&ep.api_key, ctx);
             }
@@ -259,11 +268,14 @@ impl CustomEndpointModal {
             });
         }
         let remove_endpoint_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Remove", DangerSecondaryTheme)
-                .with_icon(Icon::Trash)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(CustomEndpointModalAction::RemoveEndpoint);
-                })
+            ActionButton::new(
+                crate::t_static!("settings-custom-endpoint-remove"),
+                DangerSecondaryTheme,
+            )
+            .with_icon(Icon::Trash)
+            .on_click(|ctx| {
+                ctx.dispatch_typed_action(CustomEndpointModalAction::RemoveEndpoint);
+            })
         });
 
         Self {
@@ -304,7 +316,10 @@ impl CustomEndpointModal {
                 ..Default::default()
             };
             let mut editor = EditorView::single_line(options, ctx);
-            editor.set_placeholder_text("e.g., GLM-5-FP8", ctx);
+            editor.set_placeholder_text(
+                crate::t_static!("settings-custom-endpoint-model-name-placeholder"),
+                ctx,
+            );
             if let Some(n) = name {
                 editor.set_buffer_text(n, ctx);
             }
@@ -324,7 +339,10 @@ impl CustomEndpointModal {
                 ..Default::default()
             };
             let mut editor = EditorView::single_line(options, ctx);
-            editor.set_placeholder_text("e.g., GLM-5", ctx);
+            editor.set_placeholder_text(
+                crate::t_static!("settings-custom-endpoint-model-alias-placeholder"),
+                ctx,
+            );
             if let Some(a) = alias {
                 editor.set_buffer_text(a, ctx);
             }
@@ -757,7 +775,7 @@ impl View for CustomEndpointModal {
         column.add_child(
             Container::new(
                 Text::new(
-                    "Provide your endpoint details below. You can add as many models from the endpoint as you'd like and can also provide aliases for the model picker in your input.",
+                    crate::t!("settings-custom-endpoint-description"),
                     appearance.ui_font_family(),
                     LABEL_FONT_SIZE,
                 )
@@ -770,9 +788,11 @@ impl View for CustomEndpointModal {
         );
         // Request/response protocol
         column.add_child(
-            Container::new(label("API schema"))
-                .with_margin_bottom(4.)
-                .finish(),
+            Container::new(label(crate::t_static!(
+                "settings-custom-endpoint-schema-label"
+            )))
+            .with_margin_bottom(4.)
+            .finish(),
         );
         column.add_child(
             Container::new(ChildView::new(&self.schema_dropdown).finish())
@@ -782,9 +802,11 @@ impl View for CustomEndpointModal {
 
         // Endpoint name
         column.add_child(
-            Container::new(label("Endpoint name"))
-                .with_margin_bottom(4.)
-                .finish(),
+            Container::new(label(crate::t_static!(
+                "settings-custom-endpoint-name-label"
+            )))
+            .with_margin_bottom(4.)
+            .finish(),
         );
         column.add_child(
             SavePosition::new(
@@ -805,9 +827,11 @@ impl View for CustomEndpointModal {
 
         // Endpoint URL
         column.add_child(
-            Container::new(label("Endpoint URL"))
-                .with_margin_bottom(4.)
-                .finish(),
+            Container::new(label(crate::t_static!(
+                "settings-custom-endpoint-url-label"
+            )))
+            .with_margin_bottom(4.)
+            .finish(),
         );
         let url_border_fill = if self.url_has_error {
             theme.ui_error_color().into()
@@ -835,9 +859,11 @@ impl View for CustomEndpointModal {
 
         // API key
         column.add_child(
-            Container::new(label("API key"))
-                .with_margin_bottom(4.)
-                .finish(),
+            Container::new(label(crate::t_static!(
+                "settings-custom-endpoint-api-key-label"
+            )))
+            .with_margin_bottom(4.)
+            .finish(),
         );
         column.add_child(
             SavePosition::new(
@@ -866,14 +892,18 @@ impl View for CustomEndpointModal {
                 Flex::row()
                     .with_spacing(MODEL_ROW_SPACING)
                     .with_child(
-                        ConstrainedBox::new(label("Model name"))
-                            .with_width(MODEL_INPUT_WIDTH)
-                            .finish(),
+                        ConstrainedBox::new(label(crate::t_static!(
+                            "settings-custom-endpoint-model-name-label"
+                        )))
+                        .with_width(MODEL_INPUT_WIDTH)
+                        .finish(),
                     )
                     .with_child(
-                        ConstrainedBox::new(label("Model alias (optional)"))
-                            .with_width(MODEL_INPUT_WIDTH)
-                            .finish(),
+                        ConstrainedBox::new(label(crate::t_static!(
+                            "settings-custom-endpoint-model-alias-label"
+                        )))
+                        .with_width(MODEL_INPUT_WIDTH)
+                        .finish(),
                     )
                     .finish(),
             );
@@ -960,7 +990,7 @@ impl View for CustomEndpointModal {
                 ButtonVariant::Secondary,
                 self.add_model_button_mouse_state.clone(),
             )
-            .with_text_label("+ Add model".to_string())
+            .with_text_label(crate::t!("settings-custom-endpoint-add-model"))
             .with_style(UiComponentStyles {
                 font_size: Some(14.),
                 padding: Some(Coords::uniform(6.).left(8.).right(8.)),
@@ -997,7 +1027,7 @@ impl View for CustomEndpointModal {
                     ButtonVariant::Secondary,
                     self.cancel_button_mouse_state.clone(),
                 )
-                .with_text_label("Cancel".to_string())
+                .with_text_label(crate::t!("settings-custom-endpoint-cancel"))
                 .with_style(button_style)
                 .build()
                 .on_click(move |ctx, _, _| {
@@ -1010,9 +1040,9 @@ impl View for CustomEndpointModal {
             .ui_builder()
             .button(ButtonVariant::Accent, self.save_button_mouse_state.clone())
             .with_text_label(if is_editing {
-                "Save".to_string()
+                crate::t!("settings-custom-endpoint-save")
             } else {
-                "Add endpoint".to_string()
+                crate::t!("settings-custom-endpoint-add-endpoint")
             })
             .with_style(button_style);
         if !is_valid {

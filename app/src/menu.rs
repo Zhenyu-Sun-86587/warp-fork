@@ -36,6 +36,8 @@ use warpui::{
 use crate::safe_triangle::SafeTriangle;
 use crate::ui_components::buttons::icon_button_with_color;
 use crate::util::time_format::format_approx_duration_from_now_sentence_case;
+use crate::window_settings::WindowSettings;
+use crate::workspace::util;
 
 pub const CHEVRON_RIGHT_ALIGN_SVG_PATH: &str = "bundled/svg/chevron-right-align.svg";
 
@@ -2837,10 +2839,13 @@ impl AnySubMenu {
         app: &AppContext,
     ) -> Box<dyn Element> {
         let appearance = Appearance::as_ref(app);
+        let theme = appearance.theme();
+        let overlay_glass =
+            util::macos_liquid_glass_overlay_backdrop(theme, WindowSettings::as_ref(app));
         let selected_row_index = self.selected_row_index;
         let selected_item_index = self.selected_item_index;
 
-        let background_color = appearance.theme().surface_2();
+        let background_color = theme.surface_2();
         let submenus = self.render_submenus(
             submenu_width,
             background_color,
@@ -2866,10 +2871,11 @@ impl AnySubMenu {
             .into_iter()
             .enumerate()
             .for_each(|(depth, submenu)| {
+                let radius_px = if overlay_glass.is_some() { 10. } else { 5. };
                 let corner_radius = if flatten_bottom_corners && depth == 0 {
-                    CornerRadius::with_top(Radius::Pixels(5.))
+                    CornerRadius::with_top(Radius::Pixels(radius_px))
                 } else {
-                    CornerRadius::with_all(Radius::Pixels(5.))
+                    CornerRadius::with_all(Radius::Pixels(radius_px))
                 };
 
                 // At depth 0, place pinned header/footer inside the styled container
@@ -2916,11 +2922,17 @@ impl AnySubMenu {
                 let mut container = Container::new(content)
                     .with_padding_top(top_padding)
                     .with_padding_bottom(bottom_padding)
-                    .with_background(background_color)
                     .with_corner_radius(corner_radius);
 
-                if let Some(border) = border {
-                    container = container.with_border(border);
+                if let Some(glass) = overlay_glass {
+                    container = container
+                        .with_backdrop_glass(glass)
+                        .with_border(util::macos_liquid_glass_overlay_border(theme));
+                } else {
+                    container = container.with_background(background_color);
+                    if let Some(border) = border {
+                        container = container.with_border(border);
+                    }
                 }
 
                 let mut menu = Container::new(

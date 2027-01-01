@@ -201,7 +201,7 @@ pub fn init(app: &mut AppContext) {
 
     app.register_editable_bindings([EditableBinding::new(
         EDIT_REQUESTED_EDIT_NAME,
-        "Edit Code Diff",
+        crate::t_static!("keybinding-desc-edit-code-diff"),
         CodeDiffViewAction::Edit,
     )
     .with_context_predicate(id!(CodeDiffView::ui_name()) & !id!(DISPATCHED_REQUESTED_EDIT_EXPANDED))
@@ -792,7 +792,7 @@ impl CodeDiffView {
         let code_review_button = ctx.add_typed_action_view(|ctx| {
             ActionButton::new("", NakedTheme)
                 .with_icon(Icon::Diff)
-                .with_tooltip("Review changes")
+                .with_tooltip(crate::t_static!("ai-block-review-changes"))
                 .with_width(icon_size(ctx))
                 .with_height(icon_size(ctx))
                 .on_click(|ctx| {
@@ -1330,22 +1330,29 @@ impl CodeDiffView {
 
         if lines_added > 0 {
             // Create the +# text in green
-            let added_text = Text::new_inline(format!("+{lines_added}"), font_family, font_size)
-                .with_line_height_ratio(1.)
-                .with_color(add_color(appearance))
-                .with_selectable(false)
-                .finish();
+            let added_text = Text::new_inline(
+                crate::tf!("audit-auto-af7f4a81903c", lines_added),
+                font_family,
+                font_size,
+            )
+            .with_line_height_ratio(1.)
+            .with_color(add_color(appearance))
+            .with_selectable(false)
+            .finish();
             stats_children.push(added_text);
         }
 
         if lines_removed > 0 {
             // Create the -# text in red
-            let removed_text =
-                Text::new_inline(format!("-{lines_removed}"), font_family, font_size)
-                    .with_line_height_ratio(1.)
-                    .with_color(remove_color(appearance))
-                    .with_selectable(false)
-                    .finish();
+            let removed_text = Text::new_inline(
+                crate::tf!("audit-auto-09b056bdaa13", lines_removed),
+                font_family,
+                font_size,
+            )
+            .with_line_height_ratio(1.)
+            .with_color(remove_color(appearance))
+            .with_selectable(false)
+            .finish();
             stats_children.push(removed_text);
         }
 
@@ -1947,7 +1954,7 @@ impl CodeDiffView {
         if Self::is_rename_without_changes(diff_type) {
             let placeholder = Container::new(
                 Text::new(
-                    "File renamed without changes",
+                    crate::t_static!("code-review-file-renamed-without-changes"),
                     appearance.monospace_font_family(),
                     appearance.monospace_font_size(),
                 )
@@ -2375,7 +2382,9 @@ impl CodeDiffView {
 
         let checkbox_text = appearance
             .ui_builder()
-            .span("Don't show me suggested code banners again")
+            .span(crate::t_static!(
+                "ai-dont-show-suggested-code-banners-again"
+            ))
             .with_style(UiComponentStyles {
                 font_color: Some(font_color),
                 font_size: Some(font_size),
@@ -2388,7 +2397,7 @@ impl CodeDiffView {
         let formatted_text = FormattedTextElement::new(
             FormattedText::new([FormattedTextLine::Line(vec![
                 FormattedTextFragment::hyperlink(
-                    "Manage suggested code banner settings",
+                    crate::t!("audit-auto-88993bda37b8"),
                     "Settings > AI",
                 ),
             ])]),

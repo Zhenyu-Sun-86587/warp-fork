@@ -279,7 +279,7 @@ impl CodeReviewDiffMenu {
         let theme = appearance.theme();
         Container::new(
             Text::new(
-                "No matches",
+                crate::t!("audit-auto-cd0af6cfca75"),
                 appearance.ui_font_family(),
                 appearance.ui_font_size(),
             )

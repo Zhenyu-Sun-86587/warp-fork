@@ -232,7 +232,7 @@ impl View for InactivityModalBody {
 
         let header = Container::new(
             Text::new_inline(
-                "Are you still there?",
+                crate::t_static!("terminal-sharing-inactivity-title"),
                 appearance.ui_font_family(),
                 HEADER_FONT_SIZE,
             )

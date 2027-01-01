@@ -66,9 +66,9 @@ pub enum SourceFilter {
 impl SourceFilter {
     pub fn label(self) -> &'static str {
         match self {
-            SourceFilter::All => "All",
-            SourceFilter::Local => "Local",
-            SourceFilter::Cloud => "Cloud",
+            SourceFilter::All => crate::t_static!("settings-billing-source-all"),
+            SourceFilter::Local => crate::t_static!("settings-billing-source-local"),
+            SourceFilter::Cloud => crate::t_static!("settings-billing-source-cloud"),
         }
     }
 
@@ -177,7 +177,7 @@ impl MemberUsageRow {
         }
     }
 
-    /// Synthetic "Other members" aggregate row used by TeamAggregate
+    /// Synthetic crate::t!("settings-billing-other-members") aggregate row used by TeamAggregate
     /// visibility — represents everyone except the viewer.
     fn for_other_members(entries: &[BillingCycleUsageEntry]) -> Self {
         let team_entries = entries
@@ -189,7 +189,7 @@ impl MemberUsageRow {
             subject_type: AiCreditsUsageAndCostSubjectType::Team,
             subject_key: OTHER_MEMBERS_KEY.to_string(),
             subject_uid: None,
-            display_name: "Other members".to_string(),
+            display_name: crate::t!("settings-billing-other-members").to_string(),
             total_credits,
             segments,
             bar_max_credits: total_credits.max(1.0),
@@ -440,7 +440,7 @@ fn render_stacked_bar(
         .finish()
 }
 
-/// Per-cost-type tooltip breakdown with a "Total usage" footer.
+/// Per-cost-type tooltip breakdown with a crate::t!("billing-total-usage") footer.
 fn render_usage_tooltip_content(
     row: &MemberUsageRow,
     charge_unit: ChargeUnit,
@@ -454,7 +454,7 @@ fn render_usage_tooltip_content(
 fn render_service_account_info_tooltip(appearance: &Appearance) -> Box<dyn Element> {
     let theme = appearance.theme();
     let text = Text::new_inline(
-        "This is an automated agent on your team.".to_string(),
+        crate::t_static!("settings-billing-automated-agent-description").to_string(),
         appearance.ui_font_family(),
         12.,
     )
@@ -572,7 +572,7 @@ fn render_row_card(
         name_row.add_child(
             Container::new(
                 Text::new_inline(
-                    "Former member",
+                    crate::t!("settings-billing-former-member"),
                     appearance.ui_font_family(),
                     appearance.ui_font_size() - 1.,
                 )
@@ -887,7 +887,7 @@ fn render_member_header(
     let show_toggle = visibility.granularity == UsageVisibilityGranularity::FullBreakdown
         && has_cloud_usage(entries);
 
-    let subheader = render_section_subheader("Members", appearance);
+    let subheader = render_section_subheader(crate::t_static!("billing-members"), appearance);
     let header = if show_toggle {
         Flex::row()
             .with_cross_axis_alignment(CrossAxisAlignment::Center)

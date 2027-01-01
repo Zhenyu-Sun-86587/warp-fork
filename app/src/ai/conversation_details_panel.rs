@@ -729,16 +729,18 @@ impl ConversationDetailsPanel {
 
         #[cfg(not(target_family = "wasm"))]
         let continue_locally_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Continue locally", PrimaryTheme)
-                .with_tooltip("Fork this conversation locally")
+            ActionButton::new(crate::t_static!("terminal-continue-locally"), PrimaryTheme)
+                .with_tooltip(crate::t_static!(
+                    "terminal-fork-conversation-locally-tooltip"
+                ))
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(ConversationDetailsPanelAction::ContinueLocally);
                 })
         });
         let open_in_oz_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("View in Oz", SecondaryTheme)
-                .with_tooltip("View this run in the Oz web app")
+            ActionButton::new(crate::t!("audit-auto-7950a056c569"), SecondaryTheme)
+                .with_tooltip(crate::t!("audit-auto-596cf394c40b"))
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(ConversationDetailsPanelAction::OpenInOz);
@@ -1171,8 +1173,8 @@ impl ConversationDetailsPanel {
         .finish();
 
         let created_text = Text::new(
-            format!(
-                "Created by {} • {}",
+            crate::tf!(
+                "audit-auto-116e3c11fc9d",
                 creator.display_name,
                 format_approx_duration_from_now(created_at)
             ),
@@ -1217,7 +1219,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(
-            "Agent".to_string(),
+            crate::t_static!("workspace-new-session-agent").to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1274,7 +1276,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(
-            "Error".to_string(),
+            crate::t_static!("common-error").to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1405,7 +1407,7 @@ impl ConversationDetailsPanel {
 
         // Section header
         let header = Text::new(
-            "Status".to_string(),
+            crate::t_static!("agent-management-status").to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1513,7 +1515,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(
-            "Harness".to_string(),
+            crate::t_static!("agent-management-harness").to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1581,7 +1583,7 @@ impl ConversationDetailsPanel {
             .finish();
 
         let skill_name_text = Text::new(
-            format!("/{skill_name}"),
+            crate::tf!("audit-auto-3cfe7831f25c", skill_name),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1657,7 +1659,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(
-            "Initial query".to_string(),
+            crate::t!("audit-auto-1fd384585aeb").to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1738,7 +1740,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let header_text = Text::new(
-            "Environment setup commands".to_string(),
+            crate::t!("audit-auto-d9f5cd9c34df").to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1803,7 +1805,7 @@ impl ConversationDetailsPanel {
 
         // Section header
         let header = Text::new(
-            "Environment details".to_string(),
+            crate::t!("audit-auto-3efb2f51e292").to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1838,7 +1840,10 @@ impl ConversationDetailsPanel {
             };
 
         let name_text = Text::new(
-            format!("Name: {environment_name}"),
+            crate::t!(
+                "audit-auto-992baa0c627f",
+                environment_name = environment_name
+            ),
             appearance.ui_font_family(),
             ui_font_size,
         )

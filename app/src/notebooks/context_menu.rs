@@ -277,7 +277,9 @@ where
             .map(|item| match item {
                 MenuItem::Item(item) => item.label().to_string(),
                 MenuItem::Separator => "----".to_string(),
-                MenuItem::ItemsRow { .. } => panic!("ItemsRow not supported"),
+                MenuItem::ItemsRow { .. } => {
+                    panic!("{}", crate::t_static!("audit-auto-9c9fc4c5a3a4"))
+                }
                 MenuItem::Submenu { fields, .. } => fields.label().to_string(),
                 MenuItem::Header { fields, .. } => fields.label().to_string(),
             })

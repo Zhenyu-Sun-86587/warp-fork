@@ -21,6 +21,7 @@ use objc2_foundation::{
 };
 use objc2_metal::{MTLCopyAllDevices, MTLCreateSystemDefaultDevice, MTLDevice};
 use objc2_quartz_core::CAMetalLayer;
+use pathfinder_color::ColorU;
 use pathfinder_geometry::rect::RectF;
 use pathfinder_geometry::vector::{Vector2F, vec2f};
 use warpui_core::accessibility::AccessibilityContent;
@@ -29,8 +30,8 @@ use warpui_core::r#async::{Timer, executor};
 use warpui_core::event::ModifiersState;
 use warpui_core::platform::{
     self, FilePickerCallback, FilePickerConfiguration, FullscreenState, GraphicsBackend,
-    TerminationMode, WindowBounds, WindowFocusBehavior, WindowLiquidGlassStyle, WindowOptions,
-    WindowStyle, file_picker,
+    TerminationMode, WindowBounds, WindowFocusBehavior, WindowLiquidGlassConfig,
+    WindowLiquidGlassStyle, WindowOptions, WindowStyle, file_picker,
 };
 use warpui_core::rendering::GPUPowerPreference;
 use warpui_core::windowing::WindowCallbacks;
@@ -48,7 +49,7 @@ unsafe extern "C" {
 pub const WINDOW_STATE_IVAR: &str = "windowState";
 const INITIAL_WINDOW_WIDTH: f32 = 1280.;
 const INITIAL_WINDOW_HEIGHT: f32 = 800.;
-const DEFAULT_WINDOW_BACKGROUND_BLUR_RADIUS: u8 = 1;
+const DEFAULT_WINDOW_BACKGROUND_BLUR_RADIUS: u8 = 0;
 
 // A mac::window::Window holds a reference to a WindowState.
 // The NSWindow also holds a reference, so that either may be deallocated first.
@@ -96,6 +97,9 @@ impl platform::WindowManager for WindowManager {
 
     fn remove_window(&mut self, window_id: WindowId) {
         self.windows.remove(&window_id);
+        self.renderer_manager
+            .borrow_mut()
+            .release_window_resources(window_id);
     }
 
     fn active_window_id(&self) -> Option<WindowId> {
@@ -147,6 +151,10 @@ impl platform::WindowManager for WindowManager {
 
     fn set_all_windows_background_blur_radius(&self, blur_radius_pixels: u8) {
         Window::set_all_windows_background_blur_radius(blur_radius_pixels)
+    }
+
+    fn set_all_windows_liquid_glass(&self, config: WindowLiquidGlassConfig) {
+        Window::set_all_windows_liquid_glass(config)
     }
 
     fn set_window_title(&self, window_id: WindowId, title: &str) {
@@ -413,6 +421,39 @@ mod Ivar {
     }
 }
 
+#[repr(C)]
+struct WarpNativeGlassRegion {
+    id: u64,
+    x: f64,
+    y: f64,
+    width: f64,
+    height: f64,
+    corner_radius: f64,
+    is_clear: Bool,
+    has_tint: Bool,
+    tint_r: f64,
+    tint_g: f64,
+    tint_b: f64,
+    tint_a: f64,
+    interactive: Bool,
+}
+
+fn tint_color_components(tint: Option<ColorU>) -> (Bool, f64, f64, f64, f64) {
+    match tint {
+        Some(color) => {
+            let f = color.to_f32();
+            (
+                Bool::YES,
+                f.r() as f64,
+                f.g() as f64,
+                f.b() as f64,
+                f.a() as f64,
+            )
+        }
+        None => (Bool::NO, 0.0, 0.0, 0.0, 0.0),
+    }
+}
+
 // Declarations of functions implemented in ObjC files.
 // These signatures must be manually synced - there's no type checking here.
 unsafe extern "C" {
@@ -423,6 +464,12 @@ unsafe extern "C" {
         backgroundBlurRadiusPixels: u8,
         liquidGlassEnabled: Bool,
         liquidGlassClear: Bool,
+        liquidGlassIsDark: Bool,
+        hasTint: Bool,
+        tintR: f64,
+        tintG: f64,
+        tintB: f64,
+        tintA: f64,
         testMode: Bool,
     ) -> *mut NSWindow;
     fn create_warp_nspanel(
@@ -432,9 +479,32 @@ unsafe extern "C" {
         backgroundBlurRadiusPixels: u8,
         liquidGlassEnabled: Bool,
         liquidGlassClear: Bool,
+        liquidGlassIsDark: Bool,
+        hasTint: Bool,
+        tintR: f64,
+        tintG: f64,
+        tintB: f64,
+        tintA: f64,
         testMode: Bool,
     ) -> *mut NSWindow;
     fn get_warp_host_view(window: &NSWindow) -> *mut NSView;
+    fn get_window_native_corner_radius(window: &NSWindow) -> f64;
+    fn configure_window_liquid_glass(
+        window: &NSWindow,
+        enabled: Bool,
+        clear: Bool,
+        isDark: Bool,
+        hasTint: Bool,
+        tintR: f64,
+        tintG: f64,
+        tintB: f64,
+        tintA: f64,
+    );
+    fn sync_window_native_glass_regions(
+        window: &NSWindow,
+        regions: *const WarpNativeGlassRegion,
+        count: usize,
+    );
     fn is_warp_window(window: &NSWindow) -> Bool;
     fn get_frontmost_window() -> *mut NSWindow;
     fn set_accessibility_contents(
@@ -492,6 +562,7 @@ pub struct WindowState {
     synthetic_drag_counter: Cell<usize>,
     executor: Rc<executor::Foreground>,
     ime_active: Cell<bool>,
+    has_native_glass_regions: Cell<bool>,
     pub(super) capture_callback: RefCell<Option<FrameCaptureCallback>>,
 }
 
@@ -561,6 +632,9 @@ impl Window {
                 .background_blur_radius_pixels
                 .unwrap_or(DEFAULT_WINDOW_BACKGROUND_BLUR_RADIUS);
 
+            let (has_tint, tint_r, tint_g, tint_b, tint_a) =
+                tint_color_components(options.liquid_glass_tint);
+
             // SAFETY: these call into the hand-written Objective-C window factories.
             let native_window: *mut NSWindow = unsafe {
                 match options.style {
@@ -575,6 +649,12 @@ impl Window {
                                 options.liquid_glass_style,
                                 WindowLiquidGlassStyle::Clear
                             )),
+                            Bool::new(options.liquid_glass_is_dark),
+                            has_tint,
+                            tint_r,
+                            tint_g,
+                            tint_b,
+                            tint_a,
                             Bool::new(test_mode),
                         );
 
@@ -591,6 +671,12 @@ impl Window {
                             options.liquid_glass_style,
                             WindowLiquidGlassStyle::Clear
                         )),
+                        Bool::new(options.liquid_glass_is_dark),
+                        has_tint,
+                        tint_r,
+                        tint_g,
+                        tint_b,
+                        tint_a,
                         Bool::new(test_mode),
                     ),
                 }
@@ -630,6 +716,7 @@ impl Window {
                 synthetic_drag_counter: Cell::new(0),
                 executor,
                 ime_active: Cell::new(false),
+                has_native_glass_regions: Cell::new(false),
                 capture_callback: RefCell::new(None),
             });
 
@@ -885,6 +972,30 @@ impl Window {
         }
     }
 
+    /// Updates native Liquid Glass settings on all active Warp windows.
+    pub fn set_all_windows_liquid_glass(config: WindowLiquidGlassConfig) {
+        let (has_tint, tint_r, tint_g, tint_b, tint_a) = tint_color_components(config.tint_color);
+        let enabled = Bool::new(config.enabled);
+        let clear = Bool::new(matches!(config.style, WindowLiquidGlassStyle::Clear));
+        let is_dark = Bool::new(config.is_dark);
+
+        // SAFETY: this runs on the main thread.
+        let mtm = unsafe { MainThreadMarker::new_unchecked() };
+        let windows = NSApplication::sharedApplication(mtm).windows();
+        for i in 0..windows.count() {
+            let window = windows.objectAtIndex(i);
+            // SAFETY: `is_warp_window` and `configure_window_liquid_glass` are FFI calls into
+            // the hand-written Objective-C window layer.
+            unsafe {
+                if is_warp_window(&window).as_bool() {
+                    configure_window_liquid_glass(
+                        &window, enabled, clear, is_dark, has_tint, tint_r, tint_g, tint_b, tint_a,
+                    );
+                }
+            }
+        }
+    }
+
     pub fn show_window_and_focus_app(window_id: WindowId, bring_to_front: bool) {
         // SAFETY: `find_window_with_id` / `show_window_and_focus_app` are FFI calls.
         unsafe {
@@ -982,13 +1093,44 @@ impl platform::Window for Window {
 
     fn fullscreen_state(&self) -> FullscreenState {
         let window = self.0.window();
-        let zoomed = window.isZoomed();
         if window.styleMask().contains(NSWindowStyleMask::FullScreen) {
             FullscreenState::Fullscreen
-        } else if zoomed {
+        } else if window.isZoomed() {
             FullscreenState::Maximized
         } else {
             FullscreenState::Normal
+        }
+    }
+
+    fn is_fullscreen(&self) -> bool {
+        self.0
+            .window()
+            .styleMask()
+            .contains(NSWindowStyleMask::FullScreen)
+    }
+
+    fn set_liquid_glass(&self, config: WindowLiquidGlassConfig) {
+        let (has_tint, tint_r, tint_g, tint_b, tint_a) = tint_color_components(config.tint_color);
+        // SAFETY: `window()` is valid for the lifetime of `WindowState`.
+        unsafe {
+            configure_window_liquid_glass(
+                self.0.window(),
+                Bool::new(config.enabled),
+                Bool::new(matches!(config.style, WindowLiquidGlassStyle::Clear)),
+                Bool::new(config.is_dark),
+                has_tint,
+                tint_r,
+                tint_g,
+                tint_b,
+                tint_a,
+            );
+        }
+    }
+
+    fn set_background_blur_radius(&self, blur_radius_pixels: u8) {
+        // SAFETY: `window()` is valid for the lifetime of `WindowState`.
+        unsafe {
+            set_window_background_blur_radius(self.0.window(), blur_radius_pixels);
         }
     }
 
@@ -1026,6 +1168,12 @@ impl platform::Window for Window {
 
     fn supported_backends(&self) -> Vec<GraphicsBackend> {
         vec![GraphicsBackend::Metal]
+    }
+
+    fn native_window_corner_radius(&self) -> Option<f32> {
+        // SAFETY: `window()` is valid for the lifetime of `WindowState`.
+        let radius = unsafe { get_window_native_corner_radius(self.0.window()) };
+        Some(radius as f32)
     }
 
     /// We never use the MacOS native window frame.
@@ -1431,6 +1579,43 @@ extern "C-unwind" fn warp_update_layer(this: &Object) {
             window.next_scene.try_borrow_mut().is_ok(),
             "Should not be holding a borrow of the scene RefCell before beginning to render."
         );
+
+        // Sync any per-region native `NSGlassEffectView` bounds before presenting the Metal frame
+        // so native glass regions stay frame-aligned with WarpUI layout. Skip the FFI hop and
+        // allocation entirely on the common path where no native glass regions are active.
+        let regions = scene.native_glass_regions();
+        if !regions.is_empty() || window.has_native_glass_regions.get() {
+            let native_regions: Vec<WarpNativeGlassRegion> = regions
+                .iter()
+                .map(|region| {
+                    let (has_tint, tint_r, tint_g, tint_b, tint_a) =
+                        tint_color_components(region.tint_color);
+                    WarpNativeGlassRegion {
+                        id: region.id,
+                        x: region.bounds.origin_x() as f64,
+                        y: region.bounds.origin_y() as f64,
+                        width: region.bounds.width() as f64,
+                        height: region.bounds.height() as f64,
+                        corner_radius: region.corner_radius as f64,
+                        is_clear: Bool::new(matches!(region.style, WindowLiquidGlassStyle::Clear)),
+                        has_tint,
+                        tint_r,
+                        tint_g,
+                        tint_b,
+                        tint_a,
+                        interactive: Bool::new(region.interactive),
+                    }
+                })
+                .collect();
+            sync_window_native_glass_regions(
+                window.window(),
+                native_regions.as_ptr(),
+                native_regions.len(),
+            );
+            window
+                .has_native_glass_regions
+                .set(!native_regions.is_empty());
+        }
 
         // SAFETY: warp_update_layer should only be invoked for windows
         // created via Window::open(), which always sets a non-None device.

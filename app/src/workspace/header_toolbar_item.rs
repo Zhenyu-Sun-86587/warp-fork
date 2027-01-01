@@ -44,6 +44,16 @@ impl HeaderToolbarItemKind {
         }
     }
 
+    pub fn localized_display_label(&self) -> String {
+        match self {
+            Self::TabsPanel => crate::t!("toolbar-item-tabs-panel"),
+            Self::ToolsPanel => crate::t!("toolbar-item-tools-panel"),
+            Self::AgentManagement => crate::t!("toolbar-item-agent-management"),
+            Self::CodeReview => crate::t!("toolbar-item-code-review"),
+            Self::NotificationsMailbox => crate::t!("toolbar-item-notifications"),
+        }
+    }
+
     pub fn icon(&self) -> Icon {
         match self {
             Self::TabsPanel => Icon::Menu,

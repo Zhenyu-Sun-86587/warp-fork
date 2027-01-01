@@ -400,3 +400,419 @@ fragment float4 glyph_fragment_shader(
     color.a *= saturate(in.fade_alpha);
     return color;
 }
+
+struct FullscreenQuadData
+{
+    float4 position [[position]];
+    float2 uv;
+};
+
+vertex FullscreenQuadData
+fullscreen_quad_vertex_shader(
+    uint vertex_id [[vertex_id]],
+    constant float2 *vertices [[buffer(0)]])
+{
+    float2 uv = vertices[vertex_id];
+    float2 ndc = uv * float2(2.0, -2.0) + float2(-1.0, 1.0);
+    FullscreenQuadData out;
+    out.position = float4(ndc, 0.0, 1.0);
+    out.uv = uv;
+    return out;
+}
+
+fragment float4 kawase_blur_fragment_shader(
+    FullscreenQuadData in [[stage_in]],
+    texture2d<float> source_texture [[texture(0)]],
+    constant BlurUniforms *blur [[buffer(0)]])
+{
+    constexpr sampler s(mag_filter::linear, min_filter::linear, address::clamp_to_edge);
+    float2 center_uv = in.uv * blur->uv_scale;
+    float2 d = blur->texel_size * blur->offset;
+    float2 uv_min = blur->uv_min;
+    float2 uv_max = blur->uv_max;
+    float4 sum = source_texture.sample(s, clamp(center_uv, uv_min, uv_max)) * 0.20;
+    sum += source_texture.sample(s, clamp(center_uv + float2(-d.x, -d.y), uv_min, uv_max)) * 0.20;
+    sum += source_texture.sample(s, clamp(center_uv + float2(d.x, -d.y), uv_min, uv_max)) * 0.20;
+    sum += source_texture.sample(s, clamp(center_uv + float2(-d.x, d.y), uv_min, uv_max)) * 0.20;
+    sum += source_texture.sample(s, clamp(center_uv + float2(d.x, d.y), uv_min, uv_max)) * 0.20;
+    return sum;
+}
+
+fragment float4 present_texture_fragment_shader(
+    FullscreenQuadData in [[stage_in]],
+    texture2d<float> source_texture [[texture(0)]])
+{
+    constexpr sampler s(mag_filter::nearest, min_filter::nearest, address::clamp_to_edge);
+    return source_texture.sample(s, in.uv);
+}
+
+struct GlassFragmentData
+{
+    float4 position [[position]];
+    float2 rect_center;
+    float2 rect_corner;
+    float corner_radius_top_left;
+    float corner_radius_top_right;
+    float corner_radius_bottom_left;
+    float corner_radius_bottom_right;
+    float4 tint_color;
+    float refraction_width;
+    float refraction_strength;
+    float specular_intensity;
+    float is_dark;
+    float2 roi_origin;
+    float2 backdrop_inv_size;
+    float2 backdrop_uv_min;
+    float2 backdrop_uv_max;
+    float2 blur_uv_scale;
+    float2 blur_uv_min;
+    float2 blur_uv_max;
+};
+
+static float corner_radius_for_quadrant(
+    float2 pos,
+    float2 center,
+    float tl,
+    float tr,
+    float bl,
+    float br)
+{
+    if (pos.y >= center.y) {
+        return (pos.x >= center.x) ? br : bl;
+    }
+    return (pos.x >= center.x) ? tr : tl;
+}
+
+struct RoundedRectSdfSample
+{
+    float dist;
+    float2 normal;
+};
+
+static RoundedRectSdfSample rounded_rect_sdf_and_normal(
+    float2 pos,
+    float2 center,
+    float2 half_size,
+    float tl,
+    float tr,
+    float bl,
+    float br)
+{
+    float2 p = pos - center;
+    float r = corner_radius_for_quadrant(pos, center, tl, tr, bl, br);
+    float2 q = abs(p) - half_size + r;
+    float dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+
+    float2 s = float2(p.x >= 0.0 ? 1.0 : -1.0, p.y >= 0.0 ? 1.0 : -1.0);
+    float2 n;
+    if (q.x > 0.0 && q.y > 0.0) {
+        n = s * normalize(q);
+    } else if (q.x > q.y) {
+        n = float2(s.x, 0.0);
+    } else {
+        n = float2(0.0, s.y);
+    }
+
+    return RoundedRectSdfSample { dist, n };
+}
+
+vertex GlassFragmentData
+liquid_glass_vertex_shader(
+    uint vertex_id [[vertex_id]],
+    uint instance_id [[instance_id]],
+    constant float2 *vertices [[buffer(0)]],
+    constant PerGlassRectUniforms *glass_uniforms [[buffer(1)]],
+    constant Uniforms *uniforms [[buffer(2)]])
+{
+    const constant PerGlassRectUniforms *rect = &glass_uniforms[instance_id];
+    float2 pixel_pos = vertices[vertex_id] * rect->size + rect->origin;
+    float2 device_pos = pixel_pos / uniforms->viewport_size * float2(2.0, -2.0) + float2(-1.0, 1.0);
+
+    GlassFragmentData out;
+    out.position = float4(device_pos, 0.0, 1.0);
+    out.rect_corner = rect->size * 0.5;
+    out.rect_center = rect->origin + out.rect_corner;
+    out.corner_radius_top_left = rect->corner_radius_top_left;
+    out.corner_radius_top_right = rect->corner_radius_top_right;
+    out.corner_radius_bottom_left = rect->corner_radius_bottom_left;
+    out.corner_radius_bottom_right = rect->corner_radius_bottom_right;
+    out.tint_color = rect->tint_color;
+    out.refraction_width = rect->refraction_width;
+    out.refraction_strength = rect->refraction_strength;
+    out.specular_intensity = rect->specular_intensity;
+    out.is_dark = rect->is_dark;
+    out.roi_origin = rect->roi_origin;
+    out.backdrop_inv_size = rect->backdrop_inv_size;
+    out.backdrop_uv_min = rect->backdrop_uv_min;
+    out.backdrop_uv_max = rect->backdrop_uv_max;
+    out.blur_uv_scale = rect->blur_uv_scale;
+    out.blur_uv_min = rect->blur_uv_min;
+    out.blur_uv_max = rect->blur_uv_max;
+    return out;
+}
+
+fragment float4 liquid_glass_fragment_shader(
+    GlassFragmentData in [[stage_in]],
+    texture2d<float> backdrop_texture [[texture(0)]],
+    texture2d<float> blur_texture [[texture(1)]])
+{
+    constexpr sampler s(mag_filter::linear, min_filter::linear, address::clamp_to_edge);
+    RoundedRectSdfSample sdf = rounded_rect_sdf_and_normal(
+        in.position.xy,
+        in.rect_center,
+        in.rect_corner,
+        in.corner_radius_top_left,
+        in.corner_radius_top_right,
+        in.corner_radius_bottom_left,
+        in.corner_radius_bottom_right);
+
+    float aa = 1.0 - saturate(sdf.dist + 0.5);
+    if (aa <= 0.0) {
+        discard_fragment();
+    }
+
+    float2 normal = sdf.normal;
+    float inset_depth = max(0.0, -sdf.dist);
+    float rim_t = saturate(1.0 - inset_depth / max(in.refraction_width, 1.0));
+    float lens_curve = rim_t * rim_t * (3.0 - 2.0 * rim_t);
+    float2 local_px = in.position.xy - in.roi_origin;
+    float2 refract_px = -normal * (in.refraction_strength * lens_curve);
+
+    float2 blur_uv = clamp(
+        (local_px + refract_px * 0.55) * in.blur_uv_scale,
+        in.blur_uv_min,
+        in.blur_uv_max);
+    float4 blur_sample = blur_texture.sample(s, blur_uv);
+    float4 refracted = blur_sample;
+    if (rim_t > 0.001) {
+        // Chromatic dispersion only along the curved glass bevel; skip 3 full-res fetches in the
+        // frosted interior where `rim_clarity == 0`.
+        float2 uv_r = clamp(
+            (local_px + refract_px * 0.90) * in.backdrop_inv_size,
+            in.backdrop_uv_min,
+            in.backdrop_uv_max);
+        float2 uv_g = clamp(
+            (local_px + refract_px * 1.00) * in.backdrop_inv_size,
+            in.backdrop_uv_min,
+            in.backdrop_uv_max);
+        float2 uv_b = clamp(
+            (local_px + refract_px * 1.10) * in.backdrop_inv_size,
+            in.backdrop_uv_min,
+            in.backdrop_uv_max);
+        float4 sharp_r = backdrop_texture.sample(s, uv_r);
+        float4 sharp_g = backdrop_texture.sample(s, uv_g);
+        float4 sharp_b = backdrop_texture.sample(s, uv_b);
+        float4 sharp_sample = float4(sharp_r.r, sharp_g.g, sharp_b.b, sharp_g.a);
+        float rim_clarity = pow(rim_t, 1.45) * 0.68;
+        refracted = mix(blur_sample, sharp_sample, rim_clarity);
+    }
+
+    // Gentle vibrancy boost on un-premultiplied refracted color.
+    if (refracted.a > 0.001) {
+        float3 unpremul = refracted.rgb / refracted.a;
+        float luma = dot(unpremul, float3(0.2126, 0.7152, 0.0722));
+        float3 vibrant = saturate(mix(float3(luma), unpremul, 1.16));
+        refracted.rgb = vibrant * refracted.a;
+    }
+
+    // Porter-Duff source-over of the glass tint over the premultiplied refracted backdrop.
+    float tint_a = in.tint_color.a;
+    float3 out_rgb = in.tint_color.rgb * tint_a + refracted.rgb * (1.0 - tint_a);
+    float out_a = tint_a + refracted.a * (1.0 - tint_a);
+
+    // Directional Fresnel specular highlight mimicking macOS Liquid Glass edge lensing.
+    if (rim_t > 0.001 || inset_depth < 14.0) {
+        float2 light_dir = normalize(float2(-0.68, -0.73));
+        float rim_band = exp(-inset_depth * 0.36);
+        float primary_spec = pow(saturate(dot(normal, light_dir)), 1.5);
+        float counter_spec = pow(saturate(dot(normal, -light_dir)), 2.2) * 0.42;
+        float inner_sheen = pow(rim_t, 3.0) * 0.14;
+        float spec_weight =
+            (rim_band * (0.16 + primary_spec * 0.68 + counter_spec) + inner_sheen) *
+            in.specular_intensity;
+
+        float3 spec_color = mix(float3(1.0, 1.0, 1.0), float3(0.84, 0.91, 1.0), in.is_dark);
+        out_rgb = saturate(out_rgb + spec_color * spec_weight * 0.48);
+        out_a = saturate(max(out_a, spec_weight * 0.45));
+    }
+
+    if (aa < 0.999) {
+        float2 orig_uv = clamp(
+            local_px * in.backdrop_inv_size,
+            in.backdrop_uv_min,
+            in.backdrop_uv_max);
+        float4 orig = backdrop_texture.sample(s, orig_uv);
+        return float4(mix(orig.rgb, out_rgb, aa), mix(orig.a, out_a, aa));
+    }
+    return float4(out_rgb, out_a);
+}
+
+struct SpecularRimFragmentData
+{
+    float4 position [[position]];
+    float2 rect_center;
+    float2 rect_corner;
+    float corner_radius_top_left;
+    float corner_radius_top_right;
+    float corner_radius_bottom_left;
+    float corner_radius_bottom_right;
+    float4 highlight_color;
+    float4 outer_hairline_color;
+    float rim_width;
+    float intensity;
+    float corner_boost;
+    float hairline_width;
+};
+
+// Procedural 4-strip hollow perimeter mesh (24 vertices = 8 non-overlapping triangles) so the GPU
+// skips rasterizing the massive empty interior of full-window and full-pane specular rims.
+vertex SpecularRimFragmentData
+specular_rim_vertex_shader(
+    uint vertex_id [[vertex_id]],
+    uint instance_id [[instance_id]],
+    constant PerSpecularRimUniforms *rim_uniforms [[buffer(0)]],
+    constant Uniforms *uniforms [[buffer(1)]])
+{
+    const constant PerSpecularRimUniforms *rim = &rim_uniforms[instance_id];
+    float r_max = max(
+        max(rim->corner_radius_top_left, rim->corner_radius_top_right),
+        max(rim->corner_radius_bottom_left, rim->corner_radius_bottom_right));
+    float band = max(r_max, rim->hairline_width + rim->rim_width + 2.0) + 1.0;
+
+    float w = rim->size.x;
+    float h = rim->size.y;
+    float top_h = min(band, h * 0.5);
+    float bot_y = max(top_h, h - band);
+    float left_w = min(band, w * 0.5);
+    float right_x = max(left_w, w - band);
+
+    uint strip = vertex_id / 6;
+    uint corner = vertex_id % 6;
+    float x0 = 0.0;
+    float y0 = 0.0;
+    float x1 = w;
+    float y1 = top_h;
+    if (strip == 1) {
+        y0 = bot_y;
+        y1 = h;
+    } else if (strip == 2) {
+        x0 = 0.0;
+        x1 = left_w;
+        y0 = top_h;
+        y1 = bot_y;
+    } else if (strip == 3) {
+        x0 = right_x;
+        x1 = w;
+        y0 = top_h;
+        y1 = bot_y;
+    }
+
+    float2 local_pos;
+    if (corner == 0) {
+        local_pos = float2(x0, y0);
+    } else if (corner == 1 || corner == 5) {
+        local_pos = float2(x1, y0);
+    } else if (corner == 2 || corner == 3) {
+        local_pos = float2(x0, y1);
+    } else {
+        local_pos = float2(x1, y1);
+    }
+
+    float2 pixel_pos = rim->origin + local_pos;
+    float2 device_pos = pixel_pos / uniforms->viewport_size * float2(2.0, -2.0) + float2(-1.0, 1.0);
+
+    SpecularRimFragmentData out;
+    out.position = float4(device_pos, 0.0, 1.0);
+    out.rect_corner = rim->size * 0.5;
+    out.rect_center = rim->origin + out.rect_corner;
+    out.corner_radius_top_left = rim->corner_radius_top_left;
+    out.corner_radius_top_right = rim->corner_radius_top_right;
+    out.corner_radius_bottom_left = rim->corner_radius_bottom_left;
+    out.corner_radius_bottom_right = rim->corner_radius_bottom_right;
+    out.highlight_color = rim->highlight_color;
+    out.outer_hairline_color = rim->outer_hairline_color;
+    out.rim_width = rim->rim_width;
+    out.intensity = rim->intensity;
+    out.corner_boost = rim->corner_boost;
+    out.hairline_width = rim->hairline_width;
+    return out;
+}
+
+fragment float4 specular_rim_fragment_shader(SpecularRimFragmentData in [[stage_in]])
+{
+    float2 pos = in.position.xy;
+    RoundedRectSdfSample sdf = rounded_rect_sdf_and_normal(
+        pos,
+        in.rect_center,
+        in.rect_corner,
+        in.corner_radius_top_left,
+        in.corner_radius_top_right,
+        in.corner_radius_bottom_left,
+        in.corner_radius_bottom_right);
+
+    float inset = -sdf.dist;
+    float outer_aa = 1.0 - saturate(sdf.dist + 0.5);
+    float max_band = in.hairline_width + in.rim_width + 1.5;
+    if (outer_aa <= 0.0 || inset > max_band) {
+        discard_fragment();
+    }
+
+    float2 n = sdf.normal;
+    float2 p = pos - in.rect_center;
+
+    // `corner_arc` peaks at 1.0 on the 45-degree apex of any rounded corner and vanishes smoothly
+    // to 0.0 along straight edges.
+    float corner_arc = 2.0 * abs(n.x) * abs(n.y);
+    float2 u = p / max(in.rect_corner, float2(1.0));
+
+    float2 light_tl = normalize(float2(-0.68, -0.73));
+    float2 light_br = -light_tl;
+    float n_tl = saturate(dot(n, light_tl));
+    float n_br = saturate(dot(n, light_br));
+    float tl_prox = saturate(0.5 * (-u.x - u.y));
+    float br_prox = saturate(0.5 * (u.x + u.y));
+
+    float tl_edge = pow(n_tl, 1.8) * (0.28 + 0.72 * pow(tl_prox, 1.15));
+    float tl_corner = corner_arc * pow(n_tl, 2.2) * in.corner_boost;
+
+    float br_edge = pow(n_br, 2.0) * (0.22 + 0.78 * pow(br_prox, 1.35)) * 0.78;
+    float br_corner = corner_arc * pow(n_br, 2.2) * in.corner_boost * 0.80;
+
+    float top_fill = saturate(-n.y) * 0.16;
+    float off_corner_glint = corner_arc * (1.0 - max(n_tl, n_br)) * in.corner_boost * 0.28;
+    float base_rim = 0.15;
+
+    float light_factor = saturate(
+        (base_rim + top_fill + tl_edge * 0.58 + br_edge * 0.52 + tl_corner + br_corner + off_corner_glint) *
+        in.intensity);
+
+    float hairline_mask = 0.0;
+    if (in.hairline_width > 0.0 && in.outer_hairline_color.a > 0.0) {
+        hairline_mask = 1.0 - smoothstep(
+            max(0.0, in.hairline_width - 0.5),
+            in.hairline_width + 0.75,
+            inset);
+    }
+    float h_a = in.outer_hairline_color.a * hairline_mask;
+    float3 h_rgb = in.outer_hairline_color.rgb;
+
+    float spec_start = in.hairline_width;
+    float spec_end = spec_start + in.rim_width;
+    float spec_enter = (spec_start > 0.0)
+        ? smoothstep(max(0.0, spec_start - 0.6), spec_start + 0.6, inset)
+        : 1.0;
+    float spec_exit = 1.0 - smoothstep(max(spec_start, spec_end - 1.0), spec_end + 0.5, inset);
+    float spec_mask = spec_enter * spec_exit;
+
+    float s_a = in.highlight_color.a * light_factor * spec_mask;
+    float3 s_rgb = in.highlight_color.rgb;
+
+    float out_a = s_a + h_a * (1.0 - s_a);
+    float3 out_rgb = (s_rgb * s_a + h_rgb * h_a * (1.0 - s_a)) / (out_a + EPSILON);
+    out_a *= outer_aa;
+    if (out_a <= 0.0005) {
+        discard_fragment();
+    }
+
+    return float4(out_rgb, out_a);
+}

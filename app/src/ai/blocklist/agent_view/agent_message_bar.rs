@@ -451,14 +451,14 @@ impl View for AgentMessageBar {
             Some(FigmaMcpStatus::NotInstalled) => {
                 message.items.push(figma_chip(
                     self.mouse_states.figma_install_button.clone(),
-                    "Get Figma MCP",
+                    crate::t_static!("agent-message-bar-get-figma-mcp"),
                     Some(InputAction::FigmaAddButtonClicked),
                 ));
             }
             Some(FigmaMcpStatus::Installed) => {
                 message.items.push(figma_chip(
                     self.mouse_states.figma_enable_button.clone(),
-                    "Enable Figma MCP",
+                    crate::t_static!("agent-message-bar-enable-figma-mcp"),
                     Some(InputAction::FigmaEnableButtonClicked),
                 ));
             }
@@ -466,7 +466,7 @@ impl View for AgentMessageBar {
                 message.items.push(
                     figma_chip(
                         self.mouse_states.figma_enable_button.clone(),
-                        "Enabling...",
+                        crate::t_static!("agent-message-bar-enabling"),
                         None,
                     )
                     .with_is_disabled(true),
@@ -612,7 +612,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ZeroStateMessageProducer {
             items.push(MessageItem::clickable(
                 vec![
                     MessageItem::keystroke(resume_keystroke),
-                    MessageItem::text("to resume conversation"),
+                    MessageItem::text(crate::t!("agent-message-bar-resume-conversation")),
                 ],
                 |ctx| {
                     ctx.dispatch_typed_action(TerminalAction::ResumeConversation);
@@ -641,7 +641,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ZeroStateMessageProducer {
                         background_color: bg_color_override_for_shortcuts_and_commands,
                     },
                     MessageItem::Text {
-                        content: "for help".into(),
+                        content: crate::t!("agent-message-bar-for-help").into(),
                         color: color_override_for_shortcuts_and_commands,
                     },
                 ],
@@ -665,7 +665,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ZeroStateMessageProducer {
                         background_color: bg_color_override_for_shortcuts_and_commands,
                     },
                     MessageItem::Text {
-                        content: "for commands".into(),
+                        content: crate::t!("agent-message-bar-for-commands").into(),
                         color: color_override_for_shortcuts_and_commands,
                     },
                 ],
@@ -694,7 +694,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ZeroStateMessageProducer {
                             background_color: bg_color_override_for_shortcuts_and_commands,
                         },
                         MessageItem::Text {
-                            content: "send task to the cloud".into(),
+                            content: crate::t!("agent-message-bar-send-task-to-cloud").into(),
                             color: color_override_for_shortcuts_and_commands,
                         },
                     ],
@@ -722,7 +722,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ZeroStateMessageProducer {
             items.push(MessageItem::clickable(
                 vec![
                     MessageItem::keystroke(conversations_keystroke),
-                    MessageItem::text("open conversation"),
+                    MessageItem::text(crate::t!("agent-message-bar-open-conversation")),
                 ],
                 |ctx| {
                     ctx.dispatch_typed_action(InputAction::ToggleConversationsMenu);
@@ -745,7 +745,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ZeroStateMessageProducer {
             items.push(MessageItem::clickable(
                 vec![
                     MessageItem::keystroke(code_review_keystroke),
-                    MessageItem::text("for code review"),
+                    MessageItem::text(crate::t!("agent-message-bar-for-code-review")),
                 ],
                 |ctx| {
                     ctx.dispatch_typed_action(WorkspaceAction::ToggleRightPanel);
@@ -771,11 +771,11 @@ impl MessageProvider<AgentMessageArgs<'_>> for ZeroStateMessageProducer {
                         Keystroke::parse("cmdorctrl-alt-p").expect("keystroke should parse"),
                     ),
                     MessageItem::text(if is_plan_for_this_conversation_open {
-                        "to hide plan"
+                        crate::t!("agent-message-bar-hide-plan")
                     } else if plan_count > 1 {
-                        "to view plans"
+                        crate::t!("agent-message-bar-view-plans")
                     } else {
-                        "to view plan"
+                        crate::t!("agent-message-bar-view-plan")
                     }),
                 ],
                 |ctx| {
@@ -795,7 +795,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ZeroStateMessageProducer {
             items.push(MessageItem::clickable(
                 vec![
                     MessageItem::keystroke(fork_keystroke),
-                    MessageItem::text("to fork and continue"),
+                    MessageItem::text(crate::t!("agent-message-bar-fork-continue")),
                 ],
                 |ctx| {
                     ctx.dispatch_typed_action(
@@ -920,9 +920,9 @@ impl MessageProvider<AgentMessageArgs<'_>> for ForkSlashCommandMessageProducer {
                 key: "enter".to_owned(),
                 ..Default::default()
             }),
-            MessageItem::text(" new pane"),
+            MessageItem::text(crate::t!("agent-message-bar-new-pane")),
             MessageItem::keystroke(modifier_keystroke),
-            MessageItem::text(" new tab"),
+            MessageItem::text(crate::t!("agent-message-bar-new-tab")),
         ]))
     }
 }
@@ -941,7 +941,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for HideShortcutsMessageProducer {
                     key: "?".to_owned(),
                     ..Default::default()
                 }),
-                MessageItem::text("to hide help"),
+                MessageItem::text(crate::t!("agent-message-bar-hide-help")),
             ],
             |ctx| {
                 ctx.dispatch_typed_action(InputAction::ToggleAgentViewShortcuts);
@@ -973,12 +973,14 @@ impl MessageProvider<AgentMessageArgs<'_>> for AutodetectedBashModeMessageProduc
 
         let message = match keybinding_name_to_keystroke(SET_INPUT_MODE_AGENT_ACTION_NAME, app) {
             Some(keystroke) => Message::new(vec![
-                MessageItem::text("autodetected shell command, "),
+                MessageItem::text(crate::t!(
+                    "agent-message-bar-autodetected-shell-command-prefix"
+                )),
                 MessageItem::keystroke(keystroke),
-                MessageItem::text(" to override"),
+                MessageItem::text(crate::t!("agent-message-bar-override")),
             ])
             .with_text_color(appearance.theme().ansi_fg_blue()),
-            None => Message::from_text("autodetected shell command"),
+            None => Message::from_text(crate::t!("agent-message-bar-autodetected-shell-command")),
         };
 
         Some(message)
@@ -1026,7 +1028,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ExitCloudHandoffModeMessageProduc
                 background_color: None,
             },
             MessageItem::Text {
-                content: "to hand off to cloud".into(),
+                content: crate::t!("agent-message-bar-hand-off-cloud").into(),
                 color: Some(active_color),
             },
             MessageItem::Keystroke {
@@ -1038,7 +1040,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ExitCloudHandoffModeMessageProduc
                 background_color: dismiss_key_bg,
             },
             MessageItem::Text {
-                content: "to dismiss".into(),
+                content: crate::t!("agent-message-bar-dismiss").into(),
                 color: Some(dismiss_text_color),
             },
         ]))
@@ -1070,7 +1072,7 @@ impl MessageProvider<AgentMessageArgs<'_>> for ExitBashModeMessageProducer {
                     color: None,
                     background_color: None,
                 },
-                MessageItem::text("to exit shell mode"),
+                MessageItem::text(crate::t!("agent-message-bar-exit-shell-mode")),
             ])
             .with_text_color(text_color),
         )

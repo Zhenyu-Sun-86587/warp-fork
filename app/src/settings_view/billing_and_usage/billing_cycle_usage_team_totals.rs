@@ -59,7 +59,7 @@ pub fn build_team_total_card_summaries(
 ) -> Vec<TeamTotalCardSummary> {
     let (overall_segments, overall_credits, overall_cost) = aggregate_segments(entries.iter());
     let mut summaries = vec![TeamTotalCardSummary {
-        title: "Overall usage",
+        title: crate::t_static!("settings-billing-overall-usage"),
         card_key: "__card_overall__",
         segments: overall_segments,
         total_credits: overall_credits,
@@ -83,7 +83,7 @@ pub fn build_team_total_card_summaries(
                 .filter(|e| e.usage_source == AiCreditsUsageSource::Cloud),
         );
         summaries.push(TeamTotalCardSummary {
-            title: "Local agent usage",
+            title: crate::t_static!("settings-billing-local-agent-usage"),
             card_key: "__card_local__",
             segments: local_segments,
             total_credits: local_credits,
@@ -91,7 +91,7 @@ pub fn build_team_total_card_summaries(
             limit_cents: None,
         });
         summaries.push(TeamTotalCardSummary {
-            title: "Cloud agent usage",
+            title: crate::t_static!("settings-billing-cloud-agent-usage"),
             card_key: "__card_cloud__",
             segments: cloud_segments,
             total_credits: cloud_credits,
@@ -102,7 +102,7 @@ pub fn build_team_total_card_summaries(
 
     // Visibility tiers below FullBreakdown don't expose per-bucket detail,
     // so collapse bucket-dimensioned segments into single per-cost-type lines.
-    // Otherwise we get a "Base (AI)" row + a separate bare "Base" row in the team aggregate card.
+    // Otherwise we get a "Base (AI)" row + a separate bare crate::t!("billing-base") row in the team aggregate card.
     if !matches!(
         visibility.granularity,
         UsageVisibilityGranularity::FullBreakdown
@@ -226,7 +226,10 @@ fn build_team_total_card(
     .finish();
 
     let credits_text = Text::new_inline(
-        format!("({} credits)", format_credits(summary.total_credits)),
+        crate::tf!(
+            "audit-auto-f5fd976bfa51",
+            format_credits(summary.total_credits)
+        ),
         appearance.ui_font_family(),
         13.,
     )
@@ -242,7 +245,7 @@ fn build_team_total_card(
     let totals_row: Box<dyn Element> = match summary.limit_cents {
         Some(limit) => {
             let limit_text = Text::new_inline(
-                format!("Limit: {}", format_cost_cents(limit as f64)),
+                crate::tf!("audit-auto-e7dd1a4af2c5", format_cost_cents(limit as f64)),
                 appearance.ui_font_family(),
                 12.,
             )
@@ -351,7 +354,7 @@ fn render_team_totals_section(
     row.finish()
 }
 
-/// "Team" subheader + cards
+/// crate::t_static!("billing-team") subheader + cards
 pub fn render_team_totals_block(
     entries: &[BillingCycleUsageEntry],
     visibility: &UsageVisibility,
@@ -361,9 +364,12 @@ pub fn render_team_totals_block(
 ) -> Box<dyn Element> {
     let mut column = Flex::column().with_cross_axis_alignment(CrossAxisAlignment::Stretch);
     column.add_child(
-        Container::new(render_section_subheader("Team", appearance))
-            .with_margin_bottom(8.)
-            .finish(),
+        Container::new(render_section_subheader(
+            crate::t_static!("billing-team"),
+            appearance,
+        ))
+        .with_margin_bottom(8.)
+        .finish(),
     );
     column.add_child(render_team_totals_section(
         entries,

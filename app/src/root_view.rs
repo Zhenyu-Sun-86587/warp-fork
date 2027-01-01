@@ -38,7 +38,7 @@ use warpui::elements::{
     Border, ChildAnchor, OffsetPositioning, ParentAnchor, ParentElement, ParentOffsetBounds, Stack,
 };
 use warpui::keymap::{EditableBinding, FixedBinding};
-use warpui::platform::{WindowBounds, WindowLiquidGlassStyle, WindowStyle};
+use warpui::platform::{WindowBounds, WindowLiquidGlassConfig, WindowStyle};
 use warpui::presenter::ChildView;
 use warpui::rendering::OnGPUDeviceSelected;
 use warpui::windowing::WindowManager;
@@ -518,7 +518,7 @@ pub fn init(app: &mut AppContext) {
         // Register a binding to toggle fullscreen on Linux and Windows.
         EditableBinding::new(
             "root_view:toggle_fullscreen",
-            "Toggle fullscreen",
+            crate::t_static!("keybinding-desc-root-view-toggle-fullscreen"),
             RootViewAction::ToggleFullscreen,
         )
         .with_group(bindings::BindingGroup::Navigation.as_str())
@@ -527,7 +527,7 @@ pub fn init(app: &mut AppContext) {
         // Debug binding for onboarding state
         EditableBinding::new(
             "root_view:enter_onboarding_state",
-            "[Debug] Enter Onboarding State",
+            crate::t_static!("keybinding-desc-root-view-enter-onboarding-state"),
             RootViewAction::DebugEnterOnboardingState,
         )
         .with_group(bindings::BindingGroup::Settings.as_str())
@@ -690,7 +690,7 @@ pub fn create_transferred_window(
         .get()
         .clone();
     let window_settings = WindowSettings::handle(ctx).as_ref(ctx);
-    let (liquid_glass_enabled, liquid_glass_style) = liquid_glass_window_options(window_settings);
+    let liquid_glass = liquid_glass_window_config(window_settings, ctx);
 
     let window_bounds = WindowBounds::ExactPosition(RectF::new(window_position, window_size));
 
@@ -707,8 +707,10 @@ pub fn create_transferred_window(
             title: Some(WINDOW_TITLE.to_owned()),
             background_blur_radius_pixels: Some(*window_settings.background_blur_radius),
             background_backdrop: *window_settings.background_backdrop,
-            liquid_glass_enabled,
-            liquid_glass_style,
+            liquid_glass_enabled: liquid_glass.enabled,
+            liquid_glass_style: liquid_glass.style,
+            liquid_glass_is_dark: liquid_glass.is_dark,
+            liquid_glass_tint: liquid_glass.tint_color,
             on_gpu_driver_selected: on_gpu_driver_selected_callback(),
             ..Default::default()
         },
@@ -778,8 +780,7 @@ fn open_from_restored(arg: &OpenFromRestoredArg, ctx: &mut AppContext) {
                 *window_settings.background_backdrop,
             )
         };
-        let (liquid_glass_enabled, liquid_glass_style) =
-            liquid_glass_window_options(WindowSettings::as_ref(ctx));
+        let liquid_glass = liquid_glass_window_config(WindowSettings::as_ref(ctx), ctx);
 
         // Check whether user has enabled session restoration.
         if *GeneralSettings::as_ref(ctx).restore_session {
@@ -810,8 +811,10 @@ fn open_from_restored(arg: &OpenFromRestoredArg, ctx: &mut AppContext) {
                             fullscreen_state: window.fullscreen_state,
                             background_blur_radius_pixels,
                             background_backdrop,
-                            liquid_glass_enabled,
-                            liquid_glass_style,
+                            liquid_glass_enabled: liquid_glass.enabled,
+                            liquid_glass_style: liquid_glass.style,
+                            liquid_glass_is_dark: liquid_glass.is_dark,
+                            liquid_glass_tint: liquid_glass.tint_color,
                             // Don't use the quake window for positioning new windows.
                             anchor_new_windows_from_closed_position:
                                 NextNewWindowsHasThisWindowsBoundsUponClose::No,
@@ -855,8 +858,10 @@ fn open_from_restored(arg: &OpenFromRestoredArg, ctx: &mut AppContext) {
                                 fullscreen_state: window.fullscreen_state,
                                 background_blur_radius_pixels,
                                 background_backdrop,
-                                liquid_glass_enabled,
-                                liquid_glass_style,
+                                liquid_glass_enabled: liquid_glass.enabled,
+                                liquid_glass_style: liquid_glass.style,
+                                liquid_glass_is_dark: liquid_glass.is_dark,
+                                liquid_glass_tint: liquid_glass.tint_color,
                                 on_gpu_driver_selected: on_gpu_driver_selected_callback(),
                                 ..Default::default()
                             },
@@ -909,8 +914,10 @@ fn open_from_restored(arg: &OpenFromRestoredArg, ctx: &mut AppContext) {
                         fullscreen_state: window.fullscreen_state,
                         background_blur_radius_pixels,
                         background_backdrop,
-                        liquid_glass_enabled,
-                        liquid_glass_style,
+                        liquid_glass_enabled: liquid_glass.enabled,
+                        liquid_glass_style: liquid_glass.style,
+                        liquid_glass_is_dark: liquid_glass.is_dark,
+                        liquid_glass_tint: liquid_glass.tint_color,
                         on_gpu_driver_selected: on_gpu_driver_selected_callback(),
                         ..Default::default()
                     },
@@ -1307,24 +1314,27 @@ fn default_window_options(window_settings: &WindowSettings, ctx: &AppContext) ->
     let next_bounds =
         bounds_for_opening_at_custom_window_size(inherited_bounds, window_settings, ctx);
 
+    let liquid_glass = liquid_glass_window_config(window_settings, ctx);
     AddWindowOptions {
         window_style,
         window_bounds: next_bounds,
         title: Some("Warp".to_owned()),
         background_blur_radius_pixels: Some(*window_settings.background_blur_radius),
         background_backdrop: *window_settings.background_backdrop,
-        liquid_glass_enabled: liquid_glass_window_options(window_settings).0,
-        liquid_glass_style: liquid_glass_window_options(window_settings).1,
+        liquid_glass_enabled: liquid_glass.enabled,
+        liquid_glass_style: liquid_glass.style,
+        liquid_glass_is_dark: liquid_glass.is_dark,
+        liquid_glass_tint: liquid_glass.tint_color,
         on_gpu_driver_selected: on_gpu_driver_selected_callback(),
         ..Default::default()
     }
 }
 
-fn liquid_glass_window_options(window_settings: &WindowSettings) -> (bool, WindowLiquidGlassStyle) {
-    (
-        util::macos_liquid_glass_enabled_for_settings(window_settings),
-        window_settings.macos_liquid_glass_style.as_window_style(),
-    )
+fn liquid_glass_window_config(
+    window_settings: &WindowSettings,
+    ctx: &AppContext,
+) -> WindowLiquidGlassConfig {
+    util::macos_liquid_glass_window_config(window_settings, Appearance::as_ref(ctx).theme())
 }
 
 /// Returns the bounds to open the next window at taking into account whether
@@ -1498,6 +1508,7 @@ fn toggle_quake_mode_window(global_resource_handles: &GlobalResourceHandles, ctx
             );
 
             let window_settings = WindowSettings::as_ref(ctx);
+            let liquid_glass = liquid_glass_window_config(window_settings, ctx);
 
             let active_window_id = ctx.windows().active_window();
             let (id, _) = ctx.add_window(
@@ -1507,8 +1518,10 @@ fn toggle_quake_mode_window(global_resource_handles: &GlobalResourceHandles, ctx
                     title: Some("Warp".to_owned()),
                     background_blur_radius_pixels: Some(*window_settings.background_blur_radius),
                     background_backdrop: *window_settings.background_backdrop,
-                    liquid_glass_enabled: liquid_glass_window_options(window_settings).0,
-                    liquid_glass_style: liquid_glass_window_options(window_settings).1,
+                    liquid_glass_enabled: liquid_glass.enabled,
+                    liquid_glass_style: liquid_glass.style,
+                    liquid_glass_is_dark: liquid_glass.is_dark,
+                    liquid_glass_tint: liquid_glass.tint_color,
                     // Ignore the quake window for positioning the next window
                     anchor_new_windows_from_closed_position:
                         warpui::NextNewWindowsHasThisWindowsBoundsUponClose::No,

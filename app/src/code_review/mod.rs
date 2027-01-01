@@ -65,14 +65,14 @@ pub fn init(app: &mut AppContext) {
     app.register_editable_bindings([
         EditableBinding::new(
             "code_review:save_all_unsaved_files",
-            "Save all unsaved files in code review",
+            crate::t_static!("keybinding-desc-code-review-save-all"),
             CodeReviewAction::SaveAllUnsavedFiles,
         )
         .with_context_predicate(id!("CodeReviewView"))
         .with_key_binding("cmdorctrl-s"),
         EditableBinding::new(
             "code_review:show_find_bar",
-            "Show find bar in code review",
+            crate::t_static!("keybinding-desc-code-review-show-find"),
             CodeReviewAction::ShowFindBar,
         )
         .with_context_predicate(id!("CodeReviewView"))
@@ -80,7 +80,7 @@ pub fn init(app: &mut AppContext) {
         .with_enabled(|| warp_features::FeatureFlag::CodeReviewFind.is_enabled()),
         EditableBinding::new(
             "code_review:toggle_file_navigation",
-            "Toggle file navigation in code review",
+            crate::t_static!("keybinding-desc-code-review-toggle-file-navigation"),
             CodeReviewAction::ToggleFileSidebar,
         )
         .with_context_predicate(id!("CodeReviewView_NotEditing"))
@@ -92,7 +92,7 @@ pub fn init(app: &mut AppContext) {
         FixedBinding::custom(
             CustomAction::Undo,
             CodeReviewAction::UndoRevert,
-            "Undo",
+            crate::t_static!("keybinding-desc-editor-undo"),
             id!("CodeReviewView") & !id!("IMEOpen"),
         ),
         FixedBinding::new(

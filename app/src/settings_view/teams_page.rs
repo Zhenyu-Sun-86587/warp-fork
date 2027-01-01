@@ -83,30 +83,94 @@ use crate::workspaces::workspace::{
 
 const TEAM_MEMBERS_HEADER_POSITION_ID: &str = "team_settings:team_members_header";
 // Styling for team create page
-const TEAM_NAME_EDITOR_PLACEHOLDER_TEXT: &str = "Team name";
 const CREATE_TEAM_BUTTON_LEFT_PADDING: f32 = 10.;
-const CREATE_TEAM_DESCRIPTION: &str = "When you create a team, you can collaborate on agent-driven development by sharing cloud agent runs, environments, automations, and artifacts. You can also create a shared knowledge store for teammates and agents alike.";
 
+fn team_name_editor_placeholder_text() -> &'static str {
+    crate::t_static!("settings-teams-team-name-placeholder")
+}
+
+#[cfg(test)]
 const OR_JOIN_TEAM_HEADER: &str = "Or, join an existing team within your company";
+#[cfg(test)]
 const JOIN_TEAM_HEADER: &str = "Join an existing team within your company";
-const BROWSE_TEAMS_BUTTON_LABEL: &str = "Browse teams";
-const SWITCH_TEAM_BUTTON_LABEL: &str = "Switch team";
-const JOIN_WORKSPACE_OR_TEAM_HEADER: &str =
-    "Join an existing workspace or team within your company";
-const OR_JOIN_WORKSPACE_OR_TEAM_HEADER: &str =
-    "Or, join an existing workspace or team within your company";
-const NO_JOINABLE_TEAMS_HEADER: &str = "There are currently no joinable teams.";
-const NO_TEAMS_TO_JOIN_DESCRIPTION: &str =
-    "Contact an admin to join a team to gain access to more features.";
-const ADMIN_PANEL_CTA_LINK_TEXT: &str = "Visit the admin panel";
-const ADMIN_PANEL_CTA_TRAILING_COPY: &str = "to manage and create new teams.";
+#[cfg(test)]
+const DISABLED_MEMBER_TOOLTIP_TEXT: &str = "This user's account is disabled";
 
-// Styling for team management page
-const LEAVE_TEAM_BUTTON_LABEL: &str = "Leave team";
-const DELETE_TEAM_BUTTON_LABEL: &str = "Delete team";
-const CREATE_TEAM_BUTTON_LABEL: &str = "Create";
-const EMAILS_PLACEHOLDER: &str = "Enter email addresses";
-const SEND_EMAIL_INVITES_BUTTON_LABEL: &str = "Send";
+fn create_team_description() -> &'static str {
+    crate::t_static!("settings-teams-create-description")
+}
+
+fn or_join_team_header() -> &'static str {
+    Box::leak(
+        crate::i18n::t_or(
+            "settings-teams-or-join-team-header",
+            "Or, join an existing team within your company",
+        )
+        .into_boxed_str(),
+    )
+}
+
+fn join_team_header() -> &'static str {
+    Box::leak(
+        crate::i18n::t_or(
+            "settings-teams-join-team-header",
+            "Join an existing team within your company",
+        )
+        .into_boxed_str(),
+    )
+}
+
+fn browse_teams_button_label() -> &'static str {
+    crate::t_static!("settings-teams-browse-button")
+}
+
+fn switch_team_button_label() -> &'static str {
+    crate::t_static!("settings-teams-switch-button")
+}
+
+fn join_workspace_or_team_header() -> &'static str {
+    crate::t_static!("settings-teams-join-workspace-or-team-header")
+}
+
+fn or_join_workspace_or_team_header() -> &'static str {
+    crate::t_static!("settings-teams-or-join-workspace-or-team-header")
+}
+
+fn no_joinable_teams_header() -> &'static str {
+    crate::t_static!("settings-teams-no-joinable-header")
+}
+
+fn no_teams_to_join_description() -> &'static str {
+    crate::t_static!("settings-teams-no-joinable-description")
+}
+
+fn admin_panel_cta_link_text() -> &'static str {
+    crate::t_static!("settings-teams-admin-panel-link")
+}
+
+fn admin_panel_cta_trailing_copy() -> &'static str {
+    crate::t_static!("settings-teams-admin-panel-trailing")
+}
+
+fn leave_team_button_label() -> &'static str {
+    crate::t_static!("settings-teams-leave-button")
+}
+
+fn delete_team_button_label() -> &'static str {
+    crate::t_static!("settings-teams-delete-button")
+}
+
+fn create_team_button_label() -> &'static str {
+    crate::t_static!("settings-teams-create-button")
+}
+
+fn emails_placeholder() -> &'static str {
+    crate::t_static!("settings-teams-emails-placeholder")
+}
+
+fn send_email_invites_button_label() -> &'static str {
+    crate::t_static!("settings-teams-send-invites-button")
+}
 const BUTTON_WIDTH: f32 = 82.;
 const BUTTON_HEIGHT: f32 = 40.;
 const INVITE_BUTTON_LEFT_PADDING: f32 = 7.;
@@ -120,13 +184,27 @@ const SUBSECTION_HEADER_FONT_SIZE: f32 = 18.;
 const SUBSUBSECTION_HEADER_FONT_SIZE: f32 = 14.;
 const OWNER_STATE_CHIP_ACCENT_OPACITY: u8 = 30;
 
-const INVITE_BY_EMAIL_INSTRUCTIONS: &str = "Send email invitations to join the team. Separate addresses with commas. Invitations are valid for 7 days.";
-const INVALID_EMAILS_INSTRUCTIONS: &str =
-    "Some of the provided email addresses are invalid, already invited, or members of the team.";
+fn invite_by_email_instructions() -> &'static str {
+    crate::t_static!("settings-teams-invite-by-email-instructions")
+}
 
-const OFFLINE_TEXT: &str = "You are offline.";
+fn invalid_emails_instructions() -> &'static str {
+    crate::t_static!("settings-teams-invalid-emails-instructions")
+}
 
-const DISABLED_MEMBER_TOOLTIP_TEXT: &str = "This user's account is disabled";
+fn offline_text() -> &'static str {
+    crate::t_static!("settings-teams-offline")
+}
+
+fn disabled_member_tooltip_label() -> &'static str {
+    Box::leak(
+        crate::i18n::t_or(
+            "settings-teams-disabled-member-tooltip",
+            "This user's account is disabled",
+        )
+        .into_boxed_str(),
+    )
+}
 
 const MAX_CHIP_WIDTH: f32 = 280.;
 const DISCOVERY_BACK_BUTTON_SPACING: f32 = 8.;
@@ -163,7 +241,7 @@ fn item_row_text_color(appearance: &Appearance, is_disabled: bool) -> warp_core:
 }
 
 fn disabled_member_tooltip_text(is_disabled: bool) -> Option<&'static str> {
-    is_disabled.then_some(DISABLED_MEMBER_TOOLTIP_TEXT)
+    is_disabled.then_some(disabled_member_tooltip_label())
 }
 
 #[derive(Debug, Clone)]
@@ -847,7 +925,7 @@ impl TeamsPageView {
         let font_size = appearance.ui_font_size();
         let create_team_editor = Self::editor(
             |me, event, ctx| me.handle_editor_event(event, ctx),
-            TEAM_NAME_EDITOR_PLACEHOLDER_TEXT,
+            team_name_editor_placeholder_text(),
             font_size,
             ctx,
         );
@@ -855,7 +933,7 @@ impl TeamsPageView {
         let email_invites_block_editor = ctx.add_typed_action_view(|ctx| {
             WordBlockEditorView::new(
                 ctx,
-                EMAILS_PLACEHOLDER,
+                emails_placeholder(),
                 font_size,
                 vec![',', ' '],
                 MAX_CHIP_WIDTH,
@@ -936,7 +1014,7 @@ impl TeamsPageView {
         });
         let join_teams_modal = ctx.add_typed_action_view(|ctx| {
             Modal::new(
-                Some(BROWSE_TEAMS_BUTTON_LABEL.to_string()),
+                Some(browse_teams_button_label().to_string()),
                 join_teams_modal_body,
                 ctx,
             )
@@ -2707,7 +2785,7 @@ impl TeamsWidget {
             .with_text_and_icon_label(
                 TextAndIcon::new(
                     TextAndIconAlignment::IconFirst,
-                    BROWSE_TEAMS_BUTTON_LABEL,
+                    browse_teams_button_label(),
                     Icon::Search.to_warpui_icon(appearance.theme().accent()),
                     MainAxisSize::Min,
                     MainAxisAlignment::Center,
@@ -2737,7 +2815,7 @@ impl TeamsWidget {
             .with_text_and_icon_label(
                 TextAndIcon::new(
                     TextAndIconAlignment::IconFirst,
-                    SWITCH_TEAM_BUTTON_LABEL,
+                    switch_team_button_label(),
                     Icon::SwitchHorizontal01.to_warpui_icon(appearance.theme().accent()),
                     MainAxisSize::Min,
                     MainAxisAlignment::Center,
@@ -3221,7 +3299,7 @@ impl TeamsWidget {
         // the invitation section owns the explanation + recovery CTA.
         section.add_child(
             Container::new(self.render_sub_text(
-                INVITE_BY_EMAIL_INSTRUCTIONS.into(),
+                invite_by_email_instructions().into(),
                 appearance,
                 None,
             ))
@@ -3258,7 +3336,7 @@ impl TeamsWidget {
         {
             section.add_child(
                 Container::new(
-                    self.render_error_sub_text(INVALID_EMAILS_INSTRUCTIONS.into(), appearance),
+                    self.render_error_sub_text(invalid_emails_instructions().into(), appearance),
                 )
                 .with_padding_top(8.)
                 .finish(),
@@ -3455,7 +3533,7 @@ impl TeamsWidget {
             (None, ButtonVariant::Basic)
         };
         Container::new(self.render_button(
-            SEND_EMAIL_INVITES_BUTTON_LABEL,
+            send_email_invites_button_label(),
             variant,
             self.mouse_state_handles.send_email_invites_button.clone(),
             action,
@@ -3543,11 +3621,11 @@ impl TeamsWidget {
     ) -> Box<dyn Element> {
         let (label, action) = match footer_action {
             TeamFooterAction::Leave => (
-                LEAVE_TEAM_BUTTON_LABEL,
+                leave_team_button_label(),
                 TeamsPageAction::ShowLeaveTeamConfirmationDialog,
             ),
             TeamFooterAction::Delete => (
-                DELETE_TEAM_BUTTON_LABEL,
+                delete_team_button_label(),
                 TeamsPageAction::ShowDeleteTeamConfirmationDialog,
             ),
         };
@@ -4175,7 +4253,7 @@ impl TeamsWidget {
             sections.push(TeamsPageSection::CreateTeam);
             if join_teams {
                 sections.push(TeamsPageSection::JoinTeams {
-                    header: OR_JOIN_TEAM_HEADER,
+                    header: or_join_team_header(),
                 });
             }
             return sections;
@@ -4185,7 +4263,7 @@ impl TeamsWidget {
             .is_some_and(|(workspace, email)| workspace.is_workspace_admin(email));
         if join_teams {
             sections.push(TeamsPageSection::JoinTeams {
-                header: JOIN_TEAM_HEADER,
+                header: join_team_header(),
             });
         } else if !is_workspace_admin {
             sections.push(TeamsPageSection::NoTeamsToJoin);
@@ -4232,8 +4310,8 @@ impl TeamsWidget {
                     page.add_child(
                         Container::new(render_cta_banner(
                             Icon::Users,
-                            ADMIN_PANEL_CTA_LINK_TEXT,
-                            ADMIN_PANEL_CTA_TRAILING_COPY,
+                            admin_panel_cta_link_text(),
+                            admin_panel_cta_trailing_copy(),
                             TeamsPageAction::OpenWorkspaceAdminPanel,
                             appearance,
                         ))
@@ -4244,10 +4322,10 @@ impl TeamsWidget {
                 TeamsPageSection::JoinTeams { header } => {
                     let header = if view.discoverable_workspaces_states.is_empty() {
                         *header
-                    } else if *header == OR_JOIN_TEAM_HEADER {
-                        OR_JOIN_WORKSPACE_OR_TEAM_HEADER
+                    } else if *header == or_join_team_header() {
+                        or_join_workspace_or_team_header()
                     } else {
-                        JOIN_WORKSPACE_OR_TEAM_HEADER
+                        join_workspace_or_team_header()
                     };
                     page.add_child(self.render_discovery_options(view, appearance, header));
                 }
@@ -4256,7 +4334,7 @@ impl TeamsWidget {
                     let body = Shrinkable::new(
                         1.,
                         Text::new(
-                            NO_TEAMS_TO_JOIN_DESCRIPTION.to_string(),
+                            no_teams_to_join_description().to_string(),
                             appearance.ui_font_family(),
                             appearance.ui_font_size(),
                         )
@@ -4266,7 +4344,7 @@ impl TeamsWidget {
                     .finish();
                     page.add_child(self.render_sub_header_with_subtext_color(
                         appearance,
-                        NO_JOINABLE_TEAMS_HEADER.to_string(),
+                        no_joinable_teams_header().to_string(),
                     ));
                     page.add_child(
                         Container::new(render_banner(Icon::Info, body, appearance))
@@ -4507,7 +4585,7 @@ impl TeamsWidget {
         );
         page.add_child(
             Container::new(
-                self.render_description(CREATE_TEAM_DESCRIPTION.to_string(), appearance),
+                self.render_description(create_team_description().to_string(), appearance),
             )
             .with_padding_top(6.)
             .finish(),
@@ -4788,7 +4866,7 @@ impl TeamsWidget {
                 ButtonVariant::Accent,
                 self.mouse_state_handles.create_team_button.clone(),
             )
-            .with_centered_text_label(CREATE_TEAM_BUTTON_LABEL.to_owned())
+            .with_centered_text_label(create_team_button_label().to_owned())
             .with_style(UiComponentStyles {
                 font_color: Some(
                     appearance
@@ -4912,7 +4990,7 @@ impl SettingsWidget for TeamsWidget {
         } else {
             appearance
                 .ui_builder()
-                .span(OFFLINE_TEXT.to_string())
+                .span(offline_text().to_string())
                 .build()
                 .finish()
         };

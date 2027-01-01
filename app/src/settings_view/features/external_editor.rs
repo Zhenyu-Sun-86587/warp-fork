@@ -126,7 +126,7 @@ impl ExternalEditorView {
 
         let mut items = vec![default_app];
         items.push(DropdownItem::new(
-            "New Tab",
+            crate::t_static!("workspace-new-tab-tooltip"),
             ExternalEditorAction::SetLayout(EditorLayout::NewTab),
         ));
 
@@ -151,10 +151,13 @@ impl ExternalEditorView {
 
         let mut items = vec![default_app];
 
-        items.push(DropdownItem::new("Warp", make_action(EditorChoice::Warp)));
+        items.push(DropdownItem::new(
+            crate::t_static!("app-name"),
+            make_action(EditorChoice::Warp),
+        ));
         if FeatureFlag::AllowOpeningFileLinksUsingEditorEnv.is_enabled() {
             items.push(DropdownItem::new(
-                "$EDITOR",
+                crate::t!("audit-auto-editor-env"),
                 make_action(EditorChoice::EnvEditor),
             ));
         }
@@ -279,7 +282,7 @@ impl View for ExternalEditorView {
 
         let default_editor = render_dropdown_item(
             appearance,
-            "Choose an editor to open file links",
+            crate::t_static!("settings-external-editor-choose-default"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -294,7 +297,7 @@ impl View for ExternalEditorView {
 
         let code_panels_editor = render_dropdown_item(
             appearance,
-            "Choose an editor to open files from the code review panel, project explorer, and global search",
+            crate::t_static!("settings-external-editor-choose-code-panels"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -309,7 +312,7 @@ impl View for ExternalEditorView {
 
         let default_layout = render_dropdown_item(
             appearance,
-            "Choose a layout to open files in Warp",
+            crate::t_static!("settings-external-editor-choose-layout"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -357,7 +360,7 @@ impl View for ExternalEditorView {
         }
 
         column.add_child(render_body_item::<ExternalEditorAction>(
-            "Open Markdown files in Warp's Markdown Viewer by default".to_string(),
+            crate::t_static!("settings-external-editor-prefer-markdown").to_string(),
             Some(AdditionalInfo {
                 mouse_state: self.markdown_viewer_mouse_state.clone(),
                 on_click_action: Some(ExternalEditorAction::OpenUrl(

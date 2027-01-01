@@ -184,16 +184,17 @@ impl OrchestrationLaunchModal {
         });
 
         let learn_more_button = ctx.add_view(|_ctx| {
-            ActionButton::new("Learn more", LearnMoreButtonTheme)
-                .with_icon(Icon::LinkExternal)
-                .with_full_width(true)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(OrchestrationLaunchModalAction::LearnMore)
-                })
+            ActionButton::new(
+                crate::t_static!("settings-warpify-learn-more"),
+                LearnMoreButtonTheme,
+            )
+            .with_icon(Icon::LinkExternal)
+            .with_full_width(true)
+            .on_click(|ctx| ctx.dispatch_typed_action(OrchestrationLaunchModalAction::LearnMore))
         });
 
         let go_to_warp_button = ctx.add_view(|_ctx| {
-            ActionButton::new("Close", CtaButtonTheme)
+            ActionButton::new(crate::t_static!("common-close"), CtaButtonTheme)
                 .with_full_width(true)
                 .on_click(|ctx| ctx.dispatch_typed_action(OrchestrationLaunchModalAction::Close))
         });
@@ -247,9 +248,13 @@ impl OrchestrationLaunchModal {
     fn render_badge(appearance: &Appearance) -> Box<dyn Element> {
         let text_color = modal_terminal_magenta(appearance);
         let background_color = modal_terminal_magenta_overlay_1(appearance);
-        let text = Text::new_inline("New".to_string(), appearance.ui_font_family(), 14.)
-            .with_color(text_color)
-            .finish();
+        let text = Text::new_inline(
+            crate::t_static!("common-new").to_string(),
+            appearance.ui_font_family(),
+            14.,
+        )
+        .with_color(text_color)
+        .finish();
         ConstrainedBox::new(
             Container::new(
                 Flex::row()
@@ -269,7 +274,7 @@ impl OrchestrationLaunchModal {
 
     fn render_title(appearance: &Appearance) -> Box<dyn Element> {
         Text::new(
-            "Orchestrate any agent, anywhere",
+            crate::t_static!("workspace-orchestration-intro-title"),
             appearance.ui_font_family(),
             20.,
         )
@@ -280,7 +285,7 @@ impl OrchestrationLaunchModal {
 
     fn render_description(appearance: &Appearance) -> Box<dyn Element> {
         Text::new(
-            "We've made major improvements to Warp's cloud agent orchestration platform, Oz.",
+            crate::t!("audit-auto-20897ae91d6e"),
             appearance.ui_font_family(),
             14.,
         )

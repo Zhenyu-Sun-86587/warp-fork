@@ -72,6 +72,7 @@ use crate::ui_components::agent_icon::terminal_view_agent_icon_variant;
 use crate::ui_components::buttons::combo_inner_button;
 use crate::ui_components::icon_with_status::{IconWithStatusVariant, render_icon_with_status};
 use crate::util::bindings::keybinding_name_to_display_string;
+use crate::window_settings::WindowSettings;
 use crate::workspace::action::{NewSessionMenuAnchor, WorkspaceAction};
 use crate::workspace::cross_window_tab_drag::CrossWindowTabDrag;
 use crate::workspace::hoa_onboarding::HoaOnboardingStep;
@@ -81,6 +82,7 @@ use crate::workspace::tab_settings::{
     TabSettings, VerticalTabsCompactSubtitle, VerticalTabsDisplayGranularity,
     VerticalTabsPrimaryInfo, VerticalTabsTabItemMode, VerticalTabsViewMode,
 };
+use crate::workspace::util;
 use crate::workspace::view::vertical_tabs::telemetry::{
     VerticalTabsChipEntrypoint, VerticalTabsTelemetryEvent,
 };
@@ -375,6 +377,7 @@ fn render_pane_row_element(
     defer_events_to_children: bool,
     content: Box<dyn Element>,
     theme: &WarpTheme,
+    liquid_glass_enabled: bool,
 ) -> Box<dyn Element> {
     let detail_target = supports_vertical_tabs_detail_sidecar(&props.typed).then(|| {
         detail_target_for_hovered_row(
@@ -416,11 +419,16 @@ fn render_pane_row_element(
     } = props;
     let is_selected = is_active_tab && is_focused;
     let show_pin = FeatureFlag::PinnedTabs.is_enabled() && is_pinned && !container_is_hovered;
+    let row_radius_px = if liquid_glass_enabled {
+        8.
+    } else {
+        ROW_CORNER_RADIUS
+    };
     let mut row = Hoverable::new(mouse_state, move |state| {
         // Hovered or selected rows always fully round; otherwise derive the
         // resting radius from the row's stack position.
         let corner_radius = if state.is_hovered() || is_selected {
-            CornerRadius::with_all(Radius::Pixels(ROW_CORNER_RADIUS))
+            CornerRadius::with_all(Radius::Pixels(row_radius_px))
         } else {
             stack_position.corner_radius()
         };
@@ -428,24 +436,30 @@ fn render_pane_row_element(
             .with_padding(padding)
             .with_corner_radius(corner_radius);
 
-        if let Some(background) = pane_row_background(
-            pane_color,
-            is_selected,
-            is_in_multi_selection,
-            state.is_hovered(),
-            is_being_dragged,
-            theme,
-        ) {
-            container = container.with_background(background);
-        }
-
-        let pane: Box<dyn Element> = container
-            .with_border(Border::all(1.).with_border_fill(if is_selected {
+        if liquid_glass_enabled && is_selected && pane_color.is_none() {
+            container = container
+                .with_background(util::macos_liquid_glass_sidebar_selected_fill(theme))
+                .with_border(Border::all(1.).with_border_fill(ElementFill::None))
+                .with_foreground_specular_rim(util::macos_liquid_glass_pill_specular_rim(theme));
+        } else {
+            if let Some(background) = pane_row_background(
+                pane_color,
+                is_selected,
+                is_in_multi_selection,
+                state.is_hovered(),
+                is_being_dragged,
+                theme,
+            ) {
+                container = container.with_background(background);
+            }
+            container = container.with_border(Border::all(1.).with_border_fill(if is_selected {
                 internal_colors::fg_overlay_3(theme).into()
             } else {
                 ElementFill::None
-            }))
-            .finish();
+            }));
+        }
+
+        let pane: Box<dyn Element> = container.finish();
 
         // Pin indicator anchored at the visible pane's top-right corner. Pin
         // is visible when the container is not hovered.
@@ -1729,11 +1743,17 @@ fn render_vertical_tabs_panel(
         super::PanelPosition::Left => DragBarSide::Right,
         super::PanelPosition::Right => DragBarSide::Left,
     };
+    let panel_background: ElementFill =
+        if util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app)) {
+            util::macos_liquid_glass_sidebar_fill()
+        } else {
+            internal_colors::fg_overlay_1(theme).into()
+        };
     // Wrap the panel in a `Hoverable` so right-clicking the empty area of the
     // vertical tabs panel opens the tab configs dropdown.
     let inner = Hoverable::new(state.panel_right_click_mouse_state.clone(), |_| {
         Container::new(panel_with_popup)
-            .with_background(internal_colors::fg_overlay_1(theme))
+            .with_background(panel_background)
             .finish()
     })
     .on_click(|ctx, _, _| {
@@ -1774,9 +1794,13 @@ fn render_groups(
 
     if workspace.tabs.is_empty() {
         return Container::new(
-            Text::new_inline("No tabs open", appearance.ui_font_family(), 12.)
-                .with_color(theme.sub_text_color(theme.background()).into())
-                .finish(),
+            Text::new_inline(
+                crate::t_static!("vertical-tabs-no-tabs-open"),
+                appearance.ui_font_family(),
+                12.,
+            )
+            .with_color(theme.sub_text_color(theme.background()).into())
+            .finish(),
         )
         .with_padding(Padding::uniform(12.))
         .finish();
@@ -1920,7 +1944,7 @@ fn render_groups(
         } else {
             return Container::new(
                 Text::new_inline(
-                    "No tabs match your search.",
+                    crate::t_static!("workspace-no-tabs-match-search"),
                     appearance.ui_font_family(),
                     12.,
                 )
@@ -3627,7 +3651,14 @@ fn render_pane_row(props: PaneProps<'_>, app: &AppContext) -> Box<dyn Element> {
         .with_child(Shrinkable::new(1., text_content).finish())
         .finish();
 
-    render_pane_row_element(props, Padding::uniform(8.), true, content, theme)
+    render_pane_row_element(
+        props,
+        Padding::uniform(8.),
+        true,
+        content,
+        theme,
+        util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app)),
+    )
 }
 
 enum TypedPane<'a> {
@@ -5037,7 +5068,14 @@ fn render_summary_tab_item(
         .with_child(Shrinkable::new(1., text_col.finish()).finish())
         .finish();
 
-    render_pane_row_element(props, Padding::uniform(8.), true, content, theme)
+    render_pane_row_element(
+        props,
+        Padding::uniform(8.),
+        true,
+        content,
+        theme,
+        util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app)),
+    )
 }
 
 fn render_summary_primary_label_line(
@@ -5086,7 +5124,7 @@ fn render_summary_overflow_line(
     appearance: &Appearance,
 ) -> Box<dyn Element> {
     Text::new_inline(
-        format!("+ {hidden_count} more"),
+        crate::tf!("audit-auto-55285f77f7c9", hidden_count),
         appearance.ui_font_family(),
         10.,
     )
@@ -5937,7 +5975,7 @@ pub(super) fn render_settings_popup(
     let sub_text = theme.sub_text_color(theme.background());
     let view_as_header = Container::new(
         Text::new_inline(
-            "View as".to_string(),
+            crate::t_static!("vertical-tabs-setting-view-as").to_string(),
             appearance.ui_font_family(),
             SETTINGS_POPUP_MENU_ITEM_FONT_SIZE,
         )
@@ -5996,7 +6034,7 @@ pub(super) fn render_settings_popup(
 
     let tab_item_header = Container::new(
         Text::new_inline(
-            "Tab item".to_string(),
+            crate::t_static!("vertical-tabs-setting-tab-item").to_string(),
             appearance.ui_font_family(),
             SETTINGS_POPUP_MENU_ITEM_FONT_SIZE,
         )
@@ -6034,7 +6072,7 @@ pub(super) fn render_settings_popup(
 
     let density_header = Container::new(
         Text::new_inline(
-            "Density".to_string(),
+            crate::t_static!("vertical-tabs-setting-density").to_string(),
             appearance.ui_font_family(),
             SETTINGS_POPUP_MENU_ITEM_FONT_SIZE,
         )
@@ -6111,7 +6149,7 @@ pub(super) fn render_settings_popup(
 
     let pane_title_header = Container::new(
         Text::new_inline(
-            "Pane title as".to_string(),
+            crate::t_static!("vertical-tabs-setting-pane-title-as").to_string(),
             appearance.ui_font_family(),
             SETTINGS_POPUP_MENU_ITEM_FONT_SIZE,
         )
@@ -6182,7 +6220,7 @@ pub(super) fn render_settings_popup(
 
             let subtitle_header = Container::new(
                 Text::new_inline(
-                    "Additional metadata".to_string(),
+                    crate::t_static!("vertical-tabs-setting-additional-metadata").to_string(),
                     appearance.ui_font_family(),
                     SETTINGS_POPUP_MENU_ITEM_FONT_SIZE,
                 )
@@ -6216,7 +6254,7 @@ pub(super) fn render_settings_popup(
 
             let show_header = Container::new(
                 Text::new_inline(
-                    "Show".to_string(),
+                    crate::t_static!("vertical-tabs-setting-show").to_string(),
                     appearance.ui_font_family(),
                     SETTINGS_POPUP_MENU_ITEM_FONT_SIZE,
                 )
@@ -6270,20 +6308,29 @@ pub(super) fn render_settings_popup(
         appearance,
         theme,
     ));
+    let overlay_glass =
+        util::macos_liquid_glass_overlay_backdrop(theme, WindowSettings::as_ref(app));
+    let mut popup_container = Container::new(popup_col.finish())
+        .with_vertical_padding(8.)
+        .with_drop_shadow(DropShadow::default());
+    if let Some(glass) = overlay_glass {
+        popup_container = popup_container
+            .with_backdrop_glass(glass)
+            .with_border(util::macos_liquid_glass_overlay_border(theme))
+            .with_corner_radius(CornerRadius::with_all(Radius::Pixels(10.)));
+    } else {
+        popup_container = popup_container
+            .with_background(internal_colors::neutral_1(theme))
+            .with_border(Border::all(1.).with_border_fill(internal_colors::fg_overlay_1(theme)))
+            .with_corner_radius(CornerRadius::with_all(Radius::Pixels(
+                SETTINGS_POPUP_CORNER_RADIUS,
+            )));
+    }
+
     EventHandler::new(
-        ConstrainedBox::new(
-            Container::new(popup_col.finish())
-                .with_vertical_padding(8.)
-                .with_background(internal_colors::neutral_1(theme))
-                .with_border(Border::all(1.).with_border_fill(internal_colors::fg_overlay_1(theme)))
-                .with_corner_radius(CornerRadius::with_all(Radius::Pixels(
-                    SETTINGS_POPUP_CORNER_RADIUS,
-                )))
-                .with_drop_shadow(DropShadow::default())
-                .finish(),
-        )
-        .with_width(200.)
-        .finish(),
+        ConstrainedBox::new(popup_container.finish())
+            .with_width(200.)
+            .finish(),
     )
     .on_left_mouse_down(|_, _, _| DispatchEventResult::StopPropagation)
     .finish()
@@ -7322,19 +7369,25 @@ pub(super) fn render_detail_sidecar(
     .with_max_height(max_height)
     .finish();
 
+    let sidecar_glass =
+        util::macos_liquid_glass_overlay_backdrop(theme, WindowSettings::as_ref(app));
+    let sidecar_glass_border = util::macos_liquid_glass_overlay_border(theme);
     let sidecar = Hoverable::new(state.detail_sidecar_mouse_state.clone(), move |_| {
-        SavePosition::new(
-            Container::new(scrollable)
+        let mut container = Container::new(scrollable).with_drop_shadow(DropShadow::default());
+        if let Some(glass) = sidecar_glass {
+            container = container
+                .with_backdrop_glass(glass)
+                .with_border(sidecar_glass_border)
+                .with_corner_radius(CornerRadius::with_all(Radius::Pixels(10.)));
+        } else {
+            container = container
                 .with_background(sidecar_background)
                 .with_border(Border::all(1.).with_border_fill(detail_sidecar_border_fill(theme)))
                 .with_corner_radius(CornerRadius::with_all(Radius::Pixels(
                     DETAIL_SIDECAR_CORNER_RADIUS,
-                )))
-                .with_drop_shadow(DropShadow::default())
-                .finish(),
-            VERTICAL_TABS_DETAIL_SIDECAR_POSITION_ID,
-        )
-        .finish()
+                )));
+        }
+        SavePosition::new(container.finish(), VERTICAL_TABS_DETAIL_SIDECAR_POSITION_ID).finish()
     })
     .on_hover(move |is_hovered, ctx, app, position| {
         let mut overlay_state = detail_overlay_state
@@ -7561,7 +7614,14 @@ fn render_compact_pane_row(props: PaneProps<'_>, app: &AppContext) -> Box<dyn El
         .with_child(Shrinkable::new(1., text_col.finish()).finish())
         .finish();
 
-    render_pane_row_element(props, Padding::uniform(8.), true, content, theme)
+    render_pane_row_element(
+        props,
+        Padding::uniform(8.),
+        true,
+        content,
+        theme,
+        util::macos_liquid_glass_enabled_for_settings(WindowSettings::as_ref(app)),
+    )
 }
 
 impl Workspace {

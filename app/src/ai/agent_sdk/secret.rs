@@ -785,7 +785,7 @@ fn read_openai_api_key_secret_value(
                 // Non-interactive: leave the base URL unset rather than prompting or failing.
                 None
             } else {
-                match inquire::Text::new("OpenAI base URL (optional, press Enter to skip):")
+                match inquire::Text::new(crate::t_static!("audit-auto-282858135a2f"))
                     .with_help_message("e.g. https://us.api.openai.com/v1 for a regional endpoint")
                     .prompt()
                 {
@@ -845,7 +845,7 @@ fn read_bedrock_secret_value(
                     "Bedrock secrets require --bedrock-api-key and --region in non-interactive mode"
                 ));
             }
-            let result = inquire::Text::new("AWS Region:").prompt();
+            let result = inquire::Text::new(crate::t_static!("audit-auto-c5566ef67b31")).prompt();
             match result {
                 Ok(value) if !value.is_empty() => value,
                 Ok(_) => return Ok(None),
@@ -883,7 +883,7 @@ fn read_bedrock_access_key_secret_value(
             if !io::stdin().is_terminal() {
                 return Err(anyhow::anyhow!(NON_INTERACTIVE_REQUIRED_MSG));
             }
-            match inquire::Text::new("AWS Access Key ID:").prompt() {
+            match inquire::Text::new(crate::t_static!("audit-auto-aef60ee54c05")).prompt() {
                 Ok(value) if !value.is_empty() => value,
                 Ok(_) => return Ok(None),
                 Err(InquireError::OperationCanceled | InquireError::OperationInterrupted) => {
@@ -949,7 +949,7 @@ fn read_bedrock_access_key_secret_value(
             if !io::stdin().is_terminal() {
                 return Err(anyhow::anyhow!(NON_INTERACTIVE_REQUIRED_MSG));
             }
-            match inquire::Text::new("AWS Region:").prompt() {
+            match inquire::Text::new(crate::t_static!("audit-auto-c5566ef67b31")).prompt() {
                 Ok(value) if !value.is_empty() => value,
                 Ok(_) => return Ok(None),
                 Err(InquireError::OperationCanceled | InquireError::OperationInterrupted) => {
@@ -995,7 +995,7 @@ fn read_docker_registry_secret_value(
             if !is_terminal {
                 return Err(anyhow::anyhow!(NON_INTERACTIVE_REQUIRED_MSG));
             }
-            match inquire::Text::new("Registry host (e.g. ghcr.io):").prompt() {
+            match inquire::Text::new(crate::t_static!("audit-auto-bb76f0a39caa")).prompt() {
                 Ok(value) if !value.is_empty() => value,
                 Ok(_) => return Ok(None),
                 Err(InquireError::OperationCanceled | InquireError::OperationInterrupted) => {
@@ -1013,7 +1013,7 @@ fn read_docker_registry_secret_value(
             if !is_terminal {
                 return Err(anyhow::anyhow!(NON_INTERACTIVE_REQUIRED_MSG));
             }
-            match inquire::Text::new("Registry username:").prompt() {
+            match inquire::Text::new(crate::t_static!("audit-auto-b2cc3ed3229c")).prompt() {
                 Ok(value) if !value.is_empty() => value,
                 Ok(_) => return Ok(None),
                 Err(InquireError::OperationCanceled | InquireError::OperationInterrupted) => {

@@ -179,7 +179,7 @@ fn plan_header_presentation(
     is_anonymous: bool,
 ) -> PlanHeaderPresentation {
     let badge_label = if is_anonymous || billing_metadata.is_none() {
-        Some("Free".to_string())
+        Some(crate::t!("common-free"))
     } else {
         billing_metadata
             .filter(|billing_metadata| billing_metadata.customer_type != CustomerType::Unknown)
@@ -236,9 +236,13 @@ pub(super) fn render_beta_chip(appearance: &Appearance) -> Box<dyn Element> {
     let theme = appearance.theme();
     let chip_color = theme.sub_text_color(theme.surface_3()).into_solid();
     Container::new(
-        Text::new_inline("BETA", appearance.ui_font_family(), 10.)
-            .with_color(chip_color)
-            .finish(),
+        Text::new_inline(
+            crate::t_static!("common-beta-uppercase"),
+            appearance.ui_font_family(),
+            10.,
+        )
+        .with_color(chip_color)
+        .finish(),
     )
     .with_background(theme.surface_3())
     .with_corner_radius(CornerRadius::with_all(Radius::Pixels(3.)))
@@ -340,23 +344,36 @@ use crate::util::bindings::custom_tag_to_keystroke;
 
 impl Display for SettingsSection {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            SettingsSection::BillingAndUsage => write!(f, "Billing and usage"),
-            SettingsSection::Keybindings => write!(f, "Keyboard shortcuts"),
-            SettingsSection::SharedBlocks => write!(f, "Shared blocks"),
-            SettingsSection::Scripting => write!(f, "Scripting"),
-            SettingsSection::WarpDrive => write!(f, "Warp Drive"),
-            SettingsSection::WarpAgent => write!(f, "Warp Agent"),
-            SettingsSection::AgentProfiles => write!(f, "Profiles"),
-            SettingsSection::AgentMCPServers => write!(f, "MCP servers"),
-            SettingsSection::Knowledge => write!(f, "Knowledge"),
-            SettingsSection::ThirdPartyCLIAgents => write!(f, "Third party CLI agents"),
-            SettingsSection::CodeIndexing => write!(f, "Indexing and projects"),
-            SettingsSection::EditorAndCodeReview => write!(f, "Editor and Code Review"),
-            SettingsSection::CloudEnvironments => write!(f, "Environments"),
-            SettingsSection::WarpCloudAgentAPIKeys => write!(f, "API keys"),
-            _ => write!(f, "{self:?}"),
-        }
+        let label = match self {
+            SettingsSection::About => crate::t!("settings-section-about"),
+            SettingsSection::Account => crate::t!("settings-section-account"),
+            SettingsSection::BillingAndUsage => crate::t!("settings-section-billing-and-usage"),
+            SettingsSection::Appearance => crate::t!("settings-section-appearance"),
+            SettingsSection::Features => crate::t!("settings-section-features"),
+            SettingsSection::Keybindings => crate::t!("settings-section-keybindings"),
+            SettingsSection::Privacy => crate::t!("settings-section-privacy"),
+            SettingsSection::Scripting => crate::t!("settings-section-scripting"),
+            SettingsSection::SharedBlocks => crate::t!("settings-section-shared-blocks"),
+            SettingsSection::Teams => crate::t!("settings-section-teams"),
+            SettingsSection::WarpDrive => crate::t!("settings-section-warp-drive"),
+            SettingsSection::Warpify => crate::t!("settings-section-warpify"),
+            SettingsSection::WarpAgent => crate::t!("settings-section-warp-agent"),
+            SettingsSection::AgentProfiles => crate::t!("settings-section-agent-profiles"),
+            SettingsSection::AgentMCPServers => crate::t!("settings-section-agent-mcp-servers"),
+            SettingsSection::Knowledge => crate::t!("settings-section-knowledge"),
+            SettingsSection::ThirdPartyCLIAgents => {
+                crate::t!("settings-section-third-party-cli-agents")
+            }
+            SettingsSection::CodeIndexing => crate::t!("settings-section-code-indexing"),
+            SettingsSection::EditorAndCodeReview => {
+                crate::t!("settings-section-editor-and-code-review")
+            }
+            SettingsSection::CloudEnvironments => crate::t!("settings-section-cloud-environments"),
+            SettingsSection::WarpCloudAgentAPIKeys => {
+                crate::t!("settings-section-oz-cloud-api-keys")
+            }
+        };
+        f.write_str(&label)
     }
 }
 
@@ -1193,7 +1210,8 @@ pub struct SettingsView {
 
 impl SettingsView {
     pub fn new(page: Option<SettingsSection>, ctx: &mut ViewContext<Self>) -> Self {
-        let pane_configuration = ctx.add_model(|_ctx| PaneConfiguration::new("Settings"));
+        let pane_configuration =
+            ctx.add_model(|_ctx| PaneConfiguration::new(crate::t!("settings-title")));
 
         let global_resource_handles = GlobalResourceHandlesProvider::as_ref(ctx).get().clone();
         // Main settings page with accounts info
@@ -1345,7 +1363,7 @@ impl SettingsView {
                 ..Default::default()
             };
             let mut editor = EditorView::single_line(options, ctx);
-            editor.set_placeholder_text("Search", ctx);
+            editor.set_placeholder_text(crate::t!("common-search"), ctx);
             editor
         });
 
@@ -1395,7 +1413,7 @@ impl SettingsView {
         let mut nav_items = vec![
             SettingsNavItem::Page(SettingsSection::Account),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Agents",
+                Box::leak(crate::t!("settings-nav-agents").into_boxed_str()),
                 vec![
                     SettingsSection::WarpAgent,
                     SettingsSection::AgentProfiles,
@@ -1406,14 +1424,14 @@ impl SettingsView {
             )),
             SettingsNavItem::Page(SettingsSection::BillingAndUsage),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Code",
+                Box::leak(crate::t!("settings-nav-code").into_boxed_str()),
                 vec![
                     SettingsSection::CodeIndexing,
                     SettingsSection::EditorAndCodeReview,
                 ],
             )),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Cloud platform",
+                Box::leak(crate::t!("settings-nav-cloud-platform").into_boxed_str()),
                 vec![
                     SettingsSection::CloudEnvironments,
                     SettingsSection::WarpCloudAgentAPIKeys,
@@ -2381,10 +2399,10 @@ impl SettingsView {
         Container::new(
             Align::new(
                 Flex::column()
-                .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                    .with_cross_axis_alignment(CrossAxisAlignment::Center)
                     .with_children([
                         Text::new(
-                            "No settings match your search.",
+                            crate::t_static!("settings-search-empty-title"),
                             appearance.ui_font_family(),
                             appearance.ui_font_size(),
                         )
@@ -2392,7 +2410,7 @@ impl SettingsView {
                         .with_color(theme.sub_text_color(theme.background()).into_solid())
                         .finish(),
                         Text::new(
-                            "You may want to try using different keywords or checking for any possible typos.",
+                            crate::t!("audit-auto-bf4ce3c1ee35"),
                             appearance.ui_font_family(),
                             appearance.ui_font_size(),
                         )
@@ -2403,7 +2421,7 @@ impl SettingsView {
             )
             .finish(),
         )
-            .with_uniform_margin(16.)
+        .with_uniform_margin(16.)
         .with_corner_radius(CornerRadius::with_all(Radius::Pixels(4.)))
         .with_background(internal_colors::fg_overlay_1(appearance.theme()))
         .finish()
@@ -2865,7 +2883,7 @@ impl BackingView for SettingsView {
         _ctx: &view::HeaderRenderContext<'_>,
         _app: &AppContext,
     ) -> view::HeaderContent {
-        view::HeaderContent::simple("Settings")
+        view::HeaderContent::simple(crate::t!("settings-title"))
     }
 
     fn set_focus_handle(&mut self, focus_handle: PaneFocusHandle, _ctx: &mut ViewContext<Self>) {

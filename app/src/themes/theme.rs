@@ -624,19 +624,23 @@ pub fn render_preview(
     let text_line_2 = Container::new(
         Flex::row()
             .with_child(
-                Text::new_inline("dir   ", font_family, text_size)
+                Text::new_inline(crate::t!("audit-auto-e1beb0078475"), font_family, text_size)
                     .with_color(theme.terminal_colors().normal.blue.into())
                     .finish(),
             )
             .with_child(
-                Text::new_inline("executable   ", font_family, text_size)
+                Text::new_inline(crate::t!("audit-auto-2d84b7885193"), font_family, text_size)
                     .with_color(theme.terminal_colors().normal.red.into())
                     .finish(),
             )
             .with_child(
-                Text::new_inline("file", font_family, text_size)
-                    .with_color(theme.foreground().into_solid())
-                    .finish(),
+                Text::new_inline(
+                    crate::t_static!("server-file-browser-upload-conflict-kind-file"),
+                    font_family,
+                    text_size,
+                )
+                .with_color(theme.foreground().into_solid())
+                .finish(),
             )
             .finish(),
     )

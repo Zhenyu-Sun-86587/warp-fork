@@ -32,10 +32,10 @@ pub enum RightClickBehavior {
 }
 
 impl RightClickBehavior {
-    pub fn as_dropdown_label(&self) -> &str {
+    pub fn as_dropdown_label(&self) -> &'static str {
         match self {
-            Self::ContextMenu => "Open the context menu",
-            Self::Paste => "Paste from the clipboard",
+            Self::ContextMenu => crate::t_static!("settings-features-right-click-context-menu"),
+            Self::Paste => crate::t_static!("settings-features-right-click-paste"),
         }
     }
 }

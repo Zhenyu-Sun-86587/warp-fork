@@ -1998,7 +1998,7 @@ impl LocalCodeEditorView {
                         Shrinkable::new(
                             1.,
                             Text::new_inline(
-                                "Add as context",
+                                crate::t_static!("code-add-selection-as-context"),
                                 appearance.ui_font_family(),
                                 appearance.ui_font_size(),
                             )
@@ -2500,7 +2500,7 @@ pub fn render_unsaved_changes_banner(
             Shrinkable::new(
                 1.,
                 Text::new(
-                    "This file has saved changes that are not reflected here.",
+                    crate::t_static!("code-saved-changes-not-reflected"),
                     appearance.ui_font_family(),
                     appearance.ui_font_size(),
                 )
@@ -2518,7 +2518,7 @@ pub fn render_unsaved_changes_banner(
             appearance
                 .ui_builder()
                 .button(ButtonVariant::Text, discard_mouse_state)
-                .with_text_label("Discard this version".into())
+                .with_text_label(crate::t_static!("code-discard-this-version").into())
                 .with_style(UiComponentStyles {
                     height: Some(24.),
                     padding: Some(Coords {
@@ -2540,7 +2540,7 @@ pub fn render_unsaved_changes_banner(
                 appearance
                     .ui_builder()
                     .button(ButtonVariant::Outlined, overwrite_mouse_state)
-                    .with_text_label("Overwrite".into())
+                    .with_text_label(crate::t_static!("code-overwrite").into())
                     .with_style(UiComponentStyles {
                         font_color: Some(appearance.theme().active_ui_text_color().into()),
                         ..Default::default()
@@ -2597,7 +2597,7 @@ pub fn render_remote_disconnected_banner(appearance: &Appearance) -> Box<dyn Ele
             Shrinkable::new(
                 1.,
                 Text::new(
-                    "Remote host disconnected. You will not be able to see updates and save changes.",
+                    crate::t!("audit-auto-4f35de3dc9b0"),
                     appearance.ui_font_family(),
                     appearance.ui_font_size(),
                 )

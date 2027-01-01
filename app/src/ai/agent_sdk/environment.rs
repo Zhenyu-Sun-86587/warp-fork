@@ -416,7 +416,7 @@ impl EnvironmentCommandRunner {
                     };
 
                     let final_image = if selected_image == CUSTOM_IMAGE_OPTION {
-                        match inquire::Text::new("Enter custom Docker image name:").prompt() {
+                        match inquire::Text::new(crate::t_static!("audit-auto-ebcca7c7c9ea")).prompt() {
                             Ok(custom) => custom,
                             Err(err) => {
                                 if !Self::handle_inquire_error(err, ctx) {

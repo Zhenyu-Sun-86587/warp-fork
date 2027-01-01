@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use objc2::runtime::ProtocolObject;
 use objc2_metal::{MTLDevice, MTLPixelFormat};
-use warpui_core::rendering;
+use warpui_core::{WindowId, rendering};
 
 use crate::platform::mac::rendering::metal::renderer::Renderer;
 
@@ -28,6 +28,12 @@ impl RendererManager {
                 MTLPixelFormat::BGRA8Unorm,
                 rendering::GlyphConfig::default(),
             )),
+        }
+    }
+
+    pub fn release_window_resources(&mut self, window_id: WindowId) {
+        for renderer in self.renderers.values_mut() {
+            renderer.release_window_resources(window_id);
         }
     }
 }

@@ -641,7 +641,7 @@ impl LoginSlideView {
         let tos_line = Flex::row()
             .with_child(
                 ui_builder
-                    .span("By continuing, you agree to Warp's ")
+                    .span(crate::t!("audit-auto-11b0c0d37a68"))
                     .with_style(disclaimer_styles)
                     .build()
                     .finish(),
@@ -892,7 +892,7 @@ impl LoginSlideView {
                 Flex::row()
                     .with_child(
                         ui_builder
-                            .span("If your browser hasn't launched, ")
+                            .span(crate::t!("audit-auto-973406e52453"))
                             .with_style(sub_text_styles)
                             .build()
                             .finish(),
@@ -913,7 +913,7 @@ impl LoginSlideView {
                     )
                     .with_child(
                         ui_builder
-                            .span(" and open")
+                            .span(crate::t!("audit-auto-b218e871073d"))
                             .with_style(sub_text_styles)
                             .build()
                             .finish(),
@@ -922,7 +922,7 @@ impl LoginSlideView {
             )
             .with_child(
                 ui_builder
-                    .span("the page manually.")
+                    .span(crate::t_static!("auth-open-page-manually-line-suffix"))
                     .with_style(sub_text_styles)
                     .build()
                     .finish(),

@@ -441,7 +441,7 @@ impl TypedActionView for Omnibar {
                 .style_toggle_a11y(BufferTextStyle::InlineCode),
             OmnibarAction::ConvertBlock(style) => {
                 ActionAccessibilityContent::Custom(AccessibilityContent::new_without_help(
-                    format!("Convert to {}", BlockType::from(style).label()),
+                    crate::tf!("audit-auto-6da5c298505f", BlockType::from(style).label()),
                     WarpA11yRole::UserAction,
                 ))
             }

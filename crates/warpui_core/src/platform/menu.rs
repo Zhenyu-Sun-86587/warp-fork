@@ -29,7 +29,7 @@ impl Menu {
     }
 
     pub fn is_window_menu(&self) -> bool {
-        &self.title == "Window"
+        matches!(self.title.as_str(), "Window" | "窗口")
     }
 }
 

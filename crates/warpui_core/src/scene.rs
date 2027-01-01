@@ -12,7 +12,68 @@ use crate::elements::{Fill, Point};
 use crate::fonts::{FontId, GlyphId};
 use crate::geometry::vector::vec2f;
 use crate::image_cache::StaticImage;
+use crate::platform::WindowLiquidGlassStyle;
 use crate::rendering;
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BackdropGlass {
+    pub tint: ColorU,
+    pub blur_radius: f32,
+    pub refraction_width: f32,
+    pub refraction_strength: f32,
+    pub specular_intensity: f32,
+    pub is_dark: bool,
+}
+
+impl BackdropGlass {
+    pub fn regular(tint: ColorU, is_dark: bool) -> Self {
+        Self {
+            tint,
+            blur_radius: 18.0,
+            refraction_width: 16.0,
+            refraction_strength: 6.5,
+            specular_intensity: if is_dark { 0.42 } else { 0.65 },
+            is_dark,
+        }
+    }
+
+    pub fn clear(tint: ColorU, is_dark: bool) -> Self {
+        Self {
+            tint,
+            blur_radius: 10.0,
+            refraction_width: 18.0,
+            refraction_strength: 8.0,
+            specular_intensity: if is_dark { 0.50 } else { 0.72 },
+            is_dark,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SpecularRim {
+    /// Luminous catchlight color painted along the inner beveled glass edge.
+    pub highlight_color: ColorU,
+    /// Subtle outer contact hairline separating the floating glass slab from its backdrop.
+    pub outer_hairline_color: ColorU,
+    /// Inner specular highlight band width in logical points.
+    pub rim_width: f32,
+    /// Outer contact hairline width in logical points (`0.0` disables the outer groove).
+    pub hairline_width: f32,
+    /// Overall specular highlight intensity multiplier.
+    pub intensity: f32,
+    /// Additional catchlight concentration on curved rounded corners.
+    pub corner_boost: f32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeGlassRegion {
+    pub id: u64,
+    pub bounds: RectF,
+    pub corner_radius: f32,
+    pub style: WindowLiquidGlassStyle,
+    pub tint_color: Option<ColorU>,
+    pub interactive: bool,
+}
 
 #[derive(Clone)]
 pub struct Scene {
@@ -21,6 +82,7 @@ pub struct Scene {
     active_layer_index_stack: Vec1<ZIndex>,
     layers: Vec1<Layer>,
     overlay_layers: Vec<Layer>,
+    native_glass_regions: Vec<NativeGlassRegion>,
     #[cfg(debug_assertions)]
     /// Custom panic location, set with [`Scene::set_location_for_panic_logging`]
     panic_location: Option<&'static std::panic::Location<'static>>,
@@ -54,6 +116,10 @@ pub enum ClipBounds {
 }
 
 impl Layer {
+    pub fn has_backdrop_glass(&self) -> bool {
+        self.rects.iter().any(|rect| rect.backdrop_glass.is_some())
+    }
+
     fn record_hit_rect(&mut self, rect: RectF) {
         if let Some(intersected) = self
             .clip_bounds
@@ -103,6 +169,8 @@ pub struct Rect {
     pub corner_radius: CornerRadius,
     pub background: Fill,
     pub border: Border,
+    pub backdrop_glass: Option<BackdropGlass>,
+    pub specular_rim: Option<SpecularRim>,
 }
 
 #[derive(Clone)]
@@ -375,6 +443,7 @@ impl Scene {
             active_layer_index_stack: vec1![ZIndex::Normal(0)],
             layers: vec1![Layer::default()],
             overlay_layers: Vec::new(),
+            native_glass_regions: Vec::new(),
             #[cfg(debug_assertions)]
             panic_location: None,
         }
@@ -653,6 +722,18 @@ impl Scene {
         layer.glyphs.last_mut().unwrap()
     }
 
+    pub fn add_native_glass_region(&mut self, region: NativeGlassRegion) {
+        self.native_glass_regions.push(region);
+    }
+
+    pub fn native_glass_regions(&self) -> &[NativeGlassRegion] {
+        &self.native_glass_regions
+    }
+
+    pub fn has_backdrop_glass(&self) -> bool {
+        self.layers().any(Layer::has_backdrop_glass)
+    }
+
     /// Get an iterator over all layers in order, from bottom to top
     pub fn layers(&self) -> impl Iterator<Item = &Layer> {
         self.layers.iter().chain(self.overlay_layers.iter())
@@ -694,6 +775,16 @@ impl Rect {
 
     pub fn with_drop_shadow(&mut self, drop_shadow: DropShadow) -> &mut Self {
         self.drop_shadow = Some(drop_shadow);
+        self
+    }
+
+    pub fn with_backdrop_glass(&mut self, backdrop_glass: BackdropGlass) -> &mut Self {
+        self.backdrop_glass = Some(backdrop_glass);
+        self
+    }
+
+    pub fn with_specular_rim(&mut self, specular_rim: SpecularRim) -> &mut Self {
+        self.specular_rim = Some(specular_rim);
         self
     }
 }

@@ -357,7 +357,7 @@ impl RunAgentsCardView {
         let accept_keystroke = ENTER_KEYSTROKE.clone();
 
         let reject_button = CompactibleActionButton::new(
-            "Reject".to_string(),
+            crate::t_static!("common-reject").to_string(),
             Some(KeystrokeSource::Fixed(reject_keystroke)),
             ButtonSize::Small,
             RunAgentsCardViewAction::Reject,
@@ -367,7 +367,7 @@ impl RunAgentsCardView {
         );
         let position_id_prefix = format!("{action_id:?}");
         let accept_button = CompactibleSplitActionButton::new(
-            "Accept".to_string(),
+            crate::t_static!("ai-block-accept").to_string(),
             Some(KeystrokeSource::Fixed(accept_keystroke)),
             ButtonSize::Small,
             RunAgentsCardViewAction::Accept,
@@ -1608,7 +1608,7 @@ fn render_summary(card: &RunAgentsCardFields, appearance: &Appearance) -> Box<dy
         column = column.with_child(
             Container::new(
                 Text::new(
-                    "These agents may start their own child agents".to_string(),
+                    crate::t_static!("run-agents-child-agents-notice").to_string(),
                     appearance.ui_font_family(),
                     appearance.monospace_font_size() - 1.,
                 )
@@ -1629,7 +1629,7 @@ fn render_agents_section(card: &RunAgentsCardFields, app: &AppContext) -> Box<dy
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
     let label = Text::new(
-        format!("Agents ({})", card.agent_run_configs.len()),
+        crate::tf!("audit-auto-ca4daeabf74e", card.agent_run_configs.len()),
         appearance.ui_font_family(),
         appearance.monospace_font_size() - 1.,
     )

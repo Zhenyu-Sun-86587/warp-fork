@@ -56,18 +56,21 @@ pub struct UpdateModalBody {
 impl UpdateModalBody {
     pub fn new(ctx: &mut ViewContext<Self>) -> Self {
         let cancel_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Cancel", NakedTheme).on_click(|ctx| {
-                ctx.dispatch_typed_action(UpdateModalBodyAction::Cancel);
-            })
+            ActionButton::new(crate::t!("settings-mcp-update-modal-cancel"), NakedTheme).on_click(
+                |ctx| {
+                    ctx.dispatch_typed_action(UpdateModalBodyAction::Cancel);
+                },
+            )
         });
 
         let enter_keystroke = Keystroke::parse("enter").expect("valid keystroke");
         let update_button = ctx.add_typed_action_view(|ctx| {
-            let mut button = ActionButton::new("Update", PrimaryTheme)
-                .with_keybinding(KeystrokeSource::Fixed(enter_keystroke), ctx)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(UpdateModalBodyAction::Update);
-                });
+            let mut button =
+                ActionButton::new(crate::t!("settings-mcp-update-modal-update"), PrimaryTheme)
+                    .with_keybinding(KeystrokeSource::Fixed(enter_keystroke), ctx)
+                    .on_click(|ctx| {
+                        ctx.dispatch_typed_action(UpdateModalBodyAction::Update);
+                    });
             // Initial state has no rows selected, so the button starts disabled.
             button.set_disabled(true, ctx);
             button
@@ -122,7 +125,8 @@ impl UpdateModalBody {
 
     fn render_title(&self, appearance: &Appearance) -> Box<dyn Element> {
         let theme = appearance.theme();
-        let name = self.server_name.as_deref().unwrap_or("Server");
+        let default_name = crate::t!("settings-mcp-update-modal-default-name");
+        let name = self.server_name.as_deref().unwrap_or(default_name.as_str());
 
         // Renders MCP avatar icon
         let avatar_content = if let Some(icon) = ExternalProductIcon::from_string(name) {
@@ -152,7 +156,7 @@ impl UpdateModalBody {
 
         // Renders MCP title text
         let title = Text::new(
-            format!("Update {name}"),
+            crate::t!("audit-auto-296eb5d73140", name = name),
             appearance.ui_font_family(),
             appearance.header_font_size(),
         )
@@ -219,9 +223,9 @@ impl UpdateModalBody {
 
     fn render_description(&self, appearance: &Appearance) -> Box<dyn Element> {
         // Modal appears only when multiple updates are available
-        let description = format!(
-            "This server has {} updates available, which would you like to proceed with?",
-            self.update_options.len()
+        let description = crate::t!(
+            "settings-mcp-update-modal-description",
+            count = self.update_options.len()
         );
 
         Text::new(
@@ -256,9 +260,11 @@ impl UpdateModalBody {
                 ..
             } => {
                 let publisher_string = match publisher {
-                    Author::CurrentUser => "another device",
-                    Author::OtherUser { name } => name,
-                    Author::Unknown => "a team member",
+                    Author::CurrentUser => {
+                        crate::t!("settings-mcp-update-modal-publisher-another-device")
+                    }
+                    Author::OtherUser { name } => name.to_string(),
+                    Author::Unknown => crate::t!("settings-mcp-update-modal-publisher-team-member"),
                 };
                 let datetime = Local
                     .timestamp_opt(*new_version_ts, 0)
@@ -266,15 +272,18 @@ impl UpdateModalBody {
                     .unwrap_or_else(Local::now);
                 let formatted_time = format_approx_duration_from_now(datetime);
                 (
-                    format!("Update from {publisher_string}"),
+                    crate::t!(
+                        "settings-mcp-update-modal-update-from",
+                        publisher = publisher_string
+                    ),
                     formatted_time.to_string(),
                 )
             }
             MCPServerUpdate::Gallery {
                 name, new_version, ..
             } => (
-                format!("Update from {name}"),
-                format!("Version {new_version}"),
+                crate::t!("settings-mcp-update-modal-update-from", publisher = name),
+                crate::t!("settings-mcp-update-modal-version", version = new_version),
             ),
         };
 
@@ -390,7 +399,7 @@ impl View for UpdateModalBody {
         // Add update options
         if self.update_options.is_empty() {
             let no_updates_text = Text::new(
-                "No updates available",
+                crate::t!("settings-mcp-update-modal-no-updates"),
                 appearance.ui_font_family(),
                 appearance.ui_font_size(),
             )

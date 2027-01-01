@@ -370,7 +370,7 @@ impl RequestMetadataTurnView {
         let text_color = internal_colors::text_main(theme, theme.surface_2());
 
         let label = Text::new(
-            "Context window usage".to_string(),
+            crate::t_static!("ai-footer-context-window-usage-tooltip").to_string(),
             appearance.ui_font_family(),
             font_size,
         )

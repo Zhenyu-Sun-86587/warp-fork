@@ -436,7 +436,7 @@ impl LaunchConfigSaveModal {
                     1.0,
                     Align::new(
                         Text::new_inline(
-                            "Save Current Configuration",
+                            crate::t_static!("launch-config-save-current-configuration"),
                             appearance.header_font_family(),
                             appearance.header_font_size(),
                         )

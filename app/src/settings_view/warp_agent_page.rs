@@ -120,15 +120,6 @@ use crate::{TelemetryEvent, UserWorkspaces};
 const AI_SETTINGS_DROPDOWN_WIDTH: f32 = 250.;
 const AI_SETTINGS_DROPDOWN_MAX_HEIGHT: f32 = 250.;
 
-const NEXT_COMMAND_DESCRIPTION: &str = "Let AI suggest the next command to run based on your command history, outputs, and common workflows.";
-const PROMPT_SUGGESTIONS_DESCRIPTION: &str = "Let AI suggest natural language prompts, as inline banners in the input, based on recent commands and their outputs.";
-const SUGGESTED_CODE_BANNERS_DESCRIPTION: &str = "Let AI suggest code diffs and queries as inline banners in the blocklist, based on recent commands and their outputs.";
-const NATURAL_LANGUAGE_AUTOSUGGESTIONS: &str =
-    "Let AI suggest natural language autosuggestions, based on recent commands and their outputs.";
-const SHARED_BLOCK_TITLE_GENERATION_DESCRIPTION: &str =
-    "Let AI generate a title for your shared block based on the command and output.";
-const GIT_OPERATIONS_AUTOGEN_DESCRIPTION: &str =
-    "Let AI generate commit messages and pull request titles and descriptions.";
 const WISPR_FLOW_URL: &str = "https://wisprflow.ai/";
 const CUSTOM_INFERENCE_LEARN_MORE_URL: &str =
     "https://docs.warp.dev/agents/inference/custom-inference-endpoint/";
@@ -143,7 +134,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "AI",
+                crate::t_static!("settings-ai-title"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleGlobalAI,
                 )),
@@ -158,7 +149,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "Active AI",
+                crate::t_static!("settings-ai-active-ai"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleActiveAI,
                 )),
@@ -174,9 +165,9 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
         vec![
             ToggleSettingActionPair::new(
                 if FeatureFlag::AgentView.is_enabled() {
-                    "terminal command autodetection in agent input"
+                    crate::t_static!("settings-ai-input-autodetection")
                 } else {
-                    "natural language detection"
+                    crate::t_static!("settings-ai-input-autodetection-legacy")
                 },
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleAIInputAutoDetection,
@@ -192,7 +183,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "agent prompt autodetection in terminal input",
+                crate::t_static!("settings-ai-nld-in-terminal"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleNLDInTerminal,
                 )),
@@ -207,7 +198,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "'#' trigger for AI command search",
+                crate::t_static!("settings-ai-enable-hash-trigger"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleAiCommandSearchHashTrigger,
                 )),
@@ -221,7 +212,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "Next Command",
+                crate::t_static!("settings-ai-next-command-label"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleIntelligentAutosuggestions,
                 )),
@@ -235,7 +226,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "prompt suggestions",
+                crate::t_static!("settings-ai-prompt-suggestions-label"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::TogglePromptSuggestions,
                 )),
@@ -249,7 +240,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "code suggestions",
+                crate::t_static!("settings-ai-suggested-code-banners-label"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleCodeSuggestions,
                 )),
@@ -265,7 +256,10 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::custom(
-                SettingActionPairDescriptions::new("Show agent tips", "Hide agent tips"),
+                SettingActionPairDescriptions::new(
+                    crate::t_static!("settings-ai-show-agent-tips"),
+                    crate::t_static!("settings-ai-hide-agent-tips"),
+                ),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleShowAgentTips,
                 )),
@@ -288,8 +282,8 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
         vec![
             ToggleSettingActionPair::custom(
                 SettingActionPairDescriptions::new(
-                    "Show Warp Agent changelog in new agent conversation view",
-                    "Hide Warp Agent changelog in new agent conversation view",
+                    crate::t_static!("settings-ai-show-agent-changelog"),
+                    crate::t_static!("settings-ai-hide-agent-changelog"),
                 ),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleShowOzUpdatesInZeroState,
@@ -466,7 +460,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "voice input",
+                crate::t_static!("settings-ai-voice-input-label"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleVoiceInput,
                 )),
@@ -482,8 +476,8 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
         vec![
             ToggleSettingActionPair::custom(
                 SettingActionPairDescriptions::new(
-                    "Show \"Use Agent\" footer",
-                    "Hide \"Use Agent\" footer",
+                    crate::t_static!("settings-ai-show-use-agent-footer"),
+                    crate::t_static!("settings-command-hide-use-agent-footer"),
                 ),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleUseAgentToolbar,
@@ -505,7 +499,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "include agent-executed commands in history",
+                crate::t_static!("settings-ai-include-agent-commands-history"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleIncludeAgentCommandsInHistory,
                 )),
@@ -515,8 +509,8 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
             .with_group(bindings::BindingGroup::WarpAi),
             ToggleSettingActionPair::custom(
                 SettingActionPairDescriptions::new(
-                    "Allow auto-approve to bypass command denylist",
-                    "Require approval for denylisted commands in auto-approve",
+                    crate::t_static!("settings-ai-auto-approve-bypass-denylist"),
+                    crate::t_static!("settings-command-require-auto-approve-denylist-approval"),
                 ),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleAutoApproveBypassesCommandDenylist,
@@ -533,7 +527,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
             )
             .with_group(bindings::BindingGroup::WarpAi),
             ToggleSettingActionPair::new(
-                "conversation history in tools panel",
+                crate::t_static!("settings-ai-show-conversation-history"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleShowConversationHistory,
                 )),
@@ -547,7 +541,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "Auto-spawn servers from third-party agents",
+                crate::t_static!("settings-ai-file-based-mcp-toggle"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleFileBasedMcp,
                 )),
@@ -566,7 +560,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
             ToggleSettingActionPair::new(
-                "Warp credit fallback",
+                crate::t_static!("toggle-suffix-warp-credit-fallback"),
                 builder(SettingsAction::WarpAgent(
                     WarpAgentPageAction::ToggleCanUseWarpCreditsForFallback,
                 )),
@@ -983,7 +977,7 @@ impl WarpAgentPageView {
         let router_views = Self::create_router_views(ctx);
         #[cfg(feature = "local_fs")]
         let add_router_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("+ Add router", SecondaryTheme)
+            ActionButton::new(crate::t!("settings-ai-add-router"), SecondaryTheme)
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(WarpAgentPageAction::OpenAddCustomRouter);
@@ -1000,7 +994,7 @@ impl WarpAgentPageView {
 
         let custom_inference_controls_enabled = Self::can_use_custom_inference_controls(ctx);
         let custom_inference_add_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("+ Add custom model", SecondaryTheme)
+            ActionButton::new(crate::t!("settings-ai-add-custom-model"), SecondaryTheme)
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(WarpAgentPageAction::OpenAddCustomEndpointModal);
@@ -1119,11 +1113,11 @@ impl WarpAgentPageView {
 
             let items = vec![
                 DropdownItem::new(
-                    "New Tab",
+                    crate::t!("settings-ai-conversation-layout-newtab"),
                     WarpAgentPageAction::SetConversationLayout(OpenConversationPreference::NewTab),
                 ),
                 DropdownItem::new(
-                    "Split Pane",
+                    crate::t!("settings-ai-conversation-layout-splitpane"),
                     WarpAgentPageAction::SetConversationLayout(
                         OpenConversationPreference::SplitPane,
                     ),
@@ -1134,10 +1128,12 @@ impl WarpAgentPageView {
             let current = *crate::util::file::external_editor::EditorSettings::as_ref(ctx)
                 .open_conversation_layout_preference;
             match current {
-                OpenConversationPreference::NewTab => dropdown.set_selected_by_name("New Tab", ctx),
-                OpenConversationPreference::SplitPane => {
-                    dropdown.set_selected_by_name("Split Pane", ctx)
-                }
+                OpenConversationPreference::NewTab => dropdown
+                    .set_selected_by_name(crate::t!("settings-ai-conversation-layout-newtab"), ctx),
+                OpenConversationPreference::SplitPane => dropdown.set_selected_by_name(
+                    crate::t!("settings-ai-conversation-layout-splitpane"),
+                    ctx,
+                ),
             };
             dropdown
         });
@@ -1304,9 +1300,9 @@ impl WarpAgentPageView {
 
                 let window_id = ctx.window_id();
                 crate::ToastStack::handle(ctx).update(ctx, |toast_stack, ctx| {
-                    let toast = crate::view_components::DismissibleToast::success(
-                        "Default model updated".to_string(),
-                    );
+                    let toast = crate::view_components::DismissibleToast::success(crate::t!(
+                        "settings-ai-default-model-updated"
+                    ));
                     toast_stack.add_ephemeral_toast(toast, window_id, ctx);
                 });
                 ctx.notify();
@@ -1519,7 +1515,7 @@ impl WarpAgentPageView {
         (0..count)
             .map(|index| {
                 let button = ctx.add_typed_action_view(move |_| {
-                    ActionButton::new("Edit", SecondaryTheme)
+                    ActionButton::new(crate::t_static!("app-menu-edit"), SecondaryTheme)
                         .with_icon(Icon::Pencil)
                         .with_size(ButtonSize::Small)
                         .on_click(move |ctx| {
@@ -2321,15 +2317,18 @@ impl WarpAgentPageView {
             ];
             let active_ai_toggle = SwitchStateHandle::default();
             categories.push(Category::with_header(
-                CategoryHeader::new("Active AI").with_trailing_element(
-                    move |_view, _appearance, app| render_active_ai_toggle(&active_ai_toggle, app),
-                ),
+                CategoryHeader::new(Box::leak(
+                    crate::t!("settings-ai-active-ai-section").into_boxed_str(),
+                ))
+                .with_trailing_element(move |_view, _appearance, app| {
+                    render_active_ai_toggle(&active_ai_toggle, app)
+                }),
                 active_ai_widgets,
             ));
         }
 
         categories.push(Category::new(
-            "Input",
+            Box::leak(crate::t!("settings-ai-input-section").into_boxed_str()),
             vec![
                 Box::new(NaturalLanguageDetectionWidget::default()),
                 Box::new(ShowInputHintTextWidget::default()),
@@ -2347,13 +2346,13 @@ impl WarpAgentPageView {
                 .is_supported_on_current_platform();
         if voice_supported {
             categories.push(Category::new(
-                "Voice",
+                Box::leak(crate::t!("settings-ai-voice-section").into_boxed_str()),
                 vec![Box::new(VoiceWidget::default())],
             ));
         }
 
         categories.push(Category::new(
-            "Cloud Handoff",
+            Box::leak(crate::t!("settings-ai-cloud-handoff-section").into_boxed_str()),
             vec![
                 Box::new(CloudHandoffWidget::default()),
                 Box::new(AutoHandoffOnSleepWidget::default()),
@@ -2363,29 +2362,30 @@ impl WarpAgentPageView {
 
         let page_view_handle = ctx.handle();
         categories.push(Category::with_header(
-            CategoryHeader::new("Custom Inference").with_trailing_element(
-                move |view: &Self, _appearance, app| {
-                    let workspaces = UserWorkspaces::as_ref(app);
-                    let team_scope = workspaces.team_context(&page_view_handle, app);
-                    let shows_custom_inference =
-                        CustomInferenceVisibility::compute(&team_scope, app).show_custom_inference;
-                    if shows_custom_inference {
-                        view.custom_inference_add_button.as_ref(app).render(app)
-                    } else {
-                        Empty::new().finish()
-                    }
-                },
-            ),
+            CategoryHeader::new(Box::leak(
+                crate::t!("settings-ai-custom-inference-section").into_boxed_str(),
+            ))
+            .with_trailing_element(move |view: &Self, _appearance, app| {
+                let workspaces = UserWorkspaces::as_ref(app);
+                let team_scope = workspaces.team_context(&page_view_handle, app);
+                let shows_custom_inference =
+                    CustomInferenceVisibility::compute(&team_scope, app).show_custom_inference;
+                if shows_custom_inference {
+                    view.custom_inference_add_button.as_ref(app).render(app)
+                } else {
+                    Empty::new().finish()
+                }
+            }),
             vec![Box::new(ApiKeysWidget::new(ctx))],
         ));
 
         categories.push(Category::new(
-            "AWS Bedrock",
+            Box::leak(crate::t!("settings-ai-aws-bedrock-section").into_boxed_str()),
             vec![Box::new(AwsBedrockWidget::new(ctx))],
         ));
 
         categories.push(Category::new(
-            "Gemini Enterprise",
+            Box::leak(crate::t!("settings-ai-gemini-enterprise-section").into_boxed_str()),
             vec![Box::new(GeminiEnterpriseWidget::new(ctx))],
         ));
 
@@ -2398,11 +2398,14 @@ impl WarpAgentPageView {
                 widgets.push(Box::new(CustomModelRoutersWidget));
                 widgets
             };
-            categories.push(Category::new("Custom Routers", custom_router_widgets));
+            categories.push(Category::new(
+                Box::leak(crate::t!("settings-ai-custom-routers-section").into_boxed_str()),
+                custom_router_widgets,
+            ));
         }
 
         categories.push(Category::new(
-            "Agent Attribution",
+            Box::leak(crate::t!("settings-ai-agent-attribution-section").into_boxed_str()),
             vec![Box::new(AgentAttributionWidget::default())],
         ));
 
@@ -2417,11 +2420,14 @@ impl WarpAgentPageView {
         ];
         #[cfg(feature = "local_fs")]
         other_widgets.push(Box::new(ConversationLayoutPreferenceWidget));
-        categories.push(Category::new("Other", other_widgets));
+        categories.push(Category::new(
+            Box::leak(crate::t!("settings-ai-other-section").into_boxed_str()),
+            other_widgets,
+        ));
 
         if FeatureFlag::AgentModeComputerUse.is_enabled() {
             categories.push(Category::new(
-                "Experimental",
+                Box::leak(crate::t!("settings-ai-experimental-section").into_boxed_str()),
                 vec![Box::new(CloudAgentComputerUseWidget::default())],
             ));
         }
@@ -3236,19 +3242,23 @@ fn render_global_ai_toggle(
             Container::new(
                 ConstrainedBox::new(
                     Container::new(
-                        Text::new("Your organization disallows AI when the active pane contains content from a remote session", appearance.ui_font_family(), 12.)
-                            .with_color(appearance.theme().ui_warning_color())
-                            .finish()
+                        Text::new(
+                            crate::t!("settings-ai-remote-session-disallowed"),
+                            appearance.ui_font_family(),
+                            12.,
+                        )
+                        .with_color(appearance.theme().ui_warning_color())
+                        .finish(),
                     )
                     .with_padding_left(8.)
                     .with_padding_right(8.)
-                    .finish()
+                    .finish(),
                 )
                 .with_max_width(400.)
-                .finish()
+                .finish(),
             )
             .with_margin_right(16.)
-            .finish()
+            .finish(),
         );
     }
 
@@ -3260,7 +3270,7 @@ fn render_global_ai_toggle(
                 .with_child(
                     Container::new(
                         Text::new_inline(
-                            "To use AI features, please create an account.",
+                            crate::t!("settings-ai-create-account-prompt"),
                             appearance.ui_font_family(),
                             14.,
                         )
@@ -3291,7 +3301,7 @@ fn render_global_ai_toggle(
                                 }),
                                 ..Default::default()
                             })
-                            .with_text_label("Sign up".to_owned())
+                            .with_text_label(crate::t!("settings-ai-sign-up"))
                             .build()
                             .on_click(move |ctx, _, _| {
                                 ctx.dispatch_typed_action(WarpAgentPageAction::SignupAnonymousUser);
@@ -3377,7 +3387,7 @@ fn is_git_operations_autogen_toggleable(app: &AppContext) -> bool {
         && UserWorkspaces::as_ref(app).is_git_operations_ai_enabled()
 }
 
-/// The "Active AI" category's header trailing widget: the master switch for all of
+/// The crate::t_static!("settings-ai-active-ai") category's header trailing widget: the master switch for all of
 /// the category's child settings.
 fn render_active_ai_toggle(toggle: &SwitchStateHandle, app: &AppContext) -> Box<dyn Element> {
     let ai_settings = AISettings::as_ref(app);
@@ -3421,7 +3431,7 @@ impl SettingsWidget for NextCommandWidget {
         Flex::column()
             .with_child(
                 render_ai_setting_toggle::<IntelligentAutosuggestionsEnabled>(
-                    "Next Command",
+                    crate::t!("settings-ai-next-command-label"),
                     WarpAgentPageAction::ToggleIntelligentAutosuggestions,
                     *ai_settings.intelligent_autosuggestions_enabled_internal,
                     is_toggleable,
@@ -3431,7 +3441,7 @@ impl SettingsWidget for NextCommandWidget {
                 ),
             )
             .with_child(render_ai_setting_description(
-                NEXT_COMMAND_DESCRIPTION,
+                crate::t!("settings-ai-next-command-description"),
                 is_toggleable,
                 app,
             ))
@@ -3466,7 +3476,7 @@ impl SettingsWidget for PromptSuggestionsWidget {
         Flex::column()
             .with_child(
                 render_ai_setting_toggle::<AgentModeQuerySuggestionsEnabled>(
-                    "Prompt Suggestions",
+                    crate::t!("settings-ai-prompt-suggestions-label"),
                     WarpAgentPageAction::TogglePromptSuggestions,
                     *ai_settings.prompt_suggestions_enabled_internal,
                     is_toggleable,
@@ -3476,7 +3486,7 @@ impl SettingsWidget for PromptSuggestionsWidget {
                 ),
             )
             .with_child(render_ai_setting_description(
-                PROMPT_SUGGESTIONS_DESCRIPTION,
+                crate::t!("settings-ai-prompt-suggestions-description"),
                 is_toggleable,
                 app,
             ))
@@ -3511,7 +3521,7 @@ impl SettingsWidget for SuggestedCodeBannersWidget {
         Flex::column()
             .with_child(
                 render_ai_setting_toggle::<AgentModeQuerySuggestionsEnabled>(
-                    "Suggested Code Banners",
+                    crate::t!("settings-ai-suggested-code-banners-label"),
                     WarpAgentPageAction::ToggleCodeSuggestions,
                     *ai_settings.code_suggestions_enabled_internal,
                     is_toggleable,
@@ -3521,7 +3531,7 @@ impl SettingsWidget for SuggestedCodeBannersWidget {
                 ),
             )
             .with_child(render_ai_setting_description(
-                SUGGESTED_CODE_BANNERS_DESCRIPTION,
+                crate::t!("settings-ai-suggested-code-banners-description"),
                 is_toggleable,
                 app,
             ))
@@ -3557,7 +3567,7 @@ impl SettingsWidget for NaturalLanguageAutosuggestionsWidget {
             .with_child(render_ai_setting_toggle::<
                 NaturalLanguageAutosuggestionsEnabled,
             >(
-                "Natural Language Autosuggestions",
+                crate::t!("settings-ai-natural-language-autosuggestions-label"),
                 WarpAgentPageAction::ToggleNaturalLanguageAutosuggestions,
                 *ai_settings.natural_language_autosuggestions_enabled_internal,
                 is_toggleable,
@@ -3566,7 +3576,7 @@ impl SettingsWidget for NaturalLanguageAutosuggestionsWidget {
                 app,
             ))
             .with_child(render_ai_setting_description(
-                NATURAL_LANGUAGE_AUTOSUGGESTIONS,
+                crate::t!("settings-ai-natural-language-autosuggestions"),
                 is_toggleable,
                 app,
             ))
@@ -3610,7 +3620,7 @@ impl SettingsWidget for SharedBlockTitleGenerationWidget {
         Flex::column()
             .with_child(
                 render_ai_setting_toggle::<SharedBlockTitleGenerationEnabled>(
-                    "Shared Block Title Generation",
+                    crate::t!("settings-ai-shared-block-title-generation-label"),
                     WarpAgentPageAction::ToggleSharedTitleGeneration,
                     *ai_settings.shared_block_title_generation_enabled_internal,
                     is_toggleable,
@@ -3620,7 +3630,7 @@ impl SettingsWidget for SharedBlockTitleGenerationWidget {
                 ),
             )
             .with_child(render_ai_setting_description(
-                SHARED_BLOCK_TITLE_GENERATION_DESCRIPTION,
+                crate::t!("settings-ai-shared-block-title-generation-description"),
                 is_toggleable,
                 app,
             ))
@@ -3654,7 +3664,7 @@ impl SettingsWidget for GitOperationsAutogenWidget {
         let is_toggleable = ai_settings.is_active_ai_enabled(app);
         Flex::column()
             .with_child(render_ai_setting_toggle::<GitOperationsAutogenEnabled>(
-                "Commit & Pull Request Generation",
+                crate::t!("settings-ai-git-operations-autogen-label"),
                 WarpAgentPageAction::ToggleGitOperationsAutogen,
                 *ai_settings.git_operations_autogen_enabled_internal,
                 is_toggleable,
@@ -3663,7 +3673,7 @@ impl SettingsWidget for GitOperationsAutogenWidget {
                 app,
             ))
             .with_child(render_ai_setting_description(
-                GIT_OPERATIONS_AUTOGEN_DESCRIPTION,
+                crate::t!("settings-ai-git-operations-autogen-description"),
                 is_toggleable,
                 app,
             ))
@@ -3724,7 +3734,7 @@ impl SettingsWidget for ShowInputHintTextWidget {
     ) -> Box<dyn Element> {
         let is_any_ai_enabled = AISettings::as_ref(app).is_any_ai_enabled(app);
         render_ai_setting_toggle::<ShowHintText>(
-            "Show input hint text",
+            crate::t!("settings-ai-show-input-hint-text"),
             WarpAgentPageAction::ToggleShowInputHintText,
             *InputSettings::as_ref(app).show_hint_text,
             is_any_ai_enabled,
@@ -3755,7 +3765,7 @@ impl SettingsWidget for AiCommandSearchHashTriggerWidget {
     ) -> Box<dyn Element> {
         let is_any_ai_enabled = AISettings::as_ref(app).is_any_ai_enabled(app);
         render_ai_setting_toggle::<EnableAiCommandSearchHashTrigger>(
-            "Enable '#' trigger for AI Command Search",
+            crate::t!("settings-ai-enable-hash-trigger"),
             WarpAgentPageAction::ToggleAiCommandSearchHashTrigger,
             *InputSettings::as_ref(app).enable_ai_command_search_hash_trigger,
             is_any_ai_enabled,
@@ -3790,7 +3800,7 @@ impl SettingsWidget for ShowAgentTipsWidget {
     ) -> Box<dyn Element> {
         let is_any_ai_enabled = AISettings::as_ref(app).is_any_ai_enabled(app);
         render_ai_setting_toggle::<ShowAgentTips>(
-            "Show agent tips",
+            crate::t!("settings-ai-show-agent-tips"),
             WarpAgentPageAction::ToggleShowAgentTips,
             *InputSettings::as_ref(app).show_agent_tips,
             is_any_ai_enabled,
@@ -3822,7 +3832,7 @@ impl SettingsWidget for IncludeAgentCommandsInHistoryWidget {
         let ai_settings = AISettings::as_ref(app);
         let is_any_ai_enabled = ai_settings.is_any_ai_enabled(app);
         render_ai_setting_toggle::<IncludeAgentCommandsInHistory>(
-            "Include agent-executed commands in history",
+            crate::t!("settings-ai-include-agent-commands-history"),
             WarpAgentPageAction::ToggleIncludeAgentCommandsInHistory,
             *ai_settings.include_agent_commands_in_history,
             is_any_ai_enabled,
@@ -3854,17 +3864,19 @@ impl SettingsWidget for AutoApproveBypassesCommandDenylistWidget {
         let ai_settings = AISettings::as_ref(app);
         let is_any_ai_enabled = ai_settings.is_any_ai_enabled(app);
         Flex::column()
-            .with_child(render_ai_setting_toggle::<AutoApproveBypassesCommandDenylist>(
-                "Allow auto-approve to bypass command denylist",
-                WarpAgentPageAction::ToggleAutoApproveBypassesCommandDenylist,
-                *ai_settings.auto_approve_bypasses_command_denylist,
-                is_any_ai_enabled,
-                self.toggle.clone(),
-                &view.local_only_icon_tooltip_states,
-                app,
-            ))
+            .with_child(
+                render_ai_setting_toggle::<AutoApproveBypassesCommandDenylist>(
+                    crate::t!("settings-ai-auto-approve-bypass-denylist"),
+                    WarpAgentPageAction::ToggleAutoApproveBypassesCommandDenylist,
+                    *ai_settings.auto_approve_bypasses_command_denylist,
+                    is_any_ai_enabled,
+                    self.toggle.clone(),
+                    &view.local_only_icon_tooltip_states,
+                    app,
+                ),
+            )
             .with_child(render_ai_setting_description(
-                "When enabled, fast forward and auto-approve run denylisted commands without asking for confirmation.",
+                crate::t!("settings-ai-auto-approve-bypass-denylist-description"),
                 is_any_ai_enabled,
                 app,
             ))
@@ -3897,12 +3909,10 @@ impl SettingsWidget for PromptSubmissionModeWidget {
 
         let mut column = Flex::column().with_child(render_dropdown_item(
             appearance,
-            "Default prompt submission mode",
-            Some(
-                "What happens when you submit a new prompt while the agent is still \
-                 responding. You can override this per conversation using the auto-queue \
-                 toggle.",
-            ),
+            crate::t_static!("settings-ai-default-prompt-submission-mode"),
+            Some(crate::t_static!(
+                "settings-ai-default-prompt-submission-description"
+            )),
             None,
             LocalOnlyIconState::for_setting(
                 PromptSubmissionMode::storage_key(),
@@ -3920,12 +3930,10 @@ impl SettingsWidget for PromptSubmissionModeWidget {
             column.add_child(
                 Container::new(render_dropdown_item(
                     appearance,
-                    "Default long-running command submission mode",
-                    Some(
-                        "What happens when you submit a prompt while an agent is driving an \
-                         agent-requested long-running command. Queued prompts are sent to the \
-                         agent when the command finishes.",
-                    ),
+                    crate::t_static!("settings-ai-default-long-running-submission-mode"),
+                    Some(crate::t_static!(
+                        "settings-ai-default-long-running-submission-description"
+                    )),
                     None,
                     LocalOnlyIconState::for_setting(
                         LongRunningCommandSubmissionMode::storage_key(),
@@ -3981,7 +3989,9 @@ impl NaturalLanguageDetectionWidget {
             static AUTODETECTION_DESCRIPTION_FRAGMENTS: LazyLock<Vec<FormattedTextFragment>> =
                 LazyLock::new(|| {
                     vec![
-                        FormattedTextFragment::plain_text("Encountered an incorrect detection? "),
+                        FormattedTextFragment::plain_text(crate::t!(
+                            "settings-ai-autodetection-incorrect-prefix"
+                        )),
                         FormattedTextFragment::hyperlink(
                             "Let us know",
                             "https://form.typeform.com/to/offrTIpq",
@@ -3991,7 +4001,7 @@ impl NaturalLanguageDetectionWidget {
 
             section.add_children([
                 render_ai_setting_toggle::<NLDInTerminalEnabled>(
-                    "Autodetect agent prompts in terminal input",
+                    crate::t!("settings-ai-autodetect-agent-prompts"),
                     WarpAgentPageAction::ToggleNLDInTerminal,
                     ai_settings.is_nld_in_terminal_enabled(app),
                     is_toggleable,
@@ -4000,7 +4010,7 @@ impl NaturalLanguageDetectionWidget {
                     app,
                 ),
                 render_ai_setting_toggle::<AIAutoDetectionEnabled>(
-                    "Autodetect terminal commands in agent input",
+                    crate::t!("settings-ai-autodetect-terminal-commands"),
                     WarpAgentPageAction::ToggleAIInputAutoDetection,
                     is_nld_enabled,
                     is_toggleable,
@@ -4035,12 +4045,12 @@ impl NaturalLanguageDetectionWidget {
                 Vec<FormattedTextFragment>,
             > = LazyLock::new(|| {
                 vec![
-                    FormattedTextFragment::plain_text(
-                        "Enabling natural language detection will detect when natural language is written in the terminal input, and then automatically switch to Agent Mode for AI queries.",
-                    ),
-                    FormattedTextFragment::plain_text(
-                        " Encountered an incorrect input detection? ",
-                    ),
+                    FormattedTextFragment::plain_text(crate::t!(
+                        "settings-ai-natural-language-detection-description"
+                    )),
+                    FormattedTextFragment::plain_text(crate::t!(
+                        "settings-ai-autodetection-incorrect-input"
+                    )),
                     FormattedTextFragment::hyperlink(
                         "Let us know",
                         "https://form.typeform.com/to/offrTIpq",
@@ -4050,7 +4060,7 @@ impl NaturalLanguageDetectionWidget {
 
             section.add_children([
                 render_ai_setting_toggle::<AIAutoDetectionEnabled>(
-                    "Natural language detection",
+                    crate::t!("settings-ai-natural-language-detection"),
                     WarpAgentPageAction::ToggleAIInputAutoDetection,
                     is_nld_enabled,
                     is_toggleable,
@@ -4084,13 +4094,13 @@ impl NaturalLanguageDetectionWidget {
 
         section
             .with_child(render_ai_setting_label::<AICommandDenylist>(
-                "Natural language denylist".to_owned(),
+                crate::t!("settings-ai-natural-language-denylist"),
                 is_toggleable,
                 &view.local_only_icon_tooltip_states,
                 app,
             ))
             .with_child(render_ai_setting_description(
-                "Commands listed here will never trigger natural language detection.",
+                crate::t!("settings-ai-natural-language-denylist-description"),
                 is_toggleable,
                 app,
             ))
@@ -4119,7 +4129,7 @@ impl VoiceWidget {
         let ai_settings = AISettings::as_ref(app);
         let is_toggleable = ai_settings.is_any_ai_enabled(app);
         let mut column = Flex::column().with_child(render_ai_setting_toggle::<VoiceInputEnabled>(
-            "Voice Input",
+            crate::t!("settings-ai-voice-input-label"),
             WarpAgentPageAction::ToggleVoiceInput,
             *ai_settings.voice_input_enabled_internal,
             is_toggleable,
@@ -4129,11 +4139,9 @@ impl VoiceWidget {
         ));
 
         let voice_input_description_text_fragments = vec![
-            FormattedTextFragment::plain_text(
-                "Voice input allows you to control Warp by speaking directly to your terminal (powered by ",
-            ),
+            FormattedTextFragment::plain_text(crate::t!("settings-ai-voice-description-prefix")),
             FormattedTextFragment::hyperlink("Wispr Flow", WISPR_FLOW_URL),
-            FormattedTextFragment::plain_text(")."),
+            FormattedTextFragment::plain_text(crate::t!("settings-ai-voice-description-suffix")),
         ];
 
         let voice_input_description = FormattedTextElement::new(
@@ -4162,8 +4170,8 @@ impl VoiceWidget {
         if ai_settings.is_voice_input_enabled(app) {
             column.add_child(render_dropdown_item(
                 appearance,
-                "Key for Activating Voice Input",
-                Some("Press and hold to activate."),
+                crate::t_static!("settings-ai-voice-key"),
+                Some(crate::t_static!("settings-ai-voice-key-hint")),
                 None,
                 LocalOnlyIconState::for_setting(
                     VoiceInputToggleKey::storage_key(),
@@ -4176,8 +4184,8 @@ impl VoiceWidget {
             ));
             column.add_child(render_filterable_dropdown_item(
                 appearance,
-                "Speech Language",
-                Some("Language used when transcribing voice input."),
+                crate::t_static!("settings-ai-speech-language"),
+                Some(crate::t_static!("settings-ai-speech-language-description")),
                 None,
                 LocalOnlyIconState::for_setting(
                     VoiceInputLanguage::storage_key(),
@@ -4333,7 +4341,7 @@ impl SettingsWidget for ShowOzUpdatesInZeroStateWidget {
         let ai_settings = AISettings::as_ref(app);
         let is_toggleable = ai_settings.is_any_ai_enabled(app);
         render_ai_setting_toggle::<ShouldShowOzUpdatesInZeroState>(
-            "Show Warp Agent changelog in new conversation view",
+            crate::t!("settings-ai-show-agent-changelog"),
             WarpAgentPageAction::ToggleShowOzUpdatesInZeroState,
             *ai_settings.should_show_oz_updates_in_zero_state,
             is_toggleable,
@@ -4373,7 +4381,7 @@ impl SettingsWidget for UseAgentFooterWidget {
             .with_child(render_ai_setting_toggle::<
                 ShouldRenderUseAgentToolbarForUserCommands,
             >(
-                "Show \"Use Agent\" footer",
+                crate::t_static!("settings-ai-show-use-agent-footer"),
                 WarpAgentPageAction::ToggleUseAgentToolbar,
                 *ai_settings.should_render_use_agent_footer_for_user_commands,
                 is_toggleable,
@@ -4382,7 +4390,7 @@ impl SettingsWidget for UseAgentFooterWidget {
                 app,
             ))
             .with_child(render_ai_setting_description(
-                "Shows hint to use the \"Full Terminal Use\"-enabled agent in long running commands.",
+                crate::t!("settings-ai-use-agent-footer-description"),
                 is_toggleable,
                 app,
             ))
@@ -4437,7 +4445,7 @@ impl SettingsWidget for ShowConversationHistoryWidget {
         let ai_settings = AISettings::as_ref(app);
         let is_toggleable = ai_settings.is_any_ai_enabled(app);
         render_ai_setting_toggle::<ShowConversationHistory>(
-            "Show conversation history in tools panel",
+            crate::t!("settings-ai-show-conversation-history"),
             WarpAgentPageAction::ToggleShowConversationHistory,
             *ai_settings.show_conversation_history,
             is_toggleable,
@@ -4467,8 +4475,8 @@ impl SettingsWidget for ThinkingDisplayModeWidget {
         let is_any_ai_enabled = AISettings::as_ref(app).is_any_ai_enabled(app);
         render_dropdown_item(
             appearance,
-            "Agent thinking display",
-            Some("Controls how reasoning/thinking traces are displayed."),
+            crate::t_static!("settings-ai-thinking-display"),
+            Some(crate::t_static!("settings-ai-thinking-display-description")),
             None,
             LocalOnlyIconState::for_setting(
                 ThinkingDisplayMode::storage_key(),
@@ -4501,8 +4509,10 @@ impl SettingsWidget for OrchestrationMessageDisplayModeWidget {
         let is_any_ai_enabled = AISettings::as_ref(app).is_any_ai_enabled(app);
         render_dropdown_item(
             appearance,
-            "Orchestration message display",
-            Some("Controls whether orchestration messages stay expanded."),
+            crate::t_static!("settings-ai-orchestration-message-display"),
+            Some(crate::t_static!(
+                "settings-ai-orchestration-message-display-description"
+            )),
             None,
             LocalOnlyIconState::for_setting(
                 OrchestrationMessageDisplayMode::storage_key(),
@@ -4542,7 +4552,7 @@ impl SettingsWidget for ConversationLayoutPreferenceWidget {
         let is_any_ai_enabled = AISettings::as_ref(app).is_any_ai_enabled(app);
         render_dropdown_item(
             appearance,
-            "Preferred layout when opening existing agent conversations",
+            crate::t_static!("settings-ai-conversation-layout-label"),
             None,
             None,
             LocalOnlyIconState::for_setting(
@@ -4629,7 +4639,7 @@ impl SettingsWidget for AgentAttributionWidget {
                 .switch(self.toggle.clone())
                 .check(state.is_enabled)
                 .with_tooltip(TooltipConfig {
-                    text: "This option is enforced by your organization's settings and cannot be customized.".to_string(),
+                    text: crate::t!("settings-ai-org-enforced-tooltip"),
                     styles: ui_builder.default_tool_tip_styles(),
                 })
                 .disable()
@@ -4655,7 +4665,7 @@ impl SettingsWidget for AgentAttributionWidget {
 
         let toggle_row = build_toggle_element(
             render_body_item_label::<WarpAgentPageAction>(
-                "Enable agent attribution".to_string(),
+                crate::t!("settings-ai-agent-attribution-label"),
                 Some(styles::header_font_color(!state.is_disabled, app)),
                 None,
                 LocalOnlyIconState::Hidden,
@@ -4670,7 +4680,7 @@ impl SettingsWidget for AgentAttributionWidget {
         Flex::column()
             .with_child(toggle_row)
             .with_child(render_ai_setting_description(
-                "Warp Agent can add attribution to commit messages and pull requests it creates",
+                crate::t!("settings-ai-agent-attribution-description"),
                 !state.is_disabled,
                 app,
             ))
@@ -4725,7 +4735,7 @@ impl SettingsWidget for CloudAgentComputerUseWidget {
                 .switch(self.toggle.clone())
                 .check(is_checked)
                 .with_tooltip(TooltipConfig {
-                    text: "This option is enforced by your organization's settings and cannot be customized.".to_string(),
+                    text: crate::t!("settings-ai-org-enforced-tooltip"),
                     styles: ui_builder.default_tool_tip_styles(),
                 })
                 .disable()
@@ -4753,7 +4763,7 @@ impl SettingsWidget for CloudAgentComputerUseWidget {
 
         let toggle_row = build_toggle_element(
             render_body_item_label::<WarpAgentPageAction>(
-                "Computer use in Cloud Agents".to_string(),
+                crate::t!("settings-ai-cloud-agent-computer-use"),
                 Some(styles::header_font_color(!is_disabled, app)),
                 None,
                 LocalOnlyIconState::Hidden,
@@ -4768,7 +4778,7 @@ impl SettingsWidget for CloudAgentComputerUseWidget {
         Flex::column()
             .with_child(toggle_row)
             .with_child(render_ai_setting_description(
-                "Enable computer use in cloud agent conversations started from the Warp app.",
+                crate::t!("settings-ai-cloud-agent-computer-use-description"),
                 !is_disabled,
                 app,
             ))
@@ -4812,9 +4822,9 @@ impl SettingsWidget for CloudHandoffWidget {
         let is_force_disabled = !is_any_ai_enabled || cloud_convos_off;
 
         let tooltip_text = if cloud_convos_off {
-            "Cloud handoff requires cloud conversations to be enabled."
+            crate::t!("settings-ai-cloud-handoff-requires-conversations")
         } else {
-            ""
+            String::new()
         };
 
         let ui_builder = appearance.ui_builder();
@@ -4841,7 +4851,7 @@ impl SettingsWidget for CloudHandoffWidget {
 
         let handoff_row = build_toggle_element(
             render_body_item_label::<WarpAgentPageAction>(
-                "Cloud handoff".to_string(),
+                crate::t!("settings-ai-cloud-handoff-label"),
                 Some(styles::header_font_color(!is_force_disabled, app)),
                 None,
                 LocalOnlyIconState::Hidden,
@@ -4856,7 +4866,7 @@ impl SettingsWidget for CloudHandoffWidget {
         Flex::column()
             .with_child(handoff_row)
             .with_child(render_ai_setting_description(
-                "Hand off local agent conversations to a cloud agent.",
+                crate::t!("settings-ai-cloud-handoff-description"),
                 !is_force_disabled,
                 app,
             ))
@@ -4904,7 +4914,7 @@ impl SettingsWidget for AutoHandoffOnSleepWidget {
             .finish();
         let auto_handoff_on_sleep_row = build_toggle_element(
             render_body_item_label::<WarpAgentPageAction>(
-                "Auto-handoff before sleep".to_string(),
+                crate::t!("settings-ai-auto-handoff-before-sleep-label"),
                 Some(styles::header_font_color(true, app)),
                 None,
                 LocalOnlyIconState::Hidden,
@@ -4919,7 +4929,7 @@ impl SettingsWidget for AutoHandoffOnSleepWidget {
         Flex::column()
             .with_child(auto_handoff_on_sleep_row)
             .with_child(render_ai_setting_description(
-                "When macOS is about to sleep, automatically moves the most recently focused running local Warp Agent conversation to Cloud Mode so it can keep working.",
+                crate::t!("settings-ai-auto-handoff-before-sleep-description"),
                 true,
                 app,
             ))
@@ -4965,7 +4975,7 @@ impl SettingsWidget for AmpersandHandoffWidget {
 
         let ampersand_row = build_toggle_element(
             render_body_item_label::<WarpAgentPageAction>(
-                "Use & to trigger handoff".to_string(),
+                crate::t!("settings-ai-ampersand-handoff-label"),
                 Some(styles::header_font_color(true, app)),
                 None,
                 LocalOnlyIconState::Hidden,
@@ -4980,7 +4990,7 @@ impl SettingsWidget for AmpersandHandoffWidget {
         Flex::column()
             .with_child(ampersand_row)
             .with_child(render_ai_setting_description(
-                "Type & as the first character to enter cloud handoff compose mode.",
+                crate::t!("settings-ai-ampersand-handoff-description"),
                 true,
                 app,
             ))
@@ -5171,14 +5181,14 @@ impl ApiKeysWidget {
         });
 
         let grok_connect_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Continue with Grok", SecondaryTheme)
+            ActionButton::new(crate::t_static!("settings-ai-connect-grok"), SecondaryTheme)
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(WarpAgentPageAction::ConnectGrokSubscription);
                 })
         });
         let grok_cancel_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Cancel", SecondaryTheme)
+            ActionButton::new(crate::t_static!("common-cancel"), SecondaryTheme)
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(WarpAgentPageAction::CancelGrokSubscriptionConnect);
@@ -5187,27 +5197,34 @@ impl ApiKeysWidget {
         // Disabled between a Cancel click and the port being confirmed
         // released -- exposing Connect any earlier could race it.
         let grok_cancelling_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Cancelling…", SecondaryTheme).with_size(ButtonSize::Small)
+            ActionButton::new(crate::t_static!("settings-ai-cancelling"), SecondaryTheme)
+                .with_size(ButtonSize::Small)
         });
         grok_cancelling_button.update(ctx, |button, ctx| {
             button.set_disabled(true, ctx);
         });
         let grok_disconnect_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Disconnect", DangerSecondaryTheme)
-                .with_size(ButtonSize::Small)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(WarpAgentPageAction::DisconnectGrokSubscription);
-                })
+            ActionButton::new(
+                crate::t_static!("settings-ai-disconnect"),
+                DangerSecondaryTheme,
+            )
+            .with_size(ButtonSize::Small)
+            .on_click(|ctx| {
+                ctx.dispatch_typed_action(WarpAgentPageAction::DisconnectGrokSubscription);
+            })
         });
         let chatgpt_connect_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Continue with ChatGPT", SecondaryTheme)
-                .with_size(ButtonSize::Small)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(WarpAgentPageAction::ConnectChatGPTSubscription);
-                })
+            ActionButton::new(
+                crate::t_static!("settings-ai-connect-chatgpt"),
+                SecondaryTheme,
+            )
+            .with_size(ButtonSize::Small)
+            .on_click(|ctx| {
+                ctx.dispatch_typed_action(WarpAgentPageAction::ConnectChatGPTSubscription);
+            })
         });
         let chatgpt_cancel_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Cancel", SecondaryTheme)
+            ActionButton::new(crate::t_static!("common-cancel"), SecondaryTheme)
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(
@@ -5216,7 +5233,7 @@ impl ApiKeysWidget {
                 })
         });
         let chatgpt_disconnect_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Disconnect", SecondaryTheme)
+            ActionButton::new(crate::t_static!("settings-ai-disconnect"), SecondaryTheme)
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(WarpAgentPageAction::DisconnectChatGPTSubscription);
@@ -5324,8 +5341,9 @@ impl ApiKeysWidget {
     ) -> Box<dyn Element> {
         let provider_name = provider.display_name();
         let tooltip_text = FormattedText::new([FormattedTextLine::Line(vec![
-            FormattedTextFragment::plain_text(format!(
-                "Your organization has provided an API key for {provider_name}. A key entered here takes precedence for {provider_name} requests."
+            FormattedTextFragment::plain_text(crate::t!(
+                "audit-auto-d0ff57be823e",
+                provider_name = provider_name
             )),
         ])]);
         let tooltip_background = appearance.theme().tooltip_background();
@@ -5439,7 +5457,10 @@ impl ApiKeysWidget {
         for provider_editor in &self.provider_api_key_editors {
             column.add_child(self.render_api_key_input(
                 appearance,
-                format!("{} API key", provider_editor.provider.display_name()),
+                crate::t!(
+                    "settings-ai-provider-api-key",
+                    provider = provider_editor.provider.display_name()
+                ),
                 provider_editor.provider,
                 provider_editor.team_key_info_tooltip.clone(),
                 provider_editor.editor.clone(),
@@ -5466,23 +5487,23 @@ impl ApiKeysWidget {
         };
 
         if show_provider_keys {
-            add_paragraph(vec![FormattedTextFragment::plain_text(
-                "Use your own API keys from model providers for Warp Agent. API keys are used to make requests to your chosen model provider. Using auto models or models you do not have available API keys for will consume Warp credits.",
-            )]);
+            add_paragraph(vec![FormattedTextFragment::plain_text(crate::t!(
+                "settings-ai-custom-inference-provider-description"
+            ))]);
         }
 
         if show_custom_endpoints {
-            add_paragraph(vec![FormattedTextFragment::plain_text(
-                "Add custom endpoints to use third-party models. Custom endpoints must support OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages.",
-            )]);
+            add_paragraph(vec![FormattedTextFragment::plain_text(crate::t!(
+                "settings-ai-custom-inference-endpoint-description"
+            ))]);
         }
 
         if show_provider_keys || show_custom_endpoints {
-            add_paragraph(vec![FormattedTextFragment::plain_text(
-                "API keys added here are stored only on this device, not on Warp's servers.",
-            )]);
+            add_paragraph(vec![FormattedTextFragment::plain_text(crate::t!(
+                "settings-ai-custom-inference-storage-description"
+            ))]);
             add_paragraph(vec![FormattedTextFragment::hyperlink(
-                "Learn more",
+                crate::t!("settings-ai-custom-inference-learn-more"),
                 CUSTOM_INFERENCE_LEARN_MORE_URL,
             )]);
         }
@@ -5585,9 +5606,13 @@ impl ApiKeysWidget {
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_spacing(4.)
             .with_child(
-                Text::new_inline("Use your", appearance.ui_font_family(), CONTENT_FONT_SIZE)
-                    .with_color(text_color.into())
-                    .finish(),
+                Text::new_inline(
+                    crate::t!("settings-ai-use-your"),
+                    appearance.ui_font_family(),
+                    CONTENT_FONT_SIZE,
+                )
+                .with_color(text_color.into())
+                .finish(),
             )
             .with_child(
                 ConstrainedBox::new(Icon::XLogo.to_warpui_icon(text_color).finish())
@@ -5597,7 +5622,7 @@ impl ApiKeysWidget {
             )
             .with_child(
                 Text::new_inline(
-                    "Premium or SuperGrok plan",
+                    crate::t!("settings-ai-grok-plan"),
                     appearance.ui_font_family(),
                     CONTENT_FONT_SIZE,
                 )
@@ -5623,7 +5648,7 @@ impl ApiKeysWidget {
 
         let description = Container::new(
             Text::new(
-                "Connect your SuperGrok plan to use Grok models in the Warp Agent through your xAI account.",
+                crate::t!("settings-ai-grok-description"),
                 appearance.ui_font_family(),
                 CONTENT_FONT_SIZE,
             )
@@ -5641,12 +5666,12 @@ impl ApiKeysWidget {
 
         if let Some(tokens) = grok_tokens {
             let connected_text = match tokens.connected_at.map(DateTime::<Local>::from) {
-                Some(connected_at) => format!(
-                    "Connected on {}.",
-                    connected_at.format("%m/%d/%Y at %-I:%M%P")
+                Some(connected_at) => crate::t!(
+                    "settings-ai-connected-on",
+                    date = connected_at.format("%m/%d/%Y at %-I:%M%P").to_string()
                 ),
                 // Tokens stored before the connection time was tracked.
-                None => "Connected.".to_string(),
+                None => crate::t!("settings-ai-connected"),
             };
             let check = ConstrainedBox::new(
                 Icon::Check
@@ -5693,9 +5718,13 @@ impl ApiKeysWidget {
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_spacing(4.)
             .with_child(
-                Text::new_inline("Use your", appearance.ui_font_family(), CONTENT_FONT_SIZE)
-                    .with_color(text_color.into())
-                    .finish(),
+                Text::new_inline(
+                    crate::t!("settings-ai-use-your"),
+                    appearance.ui_font_family(),
+                    CONTENT_FONT_SIZE,
+                )
+                .with_color(text_color.into())
+                .finish(),
             )
             .with_child(
                 ConstrainedBox::new(Icon::OpenAILogo.to_warpui_icon(text_color).finish())
@@ -5705,7 +5734,7 @@ impl ApiKeysWidget {
             )
             .with_child(
                 Text::new_inline(
-                    "OpenAI ChatGPT plan",
+                    crate::t!("settings-ai-chatgpt-plan"),
                     appearance.ui_font_family(),
                     CONTENT_FONT_SIZE,
                 )
@@ -5735,7 +5764,7 @@ impl ApiKeysWidget {
 
         let description = Container::new(
             Text::new(
-                "Connect your ChatGPT plan to use OpenAI models in the Warp Agent through your OpenAI account.",
+                crate::t!("settings-ai-chatgpt-description"),
                 appearance.ui_font_family(),
                 CONTENT_FONT_SIZE,
             )
@@ -5758,12 +5787,13 @@ impl ApiKeysWidget {
                 .as_deref()
                 .map(|email| format!(" as {email}"))
                 .unwrap_or_default();
-            let mut connected_text = format!(
-                "Connected{account} on {}.",
-                connected_at.format("%m/%d/%Y at %-I:%M%P")
+            let mut connected_text = crate::t!(
+                "settings-ai-connected-account-on",
+                account = account,
+                date = connected_at.format("%m/%d/%Y at %-I:%M%P").to_string()
             );
             if !connection.token_sharing_active {
-                connected_text.push_str(" Reconnect to use your plan for requests.");
+                connected_text.push_str(&crate::t!("settings-ai-reconnect-plan-suffix"));
             }
             let check = ConstrainedBox::new(
                 Icon::Check
@@ -5841,7 +5871,7 @@ impl ApiKeysWidget {
         let ai_settings = AISettings::as_ref(app);
 
         let toggle = render_ai_setting_toggle::<CanUseWarpCreditsForFallback>(
-            "Warp credit fallback",
+            crate::t_static!("toggle-suffix-warp-credit-fallback"),
             WarpAgentPageAction::ToggleCanUseWarpCreditsForFallback,
             *ai_settings.can_use_warp_credits_for_fallback,
             ai_settings.is_any_ai_enabled(app),
@@ -5851,7 +5881,7 @@ impl ApiKeysWidget {
         );
 
         let description = render_ai_setting_description(
-            "When enabled, agent requests may be routed to one of Warp's provided models in the event of an error. Warp will prioritize using your API keys over your Warp credits.",
+            crate::t!("settings-ai-warp-credit-fallback-description"),
             ai_settings.is_any_ai_enabled(app),
             app,
         );
@@ -5951,7 +5981,7 @@ impl SettingsWidget for ApiKeysWidget {
             ));
         } else if managed_byok_byoe_enabled {
             column.add_child(render_ai_setting_description(
-                "Your organization manages custom inference. Personal API keys and custom endpoints are currently disabled.",
+                crate::t!("settings-ai-managed-custom-inference-description"),
                 is_any_ai_enabled,
                 app,
             ));
@@ -5972,7 +6002,7 @@ impl SettingsWidget for ApiKeysWidget {
                 column.add_child(
                     Container::new(
                         Text::new_inline(
-                            "Custom endpoints",
+                            crate::t!("settings-ai-custom-endpoints-label"),
                             appearance.ui_font_family(),
                             CONTENT_FONT_SIZE,
                         )
@@ -6255,7 +6285,7 @@ impl AwsBedrockWidget {
         });
 
         let refresh_credentials_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Refresh", SecondaryTheme)
+            ActionButton::new(crate::t_static!("common-refresh"), SecondaryTheme)
                 .with_icon(Icon::RefreshCw04)
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
@@ -6362,16 +6392,15 @@ impl AwsBedrockWidget {
             user_workspaces.is_aws_bedrock_credentials_enabled(&scope, app);
         let is_usage_enabled = is_section_enabled && are_credentials_enabled;
         let toggle_description = if is_admin_enforced {
-            "Warp loads and sends local AWS CLI credentials for Bedrock-supported models. This setting is managed by your organization.".to_string()
+            crate::t!("settings-ai-aws-bedrock-description-managed")
         } else {
-            "Warp loads and sends local AWS CLI credentials for Bedrock-supported models."
-                .to_string()
+            crate::t!("settings-ai-aws-bedrock-description")
         };
 
         let mut column = Flex::column().with_spacing(16.).with_child(
             Flex::column()
                 .with_child(render_ai_setting_toggle::<AwsBedrockCredentialsEnabled>(
-                    "Use AWS Bedrock credentials",
+                    crate::t!("settings-ai-aws-bedrock-toggle"),
                     WarpAgentPageAction::ToggleAwsBedrockCredentialsEnabled,
                     are_credentials_enabled,
                     is_toggleable,
@@ -6503,14 +6532,14 @@ impl AwsBedrockWidget {
         );
         column.add_child(render_input(
             appearance,
-            "Login Command",
+            crate::t_static!("settings-ai-aws-login-command"),
             self.aws_auth_refresh_command_editor.clone(),
             is_usage_enabled,
             app,
         ));
         column.add_child(render_input(
             appearance,
-            "AWS Profile",
+            crate::t_static!("settings-ai-aws-profile"),
             self.aws_auth_refresh_profile_editor.clone(),
             is_usage_enabled,
             app,
@@ -6519,7 +6548,7 @@ impl AwsBedrockWidget {
         let auto_login_enabled = *AISettings::as_ref(app).aws_bedrock_auto_login.value();
 
         let toggle = render_ai_setting_toggle::<AwsBedrockAutoLogin>(
-            "Automatically run login command",
+            crate::t!("settings-ai-aws-auto-login"),
             WarpAgentPageAction::ToggleAwsBedrockAutoLogin,
             auto_login_enabled,
             is_usage_enabled,
@@ -6528,7 +6557,7 @@ impl AwsBedrockWidget {
             app,
         );
         let description = render_ai_setting_description(
-            "When enabled, the login command will run automatically when AWS Bedrock credentials expire.",
+            crate::t!("settings-ai-aws-auto-login-description"),
             is_usage_enabled,
             app,
         );
@@ -6592,7 +6621,7 @@ impl GeminiEnterpriseWidget {
         let self_handle = ctx.handle();
         let is_refresh_enabled = Self::is_refresh_enabled(ctx);
         let refresh_credentials_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Refresh", SecondaryTheme)
+            ActionButton::new(crate::t_static!("common-refresh"), SecondaryTheme)
                 .with_icon(Icon::RefreshCw04)
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
@@ -6671,20 +6700,16 @@ impl GeminiEnterpriseWidget {
         let are_credentials_enabled =
             user_workspaces.is_gemini_enterprise_credentials_enabled(&scope, app);
         let toggle_description = if is_admin_enforced {
-            "Warp routes eligible requests through your workspace's Gemini Enterprise Google Cloud \
-             project. This setting is managed by your organization."
-                .to_string()
+            crate::t!("settings-ai-gemini-enterprise-description-managed")
         } else {
-            "Warp routes eligible requests through your workspace's Gemini Enterprise Google Cloud \
-             project."
-                .to_string()
+            crate::t!("settings-ai-gemini-enterprise-description")
         };
 
         let mut column = Flex::column().with_spacing(16.).with_child(
             Flex::column()
                 .with_child(
                     render_ai_setting_toggle::<GeminiEnterpriseCredentialsEnabled>(
-                        "Use Gemini Enterprise credentials",
+                        crate::t!("settings-ai-gemini-enterprise-toggle"),
                         WarpAgentPageAction::ToggleGeminiEnterpriseCredentialsEnabled,
                         are_credentials_enabled,
                         is_toggleable,
@@ -6875,7 +6900,7 @@ impl SettingsWidget for CustomModelRoutersWidget {
         let mut column = Flex::column();
 
         column.add_child(render_ai_setting_description(
-            "Automatically route tasks to specific models based on task complexity or custom rules. Custom routers will appear in your model selector menu.",
+            crate::t!("settings-ai-custom-routers-description"),
             is_any_ai_enabled,
             app,
         ));

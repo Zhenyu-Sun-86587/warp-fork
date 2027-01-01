@@ -1,10 +1,18 @@
 use std::sync::OnceLock;
 
 use cloud_objects::ids::ServerId;
+use pathfinder_color::ColorU;
 use serde::{Deserialize, Serialize};
+use settings::Setting as _;
 use warp_core::ui::appearance::Appearance;
+use warp_core::ui::color::coloru_with_opacity;
+use warp_core::ui::color::contrast::relative_luminance;
 use warp_core::ui::icons::Icon;
-use warpui::elements::MouseStateHandle;
+use warp_core::ui::theme::{Fill, WarpTheme};
+use warpui::elements::{
+    BackdropGlass, Border, CornerRadius, Fill as ElementFill, MouseStateHandle, Radius, SpecularRim,
+};
+use warpui::platform::{WindowLiquidGlassConfig, WindowLiquidGlassStyle};
 use warpui::{AppContext, EntityId, SingletonEntity, ViewContext, ViewHandle, WindowId};
 
 use super::OneTimeModalModel;
@@ -404,11 +412,26 @@ pub(crate) fn macos_liquid_glass_enabled_for_settings(settings: &WindowSettings)
         && (*settings.macos_liquid_glass_enabled || macos_liquid_glass_enabled())
 }
 
-const MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY: u8 = 64;
+pub(crate) fn is_dark_theme(theme: &WarpTheme) -> bool {
+    relative_luminance(theme.background().into_solid()) <= 0.2
+}
+
+/// Inset margin (in logical points) separating the floating terminal card from the native
+/// Liquid Glass window frame. Matches macOS concentricity (`R_card = R_window - inset`).
+pub(crate) const MACOS_LIQUID_GLASS_FLOATING_CARD_INSET: f32 = 6.0;
+
+// Floating content card defaults (Rex-style layered hierarchy: richly frosted dark/light glass
+// chrome for the sidebar, header, and split gutters around crisp high-contrast rounded pane cards).
+const MACOS_LIQUID_GLASS_DARK_CARD_DEFAULT_OPACITY: u8 = 90;
+const MACOS_LIQUID_GLASS_LIGHT_CARD_DEFAULT_OPACITY: u8 = 92;
+const MACOS_LIQUID_GLASS_PANEL_OPACITY: u8 = 84;
+const MACOS_LIQUID_GLASS_CLEAR_LIGHT_MASK_OPACITY: u8 = 18;
+const MACOS_LIQUID_GLASS_CLEAR_DARK_MASK_OPACITY: u8 = 26;
 
 #[derive(Clone, Copy)]
 struct MacosLiquidGlassEnvironmentConfig {
     enabled: bool,
+    style: Option<WindowLiquidGlassStyle>,
     transparency: Option<u8>,
     opacity: Option<u8>,
 }
@@ -420,6 +443,13 @@ fn macos_liquid_glass_environment_config() -> &'static MacosLiquidGlassEnvironme
     MACOS_LIQUID_GLASS_ENVIRONMENT_CONFIG.get_or_init(|| MacosLiquidGlassEnvironmentConfig {
         enabled: cfg!(target_os = "macos")
             && std::env::var_os("WARP_MACOS_LIQUID_GLASS").is_some_and(|value| value == "1"),
+        style: std::env::var("WARP_MACOS_LIQUID_GLASS_STYLE")
+            .ok()
+            .and_then(|value| match value.as_str() {
+                "clear" => Some(WindowLiquidGlassStyle::Clear),
+                "regular" => Some(WindowLiquidGlassStyle::Regular),
+                _ => None,
+            }),
         transparency: std::env::var("WARP_MACOS_LIQUID_GLASS_TRANSPARENCY")
             .ok()
             .and_then(|value| value.parse::<u8>().ok()),
@@ -427,6 +457,48 @@ fn macos_liquid_glass_environment_config() -> &'static MacosLiquidGlassEnvironme
             .ok()
             .and_then(|value| value.parse::<u8>().ok()),
     })
+}
+
+pub(crate) fn macos_liquid_glass_style_for_settings(
+    settings: &WindowSettings,
+) -> WindowLiquidGlassStyle {
+    macos_liquid_glass_environment_config()
+        .style
+        .unwrap_or_else(|| settings.macos_liquid_glass_style.as_window_style())
+}
+
+/// Builds the native macOS `NSGlassEffectView` / `NSWindow.appearance` configuration synchronized
+/// with Warp's active theme and window settings.
+pub(crate) fn macos_liquid_glass_window_config(
+    settings: &WindowSettings,
+    theme: &WarpTheme,
+) -> WindowLiquidGlassConfig {
+    let enabled = macos_liquid_glass_enabled_for_settings(settings);
+    let style = macos_liquid_glass_style_for_settings(settings);
+    let is_dark = is_dark_theme(theme);
+    let base_bg = theme.background().into_solid();
+    let tint_alpha = match (style, is_dark) {
+        (WindowLiquidGlassStyle::Regular, true) => 42,
+        (WindowLiquidGlassStyle::Regular, false) => 28,
+        (WindowLiquidGlassStyle::Clear, true) => 50,
+        (WindowLiquidGlassStyle::Clear, false) => 34,
+    };
+    let tint_color = enabled.then_some(ColorU::new(base_bg.r, base_bg.g, base_bg.b, tint_alpha));
+
+    WindowLiquidGlassConfig {
+        enabled,
+        style,
+        is_dark,
+        tint_color,
+    }
+}
+
+/// Live-updates native Liquid Glass appearance, style, and theme tint on all open windows.
+pub(crate) fn sync_all_windows_liquid_glass(ctx: &AppContext) {
+    let window_settings = WindowSettings::as_ref(ctx);
+    let theme = Appearance::as_ref(ctx).theme();
+    let config = macos_liquid_glass_window_config(window_settings, theme);
+    ctx.windows().set_all_windows_liquid_glass(config);
 }
 
 pub(crate) fn macos_liquid_glass_background_opacity(
@@ -441,8 +513,306 @@ pub(crate) fn macos_liquid_glass_background_opacity(
     config
         .opacity
         .or_else(|| configured_opacity_is_explicit.then_some(configured_opacity))
-        .unwrap_or(MACOS_LIQUID_GLASS_DEFAULT_BACKGROUND_OPACITY)
+        .unwrap_or(MACOS_LIQUID_GLASS_DARK_CARD_DEFAULT_OPACITY)
         .min(100)
+}
+
+pub(crate) fn macos_liquid_glass_content_opacity(
+    theme: &WarpTheme,
+    configured_opacity: u8,
+    configured_opacity_is_explicit: bool,
+) -> u8 {
+    let config = macos_liquid_glass_environment_config();
+    if let Some(transparency) = config.transparency {
+        return 100 - transparency.min(100);
+    }
+    if let Some(opacity) = config.opacity {
+        return opacity.min(100);
+    }
+    if configured_opacity_is_explicit {
+        return configured_opacity.min(100);
+    }
+    if is_dark_theme(theme) {
+        MACOS_LIQUID_GLASS_DARK_CARD_DEFAULT_OPACITY
+    } else {
+        MACOS_LIQUID_GLASS_LIGHT_CARD_DEFAULT_OPACITY
+    }
+}
+
+/// Returns the concentric corner radius for floating content cards inside a Liquid Glass window
+/// (`0` in fullscreen so content fills the screen cleanly).
+pub(crate) fn macos_liquid_glass_card_corner_radius(
+    window_id: WindowId,
+    app: &AppContext,
+) -> CornerRadius {
+    let outer_radius = app.windows().window_corner_radius_px(window_id);
+    let inner_radius = if outer_radius <= 0.0 {
+        0.0
+    } else {
+        (outer_radius - MACOS_LIQUID_GLASS_FLOATING_CARD_INSET).max(8.0)
+    };
+    CornerRadius::with_all(Radius::Pixels(inner_radius))
+}
+
+pub(crate) fn is_window_fullscreen(window_id: WindowId, app: &AppContext) -> bool {
+    app.windows()
+        .platform_window(window_id)
+        .is_some_and(|w| w.is_fullscreen())
+}
+
+/// Computes the frosted glass chrome opacity (0..=100) for the unified outer window shell
+/// (left sidebar, top header bar, outer inset frame, and split-pane gutters). Keeps the sidebar
+/// deeply frosted and readable over bright wallpapers while staying distinctly lighter than the
+/// floating terminal cards.
+pub(crate) fn macos_liquid_glass_chrome_opacity(
+    theme: &WarpTheme,
+    window_settings: &WindowSettings,
+) -> u8 {
+    let target_card_opacity = macos_liquid_glass_content_opacity(
+        theme,
+        *window_settings.background_opacity,
+        window_settings.background_opacity.is_value_explicitly_set(),
+    );
+    let is_dark = is_dark_theme(theme);
+    let style = macos_liquid_glass_style_for_settings(window_settings);
+    let (scale, min_opacity, max_opacity) = match (style, is_dark) {
+        (WindowLiquidGlassStyle::Regular, true) => (0.68_f32, 24.0_f32, 60.0_f32),
+        (WindowLiquidGlassStyle::Regular, false) => (0.70_f32, 24.0_f32, 62.0_f32),
+        (WindowLiquidGlassStyle::Clear, true) => (0.44_f32, 14.0_f32, 34.0_f32),
+        (WindowLiquidGlassStyle::Clear, false) => (0.44_f32, 14.0_f32, 36.0_f32),
+    };
+    ((target_card_opacity as f32) * scale)
+        .round()
+        .clamp(min_opacity, max_opacity) as u8
+}
+
+/// Frosted glass fill for the outer window shell (sidebar, top chrome, and split gutters).
+/// Dark themes tint directly from `theme.background()` without lifting channels so deep navy or
+/// ink palettes keep their true hue while staying lighter than pane cards through lower opacity.
+pub(crate) fn macos_liquid_glass_chrome_fill(
+    theme: &WarpTheme,
+    window_settings: &WindowSettings,
+) -> Fill {
+    let opacity = macos_liquid_glass_chrome_opacity(theme, window_settings);
+    if is_dark_theme(theme) {
+        theme.background().with_opacity(opacity)
+    } else {
+        theme.surface_1().with_opacity(opacity)
+    }
+}
+
+/// Computes the Porter-Duff compensated pane card layer opacity painted on top of the outer
+/// `chrome_opacity` shell so the combined visual opacity of the floating terminal card matches
+/// the user's configured target opacity cleanly without double-stacking darkness.
+pub(crate) fn macos_liquid_glass_pane_layer_opacity(
+    target_card_opacity: u8,
+    chrome_opacity: u8,
+) -> u8 {
+    let target = (target_card_opacity.min(100) as f32) / 100.0;
+    let chrome = (chrome_opacity.min(100) as f32) / 100.0;
+    if target <= chrome {
+        return 0;
+    }
+    if chrome >= 0.99 {
+        return 100;
+    }
+    (((target - chrome) / (1.0 - chrome)) * 100.0)
+        .round()
+        .clamp(0.0, 100.0) as u8
+}
+
+/// Surface fill for each floating terminal/content pane card over the Liquid Glass chrome shell.
+pub(crate) fn macos_liquid_glass_card_fill(
+    theme: &WarpTheme,
+    window_settings: &WindowSettings,
+) -> Fill {
+    let target_opacity = macos_liquid_glass_content_opacity(
+        theme,
+        *window_settings.background_opacity,
+        window_settings.background_opacity.is_value_explicitly_set(),
+    );
+    let chrome_opacity = macos_liquid_glass_chrome_opacity(theme, window_settings);
+    let layer_opacity = macos_liquid_glass_pane_layer_opacity(target_opacity, chrome_opacity);
+    theme.background().with_opacity(layer_opacity)
+}
+
+fn mix_channel(a: u8, b: u8, weight_b_pct: u16) -> u8 {
+    (((a as u16) * (100 - weight_b_pct) + (b as u16) * weight_b_pct) / 100) as u8
+}
+
+/// Directional SDF glass specular rim for floating pane cards (Rex-style Specular highlights and
+/// Reflect highlighted edges). Combines a crisp outer contact groove with luminous curved corner
+/// catchlights, gently blending the theme accent when `is_focused_in_split` is true.
+pub(crate) fn macos_liquid_glass_pane_specular_rim(
+    theme: &WarpTheme,
+    is_focused_in_split: bool,
+) -> SpecularRim {
+    if is_dark_theme(theme) {
+        let highlight_color = if is_focused_in_split {
+            let accent = theme.accent().into_solid();
+            ColorU::new(
+                mix_channel(228, accent.r, 32),
+                mix_channel(242, accent.g, 32),
+                mix_channel(255, accent.b, 32),
+                255,
+            )
+        } else {
+            ColorU::new(220, 238, 255, 255)
+        };
+        SpecularRim {
+            highlight_color,
+            outer_hairline_color: ColorU::new(0, 4, 10, 115),
+            rim_width: 1.15,
+            hairline_width: 0.5,
+            intensity: if is_focused_in_split { 0.54 } else { 0.44 },
+            corner_boost: if is_focused_in_split { 0.72 } else { 0.64 },
+        }
+    } else {
+        let highlight_color = if is_focused_in_split {
+            let accent = theme.accent().into_solid();
+            ColorU::new(
+                mix_channel(255, accent.r, 28),
+                mix_channel(255, accent.g, 28),
+                mix_channel(255, accent.b, 28),
+                255,
+            )
+        } else {
+            ColorU::new(255, 255, 255, 255)
+        };
+        SpecularRim {
+            highlight_color,
+            outer_hairline_color: ColorU::new(0, 0, 0, 42),
+            rim_width: 1.15,
+            hairline_width: 0.5,
+            intensity: if is_focused_in_split { 0.72 } else { 0.62 },
+            corner_boost: 0.58,
+        }
+    }
+}
+
+/// Directional SDF glass specular rim for secondary floating cards and side panels.
+pub(crate) fn macos_liquid_glass_card_specular_rim(theme: &WarpTheme) -> SpecularRim {
+    macos_liquid_glass_pane_specular_rim(theme, false)
+}
+
+/// Delicate SDF glass specular rim for active sidebar pills and the titlebar search capsule.
+pub(crate) fn macos_liquid_glass_pill_specular_rim(theme: &WarpTheme) -> SpecularRim {
+    if is_dark_theme(theme) {
+        SpecularRim {
+            highlight_color: ColorU::new(224, 240, 255, 255),
+            outer_hairline_color: ColorU::new(0, 4, 10, 56),
+            rim_width: 1.0,
+            hairline_width: 0.4,
+            intensity: 0.36,
+            corner_boost: 0.54,
+        }
+    } else {
+        SpecularRim {
+            highlight_color: ColorU::new(255, 255, 255, 255),
+            outer_hairline_color: ColorU::new(0, 0, 0, 24),
+            rim_width: 1.0,
+            hairline_width: 0.4,
+            intensity: 0.55,
+            corner_boost: 0.50,
+        }
+    }
+}
+
+/// Frosted pill highlight fill for active sidebar rows over Liquid Glass chrome.
+pub(crate) fn macos_liquid_glass_sidebar_selected_fill(theme: &WarpTheme) -> Fill {
+    if is_dark_theme(theme) {
+        Fill::Solid(ColorU::new(255, 255, 255, 28))
+    } else {
+        Fill::Solid(ColorU::new(0, 0, 0, 18))
+    }
+}
+
+/// Directional SDF glass specular rim along the outer window perimeter.
+pub(crate) fn macos_liquid_glass_window_specular_rim(theme: &WarpTheme) -> SpecularRim {
+    if is_dark_theme(theme) {
+        SpecularRim {
+            highlight_color: ColorU::new(224, 240, 255, 255),
+            outer_hairline_color: ColorU::transparent_black(),
+            rim_width: 1.2,
+            hairline_width: 0.0,
+            intensity: 0.48,
+            corner_boost: 0.68,
+        }
+    } else {
+        SpecularRim {
+            highlight_color: ColorU::new(255, 255, 255, 255),
+            outer_hairline_color: ColorU::transparent_black(),
+            rim_width: 1.2,
+            hairline_width: 0.0,
+            intensity: 0.72,
+            corner_boost: 0.62,
+        }
+    }
+}
+
+/// Transparent toolbar fill so the top chrome reveals the native macOS Liquid Glass directly.
+pub(crate) fn macos_liquid_glass_toolbar_fill() -> ElementFill {
+    ElementFill::None
+}
+
+/// Transparent vertical-tabs sidebar fill so the left navigation chrome reveals the native macOS
+/// Liquid Glass directly (Rex-style floating layered sidebar).
+pub(crate) fn macos_liquid_glass_sidebar_fill() -> ElementFill {
+    ElementFill::None
+}
+
+/// Floating utility panel fill (Resource Center, AI Assistant, Theme Chooser) over native glass.
+pub(crate) fn macos_liquid_glass_panel_fill(theme: &WarpTheme) -> Fill {
+    theme
+        .surface_1()
+        .with_opacity(MACOS_LIQUID_GLASS_PANEL_OPACITY)
+}
+
+/// Subtle dimming veil used only when rendering over Clear glass or a background image.
+pub(crate) fn macos_liquid_glass_dimming_fill(theme: &WarpTheme) -> Fill {
+    let opacity = if is_dark_theme(theme) {
+        MACOS_LIQUID_GLASS_CLEAR_DARK_MASK_OPACITY
+    } else {
+        MACOS_LIQUID_GLASS_CLEAR_LIGHT_MASK_OPACITY
+    };
+    Fill::Solid(coloru_with_opacity(ColorU::new(0, 0, 0, 255), opacity))
+}
+
+/// Returns real-time Metal refraction parameters for in-window floating overlays (Command Palette,
+/// modals, dropdowns, popovers, toasts) so they refract live terminal content underneath.
+pub(crate) fn macos_liquid_glass_overlay_backdrop(
+    theme: &WarpTheme,
+    settings: &WindowSettings,
+) -> Option<BackdropGlass> {
+    if !macos_liquid_glass_enabled_for_settings(settings) {
+        return None;
+    }
+
+    let is_dark = is_dark_theme(theme);
+    let style = macos_liquid_glass_style_for_settings(settings);
+    let base = theme.surface_2().into_solid();
+    let tint_alpha = match (style, is_dark) {
+        (WindowLiquidGlassStyle::Regular, true) => 152,
+        (WindowLiquidGlassStyle::Regular, false) => 168,
+        (WindowLiquidGlassStyle::Clear, true) => 116,
+        (WindowLiquidGlassStyle::Clear, false) => 132,
+    };
+    let tint = ColorU::new(base.r, base.g, base.b, tint_alpha);
+
+    Some(match style {
+        WindowLiquidGlassStyle::Regular => BackdropGlass::regular(tint, is_dark),
+        WindowLiquidGlassStyle::Clear => BackdropGlass::clear(tint, is_dark),
+    })
+}
+
+/// Luminous hairline border for in-window refracting Liquid Glass overlays.
+pub(crate) fn macos_liquid_glass_overlay_border(theme: &WarpTheme) -> Border {
+    let rim_color = if is_dark_theme(theme) {
+        ColorU::new(255, 255, 255, 42)
+    } else {
+        ColorU::new(255, 255, 255, 175)
+    };
+    Border::all(1.0).with_border_color(rim_color)
 }
 
 fn get_terminal_background_opacity(window_id: WindowId, app: &AppContext) -> u8 {
@@ -492,3 +862,7 @@ pub fn team_switcher_menu_items(
     }));
     items
 }
+
+#[cfg(test)]
+#[path = "util_tests.rs"]
+mod tests;

@@ -19,7 +19,7 @@ define_settings_group!(WindowSettings, settings: [
     },
     macos_liquid_glass_style: MacOSLiquidGlassStyleSetting {
         type: MacOSLiquidGlassStyle,
-        default: MacOSLiquidGlassStyle::Clear,
+        default: MacOSLiquidGlassStyle::Regular,
         supported_platforms: SupportedPlatforms::MAC,
         sync_to_cloud: SyncToCloud::Globally(RespectUserSyncSetting::Yes),
         surface: settings::SettingSurfaces::GUI,
@@ -30,14 +30,14 @@ define_settings_group!(WindowSettings, settings: [
     },
     background_blur_radius: BackgroundBlurRadius {
         type: u8,
-        default: 1,
+        default: 0,
         supported_platforms: SupportedPlatforms::MAC,
         sync_to_cloud: SyncToCloud::Globally(RespectUserSyncSetting::Yes),
         surface: settings::SettingSurfaces::GUI,
         private: false,
         storage_key: "OverrideBlur",
         toml_path: "appearance.window.override_blur",
-        description: "The blur radius applied to the window background.",
+        description: "The blur radius applied to the window background (0 uses native macOS Liquid Glass blur).",
     },
     background_backdrop: BackgroundBackdrop {
         type: WindowBackdrop,
@@ -140,9 +140,9 @@ define_settings_group!(WindowSettings, settings: [
     rename_all = "snake_case"
 )]
 pub enum MacOSLiquidGlassStyle {
-    #[default]
     #[schemars(description = "Highly transparent glass material.")]
     Clear,
+    #[default]
     #[schemars(description = "Standard glass material.")]
     Regular,
 }
@@ -214,19 +214,13 @@ impl ZoomLevel {
 }
 
 impl BackgroundBlurRadius {
-    pub const MIN: u8 = 1;
-    pub const MAX: u8 = 64;
+    pub const MIN: u8 = 0;
+    pub const MAX: u8 = 100;
 
     fn validate(&self, new_value: u8) -> u8 {
-        if new_value < Self::MIN {
+        if new_value > Self::MAX {
             log::warn!(
-                "Window background blur radius should not be smaller than {}",
-                Self::MIN
-            );
-            Self::MIN
-        } else if new_value > Self::MAX {
-            log::warn!(
-                "Window background blur radius should not be smaller than {}",
+                "Window background blur radius should not be larger than {}",
                 Self::MAX
             );
             Self::MAX

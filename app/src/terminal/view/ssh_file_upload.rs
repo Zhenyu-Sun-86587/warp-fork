@@ -460,7 +460,9 @@ impl FileUpload {
             FormattedTextElement::new(
                 FormattedText::new(vec![FormattedTextLine::Heading(FormattedTextHeader {
                     heading_size: 3,
-                    text: vec![FormattedTextFragment::plain_text("File Uploads")],
+                    text: vec![FormattedTextFragment::plain_text(crate::t_static!(
+                        "terminal-ssh-file-uploads-title"
+                    ))],
                 })]),
                 appearance.ui_font_size(),
                 appearance.ui_font_family(),

@@ -26,6 +26,8 @@ use warpui::{
 };
 
 use super::action_button::ActionButton;
+use crate::window_settings::WindowSettings;
+use crate::workspace::util;
 
 const TOAST_WIDTH: f32 = 464.;
 const TOAST_CORNER_RADIUS: f32 = 4.;
@@ -601,16 +603,38 @@ impl<A: Action + Clone> DismissibleToast<A> {
         // On mobile devices, always show close button since hover effects don't work with touch
         let is_mobile = warpui::platform::is_mobile_device();
 
+        let theme = appearance.theme();
+        let overlay_glass =
+            util::macos_liquid_glass_overlay_backdrop(theme, WindowSettings::as_ref(app)).map(
+                |mut glass| {
+                    let flavor_bg = self.flavor.bg_color(appearance).into_solid();
+                    glass.tint = ColorU::new(flavor_bg.r, flavor_bg.g, flavor_bg.b, glass.tint.a);
+                    glass
+                },
+            );
+        let overlay_border = util::macos_liquid_glass_overlay_border(theme);
         Hoverable::new(self.close_button_hover_state.clone(), move |mouse_state| {
-            let toast_container = Container::new(row.finish())
+            let mut toast_builder = Container::new(row.finish())
                 .with_vertical_padding(VERTICAL_PADDING)
-                .with_horizontal_padding(HORIZONTAL_PADDING)
-                .with_background(self.flavor.bg_color(appearance))
-                .with_corner_radius(warpui::elements::CornerRadius::with_all(Radius::Pixels(
-                    TOAST_CORNER_RADIUS,
-                )))
-                .with_border(Border::all(1.).with_border_fill(self.flavor.border_color(appearance)))
-                .finish();
+                .with_horizontal_padding(HORIZONTAL_PADDING);
+            if let Some(glass) = overlay_glass {
+                toast_builder = toast_builder
+                    .with_backdrop_glass(glass)
+                    .with_corner_radius(warpui::elements::CornerRadius::with_all(Radius::Pixels(
+                        10.,
+                    )))
+                    .with_border(overlay_border);
+            } else {
+                toast_builder = toast_builder
+                    .with_background(self.flavor.bg_color(appearance))
+                    .with_corner_radius(warpui::elements::CornerRadius::with_all(Radius::Pixels(
+                        TOAST_CORNER_RADIUS,
+                    )))
+                    .with_border(
+                        Border::all(1.).with_border_fill(self.flavor.border_color(appearance)),
+                    );
+            }
+            let toast_container = toast_builder.finish();
 
             let toast_element: Box<dyn Element> = if is_clickable {
                 EventHandler::new(toast_container)

@@ -959,18 +959,24 @@ impl PromptSubmissionMode {
     /// Display name for the settings dropdown.
     pub fn display_name(&self) -> &'static str {
         match self {
-            PromptSubmissionMode::Interrupt => "Interrupt response",
-            PromptSubmissionMode::Steer => "Steer at next turn",
-            PromptSubmissionMode::Queue => "Queue until response finishes",
+            PromptSubmissionMode::Interrupt => {
+                crate::t_static!("settings-ai-prompt-mode-interrupt")
+            }
+            PromptSubmissionMode::Steer => crate::t_static!("settings-ai-prompt-mode-steer"),
+            PromptSubmissionMode::Queue => crate::t_static!("settings-ai-prompt-mode-queue"),
         }
     }
 
     pub fn command_palette_description(&self) -> &'static str {
         match self {
-            PromptSubmissionMode::Interrupt => "Set default prompt submission: interrupt response",
-            PromptSubmissionMode::Steer => "Set default prompt submission: steer at next turn",
+            PromptSubmissionMode::Interrupt => {
+                crate::t_static!("settings-ai-prompt-mode-interrupt-command")
+            }
+            PromptSubmissionMode::Steer => {
+                crate::t_static!("settings-ai-prompt-mode-steer-command")
+            }
             PromptSubmissionMode::Queue => {
-                "Set default prompt submission: queue until response finishes"
+                crate::t_static!("settings-ai-prompt-mode-queue-command")
             }
         }
     }
@@ -1030,9 +1036,11 @@ impl LongRunningCommandSubmissionMode {
     /// Display name for the settings dropdown.
     pub fn display_name(&self) -> &'static str {
         match self {
-            LongRunningCommandSubmissionMode::SendImmediately => "Send immediately",
+            LongRunningCommandSubmissionMode::SendImmediately => {
+                crate::t_static!("settings-ai-long-running-mode-send-immediately")
+            }
             LongRunningCommandSubmissionMode::QueueUntilCommandCompletes => {
-                "Queue until command finishes"
+                crate::t_static!("settings-ai-long-running-mode-queue")
             }
         }
     }
@@ -1040,10 +1048,10 @@ impl LongRunningCommandSubmissionMode {
     pub fn command_palette_description(&self) -> &'static str {
         match self {
             LongRunningCommandSubmissionMode::SendImmediately => {
-                "Set long-running command submission: send immediately"
+                crate::t_static!("settings-ai-long-running-mode-send-immediately-command")
             }
             LongRunningCommandSubmissionMode::QueueUntilCommandCompletes => {
-                "Set long-running command submission: queue until command finishes"
+                crate::t_static!("settings-ai-long-running-mode-queue-command")
             }
         }
     }

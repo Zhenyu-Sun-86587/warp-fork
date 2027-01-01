@@ -329,7 +329,7 @@ impl AuthViewBody {
             Flex::row()
                 .with_child(
                     ui_builder
-                        .span("By continuing, you agree to Warp's ")
+                        .span(crate::t!("audit-auto-11b0c0d37a68"))
                         .with_style(disclaimer_styles)
                         .build()
                         .finish(),
@@ -378,7 +378,7 @@ impl AuthViewBody {
             Flex::column()
                 .with_child(
                     ui_builder
-                        .paragraph("If you'd like to opt out of analytics and AI features,")
+                        .paragraph(crate::t!("audit-auto-c3d3d3e44a55"))
                         .with_style(disclaimer_styles)
                         .build()
                         .finish(),
@@ -387,7 +387,7 @@ impl AuthViewBody {
                     Flex::row()
                         .with_child(
                             ui_builder
-                                .paragraph("you can adjust your ")
+                                .paragraph(crate::t!("audit-auto-3b1eb0d41dfd"))
                                 .with_style(disclaimer_styles)
                                 .build()
                                 .finish(),
@@ -487,7 +487,7 @@ impl AuthViewBody {
         Flex::row()
             .with_child(
                 ui_builder
-                    .span("Already have an account? ")
+                    .span(crate::t!("audit-auto-e41e4c6deeb8"))
                     .build()
                     .finish(),
             )
@@ -515,7 +515,7 @@ impl AuthViewBody {
             Flex::row()
                 .with_child(
                     ui_builder
-                        .span("Don't want to sign in right now? ")
+                        .span(crate::t!("audit-auto-316b9ec15aff"))
                         .build()
                         .finish(),
                 )
@@ -546,13 +546,13 @@ impl AuthViewBody {
             Flex::column()
                 .with_child(
                     ui_builder
-                        .paragraph("Are you sure you want to skip login?")
+                        .paragraph(crate::t_static!("auth-skip-login-confirm-title"))
                         .build()
                         .finish(),
                 )
                 .with_child(
                     ui_builder
-                        .paragraph("You can sign up later, but some features, such as AI,")
+                        .paragraph(crate::t_static!("auth-skip-login-confirm-line-1"))
                         .build()
                         .finish(),
                 )
@@ -560,7 +560,7 @@ impl AuthViewBody {
                     Flex::row()
                         .with_child(
                             ui_builder
-                                .span("are only available to logged-in users. ")
+                                .span(crate::t!("audit-auto-0cc221303ace"))
                                 .build()
                                 .finish(),
                         )
@@ -756,7 +756,7 @@ impl AuthViewBody {
 
         let header = Container::new(
             ui_builder
-                .paragraph("Sign in on your browser \nto continue")
+                .paragraph(crate::t!("audit-auto-02ff2e28854f"))
                 .with_style(header_styles)
                 .build()
                 .finish(),
@@ -770,7 +770,7 @@ impl AuthViewBody {
                     Flex::row()
                         .with_child(
                             ui_builder
-                                .span("If your browser hasn't launched, ")
+                                .span(crate::t!("audit-auto-973406e52453"))
                                 .build()
                                 .finish(),
                         )
@@ -796,7 +796,7 @@ impl AuthViewBody {
                 )
                 .with_child(
                     ui_builder
-                        .span("and open the page manually.")
+                        .span(crate::t_static!("auth-open-page-manually-suffix"))
                         .build()
                         .finish(),
                 )

@@ -491,9 +491,9 @@ impl TextLayoutSystem {
         Self {
             families: Default::default(),
             font_store: RwLock::new(cosmic_text::FontSystem::new_with_locale_and_db(
-                // Locale is needed for font fallback. For now, we hardcode this to "en" to match
-                // our mac implementation https://github.com/warpdotdev/warp-internal/blob/bf33d651a9fcece70df8eac35f89b0393ca5189a/ui/src/platform/mac/fonts.rs#L383.
-                "en".into(),
+                // Keep cosmic-text's fallback locale aligned with the UI language so shared CJK
+                // Han characters use the appropriate platform glyphs.
+                crate::current_ui_locale(),
                 Default::default(),
             )),
             font_id_map: Default::default(),

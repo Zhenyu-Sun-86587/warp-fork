@@ -418,7 +418,7 @@ pub fn render_cloud_mode_cancelled_screen(appearance: &Appearance) -> Box<dyn El
 
     // Title text - "Cloud Agent Run Cancelled"
     let title_text = Text::new(
-        "Cloud Agent Run Cancelled",
+        crate::t!("audit-auto-e68c5440d0a1"),
         appearance.ui_font_family(),
         appearance.monospace_font_size() + 2.,
     )
@@ -428,7 +428,7 @@ pub fn render_cloud_mode_cancelled_screen(appearance: &Appearance) -> Box<dyn El
 
     // Subtitle text - "No cloud environment was started"
     let subtitle_text = Text::new(
-        "No cloud environment was started",
+        crate::t!("audit-auto-412513d027d8"),
         appearance.ui_font_family(),
         appearance.monospace_font_size(),
     )

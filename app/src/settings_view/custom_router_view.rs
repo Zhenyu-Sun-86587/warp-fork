@@ -49,39 +49,48 @@ impl CustomRouterView {
     pub fn new(router: CustomModelRouter, ctx: &mut ViewContext<Self>) -> Self {
         let is_any_ai_enabled = AISettings::as_ref(ctx).is_any_ai_enabled(ctx);
         let open_file_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Open file", SecondaryTheme)
-                .with_icon(Icon::File)
-                .with_size(ButtonSize::Small)
-                .with_height(HEADER_BUTTON_HEIGHT)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(CustomRouterViewAction::OpenFile);
-                })
+            ActionButton::new(
+                crate::t_static!("settings-custom-router-open-file"),
+                SecondaryTheme,
+            )
+            .with_icon(Icon::File)
+            .with_size(ButtonSize::Small)
+            .with_height(HEADER_BUTTON_HEIGHT)
+            .on_click(|ctx| {
+                ctx.dispatch_typed_action(CustomRouterViewAction::OpenFile);
+            })
         });
         open_file_button.update(ctx, |button, ctx| {
             button.set_disabled(router.source_path.is_none(), ctx);
         });
 
         let edit_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Edit", SecondaryTheme)
-                .with_icon(Icon::Pencil)
-                .with_size(ButtonSize::Small)
-                .with_height(HEADER_BUTTON_HEIGHT)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(CustomRouterViewAction::Edit);
-                })
+            ActionButton::new(
+                crate::t_static!("settings-custom-router-edit"),
+                SecondaryTheme,
+            )
+            .with_icon(Icon::Pencil)
+            .with_size(ButtonSize::Small)
+            .with_height(HEADER_BUTTON_HEIGHT)
+            .on_click(|ctx| {
+                ctx.dispatch_typed_action(CustomRouterViewAction::Edit);
+            })
         });
         edit_button.update(ctx, |button, ctx| {
             button.set_disabled(!is_any_ai_enabled, ctx);
         });
 
         let delete_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Delete", DangerSecondaryTheme)
-                .with_icon(Icon::Trash)
-                .with_size(ButtonSize::Small)
-                .with_height(HEADER_BUTTON_HEIGHT)
-                .on_click(|ctx| {
-                    ctx.dispatch_typed_action(CustomRouterViewAction::Delete);
-                })
+            ActionButton::new(
+                crate::t_static!("settings-custom-router-delete"),
+                DangerSecondaryTheme,
+            )
+            .with_icon(Icon::Trash)
+            .with_size(ButtonSize::Small)
+            .with_height(HEADER_BUTTON_HEIGHT)
+            .on_click(|ctx| {
+                ctx.dispatch_typed_action(CustomRouterViewAction::Delete);
+            })
         });
         delete_button.update(ctx, |button, ctx| {
             button.set_disabled(!is_any_ai_enabled, ctx);
@@ -179,8 +188,10 @@ impl View for CustomRouterView {
 
         // Type label row
         let type_label = match &self.router.routing {
-            CustomModelRouting::Complexity(_) => "Complexity-based routing",
-            CustomModelRouting::Prompt(_) => "Prompt-based routing",
+            CustomModelRouting::Complexity(_) => {
+                crate::t!("settings-custom-router-complexity-routing")
+            }
+            CustomModelRouting::Prompt(_) => crate::t!("settings-custom-router-prompt-routing"),
         };
         let type_row = Flex::row()
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
@@ -258,7 +269,7 @@ fn render_targets_row(
     match routing {
         CustomModelRouting::Complexity(c) => {
             flex.add_child(render_model_line(
-                "Default:",
+                crate::t!("settings-custom-router-default"),
                 model_display_name(&c.default, app),
                 appearance,
                 sub_color,
@@ -266,7 +277,7 @@ fn render_targets_row(
             if let Some(easy) = &c.easy {
                 flex.add_child(
                     Container::new(render_model_line(
-                        "Easy:",
+                        crate::t!("settings-custom-router-easy"),
                         model_display_name(easy, app),
                         appearance,
                         sub_color,
@@ -278,7 +289,7 @@ fn render_targets_row(
             if let Some(medium) = &c.medium {
                 flex.add_child(
                     Container::new(render_model_line(
-                        "Medium:",
+                        crate::t!("settings-custom-router-medium"),
                         model_display_name(medium, app),
                         appearance,
                         sub_color,
@@ -290,7 +301,7 @@ fn render_targets_row(
             if let Some(hard) = &c.hard {
                 flex.add_child(
                     Container::new(render_model_line(
-                        "Hard:",
+                        crate::t!("settings-custom-router-hard"),
                         model_display_name(hard, app),
                         appearance,
                         sub_color,
@@ -302,7 +313,7 @@ fn render_targets_row(
         }
         CustomModelRouting::Prompt(p) => {
             flex.add_child(render_model_line(
-                "Default:",
+                crate::t!("settings-custom-router-default"),
                 model_display_name(&p.default_model, app),
                 appearance,
                 sub_color,
@@ -310,9 +321,9 @@ fn render_targets_row(
             let rule_count = p.rules.len();
             if rule_count > 0 {
                 let label = if rule_count == 1 {
-                    "1 rule".to_string()
+                    crate::t!("settings-custom-router-rule-singular")
                 } else {
-                    format!("{rule_count} rules")
+                    crate::t!("settings-custom-router-rule-plural", count = rule_count)
                 };
                 flex.add_child(
                     Container::new(

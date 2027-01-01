@@ -29,6 +29,52 @@ use warpui_core::platform::menu::{
 
 use super::app::callback_dispatcher;
 
+fn chinese_system_menu_title(title: &str) -> Option<&'static str> {
+    match title {
+        "Close Window" => Some("关闭窗口"),
+        "Minimize" => Some("最小化"),
+        "Zoom" => Some("缩放"),
+        "Fill" => Some("填充"),
+        "Center" => Some("居中"),
+        "Move & Resize" => Some("移动与调整大小"),
+        "Full Screen Tile" => Some("全屏平铺"),
+        "Enter Full Screen" => Some("进入全屏"),
+        "Bring All to Front" => Some("将所有窗口置于最前"),
+        "Remove Window from Set" => Some("从窗口组中移除"),
+        "Tile Window to Left of Screen" => Some("将窗口平铺到屏幕左侧"),
+        "Tile Window to Right of Screen" => Some("将窗口平铺到屏幕右侧"),
+        "Hide Warp" => Some("隐藏 Warp"),
+        "Hide Others" => Some("隐藏其他应用"),
+        "Show All" => Some("显示全部"),
+        "Quit Warp" => Some("退出 Warp"),
+        "Paste" => Some("粘贴"),
+        _ => None,
+    }
+}
+
+unsafe fn localize_system_menu(menu: &NSMenu) {
+    for item in menu.itemArray().iter() {
+        let title = item.title().to_string();
+        if let Some(chinese_title) = chinese_system_menu_title(&title) {
+            item.setTitle(&NSString::from_str(chinese_title));
+        }
+        if let Some(submenu) = item.submenu() {
+            unsafe { localize_system_menu(&submenu) };
+        }
+    }
+}
+
+/// Localizes AppKit's automatically supplied menu items after a menu is opened.
+/// AppKit owns these items, so they cannot be represented by the app's Fluent resources.
+#[unsafe(no_mangle)]
+pub(crate) extern "C-unwind" fn warp_menu_localize_system_items(menu: id) {
+    if menu.is_null() || !crate::current_ui_locale().starts_with("zh") {
+        return;
+    }
+
+    unsafe { localize_system_menu(&*menu.cast::<NSMenu>()) };
+}
+
 lazy_static! {
     /// A mac-menu-specific map of key names to special characters used for the keyboard shortcuts
     /// in the mac menus
@@ -384,6 +430,9 @@ unsafe fn make_top_level_menu_item(menu: Menu) -> id {
             // `setWindowsMenu` gives us all the default window menu items like
             // 'Enter Full Screen' and 'Tile Window to Left of Screen'.
             NSApplication::sharedApplication(mtm).setWindowsMenu(Some(nsmenu));
+            if crate::current_ui_locale().starts_with("zh") {
+                localize_system_menu(nsmenu);
+            }
         }
 
         for menu_item in menu.menu_items {

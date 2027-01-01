@@ -344,15 +344,27 @@ impl OnboardingPromptBlock {
         let prompt_body = Container::new(
             Flex::row()
                 .with_children([
-                    Text::new_inline("(myenv)", font_family, mono_font_size)
-                        .with_color(terminal_yellow)
-                        .finish(),
-                    Text::new_inline(" ~/myproject", font_family, mono_font_size)
-                        .with_color(terminal_magenta)
-                        .finish(),
-                    Text::new_inline(" git:(", font_family, mono_font_size)
-                        .with_color(terminal_green)
-                        .finish(),
+                    Text::new_inline(
+                        crate::t!("audit-auto-9d6b5dcd453f"),
+                        font_family,
+                        mono_font_size,
+                    )
+                    .with_color(terminal_yellow)
+                    .finish(),
+                    Text::new_inline(
+                        crate::t!("audit-auto-be8e0c9eed2e"),
+                        font_family,
+                        mono_font_size,
+                    )
+                    .with_color(terminal_magenta)
+                    .finish(),
+                    Text::new_inline(
+                        crate::t!("audit-auto-2e6afbd42b4b"),
+                        font_family,
+                        mono_font_size,
+                    )
+                    .with_color(terminal_green)
+                    .finish(),
                     Text::new_inline("main", font_family, mono_font_size)
                         .with_color(terminal_yellow)
                         .finish(),
@@ -389,7 +401,7 @@ impl OnboardingPromptBlock {
                     1.,
                     Align::new(
                         Text::new_inline(
-                            "Customizable in appearance settings.",
+                            crate::t!("audit-auto-683b76f8f172"),
                             font_family,
                             ui_font_size,
                         )

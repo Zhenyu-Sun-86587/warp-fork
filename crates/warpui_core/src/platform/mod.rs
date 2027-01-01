@@ -23,6 +23,7 @@ pub use file_picker::{
     SaveFilePickerConfiguration,
 };
 use lazy_static::lazy_static;
+use pathfinder_color::ColorU;
 use pathfinder_geometry::rect::{RectF, RectI};
 use pathfinder_geometry::vector::{Vector2F, Vector2I};
 use serde::{Deserialize, Serialize};
@@ -107,9 +108,17 @@ pub struct LineStyle {
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum WindowLiquidGlassStyle {
-    #[default]
     Clear,
+    #[default]
     Regular,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct WindowLiquidGlassConfig {
+    pub enabled: bool,
+    pub style: WindowLiquidGlassStyle,
+    pub is_dark: bool,
+    pub tint_color: Option<ColorU>,
 }
 
 pub struct WindowOptions {
@@ -122,6 +131,8 @@ pub struct WindowOptions {
     pub background_backdrop: WindowBackdrop,
     pub liquid_glass_enabled: bool,
     pub liquid_glass_style: WindowLiquidGlassStyle,
+    pub liquid_glass_is_dark: bool,
+    pub liquid_glass_tint: Option<ColorU>,
     pub gpu_power_preference: GPUPowerPreference,
     pub backend_preference: Option<GraphicsBackend>,
     pub on_gpu_device_info_reported: Box<OnGPUDeviceSelected>,
@@ -146,6 +157,8 @@ impl std::fmt::Debug for WindowOptions {
             .field("background_backdrop", &self.background_backdrop)
             .field("liquid_glass_enabled", &self.liquid_glass_enabled)
             .field("liquid_glass_style", &self.liquid_glass_style)
+            .field("liquid_glass_is_dark", &self.liquid_glass_is_dark)
+            .field("liquid_glass_tint", &self.liquid_glass_tint)
             .field("gpu_power_preference", &self.gpu_power_preference)
             .field("backend_preference", &self.backend_preference)
             .field("window_instance", &self.window_instance)
@@ -478,6 +491,16 @@ pub trait Window: 'static + WindowContext + std::any::Any {
     fn toggle_fullscreen(&self);
     fn fullscreen_state(&self) -> FullscreenState;
     fn set_background_backdrop(&self, _backdrop: WindowBackdrop) {}
+    fn set_liquid_glass(&self, _config: WindowLiquidGlassConfig) {}
+    fn set_background_blur_radius(&self, _blur_radius_pixels: u8) {}
+    /// Returns the platform-native outer window corner radius in logical points, if known.
+    fn native_window_corner_radius(&self) -> Option<f32> {
+        None
+    }
+
+    fn is_fullscreen(&self) -> bool {
+        self.fullscreen_state() == FullscreenState::Fullscreen
+    }
     /// Whether the window has the native OS window frame (title bar and buttons).
     fn uses_native_window_decorations(&self) -> bool;
     fn set_titlebar_height(&self, height: f64);
@@ -631,6 +654,9 @@ pub trait WindowManager {
 
     /// Sets the background blur radius for all windows to the given `blur_radius_pixels` value.
     fn set_all_windows_background_blur_radius(&self, blur_radius_pixels: u8);
+
+    /// Updates native macOS Liquid Glass settings on all open windows without restarting.
+    fn set_all_windows_liquid_glass(&self, _config: WindowLiquidGlassConfig) {}
 
     fn set_window_title(&self, window_id: WindowId, title: &str);
 

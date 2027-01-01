@@ -110,14 +110,14 @@ pub fn init(app: &mut AppContext) {
     use warpui::keymap::macros::id;
     app.register_editable_bindings([EditableBinding::new(
         "workflowview:save",
-        "Save workflow",
+        crate::t_static!("keybinding-desc-workflow-view-save"),
         WorkflowAction::Save,
     )
     .with_context_predicate(id!("WorkflowView"))
     .with_key_binding("cmdorctrl-s")]);
 
     app.register_editable_bindings([EditableBinding::new(
-        "Close Workflow",
+        crate::t_static!("audit-auto-7473e4c061a2"),
         "Close",
         WorkflowAction::Close,
     )
@@ -1916,7 +1916,7 @@ impl WorkflowView {
             WorkflowViewMode::Edit => {
                 let mode_text = appearance
                     .ui_builder()
-                    .span("Editing")
+                    .span(crate::t_static!("common-editing"))
                     .with_style(base_text_styles)
                     .build();
                 let edit_button = accent_icon_button(
@@ -1931,7 +1931,7 @@ impl WorkflowView {
             WorkflowViewMode::View => {
                 let mode_text = appearance
                     .ui_builder()
-                    .span("Viewing")
+                    .span(crate::t_static!("common-viewing"))
                     .with_style(base_text_styles)
                     .build();
                 let edit_button = icon_button(
@@ -2869,7 +2869,7 @@ impl WorkflowView {
                                 .build()
                                 .finish()
                         })
-                        .with_text_label("Restore".to_string())
+                        .with_text_label(crate::t_static!("common-restore").to_string())
                         .build()
                         .on_click(|ctx, _, _| ctx.dispatch_typed_action(WorkflowAction::Untrash))
                         .finish(),

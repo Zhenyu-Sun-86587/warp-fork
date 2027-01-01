@@ -209,9 +209,40 @@ pub struct ForceRefreshButtonProps<'a> {
     pub block_id: warp_terminal::model::BlockId,
 }
 
+pub fn localized_status_message(message: &str) -> String {
+    match message {
+        WAITING_FOR_USER_INPUT_MESSAGE => crate::t!("ai-status-waiting-for-instructions"),
+        LOAD_OUTPUT_MESSAGE => crate::t!("ai-status-warping"),
+        LOAD_OUTPUT_MESSAGE_FOR_ADJUSTING => crate::t!("ai-status-adjusting-tasks"),
+        LOAD_OUTPUT_MESSAGE_FOR_PASSIVE_CODE_GEN => crate::t!("ai-status-generating-fix"),
+        LOAD_OUTPUT_MESSAGE_FOR_CREATING_DIFF => crate::t!("ai-status-creating-diff"),
+        LOAD_OUTPUT_MESSAGE_FOR_PREPARING_QUESTION => crate::t!("ai-status-preparing-question"),
+        LOAD_OUTPUT_MESSAGE_FOR_GENERATING_PLAN => crate::t!("ai-status-generating-plan"),
+        LOAD_OUTPUT_MESSAGE_FOR_UPDATING_PLAN => crate::t!("ai-status-updating-plan"),
+        LOAD_OUTPUT_MESSAGE_FOR_SUMMARIZING_CONVERSATION => {
+            crate::t!("ai-status-summarizing-conversation")
+        }
+        LOAD_OUTPUT_MESSAGE_FOR_SUMMARIZING_TOOL_CALL_RESULT => {
+            crate::t!("ai-status-summarizing-command-output")
+        }
+        LOAD_OUTPUT_MESSAGE_FOR_SEARCH_CODEBASE => crate::t!("ai-status-searching-codebase"),
+        LOAD_OUTPUT_MESSAGE_FOR_READING_FILES => crate::t!("ai-status-reading-files"),
+        LOAD_OUTPUT_MESSAGE_FOR_GREP => crate::t!("ai-status-grepping"),
+        LOAD_OUTPUT_MESSAGE_FOR_FILE_GLOB => crate::t!("ai-status-finding-files"),
+        LOAD_OUTPUT_MESSAGE_FOR_RUNNING_COMMAND => crate::t!("ai-status-executing-command"),
+        LOAD_OUTPUT_MESSAGE_FOR_WRITING_TO_COMMAND => crate::t!("ai-status-writing-command-input"),
+        LOAD_OUTPUT_MESSAGE_FOR_WAITING_FOR_COMMAND_COMPLETION => {
+            crate::t!("ai-status-waiting-for-command-exit")
+        }
+        LOAD_OUTPUT_MESSAGE_FOR_WEB_SEARCH => crate::t!("ai-status-searching-web"),
+        _ => message.to_owned(),
+    }
+}
+
 /// Names the model in a status message, keeping the trailing ellipsis at the end:
 /// `"Generating plan..."` becomes `"Generating plan with Claude Sonnet 4.5..."`.
 pub fn status_message_naming_model(message: &str, model_display_name: &str) -> String {
+    let message = localized_status_message(message);
     match message.strip_suffix(STATUS_MESSAGE_ELLIPSIS) {
         Some(stem) => format!("{stem} with {model_display_name}{STATUS_MESSAGE_ELLIPSIS}"),
         None => format!("{message} with {model_display_name}"),
@@ -307,7 +338,7 @@ pub fn render_warping_indicator<V: View>(
     let model_in_use_name = props.model_in_use_name.clone();
     let naming_model = |message: &str| match model_in_use_name.as_deref() {
         Some(model_display_name) => status_message_naming_model(message, model_display_name),
-        None => message.to_owned(),
+        None => localized_status_message(message),
     };
     let message = if let Some(summarization_type) = summarization_type {
         // Choose the appropriate message based on summarization type
@@ -332,7 +363,7 @@ pub fn render_warping_indicator<V: View>(
             // Move the timer / token text outside of the base message, we don't want it to shimmer
             // since that would cause the animation to reset every time the tokens or time changes.
             non_shimmering_text = Some(timer_text.to_string());
-            base_message.into()
+            localized_status_message(base_message)
         } else {
             base_message.to_string()
         }
@@ -347,7 +378,7 @@ pub fn render_warping_indicator<V: View>(
     } else if is_last_message_asking_user_question {
         naming_model(LOAD_OUTPUT_MESSAGE_FOR_PREPARING_QUESTION)
     } else if is_searching_web {
-        LOAD_OUTPUT_MESSAGE_FOR_WEB_SEARCH.to_string()
+        localized_status_message(LOAD_OUTPUT_MESSAGE_FOR_WEB_SEARCH)
     } else if is_interrupt_query_for_same_conversation
         && output_to_render
             .as_ref()
@@ -362,9 +393,11 @@ pub fn render_warping_indicator<V: View>(
             .map(|action| &action.action)
         {
             Some(AIAgentActionType::SearchCodebase(..)) => {
-                LOAD_OUTPUT_MESSAGE_FOR_SEARCH_CODEBASE.to_owned()
+                localized_status_message(LOAD_OUTPUT_MESSAGE_FOR_SEARCH_CODEBASE)
             }
-            Some(AIAgentActionType::Grep { .. }) => LOAD_OUTPUT_MESSAGE_FOR_GREP.to_owned(),
+            Some(AIAgentActionType::Grep { .. }) => {
+                localized_status_message(LOAD_OUTPUT_MESSAGE_FOR_GREP)
+            }
             Some(AIAgentActionType::CallMCPTool {
                 server_id, name, ..
             }) => {
@@ -372,19 +405,23 @@ pub fn render_warping_indicator<V: View>(
                     .as_ref()
                     .and_then(|id| TemplatableMCPServerManager::get_mcp_name(id, app))
                 {
-                    Some(server) => format!("Calling \"{name}\" MCP tool on {server}..."),
-                    None => format!("Calling \"{name}\" MCP tool..."),
+                    Some(server) => crate::t!(
+                        "ai-status-calling-mcp-tool-on-server",
+                        name = name.as_str(),
+                        server = server.as_str()
+                    ),
+                    None => crate::t!("ai-status-calling-mcp-tool", name = name.as_str()),
                 }
             }
             Some(AIAgentActionType::ReadMCPResource { name, .. }) => {
-                format!("Reading \"{name}\" MCP resource...")
+                crate::t!("ai-status-reading-mcp-resource", name = name.as_str())
             }
             Some(AIAgentActionType::FileGlob { .. })
             | Some(AIAgentActionType::FileGlobV2 { .. }) => {
-                LOAD_OUTPUT_MESSAGE_FOR_FILE_GLOB.to_owned()
+                localized_status_message(LOAD_OUTPUT_MESSAGE_FOR_FILE_GLOB)
             }
             Some(AIAgentActionType::WriteToLongRunningShellCommand { .. }) => {
-                LOAD_OUTPUT_MESSAGE_FOR_WRITING_TO_COMMAND.to_owned()
+                localized_status_message(LOAD_OUTPUT_MESSAGE_FOR_WRITING_TO_COMMAND)
             }
             action => {
                 let active_block = props.terminal_model.block_list().active_block();
@@ -394,7 +431,7 @@ pub fn render_warping_indicator<V: View>(
                 {
                     if action.is_none() {
                         should_render_waiting_icon = true;
-                        WAITING_FOR_USER_INPUT_MESSAGE.to_owned()
+                        localized_status_message(WAITING_FOR_USER_INPUT_MESSAGE)
                     } else {
                         // Choose the base message depending on whether the agent is waiting
                         // for the command to exit or polling at a fixed interval.
@@ -402,8 +439,10 @@ pub fn render_warping_indicator<V: View>(
                             Some(AIAgentActionType::ReadShellCommandOutput {
                                 delay: Some(ShellCommandDelay::OnCompletion),
                                 ..
-                            }) => LOAD_OUTPUT_MESSAGE_FOR_WAITING_FOR_COMMAND_COMPLETION,
-                            _ => LOAD_OUTPUT_MESSAGE_FOR_RUNNING_COMMAND,
+                            }) => localized_status_message(
+                                LOAD_OUTPUT_MESSAGE_FOR_WAITING_FOR_COMMAND_COMPLETION,
+                            ),
+                            _ => localized_status_message(LOAD_OUTPUT_MESSAGE_FOR_RUNNING_COMMAND),
                         };
                         // Compute "Next check in {time}" for fixed-interval polls. Only
                         // `ReadShellCommandOutput { delay: Duration(_) }` has a meaningful
@@ -466,8 +505,8 @@ pub fn render_warping_indicator<V: View>(
     if let Some(take_over_button_props) = props.take_over_lrc_control_button {
         has_buttons = true;
         buttons_row.add_child(render_switch_control_to_user_button(
-            "Take over",
-            "Take over control of the command",
+            crate::t_static!("ai-block-take-over"),
+            crate::t_static!("ai-block-take-control"),
             take_over_button_props,
             appearance,
         ));
@@ -791,9 +830,9 @@ fn render_hide_responses_button(
 ) -> Box<dyn Element> {
     let theme = appearance.theme();
     let button_text = if should_hide_responses {
-        "Show responses"
+        crate::t_static!("ai-block-show-responses")
     } else {
-        "Hide responses"
+        crate::t_static!("ai-block-hide-responses")
     };
     let text = Container::new(
         Text::new(
@@ -807,9 +846,9 @@ fn render_hide_responses_button(
     .finish();
 
     let tooltip_text = if should_hide_responses {
-        "Show agent responses"
+        crate::t_static!("ai-block-show-agent-responses")
     } else {
-        "Hide agent responses"
+        crate::t_static!("ai-block-hide-agent-responses")
     };
 
     render_warping_indicator_button(
@@ -873,7 +912,7 @@ fn render_stop_button(props: ButtonProps, appearance: &Appearance) -> Box<dyn El
         appearance,
         stop_icon,
         props.keystroke,
-        "Stop agent task".to_string(),
+        crate::t!("agent-stop-task"),
         props.is_active,
         false,
         |ctx: &mut EventContext<'_>| {
@@ -901,9 +940,9 @@ fn render_queue_next_prompt_button(
     .finish();
 
     let tooltip_text = if props.is_active {
-        "Auto-queue is on: your next prompt will be queued"
+        crate::t!("ai-block-auto-queue-enabled")
     } else {
-        "Auto-queue next prompt while agent is responding"
+        crate::t!("ai-block-auto-queue-next-prompt")
     };
 
     render_warping_indicator_button(
@@ -945,11 +984,11 @@ fn render_auto_approve_button(
     .finish();
 
     let tooltip_text = if props.is_locked {
-        "Fast forward is always enabled for cloud agent conversations"
+        crate::t!("ai-footer-fast-forward-always-enabled")
     } else if is_active {
-        "Turn off auto-approve all agent actions"
+        crate::t!("ai-footer-turn-off-auto-approve-agent-actions")
     } else {
-        "Auto-approve all agent actions for this task"
+        crate::t!("ai-footer-auto-approve-agent-actions-for-task")
     };
 
     render_warping_indicator_button(
@@ -1003,13 +1042,17 @@ fn render_force_refresh_inline(
         // Mirror `render_output_status_text` exactly: same `Text` configuration plus
         // the `Container::with_margin_top(1.)` wrapper so this sits on the same
         // baseline as the adjacent `Last seen by agent ...` text.
-        let text = Text::new(" · Check now".to_string(), font_family, font_size)
-            .with_color(color)
-            .with_style(Properties::default())
-            .with_clip(ClipConfig::end())
-            .with_selectable(false)
-            .soft_wrap(false)
-            .finish();
+        let text = Text::new(
+            crate::t!("audit-auto-1e8cae8e5122").to_string(),
+            font_family,
+            font_size,
+        )
+        .with_color(color)
+        .with_style(Properties::default())
+        .with_clip(ClipConfig::end())
+        .with_selectable(false)
+        .soft_wrap(false)
+        .finish();
         let text_with_margin = Container::new(text).with_margin_top(1.).finish();
 
         // Tooltip overlay, positioned above the element on hover. Same pattern as
@@ -3382,7 +3425,7 @@ fn render_invalid_api_key_error(
             background: Some(internal_colors::fg_overlay_3(theme).into()),
             ..Default::default()
         })
-        .with_text_label("Edit API Keys".to_string())
+        .with_text_label(crate::t_static!("ai-edit-api-keys").to_string())
         .with_cursor(Some(Cursor::PointingHand))
         .build()
         .on_click(move |ctx, _, _| {
@@ -3626,7 +3669,7 @@ pub(crate) fn render_debug_footer<V: View>(
 
     // render the conversation's debug id so screenshots automatically show the debug id
     let debug_text = Text::new(
-        format!("Debug information: {debug_info}"),
+        crate::t!("audit-auto-05e0f67df97c", debug_info = debug_info.clone()),
         appearance.ui_font_family(),
         appearance.monospace_font_size(),
     )

@@ -184,7 +184,7 @@ where
                 Container::new(
                     appearance
                         .ui_builder()
-                        .span("Using Warp Offline")
+                        .span(crate::t_static!("auth-offline-overlay-title"))
                         .with_style(header_styles)
                         .build()
                         .finish(),
@@ -362,7 +362,7 @@ pub fn render_privacy_settings_overlay_body<A: Action + Clone + 'static>(
             .with_child(
                 Container::new(
                     ui_builder
-                        .span("Privacy Settings")
+                        .span(crate::t_static!("auth-privacy-settings-title"))
                         .with_style(header_styles)
                         .build()
                         .finish(),

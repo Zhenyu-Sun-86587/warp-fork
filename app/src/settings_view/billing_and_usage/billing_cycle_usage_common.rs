@@ -94,12 +94,14 @@ pub fn cost_type_color(cost_type: &AiCreditsUsageAndCostType) -> ColorU {
 
 fn cost_type_label(cost_type: &AiCreditsUsageAndCostType) -> &'static str {
     match cost_type {
-        AiCreditsUsageAndCostType::BaseLimit => "Base",
-        AiCreditsUsageAndCostType::BonusGrant => "Add-ons",
-        AiCreditsUsageAndCostType::Payg => "Pay-as-you-go",
-        AiCreditsUsageAndCostType::AmbientBonusGrant => "Cloud-only",
-        AiCreditsUsageAndCostType::Aggregate => "Combined",
-        AiCreditsUsageAndCostType::Other(_) => "Other",
+        AiCreditsUsageAndCostType::BaseLimit => crate::t_static!("billing-base"),
+        AiCreditsUsageAndCostType::BonusGrant => crate::t_static!("settings-billing-cost-addons"),
+        AiCreditsUsageAndCostType::Payg => crate::t_static!("billing-payg"),
+        AiCreditsUsageAndCostType::AmbientBonusGrant => {
+            crate::t_static!("settings-billing-cost-cloud-only")
+        }
+        AiCreditsUsageAndCostType::Aggregate => crate::t_static!("settings-billing-cost-combined"),
+        AiCreditsUsageAndCostType::Other(_) => crate::t_static!("settings-billing-cost-other"),
     }
 }
 
@@ -111,7 +113,7 @@ fn bucket_label(bucket: &AiCreditsUsageBucket) -> &'static str {
         AiCreditsUsageBucket::SuggestedCodeDiffs => "Suggested code diffs",
         AiCreditsUsageBucket::Voice => "Voice",
         AiCreditsUsageBucket::Aggregate => "Total",
-        AiCreditsUsageBucket::Other(_) => "Other",
+        AiCreditsUsageBucket::Other(_) => crate::t_static!("settings-billing-cost-other"),
     }
 }
 
@@ -345,7 +347,7 @@ pub fn render_breakdown_tooltip(
 
     column.add_child(render_tooltip_row(
         /* no swatch on the total row */ None,
-        "Total usage".to_string(),
+        crate::t_static!("billing-total-usage").to_string(),
         (
             total_credits,
             format_usage_cost(

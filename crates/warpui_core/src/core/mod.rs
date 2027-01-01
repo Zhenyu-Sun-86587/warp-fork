@@ -25,6 +25,7 @@ use derivative::Derivative;
 pub use entity::*;
 use futures_util::future::BoxFuture;
 pub use model::*;
+use pathfinder_color::ColorU;
 use pathfinder_geometry::rect::RectF;
 use serde::{Deserialize, Serialize};
 pub use view::*;
@@ -164,6 +165,8 @@ pub struct AddWindowOptions {
     pub background_backdrop: platform::WindowBackdrop,
     pub liquid_glass_enabled: bool,
     pub liquid_glass_style: platform::WindowLiquidGlassStyle,
+    pub liquid_glass_is_dark: bool,
+    pub liquid_glass_tint: Option<ColorU>,
     pub window_style: WindowStyle,
     pub window_bounds: WindowBounds,
     pub title: Option<String>,

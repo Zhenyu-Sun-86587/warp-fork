@@ -21,9 +21,6 @@ use crate::terminal::session_settings::{
     SessionSettingsChangedEvent, ToolbarChipSelection,
 };
 
-const AGENT_MODAL_TITLE: &str = "Edit agent toolbelt";
-const CLI_MODAL_TITLE: &str = "Edit CLI agent toolbelt";
-
 /// Controls which set of items and settings the editor modal operates on.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AgentToolbarEditorMode {
@@ -251,7 +248,7 @@ impl View for AgentToolbarInlineEditor {
         render_chip_editor_sections(
             &self.chip_configurator,
             ChipEditorSectionsConfig {
-                available_section_label: "Available chips",
+                available_section_label: &crate::t!("agent-toolbar-available-chips"),
                 is_at_defaults: self.is_at_defaults(),
                 reset_action: AgentToolbarInlineEditorAction::ResetDefault,
                 activate_action: AgentToolbarInlineEditorAction::Activate,
@@ -358,10 +355,10 @@ impl AgentToolbarEditorModal {
         self.is_dirty = false;
     }
 
-    fn modal_title(&self) -> &'static str {
+    fn modal_title(&self) -> String {
         match self.mode {
-            AgentToolbarEditorMode::AgentView => AGENT_MODAL_TITLE,
-            AgentToolbarEditorMode::CLIAgent => CLI_MODAL_TITLE,
+            AgentToolbarEditorMode::AgentView => crate::t!("agent-toolbar-edit-agent-toolbelt"),
+            AgentToolbarEditorMode::CLIAgent => crate::t!("agent-toolbar-edit-cli-agent-toolbelt"),
         }
     }
 }
@@ -415,11 +412,12 @@ impl View for AgentToolbarEditorModal {
 
     fn render(&self, app: &AppContext) -> Box<dyn Element> {
         let appearance = Appearance::as_ref(app);
+        let title = self.modal_title();
         render_chip_editor_modal(
             &self.chip_configurator,
             ChipEditorModalConfig {
-                title: self.modal_title(),
-                available_section_label: "Available chips",
+                title: &title,
+                available_section_label: &crate::t!("agent-toolbar-available-chips"),
                 is_at_defaults: self.is_at_defaults(),
                 is_dirty: self.is_dirty,
                 cancel_action: AgentToolbarEditorAction::Cancel,

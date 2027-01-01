@@ -148,7 +148,8 @@ impl AppearanceManager {
 
         Appearance::handle(ctx).update(ctx, |appearance, ctx| {
             appearance.set_theme(new_theme, ctx);
-        })
+        });
+        crate::workspace::util::sync_all_windows_liquid_glass(ctx);
     }
 
     pub fn set_transient_theme(&mut self, theme: ThemeKind, ctx: &mut ModelContext<Self>) {

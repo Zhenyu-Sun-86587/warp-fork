@@ -23,35 +23,361 @@ NSWindowStyleMask warpWindowMask = NSWindowStyleMaskClosable | NSWindowStyleMask
 static const CGFloat DEFAULT_TITLEBAR_HEIGHT = 28.0;
 static const NSSize MIN_WINDOW_SIZE = {480.0, 192.0};
 static const NSSize TEST_MIN_WINDOW_SIZE = {124.0, 34.0};
+// Native titled NSWindow corner radius on macOS 26/27 (measured 16pt on full-size content windows)
+// and macOS <= 15 (10pt).
+static const CGFloat NATIVE_LIQUID_GLASS_WINDOW_CORNER_RADIUS = 16.0;
+static const CGFloat LEGACY_WINDOW_CORNER_RADIUS = 10.0;
 
-static NSView *wrap_host_view_in_liquid_glass(NSView *hostView, NSRect frame,
-                                              BOOL liquidGlassEnabled, BOOL liquidGlassClear) {
-    if (!liquidGlassEnabled) {
-        return hostView;
+typedef struct {
+    uint64_t id;
+    double x;
+    double y;
+    double width;
+    double height;
+    double corner_radius;
+    BOOL is_clear;
+    BOOL has_tint;
+    double tint_r;
+    double tint_g;
+    double tint_b;
+    double tint_a;
+    BOOL interactive;
+} WarpNativeGlassRegion;
+
+static void apply_cgs_window_blur_radius(NSWindow *window, int blurRadiusPixels) {
+    int windowNumber = (int)[window windowNumber];
+    CGSConnectionID con = CGSDefaultConnectionForThread();
+    if (con) {
+        CGSSetWindowBackgroundBlurRadiusFunction *function =
+            GetCGSSetWindowBackgroundBlurRadiusFunction();
+        if (function) {
+            function(con, windowNumber, blurRadiusPixels);
+        }
     }
+}
+
+static CGFloat target_window_corner_radius(BOOL isFullscreen) {
+    if (isFullscreen) {
+        return 0.0;
+    }
+    if (@available(macOS 26.0, *)) {
+        return NATIVE_LIQUID_GLASS_WINDOW_CORNER_RADIUS;
+    }
+    return LEGACY_WINDOW_CORNER_RADIUS;
+}
+
+// Sandwich root view for macOS windows: hosts native AppKit Liquid Glass views positioned below
+// `WarpHostView` (`CAMetalLayer`, opaque = NO), enabling live toggling, theme/tint updates, and
+// multi-region `NSGlassEffectContainerView` synchronization without re-parenting `WarpHostView`.
+@interface WarpWindowContentView : NSView
+@property(nonatomic, readonly) WarpHostView *hostView;
+@property(nonatomic, readonly) BOOL liquidGlassEnabled;
+@property(nonatomic) uint8 savedBlurRadius;
+
+- (instancetype)initWithFrame:(NSRect)frame hostView:(WarpHostView *)hostView;
+- (void)configureLiquidGlassForWindow:(NSWindow *)window
+                              enabled:(BOOL)enabled
+                                clear:(BOOL)clear
+                               isDark:(BOOL)isDark
+                              hasTint:(BOOL)hasTint
+                                tintR:(CGFloat)tintR
+                                tintG:(CGFloat)tintG
+                                tintB:(CGFloat)tintB
+                                tintA:(CGFloat)tintA;
+- (void)updateLiquidGlassForFullscreen:(BOOL)fullscreen;
+- (void)applyBlurRadius:(uint8)blurRadius forWindow:(NSWindow *)window;
+- (void)syncNativeGlassRegions:(const WarpNativeGlassRegion *)regions count:(size_t)count;
+@end
+
+@implementation WarpWindowContentView {
+    WarpHostView *_hostView;
+    NSView *_backdropGlassView;
+    NSView *_glassRegionsContainer;
+    NSView *_glassRegionsContent;
+    NSMutableDictionary<NSNumber *, NSView *> *_regionGlassViews;
+    BOOL _liquidGlassEnabled;
+    BOOL _liquidGlassClear;
+    BOOL _liquidGlassIsDark;
+    BOOL _hasTint;
+    CGFloat _tintR;
+    CGFloat _tintG;
+    CGFloat _tintB;
+    CGFloat _tintA;
+    uint8 _savedBlurRadius;
+    int _appliedCgsBlurRadius;
+}
+
+@synthesize hostView = _hostView;
+@synthesize liquidGlassEnabled = _liquidGlassEnabled;
+@synthesize savedBlurRadius = _savedBlurRadius;
+
+- (instancetype)initWithFrame:(NSRect)frame hostView:(WarpHostView *)hostView {
+    self = [super initWithFrame:frame];
+    if (self) {
+        self.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        self.wantsLayer = YES;
+        _hostView = hostView;
+        _savedBlurRadius = 0;
+        _appliedCgsBlurRadius = -1;
+        _regionGlassViews = [[NSMutableDictionary alloc] init];
+        hostView.frame = self.bounds;
+        hostView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        [self addSubview:hostView];
+    }
+    return self;
+}
+
+- (void)dealloc {
+    [_regionGlassViews release];
+    [super dealloc];
+}
+
+- (void)applyCgsBlurRadiusIfNeeded:(int)radius forWindow:(NSWindow *)window {
+    if (_appliedCgsBlurRadius == radius) {
+        return;
+    }
+    _appliedCgsBlurRadius = radius;
+    apply_cgs_window_blur_radius(window, radius);
+}
+
+- (void)ensureBackdropGlassViewCreatedForWindow:(NSWindow *)window {
+    if (@available(macOS 26.0, *)) {
+        if (_backdropGlassView == nil) {
+            NSGlassEffectView *glassView =
+                [[[NSGlassEffectView alloc] initWithFrame:self.bounds] autorelease];
+            glassView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            glassView.cornerRadius =
+                target_window_corner_radius((window.styleMask & NSWindowStyleMaskFullScreen) != 0);
+            [self addSubview:glassView positioned:NSWindowBelow relativeTo:_hostView];
+            _backdropGlassView = glassView;
+        }
+    }
+}
+
+- (void)ensureGlassRegionsContainerCreated {
+    if (@available(macOS 26.0, *)) {
+        if (_glassRegionsContainer == nil) {
+            NSGlassEffectContainerView *container =
+                [[[NSGlassEffectContainerView alloc] initWithFrame:self.bounds] autorelease];
+            container.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            container.spacing = 12.0;
+            NSView *regionsContent = [[[NSView alloc] initWithFrame:container.bounds] autorelease];
+            regionsContent.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            container.contentView = regionsContent;
+            [self addSubview:container positioned:NSWindowBelow relativeTo:_hostView];
+            _glassRegionsContainer = container;
+            _glassRegionsContent = regionsContent;
+        }
+    }
+}
+
+- (void)configureLiquidGlassForWindow:(NSWindow *)window
+                              enabled:(BOOL)enabled
+                                clear:(BOOL)clear
+                               isDark:(BOOL)isDark
+                              hasTint:(BOOL)hasTint
+                                tintR:(CGFloat)tintR
+                                tintG:(CGFloat)tintG
+                                tintB:(CGFloat)tintB
+                                tintA:(CGFloat)tintA {
+    _liquidGlassEnabled = enabled;
+    _liquidGlassClear = clear;
+    _liquidGlassIsDark = isDark;
+    _hasTint = hasTint;
+    _tintR = tintR;
+    _tintG = tintG;
+    _tintB = tintB;
+    _tintA = tintA;
 
     if (@available(macOS 26.0, *)) {
-        NSView *windowContentView = [[[NSView alloc] initWithFrame:frame] autorelease];
-        windowContentView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-        hostView.frame = windowContentView.bounds;
-
-        [windowContentView addSubview:hostView];
-
-        NSGlassEffectView *glassView =
-            [[[NSGlassEffectView alloc] initWithFrame:windowContentView.bounds] autorelease];
-        glassView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-        glassView.style =
-            liquidGlassClear ? NSGlassEffectViewStyleClear : NSGlassEffectViewStyleRegular;
-        glassView.cornerRadius = 14.0;
-
-        [windowContentView addSubview:glassView positioned:NSWindowBelow relativeTo:hostView];
-        return windowContentView;
+        if (enabled) {
+            // When blur radius is 0, use Apple's native NSGlassEffectView lens directly.
+            // When blur radius > 0, apply the user's exact hardware blur radius on the window
+            // backing so blur strength is independently adjustable (like Rex's Blur override)
+            // without allocating or compositing an idle NSGlassEffectView.
+            BOOL useCustomBlur = _savedBlurRadius > 0;
+            if (!useCustomBlur) {
+                [self ensureBackdropGlassViewCreatedForWindow:window];
+                NSGlassEffectView *glassView = (NSGlassEffectView *)_backdropGlassView;
+                NSGlassEffectViewStyle targetStyle =
+                    clear ? NSGlassEffectViewStyleClear : NSGlassEffectViewStyleRegular;
+                if (glassView.style != targetStyle) {
+                    glassView.style = targetStyle;
+                }
+                BOOL isFullscreen = (window.styleMask & NSWindowStyleMaskFullScreen) != 0;
+                CGFloat targetRadius = target_window_corner_radius(isFullscreen);
+                if (fabs(glassView.cornerRadius - targetRadius) > 0.01) {
+                    glassView.cornerRadius = targetRadius;
+                }
+                NSColor *targetTint = hasTint ? [NSColor colorWithSRGBRed:tintR
+                                                                    green:tintG
+                                                                     blue:tintB
+                                                                    alpha:tintA]
+                                              : nil;
+                if (glassView.tintColor != targetTint &&
+                    ![glassView.tintColor isEqual:targetTint]) {
+                    glassView.tintColor = targetTint;
+                }
+                if (glassView.hidden) {
+                    glassView.hidden = NO;
+                }
+            } else if (_backdropGlassView != nil && !_backdropGlassView.hidden) {
+                _backdropGlassView.hidden = YES;
+            }
+            NSAppearanceName appearanceName =
+                isDark ? NSAppearanceNameDarkAqua : NSAppearanceNameAqua;
+            if (![window.appearance.name isEqualToString:appearanceName]) {
+                window.appearance = [NSAppearance appearanceNamed:appearanceName];
+            }
+            if (_glassRegionsContainer != nil) {
+                BOOL shouldHideRegions = _regionGlassViews.count == 0;
+                if (_glassRegionsContainer.hidden != shouldHideRegions) {
+                    _glassRegionsContainer.hidden = shouldHideRegions;
+                }
+            }
+            [self applyCgsBlurRadiusIfNeeded:(useCustomBlur ? (int)_savedBlurRadius : 0)
+                                   forWindow:window];
+        } else {
+            if (_backdropGlassView != nil && !_backdropGlassView.hidden) {
+                _backdropGlassView.hidden = YES;
+            }
+            if (_glassRegionsContainer != nil && !_glassRegionsContainer.hidden) {
+                _glassRegionsContainer.hidden = YES;
+            }
+            if (window.appearance != nil) {
+                window.appearance = nil;
+            }
+            [self applyCgsBlurRadiusIfNeeded:(int)_savedBlurRadius forWindow:window];
+        }
+        return;
     }
 
-    return hostView;
+    [self applyCgsBlurRadiusIfNeeded:(int)_savedBlurRadius forWindow:window];
+}
+
+- (void)updateLiquidGlassForFullscreen:(BOOL)fullscreen {
+    if (@available(macOS 26.0, *)) {
+        if (_backdropGlassView != nil) {
+            NSGlassEffectView *glassView = (NSGlassEffectView *)_backdropGlassView;
+            glassView.cornerRadius = target_window_corner_radius(fullscreen);
+        }
+    }
+}
+
+- (void)applyBlurRadius:(uint8)blurRadius forWindow:(NSWindow *)window {
+    _savedBlurRadius = blurRadius;
+    if (@available(macOS 26.0, *)) {
+        if (_liquidGlassEnabled) {
+            [self configureLiquidGlassForWindow:window
+                                        enabled:YES
+                                          clear:_liquidGlassClear
+                                         isDark:_liquidGlassIsDark
+                                        hasTint:_hasTint
+                                          tintR:_tintR
+                                          tintG:_tintG
+                                          tintB:_tintB
+                                          tintA:_tintA];
+            return;
+        }
+    }
+    [self applyCgsBlurRadiusIfNeeded:(int)blurRadius forWindow:window];
+}
+
+- (void)syncNativeGlassRegions:(const WarpNativeGlassRegion *)regions count:(size_t)count {
+    if (@available(macOS 26.0, *)) {
+        if (!_liquidGlassEnabled) {
+            return;
+        }
+        if (count == 0 && _regionGlassViews.count == 0) {
+            return;
+        }
+        if (count > 0) {
+            [self ensureGlassRegionsContainerCreated];
+        }
+        if (_glassRegionsContent == nil) {
+            return;
+        }
+
+        [CATransaction begin];
+        [CATransaction setDisableActions:YES];
+
+        CGFloat containerHeight = self.bounds.size.height;
+        NSMutableSet<NSNumber *> *activeIds = [NSMutableSet setWithCapacity:count];
+
+        for (size_t i = 0; i < count; i++) {
+            const WarpNativeGlassRegion *region = &regions[i];
+            NSNumber *key = @(region->id);
+            [activeIds addObject:key];
+
+            NSGlassEffectView *glassView = (NSGlassEffectView *)_regionGlassViews[key];
+            if (glassView == nil) {
+                glassView = [[[NSGlassEffectView alloc] initWithFrame:NSZeroRect] autorelease];
+                [_glassRegionsContent addSubview:glassView];
+                _regionGlassViews[key] = glassView;
+            }
+
+            CGFloat flippedY = containerHeight - region->y - region->height;
+            NSRect targetFrame = NSMakeRect(region->x, flippedY, region->width, region->height);
+            if (!NSEqualRects(glassView.frame, targetFrame)) {
+                glassView.frame = targetFrame;
+            }
+            NSGlassEffectViewStyle targetStyle =
+                region->is_clear ? NSGlassEffectViewStyleClear : NSGlassEffectViewStyleRegular;
+            if (glassView.style != targetStyle) {
+                glassView.style = targetStyle;
+            }
+            if (fabs(glassView.cornerRadius - region->corner_radius) > 0.01) {
+                glassView.cornerRadius = region->corner_radius;
+            }
+            NSColor *targetTint = region->has_tint ? [NSColor colorWithSRGBRed:region->tint_r
+                                                                         green:region->tint_g
+                                                                          blue:region->tint_b
+                                                                         alpha:region->tint_a]
+                                                   : nil;
+            if (glassView.tintColor != targetTint && ![glassView.tintColor isEqual:targetTint]) {
+                glassView.tintColor = targetTint;
+            }
+            if (@available(macOS 27.0, *)) {
+                if (glassView.effectIsInteractive != region->interactive) {
+                    glassView.effectIsInteractive = region->interactive;
+                }
+            }
+        }
+
+        NSArray<NSNumber *> *existingKeys = [_regionGlassViews allKeys];
+        for (NSNumber *key in existingKeys) {
+            if (![activeIds containsObject:key]) {
+                NSView *staleView = _regionGlassViews[key];
+                [staleView removeFromSuperview];
+                [_regionGlassViews removeObjectForKey:key];
+            }
+        }
+
+        if (_glassRegionsContainer != nil) {
+            BOOL shouldHideRegions = _regionGlassViews.count == 0;
+            if (_glassRegionsContainer.hidden != shouldHideRegions) {
+                _glassRegionsContainer.hidden = shouldHideRegions;
+            }
+        }
+
+        [CATransaction commit];
+    }
+}
+
+@end
+
+static WarpWindowContentView *warp_content_view_for_window(NSWindow *window) {
+    NSView *contentView = window.contentView;
+    if ([contentView isKindOfClass:[WarpWindowContentView class]]) {
+        return (WarpWindowContentView *)contentView;
+    }
+    return nil;
 }
 
 static WarpHostView *find_warp_host_view(NSView *view) {
+    if ([view isKindOfClass:[WarpWindowContentView class]]) {
+        return ((WarpWindowContentView *)view).hostView;
+    }
     if ([view isKindOfClass:[WarpHostView class]]) {
         return (WarpHostView *)view;
     }
@@ -73,6 +399,36 @@ static WarpHostView *warp_host_view_for_window(NSWindow *window) {
 // Returns a retained host view so Rust can use it as the renderer's native view.
 WarpHostView *get_warp_host_view(NSWindow *window) {
     return [warp_host_view_for_window(window) retain];
+}
+
+double get_window_native_corner_radius(NSWindow *window) {
+    BOOL isFullscreen = (window.styleMask & NSWindowStyleMaskFullScreen) != 0;
+    return (double)target_window_corner_radius(isFullscreen);
+}
+
+void configure_window_liquid_glass(NSWindow *window, BOOL enabled, BOOL clear, BOOL isDark,
+                                   BOOL hasTint, double tintR, double tintG, double tintB,
+                                   double tintA) {
+    WarpWindowContentView *contentView = warp_content_view_for_window(window);
+    if (contentView != nil) {
+        [contentView configureLiquidGlassForWindow:window
+                                           enabled:enabled
+                                             clear:clear
+                                            isDark:isDark
+                                           hasTint:hasTint
+                                             tintR:(CGFloat)tintR
+                                             tintG:(CGFloat)tintG
+                                             tintB:(CGFloat)tintB
+                                             tintA:(CGFloat)tintA];
+    }
+}
+
+void sync_window_native_glass_regions(NSWindow *window, const WarpNativeGlassRegion *regions,
+                                      size_t count) {
+    WarpWindowContentView *contentView = warp_content_view_for_window(window);
+    if (contentView != nil) {
+        [contentView syncNativeGlassRegions:regions count:count];
+    }
 }
 
 // A back-to-front ordered array of windows, identified by their `windowNumber`
@@ -273,12 +629,14 @@ static void activate_app_and_focus_window(NSWindow *window) {
     // willUseFullScreenPresentationOptions), and shows it along with the mac menu on hover. Since
     // the title bar is overlaid in this case, it should be visible.
     window.titlebarAppearsTransparent = NO;
+    [warp_content_view_for_window(window) updateLiquidGlassForFullscreen:YES];
 }
 
 - (void)windowWillExitFullScreen:(NSNotification *)notification {
     NSWindow<WarpWindowProtocol> *window = notification.object;
     window.titlebarAppearsTransparent = window.hideTitleBar;
     [window restoreConfiguredTitlebarHeight];
+    [warp_content_view_for_window(window) updateLiquidGlassForFullscreen:NO];
 }
 
 @end
@@ -851,15 +1209,12 @@ void init_warp_nswindow(NSWindow<WarpWindowProtocol> *window, bool testMode, boo
 @end
 
 void set_window_background_blur_radius(id window, uint8 blurRadiusPixels) {
-    int windowNumber = [window windowNumber];
-    CGSConnectionID con = CGSDefaultConnectionForThread();
-    if (con) {
-        CGSSetWindowBackgroundBlurRadiusFunction *function =
-            GetCGSSetWindowBackgroundBlurRadiusFunction();
-        if (function) {
-            function(con, windowNumber, (int)MAX(1, blurRadiusPixels));
-        }
+    WarpWindowContentView *contentView = warp_content_view_for_window(window);
+    if (contentView != nil) {
+        [contentView applyBlurRadius:blurRadiusPixels forWindow:window];
+        return;
     }
+    apply_cgs_window_blur_radius(window, (int)blurRadiusPixels);
 }
 
 // Attaches a WarpWindowDelegate to |window| and ties its lifetime to the window.
@@ -880,7 +1235,8 @@ static void attach_warp_window_delegate(NSWindow *window) {
 // \return a new, retained WarpPanel with the given content rect.
 id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
                        uint8 backgroundBlurRadiusPixels, BOOL liquidGlassEnabled,
-                       BOOL liquidGlassClear, BOOL testMode) {
+                       BOOL liquidGlassClear, BOOL liquidGlassIsDark, BOOL hasTint, double tintR,
+                       double tintG, double tintB, double tintA, BOOL testMode) {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
 
     if (testMode) {
@@ -902,10 +1258,20 @@ id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
     attach_warp_window_delegate(window);
 
-    window.contentView =
-        wrap_host_view_in_liquid_glass(hostView, contentRect, liquidGlassEnabled, liquidGlassClear);
+    WarpWindowContentView *contentView =
+        [[[WarpWindowContentView alloc] initWithFrame:contentRect hostView:hostView] autorelease];
+    contentView.savedBlurRadius = backgroundBlurRadiusPixels;
+    window.contentView = contentView;
+    [contentView configureLiquidGlassForWindow:window
+                                       enabled:liquidGlassEnabled
+                                         clear:liquidGlassClear
+                                        isDark:liquidGlassIsDark
+                                       hasTint:hasTint
+                                         tintR:(CGFloat)tintR
+                                         tintG:(CGFloat)tintG
+                                         tintB:(CGFloat)tintB
+                                         tintA:(CGFloat)tintA];
     [window makeFirstResponder:hostView];
-    set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
     [pool release];
     return window;
 }
@@ -913,7 +1279,8 @@ id create_warp_nspanel(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 // \return a new, retained WarpWindow with the given content rect.
 id create_warp_nswindow(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
                         uint8 backgroundBlurRadiusPixels, BOOL liquidGlassEnabled,
-                        BOOL liquidGlassClear, BOOL testMode) {
+                        BOOL liquidGlassClear, BOOL liquidGlassIsDark, BOOL hasTint, double tintR,
+                        double tintG, double tintB, double tintA, BOOL testMode) {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
 
     if (testMode) {
@@ -935,10 +1302,20 @@ id create_warp_nswindow(NSRect contentRect, id metalDevice, BOOL hideTitleBar,
 
     attach_warp_window_delegate(window);
 
-    window.contentView =
-        wrap_host_view_in_liquid_glass(hostView, contentRect, liquidGlassEnabled, liquidGlassClear);
+    WarpWindowContentView *contentView =
+        [[[WarpWindowContentView alloc] initWithFrame:contentRect hostView:hostView] autorelease];
+    contentView.savedBlurRadius = backgroundBlurRadiusPixels;
+    window.contentView = contentView;
+    [contentView configureLiquidGlassForWindow:window
+                                       enabled:liquidGlassEnabled
+                                         clear:liquidGlassClear
+                                        isDark:liquidGlassIsDark
+                                       hasTint:hasTint
+                                         tintR:(CGFloat)tintR
+                                         tintG:(CGFloat)tintG
+                                         tintB:(CGFloat)tintB
+                                         tintA:(CGFloat)tintA];
     [window makeFirstResponder:hostView];
-    set_window_background_blur_radius(window, backgroundBlurRadiusPixels);
     [pool release];
     return window;
 }

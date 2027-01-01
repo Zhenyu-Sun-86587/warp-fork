@@ -67,7 +67,7 @@ impl ConversationSearchItem {
         Flex::row()
             .with_child(
                 Text::new_inline(
-                    "New conversation",
+                    crate::t_static!("workspace-conversation-list-new-conversation"),
                     appearance.ui_font_family(),
                     appearance.monospace_font_size(),
                 )
@@ -88,7 +88,7 @@ impl ConversationSearchItem {
         let appearance = Appearance::as_ref(app);
 
         let action_title = Text::new_inline(
-            "Fork current conversation",
+            crate::t_static!("command-palette-conversations-fork-current"),
             appearance.ui_font_family(),
             appearance.monospace_font_size(),
         )

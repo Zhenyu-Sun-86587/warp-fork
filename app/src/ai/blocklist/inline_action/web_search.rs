@@ -122,7 +122,7 @@ impl WebSearchView {
 
         if pages.is_empty() {
             let no_results = Text::new_inline(
-                "No URLs found".to_string(),
+                crate::t_static!("ai-web-search-no-urls").to_string(),
                 appearance.ui_font_family(),
                 appearance.monospace_font_size(),
             )

@@ -2757,7 +2757,7 @@ impl FileTreeView {
             )
             .with_child(
                 Text::new(
-                    "Project explorer unavailable",
+                    crate::t_static!("project-explorer-unavailable-title"),
                     appearance.ui_font_family(),
                     appearance.ui_font_size() + 2.,
                 )

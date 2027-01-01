@@ -1444,10 +1444,8 @@ fn render_search_codebase(
                                     .codebase_search_speedbump_option_handles
                                     .clone(),
                                 vec![
-                                    RadioButtonItem::text(
-                                        "Always allow file access for coding tasks",
-                                    ),
-                                    RadioButtonItem::text("Always allow file access for this repo"),
+                                    RadioButtonItem::text(crate::t!("audit-auto-03c51fa799a4")),
+                                    RadioButtonItem::text(crate::t!("audit-auto-217d3cbf861b")),
                                 ],
                                 props
                                     .state_handles
@@ -2377,7 +2375,7 @@ fn render_requested_edits_output_message(
         match requested_edit.view.as_ref(app).display_mode() {
             DisplayMode::FullPane => Align::new(
                 Text::new_inline(
-                    "This suggestion is being edited in another tab.",
+                    crate::t_static!("ai-code-diff-edited-in-another-tab"),
                     appearance.ui_font_family(),
                     appearance.monospace_font_size(),
                 )
@@ -2864,7 +2862,7 @@ fn render_comment_addressed_header(comment: &ReviewComment, app: &AppContext) ->
         Shrinkable::new(
             1.,
             Text::new_inline(
-                format!("Comment addressed: \"{content}\""),
+                crate::t!("audit-auto-2e7962929b9c", content = content),
                 appearance.ui_font_family(),
                 appearance.monospace_font_size(),
             )
@@ -3350,7 +3348,7 @@ fn render_references_footer(
     )?;
 
     let title = Text::new_inline(
-        "References",
+        crate::t_static!("ai-references-title"),
         appearance.ui_font_family(),
         appearance.monospace_font_size(),
     )
@@ -3435,7 +3433,7 @@ fn render_suggested_rules_and_prompts_footer(
     let theme = appearance.theme();
     let title_row_color = theme.sub_text_color(theme.background());
     let title_text = Text::new_inline(
-        "Suggestions:",
+        crate::t_static!("ai-suggestions-title"),
         appearance.ui_font_family(),
         appearance.monospace_font_size(),
     )
@@ -4256,7 +4254,7 @@ fn render_collapsible_debug_output(
         // "Debug output" label
         row.add_child(
             Text::new(
-                "Debug output".to_string(),
+                crate::t_static!("ai-debug-output").to_string(),
                 appearance.ai_font_family(),
                 appearance.monospace_font_size(),
             )

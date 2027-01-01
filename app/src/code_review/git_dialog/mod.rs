@@ -195,7 +195,7 @@ fn render_branch_section(
     let sub_color = theme.sub_text_color(theme.surface_1()).into_solid();
 
     let label = Text::new(
-        "Branch",
+        crate::t_static!("vertical-tabs-setting-branch"),
         appearance.ui_font_family(),
         appearance.ui_font_size(),
     )
@@ -292,7 +292,7 @@ fn render_file_changes_box(
 
     let additions_text = Container::new(
         Text::new(
-            format!("+{total_additions}"),
+            crate::tf!("audit-auto-012f2e8c4367", total_additions),
             appearance.ui_font_family(),
             appearance.ui_font_size(),
         )
@@ -304,7 +304,7 @@ fn render_file_changes_box(
 
     let deletions_text = Container::new(
         Text::new(
-            format!("-{total_deletions}"),
+            crate::tf!("audit-auto-ee5a0a634738", total_deletions),
             appearance.ui_font_family(),
             appearance.ui_font_size(),
         )
@@ -594,7 +594,7 @@ impl GitDialog {
             button.on_click(|ctx| ctx.dispatch_typed_action(GitDialogAction::Confirm))
         });
         let cancel_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Cancel", NakedTheme)
+            ActionButton::new(crate::t_static!("common-cancel"), NakedTheme)
                 .with_size(ButtonSize::Small)
                 .with_height(32.)
                 .on_click(|ctx| ctx.dispatch_typed_action(GitDialogAction::Cancel))

@@ -186,7 +186,7 @@ impl BillingCycleUsageSectionView {
         }
     }
 
-    /// Whether the "Team" block + "Members" subheader should render. We
+    /// Whether the crate::t!("billing-team") block + crate::t!("billing-members") subheader should render. We
     /// hide them when the viewer has no team data to show: a roster larger
     /// than the viewer covers the common multi-member case; `has_non_viewer_data`
     /// catches the edge case where the roster shrank to one after a
@@ -417,10 +417,14 @@ impl BillingCycleUsageSectionView {
             .with_main_axis_size(MainAxisSize::Max);
 
         row.add_child(
-            Text::new_inline("Usage", appearance.ui_font_family(), HEADER_FONT_SIZE)
-                .with_style(Properties::default().weight(Weight::Bold))
-                .with_color(theme.active_ui_text_color().into())
-                .finish(),
+            Text::new_inline(
+                crate::t!("settings-billing-usage"),
+                appearance.ui_font_family(),
+                HEADER_FONT_SIZE,
+            )
+            .with_style(Properties::default().weight(Weight::Bold))
+            .with_color(theme.active_ui_text_color().into())
+            .finish(),
         );
 
         let mut right_side = Flex::row()
@@ -588,7 +592,7 @@ impl BillingCycleUsageSectionView {
     ) -> Option<Box<dyn Element>> {
         // Only list buckets that actually contribute to the stacked bars: drop
         // legacy buckets and cost types with no usage, so the legend never
-        // shows a bucket (e.g. "Base") that has zero credits in the data.
+        // shows a bucket (e.g. crate::t_static!("billing-base")) that has zero credits in the data.
         let present_buckets = legend_cost_types(&self.visible_entries(workspace, app));
         if present_buckets.is_empty() {
             return None;
@@ -651,7 +655,7 @@ impl BillingCycleUsageSectionView {
         };
 
         // The Aggregate bucket replaces per-cost-type detail with a single
-        // "Combined" row, which isn't self-explanatory; surface a small
+        // crate::t_static!("settings-billing-cost-combined") row, which isn't self-explanatory; surface a small
         // hover tooltip clarifying what it includes.
         if !matches!(cost_type, AiCreditsUsageAndCostType::Aggregate) {
             return entry;
@@ -727,7 +731,7 @@ impl BillingCycleUsageSectionView {
 }
 
 const NATIVE_WORKSPACES_CTA: (&str, &str, BillingCycleUsageAction, Icon) = (
-    "Open the admin panel",
+    "Open admin panel",
     "to manage workspace settings and spend limits.",
     BillingCycleUsageAction::OpenWorkspaceAdminPanel,
     Icon::Users,
@@ -740,19 +744,19 @@ fn visibility_cta_for(
 ) -> Option<(&'static str, &'static str, BillingCycleUsageAction, Icon)> {
     match granularity {
         UsageVisibilityGranularity::OwnOnly => Some((
-            "Upgrade to Build",
+            crate::t_static!("settings-billing-cta-upgrade-build"),
             "to see team-level credit usage.",
             BillingCycleUsageAction::OpenUpgrade,
             Icon::ArrowCircleBrokenUp,
         )),
         UsageVisibilityGranularity::TeamAggregate => Some((
-            "Upgrade to Business",
+            crate::t_static!("settings-billing-cta-upgrade-business"),
             "to see per-user credit attribution.",
             BillingCycleUsageAction::OpenUpgrade,
             Icon::ArrowCircleBrokenUp,
         )),
         UsageVisibilityGranularity::PerUserTotals => Some((
-            "Upgrade to Enterprise",
+            crate::t_static!("settings-billing-cta-upgrade-enterprise"),
             "to see fine-grained credit attribution and set per-user spend limits.",
             BillingCycleUsageAction::OpenUpgrade,
             Icon::ArrowCircleBrokenUp,
@@ -760,7 +764,7 @@ fn visibility_cta_for(
         // FullBreakdown viewers already have full visibility; nudge them to
         // the admin panel where per-user spend limits actually get configured.
         UsageVisibilityGranularity::FullBreakdown => Some((
-            "Open the admin panel",
+            crate::t_static!("settings-billing-cta-open-admin"),
             "to set per-user spend limits.",
             BillingCycleUsageAction::OpenTeamAdminPanel,
             Icon::Users,
@@ -770,11 +774,24 @@ fn visibility_cta_for(
 
 fn legend_style_for(cost_type: AiCreditsUsageAndCostType) -> (ColorU, &'static str) {
     match cost_type {
-        AiCreditsUsageAndCostType::BaseLimit => (BASE_CREDITS_DOT_COLOR, "Base"),
-        AiCreditsUsageAndCostType::BonusGrant => (BONUS_CREDITS_DOT_COLOR, "Add-ons"),
-        AiCreditsUsageAndCostType::Payg => (PAYG_CREDITS_DOT_COLOR, "Pay-as-you-go"),
-        AiCreditsUsageAndCostType::AmbientBonusGrant => (AMBIENT_CREDITS_DOT_COLOR, "Cloud-only"),
-        AiCreditsUsageAndCostType::Aggregate => (AGGREGATE_CREDITS_DOT_COLOR, "Combined"),
+        AiCreditsUsageAndCostType::BaseLimit => {
+            (BASE_CREDITS_DOT_COLOR, crate::t_static!("billing-base"))
+        }
+        AiCreditsUsageAndCostType::BonusGrant => (
+            BONUS_CREDITS_DOT_COLOR,
+            crate::t_static!("settings-billing-cost-addons"),
+        ),
+        AiCreditsUsageAndCostType::Payg => {
+            (PAYG_CREDITS_DOT_COLOR, crate::t_static!("billing-payg"))
+        }
+        AiCreditsUsageAndCostType::AmbientBonusGrant => (
+            AMBIENT_CREDITS_DOT_COLOR,
+            crate::t_static!("settings-billing-cost-cloud-only"),
+        ),
+        AiCreditsUsageAndCostType::Aggregate => (
+            AGGREGATE_CREDITS_DOT_COLOR,
+            crate::t_static!("settings-billing-cost-combined"),
+        ),
         AiCreditsUsageAndCostType::Other(_) => (BASE_CREDITS_DOT_COLOR, ""),
     }
 }
@@ -782,8 +799,7 @@ fn legend_style_for(cost_type: AiCreditsUsageAndCostType) -> (ColorU, &'static s
 fn render_aggregate_legend_tooltip(appearance: &Appearance) -> Box<dyn Element> {
     let theme = appearance.theme();
     let text = Text::new_inline(
-        "Other team members' usage across add-on, pay-as-you-go, and cloud-only credits."
-            .to_string(),
+        crate::t_static!("settings-billing-combined-tooltip").to_string(),
         appearance.ui_font_family(),
         12.,
     )

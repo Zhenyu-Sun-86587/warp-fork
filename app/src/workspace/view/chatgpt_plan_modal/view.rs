@@ -136,14 +136,14 @@ impl ChatGPTPlanModal {
         });
 
         let manage_usage_button = ctx.add_view(|_ctx| {
-            ActionButton::new("Manage usage", ManageUsageButtonTheme)
+            ActionButton::new(crate::t!("audit-auto-a8b940adf67f"), ManageUsageButtonTheme)
                 .with_icon(Icon::LinkExternal)
                 .with_full_width(true)
                 .on_click(|ctx| ctx.dispatch_typed_action(ChatGPTPlanModalAction::ManageUsage))
         });
 
         let got_it_button = ctx.add_view(|_ctx| {
-            ActionButton::new("Got it", CtaButtonTheme)
+            ActionButton::new(crate::t!("audit-auto-5b8027fa0e81"), CtaButtonTheme)
                 .with_full_width(true)
                 .on_click(|ctx| ctx.dispatch_typed_action(ChatGPTPlanModalAction::Close))
         });
@@ -168,7 +168,7 @@ impl ChatGPTPlanModal {
 
     fn render_title(appearance: &Appearance) -> Box<dyn Element> {
         Text::new(
-            "You're using your ChatGPT plan",
+            crate::t!("audit-auto-acb001834e82"),
             appearance.ui_font_family(),
             20.,
         )

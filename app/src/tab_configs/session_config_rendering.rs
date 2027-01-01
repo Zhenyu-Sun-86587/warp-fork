@@ -87,13 +87,17 @@ where
     let on_accent_bg = bg.is_some();
     let on_select = Arc::new(on_select);
 
-    let label = Text::new_inline("Session type".to_string(), appearance.ui_font_family(), 12.)
-        .with_color(if on_accent_bg {
-            callout_label_color(appearance)
-        } else {
-            internal_colors::text_disabled(theme, bg_fill)
-        })
-        .finish();
+    let label = Text::new_inline(
+        crate::t_static!("tab-config-session-type").to_string(),
+        appearance.ui_font_family(),
+        12.,
+    )
+    .with_color(if on_accent_bg {
+        callout_label_color(appearance)
+    } else {
+        internal_colors::text_disabled(theme, bg_fill)
+    })
+    .finish();
 
     let mut pills_row = Flex::row().with_spacing(PILL_GAP);
 
@@ -224,7 +228,7 @@ where
     let on_accent_bg = bg.is_some();
 
     let label = Text::new_inline(
-        "Select directory".to_string(),
+        crate::t_static!("tab-config-select-directory").to_string(),
         appearance.ui_font_family(),
         12.,
     )
@@ -356,7 +360,7 @@ where
             if state.is_hovered() {
                 let tooltip = Container::new(
                     Text::new_inline(
-                        "Select a git repository to enable worktree support".to_string(),
+                        crate::t!("audit-auto-ffc41e02b867").to_string(),
                         font_family,
                         12.,
                     )
@@ -400,7 +404,7 @@ where
         internal_colors::text_sub(theme, theme.background())
     };
     let label = Text::new(
-        "Automatically create a worktree when opening a new tab",
+        crate::t_static!("tab-config-auto-create-worktree"),
         appearance.ui_font_family(),
         12.,
     )
@@ -534,7 +538,7 @@ where
     };
 
     let label = Text::new(
-        "Auto-generate worktree branch name",
+        crate::t!("audit-auto-17c85774d716"),
         appearance.ui_font_family(),
         12.,
     )

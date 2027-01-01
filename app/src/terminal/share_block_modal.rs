@@ -957,7 +957,7 @@ impl ShareBlockModal {
                 .finish();
             let show_prompt_description = appearance
                 .ui_builder()
-                .span("Show prompt".to_string())
+                .span(crate::t!("audit-auto-73858a91992d").to_string())
                 .build()
                 .with_margin_left(2.)
                 .finish();
@@ -1058,7 +1058,7 @@ impl ShareBlockModal {
 
             let redact_secrets_description = appearance
                 .ui_builder()
-                .span("Redact secrets (API keys, passwords, IP addresses, PII etc.)".to_string())
+                .span(crate::t!("audit-auto-890e62ede5cb").to_string())
                 .build()
                 .with_margin_left(4.)
                 .finish();

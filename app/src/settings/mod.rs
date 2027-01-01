@@ -19,6 +19,7 @@ mod init;
 pub mod initializer;
 mod input;
 mod input_mode;
+pub mod language;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 mod linux;
 mod local_control;
@@ -60,6 +61,7 @@ pub use iap::*;
 pub use init::*;
 pub use input::*;
 pub use input_mode::*;
+pub use language::*;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub use linux::*;
 pub use local_control::*;
@@ -237,11 +239,11 @@ pub enum CtrlTabBehavior {
 }
 
 impl CtrlTabBehavior {
-    pub fn as_dropdown_label(&self) -> &str {
+    pub fn as_dropdown_label(&self) -> &'static str {
         match self {
-            Self::ActivatePrevNextTab => "Activate previous/next tab",
-            Self::CycleMostRecentSession => "Cycle most recent session",
-            Self::CycleMostRecentTab => "Cycle most recent tab",
+            Self::ActivatePrevNextTab => crate::t_static!("settings-ctrl-tab-previous-next"),
+            Self::CycleMostRecentSession => crate::t_static!("settings-ctrl-tab-recent-session"),
+            Self::CycleMostRecentTab => crate::t_static!("settings-ctrl-tab-recent-tab"),
         }
     }
 }

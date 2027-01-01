@@ -1014,7 +1014,7 @@ impl View for SettingsImportView {
         if display_new_session_text {
             new_session_setting_text = Container::new(
                 Text::new(
-                    "Some settings will take effect when you open a new session.",
+                    crate::t_static!("settings-import-new-session-note"),
                     font_family,
                     font_size,
                 )

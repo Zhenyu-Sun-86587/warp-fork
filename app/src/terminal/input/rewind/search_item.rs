@@ -142,7 +142,7 @@ impl SearchItem for RewindSearchItem {
         let changes_element: Box<dyn Element> = if self.is_current {
             // "Current" item shows "No code to be restored"
             Text::new_inline(
-                "No code to be restored".to_string(),
+                crate::t!("audit-auto-b616dad51f5c").to_string(),
                 appearance.ui_font_family(),
                 secondary_font_size,
             )
@@ -175,7 +175,7 @@ impl SearchItem for RewindSearchItem {
             row.finish()
         } else {
             Text::new_inline(
-                "No code to be restored".to_string(),
+                crate::t!("audit-auto-b616dad51f5c").to_string(),
                 appearance.ui_font_family(),
                 secondary_font_size,
             )

@@ -46,6 +46,8 @@ use crate::session_management::SessionSource;
 use crate::settings::CtrlTabBehavior;
 use crate::terminal::keys_settings::KeysSettings;
 use crate::view_components::DismissibleToast;
+use crate::window_settings::WindowSettings;
+use crate::workspace::util;
 use crate::workspace::{ForkedConversationDestination, WorkspaceAction, active_terminal_in_window};
 
 lazy_static! {
@@ -184,26 +186,36 @@ impl warpui::View for View {
         }
         palette.add_child(Shrinkable::new(1., body).finish());
 
+        let overlay_glass =
+            util::macos_liquid_glass_overlay_backdrop(theme, WindowSettings::as_ref(app));
+        let mut palette_container = Container::new(
+            ConstrainedBox::new(palette.finish())
+                .with_width(styles::PALETTE_WIDTH)
+                .with_max_height(styles::PALETTE_HEIGHT)
+                .finish(),
+        )
+        .with_margin_top(117.)
+        .with_padding_bottom(10.)
+        .with_drop_shadow(*styles::DROP_SHADOW);
+
+        if let Some(glass) = overlay_glass {
+            palette_container = palette_container
+                .with_backdrop_glass(glass)
+                .with_corner_radius(CornerRadius::with_all(Radius::Pixels(12.)))
+                .with_border(util::macos_liquid_glass_overlay_border(theme));
+        } else {
+            palette_container = palette_container
+                .with_background(theme.surface_2())
+                .with_corner_radius(CornerRadius::with_all(Radius::Pixels(8.)))
+                .with_border(Border::all(1.0).with_border_fill(theme.outline()));
+        }
+
         EventHandler::new(
             Align::new(
-                Dismiss::new(
-                    Container::new(
-                        ConstrainedBox::new(palette.finish())
-                            .with_width(styles::PALETTE_WIDTH)
-                            .with_max_height(styles::PALETTE_HEIGHT)
-                            .finish(),
-                    )
-                    .with_background(theme.surface_2())
-                    .with_corner_radius(CornerRadius::with_all(Radius::Pixels(8.)))
-                    .with_border(Border::all(1.0).with_border_fill(theme.outline()))
-                    .with_margin_top(117.)
-                    .with_padding_bottom(10.)
-                    .with_drop_shadow(*styles::DROP_SHADOW)
+                Dismiss::new(palette_container.finish())
+                    .on_dismiss(|ctx, _app| ctx.dispatch_typed_action(Action::Close))
+                    .prevent_interaction_with_other_elements()
                     .finish(),
-                )
-                .on_dismiss(|ctx, _app| ctx.dispatch_typed_action(Action::Close))
-                .prevent_interaction_with_other_elements()
-                .finish(),
             )
             .top_center()
             .finish(),

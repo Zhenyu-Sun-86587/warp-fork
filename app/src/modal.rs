@@ -6,16 +6,19 @@ use warp_core::ui::theme::color::internal_colors;
 use warpui::color::ColorU;
 use warpui::elements::{
     Align, Border, ChildAnchor, ChildView, ConstrainedBox, Container, CornerRadius,
-    CrossAxisAlignment, Dismiss, Element, Flex, MouseStateHandle, OffsetPositioning, ParentAnchor,
-    ParentElement, ParentOffsetBounds, Percentage, Radius, Shrinkable, Stack, Text,
+    CrossAxisAlignment, Dismiss, DropShadow, Element, Flex, MouseStateHandle, OffsetPositioning,
+    ParentAnchor, ParentElement, ParentOffsetBounds, Percentage, Radius, Shrinkable, Stack, Text,
 };
 use warpui::fonts::{Properties, Weight};
 use warpui::keymap::{FixedBinding, Keystroke};
 use warpui::ui_components::components::{Coords, UiComponent, UiComponentStyles};
 use warpui::{
     AppContext, Entity, FocusContext, ModelHandle, SingletonEntity, TypedActionView, View,
-    ViewContext, ViewHandle,
+    ViewContext, ViewHandle, WindowId,
 };
+
+use crate::window_settings::WindowSettings;
+use crate::workspace::util;
 
 pub const MODAL_CORNER_RADIUS: Radius = Radius::Pixels(8.);
 pub const MODAL_WIDTH: f32 = 440.;
@@ -26,6 +29,7 @@ const MODAL_TOP_MARGIN: f32 = 35.;
 
 #[derive(Clone)]
 pub struct Modal<T> {
+    window_id: WindowId,
     title: Option<String>,
     header_icon: Option<icons::Icon>,
     header_icon_color: Option<Fill>,
@@ -123,6 +127,7 @@ impl<T: View> Modal<T> {
         let appearance = appearance_handle.as_ref(ctx);
         let theme = appearance.theme();
         Self {
+            window_id: ctx.window_id(),
             title,
             header_icon: None,
             header_icon_color: None,
@@ -489,20 +494,30 @@ impl<T: View> View for Modal<T> {
             body
         };
 
-        let modal = ConstrainedBox::new(
-            Container::new(contents)
-                .with_background(internal_colors::neutral_2(appearance.theme()))
+        let theme = appearance.theme();
+        let overlay_glass =
+            util::macos_liquid_glass_overlay_backdrop(theme, WindowSettings::as_ref(app));
+        let mut modal_container = Container::new(contents).with_margin_top(MODAL_TOP_MARGIN);
+        if let Some(glass) = overlay_glass {
+            modal_container = modal_container
+                .with_backdrop_glass(glass)
+                .with_corner_radius(CornerRadius::with_all(Radius::Pixels(12.)))
+                .with_border(util::macos_liquid_glass_overlay_border(theme))
+                .with_drop_shadow(DropShadow::default());
+        } else {
+            modal_container = modal_container
+                .with_background(internal_colors::neutral_2(theme))
                 .with_corner_radius(self.modal_styles.border_radius.unwrap_or_default())
                 .with_border(
                     Border::all(self.modal_styles.border_width.unwrap())
                         .with_border_fill(self.modal_styles.border_color.unwrap()),
-                )
-                .with_margin_top(MODAL_TOP_MARGIN)
-                .finish(),
-        )
-        .with_max_width(self.modal_styles.width.unwrap())
-        .with_max_height(modal_max_height)
-        .finish();
+                );
+        }
+
+        let modal = ConstrainedBox::new(modal_container.finish())
+            .with_max_width(self.modal_styles.width.unwrap())
+            .with_max_height(modal_max_height)
+            .finish();
         let mut modal = if let Some(max_height_percentage) = self.max_height_percentage {
             Percentage::height(max_height_percentage, modal).finish()
         } else {
@@ -522,7 +537,19 @@ impl<T: View> View for Modal<T> {
 
         Container::new(Align::new(stack.finish()).finish())
             .with_background_color(ColorU::new(0, 0, 0, self.background_opacity))
-            .with_corner_radius(app.windows().window_corner_radius())
+            .with_corner_radius(
+                app.windows()
+                    .window_corner_radius_for_window(self.window_id),
+            )
             .finish()
+    }
+
+    fn on_window_transferred(
+        &mut self,
+        _old_window_id: WindowId,
+        new_window_id: WindowId,
+        _ctx: &mut ViewContext<Self>,
+    ) {
+        self.window_id = new_window_id;
     }
 }

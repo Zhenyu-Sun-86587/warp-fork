@@ -169,7 +169,7 @@ impl TypedActionView for BillingAndUsageDispatchView {
 
 impl View for BillingAndUsageDispatchView {
     fn ui_name() -> &'static str {
-        "Billing and usage"
+        crate::t_static!("settings-billing-title")
     }
 
     fn render(&self, app: &AppContext) -> Box<dyn Element> {
@@ -252,7 +252,7 @@ impl SettingsWidget for BillingAndUsageWidget {
             page.add_child(
                 Container::new(render_dropdown_item(
                     appearance,
-                    "Usage display unit",
+                    crate::t_static!("audit-auto-e82890dcb964"),
                     Some("Select the unit for usage and spend amounts."),
                     None,
                     LocalOnlyIconState::for_setting(

@@ -407,7 +407,7 @@ impl View for AgentViewZeroStateBlock {
 
         let header_props = if self.origin.is_cloud_agent() {
             HeaderProps {
-                title: "New cloud agent conversation".into(),
+                title: crate::t!("agent-zero-state-title-cloud").into(),
                 description: AgentViewDescription::CloudModeWithDocsLink,
                 icon: IconWithStatusVariant::OzAgent {
                     status: None,
@@ -415,18 +415,20 @@ impl View for AgentViewZeroStateBlock {
                 },
             }
         } else {
-            let mut local_description =
-                "Send a prompt below to start a new conversation".to_owned();
+            let mut local_description = crate::t!("agent-zero-state-description");
             let active_session = self.active_session(app);
             let location_label = active_session.as_deref().and_then(|session| {
                 format_session_location(session, self.current_working_directory.as_deref())
             });
             if let Some(location_label) = location_label {
-                local_description += &format!(" in `{location_label}`");
+                local_description = crate::t!(
+                    "agent-zero-state-description-with-location",
+                    location = location_label
+                );
             }
 
             HeaderProps {
-                title: "New Warp Agent conversation".into(),
+                title: crate::t!("agent-zero-state-title").into(),
                 description: AgentViewDescription::PlainText(vec![local_description.into()]),
                 icon: IconWithStatusVariant::OzAgent {
                     status: None,
@@ -652,7 +654,7 @@ fn render_title_and_description(props: HeaderProps, app: &AppContext) -> Vec<Box
             items.push(
                 Container::new(
                     Text::new(
-                        "Run your agent task in an isolated cloud environment.",
+                        crate::t!("agent-zero-state-cloud-run-description"),
                         appearance.ui_font_family(),
                         appearance.monospace_font_size(),
                     )
@@ -665,10 +667,13 @@ fn render_title_and_description(props: HeaderProps, app: &AppContext) -> Vec<Box
 
             // Second line: text with "Visit docs" hyperlink.
             let description_with_link = FormattedText::new([FormattedTextLine::Line(vec![
-                FormattedTextFragment::plain_text(
-                    "Use cloud agents to run parallel agents, build agents that run autonomously, and check in on your agents from anywhere. ",
+                FormattedTextFragment::plain_text(crate::t!(
+                    "agent-zero-state-cloud-agents-description"
+                )),
+                FormattedTextFragment::hyperlink(
+                    crate::t!("agent-zero-state-visit-docs"),
+                    CLOUD_AGENT_DOCS_URL,
                 ),
-                FormattedTextFragment::hyperlink("Visit docs", CLOUD_AGENT_DOCS_URL),
             ])]);
 
             items.push(
@@ -741,7 +746,7 @@ fn render_body(props: ZeroStateBodyProps<'_>, app: &AppContext) -> Vec<Box<dyn E
                             MessageItem::keystroke(
                                 ENTER_AGENT_VIEW_NEW_CONVERSATION_KEYSTROKE.clone(),
                             ),
-                            MessageItem::text("start a new agent conversation"),
+                            MessageItem::text(crate::t!("agent-zero-state-start-new")),
                         ],
                         |ctx| {
                             ctx.dispatch_typed_action(TerminalAction::StartNewAgentConversation {
@@ -760,7 +765,7 @@ fn render_body(props: ZeroStateBodyProps<'_>, app: &AppContext) -> Vec<Box<dyn E
                             MessageItem::keystroke(
                                 ENTER_CLOUD_AGENT_VIEW_NEW_CONVERSATION_KEYSTROKE.clone(),
                             ),
-                            MessageItem::text("start a new cloud agent conversation"),
+                            MessageItem::text(crate::t!("agent-zero-state-start-cloud")),
                         ],
                         |ctx| {
                             ctx.dispatch_typed_action(TerminalAction::EnterCloudAgentView);
@@ -776,7 +781,7 @@ fn render_body(props: ZeroStateBodyProps<'_>, app: &AppContext) -> Vec<Box<dyn E
                                 key: "/model".to_owned(),
                                 ..Default::default()
                             }),
-                            MessageItem::text("switch model"),
+                            MessageItem::text(crate::t!("agent-zero-state-switch-model")),
                         ],
                         |ctx| {
                             ctx.dispatch_typed_action(TerminalAction::OpenModelSelector);
@@ -796,7 +801,7 @@ fn render_body(props: ZeroStateBodyProps<'_>, app: &AppContext) -> Vec<Box<dyn E
                                 key: "escape".to_owned(),
                                 ..Default::default()
                             }),
-                            MessageItem::text("go back to terminal"),
+                            MessageItem::text(crate::t!("agent-zero-state-go-back-to-terminal")),
                         ],
                         |ctx| {
                             ctx.dispatch_typed_action(TerminalAction::ExitAgentView);
@@ -820,9 +825,7 @@ fn render_body(props: ZeroStateBodyProps<'_>, app: &AppContext) -> Vec<Box<dyn E
                 key: "/init".to_owned(),
                 ..Default::default()
             }),
-            MessageItem::text(
-                "to index this codebase and generate an AGENTS.md for optimal performance",
-            ),
+            MessageItem::text(crate::t!("agent-zero-state-init-callout")),
         ])
         .with_text_color(main_text_color);
         body_items.push(
@@ -892,7 +895,7 @@ fn render_recent_conversations_section(
         .with_child(
             Container::new(
                 Text::new(
-                    "RECENT ACTIVITY",
+                    crate::t!("agent-zero-state-recent-activity"),
                     appearance.ui_font_family(),
                     header_font_size,
                 )
@@ -1078,7 +1081,7 @@ fn render_oz_updates(props: OzUpdatesProps<'_>, app: &AppContext) -> Option<Box<
                             Container::new(
                                 Text::new(
                                     if changelog_model.oz_updates.len() == 1 {
-                                        "1 update".to_owned()
+                                        crate::t!("audit-auto-6c2ad8af2ff5").to_owned()
                                     } else {
                                         format!(
                                             "{} updates",
@@ -1123,7 +1126,7 @@ fn render_oz_updates(props: OzUpdatesProps<'_>, app: &AppContext) -> Option<Box<
                                 .with_child(
                                     Container::new(
                                         Text::new(
-                                            "View changelog",
+                                            crate::t_static!("workspace-view-changelog"),
                                             appearance.ui_font_family(),
                                             appearance.monospace_font_size() - 2.,
                                         )

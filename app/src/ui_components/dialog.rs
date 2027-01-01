@@ -105,7 +105,9 @@ impl UiComponent for Dialog {
             1.,
             Text::new(
                 self.title,
-                self.styles.font_family_id.expect("FamilyId set"),
+                self.styles
+                    .font_family_id
+                    .expect(crate::t_static!("audit-auto-71611b4a3010")),
                 self.styles.font_size.expect("Font size set"),
             )
             .with_style(self.styles.font_properties())
@@ -194,13 +196,19 @@ impl UiComponent for Dialog {
         if let Some(body) = self.body {
             main_content.add_child(
                 Container::new(
-                    Text::new(body, self.styles.font_family_id.expect("FamilyId set"), 14.)
-                        .with_style(Properties {
-                            style: self.styles.font_properties().style,
-                            weight: Weight::Thin,
-                        })
-                        .with_color(self.styles.font_color.unwrap_or_default())
-                        .finish(),
+                    Text::new(
+                        body,
+                        self.styles
+                            .font_family_id
+                            .expect(crate::t_static!("audit-auto-71611b4a3010")),
+                        14.,
+                    )
+                    .with_style(Properties {
+                        style: self.styles.font_properties().style,
+                        weight: Weight::Thin,
+                    })
+                    .with_color(self.styles.font_color.unwrap_or_default())
+                    .finish(),
                 )
                 .with_padding_bottom(DIALOG_PADDING)
                 .finish(),

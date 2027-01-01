@@ -77,8 +77,8 @@ pub fn render_rich_history(entry: &HistoryEntry, ctx: &AppContext) -> Box<dyn El
         flex_column.add_child(
             Container::new(
                 ui_builder
-                    .paragraph(format!(
-                        "Finished in {}",
+                    .paragraph(crate::tf!(
+                        "audit-auto-5171e2be3276",
                         human_readable_precise_duration((completed_ts).sub(start_ts))
                     ))
                     .build()
@@ -93,8 +93,8 @@ pub fn render_rich_history(entry: &HistoryEntry, ctx: &AppContext) -> Box<dyn El
         flex_column.add_child(
             Container::new(
                 ui_builder
-                    .paragraph(format!(
-                        "Last ran {}",
+                    .paragraph(crate::tf!(
+                        "audit-auto-a4df92841708",
                         format_approx_duration_from_now(start_ts)
                     ))
                     .build()
@@ -138,8 +138,8 @@ pub(crate) fn render_ai_query_rich_history(
         Container::new(
             appearance
                 .ui_builder()
-                .paragraph(format!(
-                    "Ran {}",
+                .paragraph(crate::tf!(
+                    "audit-auto-6f602e779287",
                     format_approx_duration_from_now(entry.start_time)
                 ))
                 .build()
