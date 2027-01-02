@@ -296,3 +296,16 @@ fn launch_modes_select_expected_logging_frontend() {
         LogFrontend::Cli
     );
 }
+
+#[cfg(target_os = "macos")]
+#[test]
+fn macos_oss_and_local_channels_use_file_backed_secure_storage() {
+    use warp_core::channel::Channel;
+
+    assert!(uses_file_backed_secure_storage(Channel::Oss));
+    assert!(uses_file_backed_secure_storage(Channel::Local));
+    assert!(!uses_file_backed_secure_storage(Channel::Stable));
+    assert!(!uses_file_backed_secure_storage(Channel::Preview));
+    assert!(!uses_file_backed_secure_storage(Channel::Dev));
+    assert!(!uses_file_backed_secure_storage(Channel::Integration));
+}

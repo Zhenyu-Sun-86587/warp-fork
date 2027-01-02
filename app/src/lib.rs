@@ -1588,6 +1588,16 @@ fn authenticate_user_after_iap_access(
     iap_manager.update(ctx, |manager, ctx| manager.ensure_access(ctx));
 }
 
+#[cfg(all(target_os = "macos", any(not(feature = "integration_tests"), test)))]
+fn uses_file_backed_secure_storage(channel: warp_core::channel::Channel) -> bool {
+    use warp_core::channel::Channel;
+
+    match channel {
+        Channel::Oss | Channel::Local => true,
+        Channel::Stable | Channel::Preview | Channel::Dev | Channel::Integration => false,
+    }
+}
+
 #[::tracing::instrument(skip_all, fields(tags.cloud_agent = true))]
 pub(crate) fn initialize_app(
     launch_mode: &LaunchMode,
@@ -1616,6 +1626,19 @@ pub(crate) fn initialize_app(
                 warpui_extras::secure_storage::register_with_fallback(&secure_storage_service_name, warp_core::paths::state_dir(), ctx)
             } else if #[cfg(target_os = "windows")] {
                 warpui_extras::secure_storage::register_with_dir(&secure_storage_service_name, warp_core::paths::state_dir(), ctx)
+            } else if #[cfg(target_os = "macos")] {
+                if uses_file_backed_secure_storage(ChannelState::channel()) {
+                    let storage_dir = warp_core::paths::secure_state_dir()
+                        .unwrap_or_else(warp_core::paths::state_dir)
+                        .join("secure-storage");
+                    warpui_extras::secure_storage::register_file_backed(
+                        &secure_storage_service_name,
+                        storage_dir,
+                        ctx,
+                    );
+                } else {
+                    warpui_extras::secure_storage::register(&secure_storage_service_name, ctx);
+                }
             } else {
                 warpui_extras::secure_storage::register(&secure_storage_service_name, ctx);
             }

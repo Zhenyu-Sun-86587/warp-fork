@@ -4,6 +4,8 @@
 //! system, implementations of the API for various platforms, testing
 //! utilities, and extension traits to improve ergonomics of using the APIs.
 
+#[cfg(target_os = "macos")]
+mod file_store;
 #[cfg(not(target_family = "wasm"))]
 #[cfg_attr(target_os = "macos", path = "mac.rs")]
 #[cfg_attr(any(target_os = "linux", target_os = "freebsd"), path = "linux.rs")]
@@ -54,6 +56,24 @@ pub type Model = Box<dyn SecureStorage>;
 #[cfg(not(target_os = "windows"))]
 pub fn register(service_name: &str, ctx: &mut warpui_core::AppContext) {
     ctx.add_singleton_model(|_| -> Model { Box::new(imp::SecureStorage::new(service_name)) });
+}
+
+/// Registers an owner-only encrypted file-backed Secure Storage provider on macOS.
+///
+/// Used by channels without a stable Apple code-signing identity so macOS Keychain ACL checks do
+/// not prompt for a password across rebuilds and launches.
+#[cfg(target_os = "macos")]
+pub fn register_file_backed(
+    service_name: &str,
+    storage_dir: std::path::PathBuf,
+    ctx: &mut warpui_core::AppContext,
+) {
+    ctx.add_singleton_model(|_| -> Model {
+        Box::new(file_store::FileSecureStorage::new(
+            service_name,
+            storage_dir,
+        ))
+    });
 }
 
 /// Registers a no-op Secure Storage provider with the application.
